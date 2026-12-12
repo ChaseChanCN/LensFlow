@@ -1,0 +1,12 @@
+{
+  "approved": false,
+  "planSHA256": "93f59bbee6d4ed1c38086e467df455867e96280f7bd51b72de2921c010e7cdae",
+  "issuedAt": "ABSOLUTE_UTC_REQUIRED",
+  "expiresAt": "ABSOLUTE_UTC_REQUIRED",
+  "userReference": "CURRENT_USER_PHASE_B_AUTHORIZATION_REQUIRED",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "operation": "PG_RESTORE_SCHEMA_ONLY",
+  "sourceDatabaseMigration": false
+}

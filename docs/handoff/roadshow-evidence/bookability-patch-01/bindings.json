@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "scopeSHA256": "a8a992e89c6da6e06824d29d9ed4af01aeb870146b026d261ac5566f172b80f3",
+  "files": {
+    "deploy\\roadshow\\BOOKABILITY_PATCH_APPROVAL.md": "a8a992e89c6da6e06824d29d9ed4af01aeb870146b026d261ac5566f172b80f3",
+    "scripts\\roadshow\\bookability_patch.py": "defd7b18fed2a93657242f576a6a1427fce4c072804820717685c4a8138336b8",
+    "deploy\\roadshow\\remote_bookability.py": "4c324eeb7353796301f71f0c84b220325be51bb3cf59443f917a9ad030d31a8a",
+    "scripts\\m2_r1_ops\\common.py": "78b7832940cdf047c0ca856fbbe7da78483166fa43970c683560bc4ec73176c1",
+    "artifacts\\roadshow\\20261103-113150-32e5191f538f\\release.json": "5ec30a49ffb76c49554003462ed932167b383c725de15d9d9847d9246d09f310",
+    "artifacts\\roadshow\\20261103-113150-32e5191f538f\\lensflow-roadshow-api.docker.tar": "1b710619dd5b7b239bd56063fcc9638fa8b3d582b4ea27edd24fb57e07068a88"
+  },
+  "remoteSourceSHA256": "49837e043b7fa923dc6b9635640b2ecc2fd4b55c892d16a57526487b174df41e",
+  "maxSSHConnections": 1,
+  "timeoutSeconds": 900,
+  "automaticRetry": false
+}

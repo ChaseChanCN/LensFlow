@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "status": "LOCAL_HYPOTHESIS_ASSESSMENT_ONLY",
+  "hypotheses": {
+    "H1_MEMORY": "NOT_VERIFIED",
+    "H2_CPU": "NOT_VERIFIED",
+    "H3_IO": "NOT_VERIFIED",
+    "H4_SSH": "NOT_VERIFIED",
+    "H5_DAEMON": "NOT_VERIFIED",
+    "H6_EXISTING_SERVICES": "NOT_VERIFIED"
+  },
+  "rootCause": "NOT_VERIFIED",
+  "missingEvidence": [
+    "INCIDENT_WINDOW_NOT_VERIFIED"
+  ],
+  "oomEvidence": "OOM_EVIDENCE_UNAVAILABLE",
+  "historicalMetrics": "HISTORICAL_METRICS_UNAVAILABLE",
+  "multipleFactors": "NOT_VERIFIED",
+  "actualIncidentCauseConfirmed": false,
+  "actualRemoteEvidenceCollected": 0
+}

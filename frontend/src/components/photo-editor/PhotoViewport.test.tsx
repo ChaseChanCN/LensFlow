@@ -3,7 +3,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { DEFAULT_EDITS } from '@/utils/imageEdit'
 import { PhotoViewport } from './PhotoViewport'
 import type { PhotoResource } from './imageResource'
-vi.mock('@/components/ui', () => ({ Button: ({ children, variant: _variant, size: _size, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: string; size?: string }) => <button {...props}>{children}</button> }))
 class Pixels {
   colorSpace = 'srgb'
   data: Uint8ClampedArray
@@ -48,14 +47,21 @@ it('coalesces unpainted updates and restores full preview resolution after inter
 it('fits and refits on ResizeObserver, supports zoom and returns to fit', () => {
   render(<PhotoViewport base={base} edit={{ ...DEFAULT_EDITS }} />)
   const canvas = screen.getByRole('img')
-  expect(canvas).toHaveStyle({ width: '768px', height: '576px' })
+  const image=canvas.parentElement!
+  expect(image).toHaveStyle({width:'800px',height:'600px',transform:'translate(16px, 12px) scale(0.96)'})
   vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(424)
   act(observeResize)
-  expect(canvas).toHaveStyle({ width: '400px', height: '300px' })
-  fireEvent.change(screen.getByLabelText('缩放（相对适应）'), { target: { value: '2' } })
-  expect(canvas).toHaveStyle({ width: '800px', height: '600px' })
+  expect(image.style.transform).toBe('translate(12px, 150px) scale(0.5)')
+  expect(screen.queryByRole('slider')).not.toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /当前缩放/ }));act(flush)
+  expect(image.style.transform).toContain('scale(1)')
+  fireEvent.click(screen.getByRole('button', { name: '放大照片' }));act(flush)
+  expect(image.style.transform).toContain('scale(1.25)')
+  fireEvent.click(screen.getByRole('button', { name: '缩小照片' }));act(flush)
+  expect(image.style.transform).toContain('scale(1)')
+  expect(image).toHaveStyle({width:'800px',height:'600px'})
   fireEvent.click(screen.getByRole('button', { name: '适应视口' }))
-  expect(canvas).toHaveStyle({ width: '400px', height: '300px' })
+  expect(image.style.transform).toBe('translate(12px, 150px) scale(0.5)')
 })
 it('displays authoritative server pixels without applying the edits twice', () => {
   const authoritative = { ...base, image: {} as ImageBitmap }
@@ -80,7 +86,7 @@ it.each([1,2,3])('keeps crop coordinates stable across zoom, ResizeObserver and 
   const view=render(<PhotoViewport base={base} edit={edit} crop={crop} onCropChange={change} onCropCancel={vi.fn()}/>)
   const selection=screen.getByRole('group',{name:'裁剪框'}).querySelector('[data-handle="move"]')
   expect(selection).toHaveStyle({left:'10%',top:'20%',width:'50%',height:'60%'})
-  fireEvent.change(screen.getByLabelText('缩放（相对适应）'),{target:{value:'2'}})
+  fireEvent.click(screen.getByRole('button', { name: /当前缩放/ }));act(flush)
   vi.stubGlobal('devicePixelRatio',3)
   vi.spyOn(HTMLElement.prototype,'clientWidth','get').mockReturnValue(424)
   act(observeResize)
@@ -91,5 +97,15 @@ it.each([1,2,3])('keeps crop coordinates stable across zoom, ResizeObserver and 
   expect(screen.queryByRole('group',{name:'裁剪框'})).not.toBeInTheDocument()
   // Canonical rotated 600x800 -> crop [60,160,360,640] = 300x480.
   const canvas=screen.getByRole('img')
-  expect(parseFloat(canvas.style.width)/parseFloat(canvas.style.height)).toBeCloseTo(300/480,12)
+  expect(parseFloat(canvas.parentElement!.style.width)/parseFloat(canvas.parentElement!.style.height)).toBeCloseTo(300/480,12)
+})
+it('handles a real non-passive wheel event locally without reprocessing pixels or edits',()=>{
+  render(<PhotoViewport base={base} edit={DEFAULT_EDITS}/>)
+  act(flush);const processed=put.mock.calls.length
+  const stage=screen.getByRole('img').closest('[data-photo-viewport]')!
+  const event=new WheelEvent('wheel',{deltaY:-15,deltaMode:1,clientX:300,clientY:250,bubbles:true,cancelable:true})
+  act(()=>{stage.dispatchEvent(event);flush()})
+  expect(event.defaultPrevented).toBe(true)
+  expect(parseFloat(screen.getByRole('button', { name: /当前缩放/ }).textContent!)).toBeGreaterThan(96)
+  expect(put).toHaveBeenCalledTimes(processed)
 })

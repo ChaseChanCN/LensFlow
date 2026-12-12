@@ -1,0 +1,13 @@
+{
+  "planSHA256": "7e5d13b7668039d024d57a2882379e8b4c612067d7232eae25b2c15e686701f5",
+  "issuedAt": "2026-11-02T08:56:51+00:00",
+  "expiresAt": "2026-11-02T12:56:51+00:00",
+  "humanReference": "user_reply:call_ee11c7192e4446389c17f9e6559d64ee:0:approved_M2_R1_L3_02_exact_upgrade",
+  "maxSSHConnections": 2,
+  "connectionSeconds": [
+    900,
+    1800
+  ],
+  "automaticRetry": false,
+  "remoteWritesAuthorized": true
+}

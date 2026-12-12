@@ -1,0 +1,12 @@
+{
+  "mode": "SYNTHETIC_CONTRACT_API",
+  "width": 390,
+  "returnUrl": "http://127.0.0.1:5194/orders?q=37&sort=id_asc",
+  "searchAndSortPreserved": true,
+  "keyboard": {
+    "enterOpens": true,
+    "tabTo": "/bookings",
+    "escapeCloses": true,
+    "focusRestored": "SUMMARY"
+  }
+}

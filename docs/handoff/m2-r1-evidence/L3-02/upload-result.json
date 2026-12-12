@@ -1,0 +1,19 @@
+{
+  "sshExitCode": 0,
+  "connectionClosed": true,
+  "events": [
+    {
+      "event": "ALL_PREWRITE_GATES_PASSED",
+      "availableMemoryBytes": 14022696960,
+      "availableDiskBytes": 46521044992
+    },
+    {
+      "event": "UPLOAD_VERIFIED",
+      "releaseDirectory": "/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02",
+      "remoteWrites": true,
+      "originalComposeUnchanged": true
+    }
+  ],
+  "sendErrors": [],
+  "automaticRetry": false
+}

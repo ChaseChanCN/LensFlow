@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-11-03T08:32:36+00:00",
+  "observedBeijing": "2026-11-03 16:32:36",
+  "previousExpiryBeijing": "2026-11-03 15:43:12",
+  "diagnosis": "BOUNDED_AUTH_WINDOW_EXPIRED",
+  "publicStatuses": {
+    "health": 200,
+    "ready": 200,
+    "anonymousMe": 401,
+    "companies": 200
+  },
+  "remoteSSHUsed": false,
+  "operatorSMSCalls": 0,
+  "renewalPrepared": true,
+  "renewalApproved": false,
+  "guardTestsPassed": 18,
+  "scopeSHA256": "6cd0f1a3144f6a0d79485e4a2af7c9a1c8040f9a5dd64ed0acc0a4ed81783f1f"
+}

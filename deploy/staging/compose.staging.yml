@@ -1,0 +1,125 @@
+name: ${S1_NAMESPACE:?Generate a dedicated S1 runtime first}
+x-app-env: &app-env
+  APP_ENV: staging
+  APP_DEBUG: 'false'
+  DB_TYPE: postgresql
+  DB_PG_DRIVER: psycopg2
+  DB_PG_HOST: db
+  DB_PG_PORT: '5432'
+  DB_PG_NAME: ${S1_DB_NAME:?}
+  DB_PG_USER: ${S1_DB_USER:?}
+  DB_PG_PASSWORD: ${S1_DB_PASSWORD:?}
+  DB_POOL_SIZE: '2'
+  DB_MAX_OVERFLOW: '1'
+  DB_POOL_TIMEOUT_SECONDS: '5'
+  DB_CONNECT_TIMEOUT_SECONDS: '5'
+  JWT_SECRET_KEY: ${S1_JWT:?}
+  STORAGE_TYPE: local
+  STORAGE_LOCAL_PATH: /srv/lensflow/media
+  AUTH_LEGACY_PASSWORD_ENABLED: 'false'
+  SMS_ENABLED: 'false'
+  WECHAT_AUTH_ENABLED: 'false'
+  WECHAT_APP_SECRET: ''
+  WECHAT_AUTH_PEPPER: ''
+  NOTIFICATIONS_ENABLED: 'false'
+  BARK_DEVICE_KEY: ''
+  WECHAT_WORK_WEBHOOK_URL: ''
+  CORS_ORIGINS: ''
+  S1_NAMESPACE: ${S1_NAMESPACE:?}
+  S1_OWNER_MARKER: ${S1_OWNER_MARKER:?}
+  S1_WORKERS: '2'
+  S1_SOURCE_SHA: ${S1_SOURCE_SHA:?}
+x-app: &app
+  image: ${S1_NAMESPACE:?}-api:${S1_SOURCE_SHA:?}
+  build:
+    context: ${S1_BUILD_CONTEXT:?Use the generated secret-free build context}
+    dockerfile: deploy/staging/Dockerfile
+    network: host
+    args:
+      PYTHON_IMAGE: python:3.12-slim-bookworm@sha256:6a0e06f5ba0b373d051aabd3fffb9b873f27f9a2a3a14bcbe37dee6f0e3bbc70
+  environment: *app-env
+  user: '10001:10001'
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ['/tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001']
+  volumes: [media:/srv/lensflow/media, thumbnail_cache:/srv/lensflow/media.lensflow-cache]
+  networks: [isolated]
+  mem_limit: 320m
+  pids_limit: 96
+  stop_grace_period: 25s
+  logging:
+    driver: json-file
+    options: {max-size: 5m, max-file: '2'}
+  labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}', lensflow.s1.source: '${S1_SOURCE_SHA:?}'}
+services:
+  db:
+    image: postgres:16-alpine@sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36
+    environment:
+      POSTGRES_USER: ${S1_ADMIN_USER:?}
+      POSTGRES_PASSWORD: ${S1_ADMIN_PASSWORD:?}
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C --auth-host=scram-sha-256
+      S1_DB_USER: ${S1_DB_USER:?}
+      S1_DB_PASSWORD: ${S1_DB_PASSWORD:?}
+      S1_DB_NAME: ${S1_DB_NAME:?}
+      S1_OWNER_MARKER: ${S1_OWNER_MARKER:?}
+    command: [postgres, -c, max_connections=24, -c, shared_buffers=32MB, -c, log_statement=none, -c, log_min_error_statement=panic]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init-db.sh:/docker-entrypoint-initdb.d/10-s1.sh:ro
+    networks: [isolated]
+    mem_limit: 160m
+    pids_limit: 64
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d postgres']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    logging: {driver: json-file, options: {max-size: 5m, max-file: '2'}}
+    labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}
+  api:
+    <<: *app
+    depends_on: {db: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  migrate:
+    <<: *app
+    profiles: [tools]
+    command: [python, /opt/s1-tools/container_migrate.py]
+    depends_on: {db: {condition: service_healthy}}
+  proxy:
+    image: nginx:stable-alpine@sha256:47928bf67eb62a1863cb08d9ecb52d3e704304ba614eaee17884204677702951
+    user: '10001:10001'
+    entrypoint: [nginx, -g, 'daemon off;']
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001']
+    volumes: [./nginx.conf:/etc/nginx/nginx.conf:ro]
+    ports: ['127.0.0.1:${S1_HTTP_PORT:?}:8080']
+    networks: [isolated, edge]
+    mem_limit: 32m
+    pids_limit: 32
+    depends_on: {api: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/health']
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    logging: {driver: json-file, options: {max-size: 5m, max-file: '2'}}
+    labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}', lensflow.s1.source: '${S1_SOURCE_SHA:?}'}
+volumes:
+  pgdata: {labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}
+  media: {labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}
+  thumbnail_cache: {labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}
+networks:
+  isolated:
+    internal: true
+    labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}
+  edge:
+    labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}

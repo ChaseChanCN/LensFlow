@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "status": "VERIFIED_FROZEN_EVIDENCE",
+  "historical": {
+    "ok": true,
+    "entries": 165,
+    "failures": []
+  },
+  "freezeReferencesIncludingArchives": {
+    "ok": true,
+    "entries": 5,
+    "failures": []
+  },
+  "originalFilesModified": false,
+  "remoteContact": false
+}

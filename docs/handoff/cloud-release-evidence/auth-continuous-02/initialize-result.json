@@ -1,0 +1,12 @@
+{
+  "status": "CONTINUOUS_PRIVATE_DIRECTORY_CREATED",
+  "nonce": "037081457fe50fb0",
+  "automaticRetry": false,
+  "providerCallsByOperator": 0,
+  "migrationExecuted": false,
+  "databaseWritesByOperator": 0,
+  "releaseDirectory": "/opt/lensflow-staging-v3/releases/cloud-continuous-5caeea6145d2-03708145",
+  "apiRecreated": false,
+  "imageBuilt": false,
+  "seconds": 0.34
+}

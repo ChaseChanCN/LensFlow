@@ -1,0 +1,1136 @@
+--- a/frontend/src/components/controls/DropdownMenu.css
++++ b/frontend/src/components/controls/DropdownMenu.css
+@@ -37,9 +37,8 @@
+ }
+ 
+ .lf-dropdown-menu {
+-  position: absolute;
+-  top: calc(100% + 6px);
+-  right: 0;
++  position: fixed;
++  overflow-y: auto;
+   min-width: 200px;
+   max-width: 300px;
+   background: var(--mat-panel);
+@@ -70,6 +69,8 @@
+ .lf-dropdown-item:hover:not(:disabled) {
+   background: var(--mat-hover);
+ }
++.lf-dropdown-item:focus-visible { outline:2px solid var(--mat-focus); outline-offset:-3px; background:var(--mat-hover); }
++.lf-dropdown-trigger { white-space:nowrap; }
+ 
+ .lf-dropdown-item:active:not(:disabled) {
+   background: var(--mat-button-hover);
+--- a/frontend/src/components/controls/DropdownMenu.tsx
++++ b/frontend/src/components/controls/DropdownMenu.tsx
+@@ -1,4 +1,7 @@
+-import { useState, useRef, useEffect, type ReactNode } from 'react'
++import { useState, useRef, useLayoutEffect, useId, type ReactNode } from 'react'
++import { createPortal } from 'react-dom'
++import { useMaterialTheme } from '@/components/material/MaterialTheme'
++import { useControlPopover } from './useControlPopover'
+ 
+ export interface DropdownMenuItem {
+   label: string
+@@ -18,56 +21,65 @@
+ 
+ export function DropdownMenu({ items, children, align = 'right', disabled, 'aria-label': ariaLabel }: DropdownMenuProps) {
+   const [isOpen, setIsOpen] = useState(false)
+-  const containerRef = useRef<HTMLDivElement>(null)
+-  const menuRef = useRef<HTMLDivElement>(null)
++  const trigger = useRef<HTMLButtonElement>(null)
++  const menuId = useId()
++  const { theme } = useMaterialTheme()
++  const { anchor, popup, style } = useControlPopover(isOpen, () => setIsOpen(false), align)
++  const focusLast = useRef(false)
+ 
+-  useEffect(() => {
+-    if (!isOpen) return
+-    const handleClickOutside = (e: MouseEvent) => {
+-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+-        setIsOpen(false)
+-      }
++  useLayoutEffect(() => {
++    if (isOpen && style.visibility === 'visible') {
++      const buttons = popup.current?.querySelectorAll<HTMLButtonElement>('[role=menuitem]:not(:disabled)')
++      buttons?.[focusLast.current ? buttons.length - 1 : 0]?.focus()
+     }
+-    const handleEscape = (e: KeyboardEvent) => {
+-      if (e.key === 'Escape') {
+-        setIsOpen(false)
+-      }
+-    }
+-    document.addEventListener('mousedown', handleClickOutside)
+-    document.addEventListener('keydown', handleEscape)
+-    return () => {
+-      document.removeEventListener('mousedown', handleClickOutside)
+-      document.removeEventListener('keydown', handleEscape)
+-    }
+-  }, [isOpen])
++  }, [isOpen, style.visibility, popup])
++  const close = () => { setIsOpen(false); trigger.current?.focus() }
+ 
+   const handleItemClick = (item: DropdownMenuItem) => {
+     if (item.disabled) return
+     item.onClick?.()
+-    setIsOpen(false)
++    close()
+   }
+ 
+   return (
+-    <div ref={containerRef} className="lf-dropdown">
++    <div ref={anchor} className="lf-dropdown">
+       <button
++        ref={trigger}
+         type="button"
+         className="lf-dropdown-trigger"
+         aria-haspopup="menu"
+         aria-expanded={isOpen}
+         aria-label={ariaLabel}
++        aria-controls={isOpen ? menuId : undefined}
++        onKeyDown={event => {
++          if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); focusLast.current = event.key === 'ArrowUp'; setIsOpen(true) }
++        }}
+         onClick={() => !disabled && setIsOpen(!isOpen)}
+         disabled={disabled}
+       >
+         {children}
+       </button>
+ 
+-      {isOpen && (
++      {isOpen && createPortal(<div className="lf-material material-portal lf-control-portal" data-theme={theme}>
+         <div
+-          ref={menuRef}
++          ref={popup}
++          id={menuId}
+           className="lf-dropdown-menu"
+           role="menu"
+           aria-label={ariaLabel}
+-          style={{ [align]: 0 }}
++          style={style}
++          onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node) && !anchor.current?.contains(event.relatedTarget as Node)) setIsOpen(false) }}
++          onKeyDown={event => {
++            const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=menuitem]:not(:disabled)')]
++            const index = buttons.indexOf(document.activeElement as HTMLButtonElement)
++            if (event.key === 'Escape') { event.preventDefault(); close() }
++            if (event.key === 'Tab') close()
++            if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
++              event.preventDefault()
++              const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length
++              buttons[next]?.focus()
++            }
++          }}
+         >
+           {items.map((item, index) => {
+             if (item === 'separator') {
+@@ -79,6 +91,7 @@
+                 key={item.label}
+                 type="button"
+                 role="menuitem"
++                tabIndex={-1}
+                 className="lf-dropdown-item"
+                 disabled={item.disabled}
+                 onClick={() => handleItemClick(item)}
+@@ -89,8 +102,7 @@
+               </button>
+             )
+           })}
+-        </div>
+-      )}
++        </div></div>, document.body)}
+     </div>
+   )
+ }
+--- a/frontend/src/components/controls/Select.css
++++ b/frontend/src/components/controls/Select.css
+@@ -54,10 +54,7 @@
+ }
+ 
+ .lf-select-dropdown {
+-  position: absolute;
+-  top: calc(100% + 4px);
+-  left: 0;
+-  right: 0;
++  position: fixed;
+   max-height: 280px;
+   overflow-y: auto;
+   background: var(--mat-panel);
+@@ -99,7 +96,7 @@
+ 
+ /* 确保下拉框不被父容器裁切 */
+ .lf-select-dropdown {
+-  margin-top: 4px;
++  margin-top: 0;
+ }
+ 
+ /* 响应式 */
+--- a/frontend/src/components/controls/Select.tsx
++++ b/frontend/src/components/controls/Select.tsx
+@@ -1,145 +1,57 @@
+-import { useState, useRef, useEffect, type ReactNode } from 'react'
++import { useState, useRef, useId } from 'react'
++import { createPortal } from 'react-dom'
++import { useMaterialTheme } from '@/components/material/MaterialTheme'
++import { useControlPopover } from './useControlPopover'
+ 
+-export interface SelectOption {
+-  value: string
+-  label: string
+-  disabled?: boolean
++export interface SelectOption { value: string; label: string; disabled?: boolean }
++interface SelectProps {
++  options: SelectOption[]; value?: string; onChange?: (value: string) => void
++  placeholder?: string; disabled?: boolean; 'aria-label'?: string
+ }
+-
+-interface SelectProps {
+-  options: SelectOption[]
+-  value?: string
+-  onChange?: (value: string) => void
+-  placeholder?: string
+-  disabled?: boolean
+-  'aria-label'?: string
+-}
+-
+ export function Select({ options, value, onChange, placeholder, disabled, 'aria-label': ariaLabel }: SelectProps) {
+   const [isOpen, setIsOpen] = useState(false)
+-  const [highlightedIndex, setHighlightedIndex] = useState(-1)
+-  const containerRef = useRef<HTMLDivElement>(null)
+-  const listRef = useRef<HTMLUListElement>(null)
+-
+-  const selectedOption = options.find(opt => opt.value === value)
+-
+-  useEffect(() => {
+-    if (!isOpen) return
+-    const handleClickOutside = (e: MouseEvent) => {
+-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+-        setIsOpen(false)
+-      }
+-    }
+-    document.addEventListener('mousedown', handleClickOutside)
+-    return () => document.removeEventListener('mousedown', handleClickOutside)
+-  }, [isOpen])
+-
+-  useEffect(() => {
+-    if (isOpen && highlightedIndex >= 0 && listRef.current) {
+-      const item = listRef.current.children[highlightedIndex] as HTMLElement
+-      if (item) item.scrollIntoView({ block: 'nearest' })
+-    }
+-  }, [highlightedIndex, isOpen])
+-
+-  const handleKeyDown = (e: React.KeyboardEvent) => {
+-    if (disabled) return
+-
+-    switch (e.key) {
+-      case 'Enter':
+-      case ' ':
+-        if (!isOpen) {
+-          setIsOpen(true)
+-          setHighlightedIndex(options.findIndex(opt => opt.value === value))
+-        } else if (highlightedIndex >= 0) {
+-          const option = options[highlightedIndex]
+-          if (!option.disabled) {
+-            onChange?.(option.value)
+-            setIsOpen(false)
+-          }
++  const [highlighted, setHighlighted] = useState(-1)
++  const trigger = useRef<HTMLButtonElement>(null)
++  const id = useId()
++  const { theme } = useMaterialTheme()
++  const { anchor, popup, style } = useControlPopover(isOpen, () => setIsOpen(false), 'left', true)
++  const selected = options.findIndex(option => option.value === value)
++  const enabled = options.map((option, index) => option.disabled ? -1 : index).filter(index => index >= 0)
++  const open = () => { setIsOpen(true); setHighlighted(enabled.includes(selected) ? selected : enabled[0] ?? -1) }
++  const choose = (index: number) => {
++    if (!options[index] || options[index].disabled) return
++    onChange?.(options[index].value); setIsOpen(false); trigger.current?.focus()
++  }
++  return <div ref={anchor} className="lf-select" data-disabled={disabled || undefined}>
++    <button ref={trigger} type="button" role="combobox" className="lf-select-trigger" disabled={disabled}
++      aria-label={ariaLabel} aria-haspopup="listbox" aria-expanded={isOpen} aria-controls={isOpen ? id : undefined}
++      aria-activedescendant={isOpen && highlighted >= 0 ? id + '-' + highlighted : undefined}
++      onClick={() => isOpen ? setIsOpen(false) : open()}
++      onBlur={event => { if (!popup.current?.contains(event.relatedTarget as Node)) setIsOpen(false) }}
++      onKeyDown={event => {
++        if (disabled) return
++        if (event.key === 'Escape') { event.preventDefault(); setIsOpen(false) }
++        else if (event.key === 'Tab') setIsOpen(false)
++        else if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (isOpen) choose(highlighted); else open() }
++        else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
++          event.preventDefault()
++          if (!isOpen) { open(); return }
++          const current = enabled.indexOf(highlighted)
++          const next = event.key === 'Home' ? 0 : event.key === 'End' ? enabled.length - 1 : (current + (event.key === 'ArrowDown' ? 1 : -1) + enabled.length) % enabled.length
++          setHighlighted(enabled[next] ?? -1)
++          popup.current?.querySelectorAll('[role=option]')[enabled[next]]?.scrollIntoView?.({ block: 'nearest' })
+         }
+-        e.preventDefault()
+-        break
+-      case 'Escape':
+-        setIsOpen(false)
+-        e.preventDefault()
+-        break
+-      case 'ArrowDown':
+-        e.preventDefault()
+-        if (!isOpen) {
+-          setIsOpen(true)
+-          setHighlightedIndex(0)
+-        } else {
+-          setHighlightedIndex(prev => {
+-            let next = prev + 1
+-            while (next < options.length && options[next].disabled) next++
+-            return next < options.length ? next : prev
+-          })
+-        }
+-        break
+-      case 'ArrowUp':
+-        e.preventDefault()
+-        if (isOpen) {
+-          setHighlightedIndex(prev => {
+-            let next = prev - 1
+-            while (next >= 0 && options[next].disabled) next--
+-            return next >= 0 ? next : prev
+-          })
+-        }
+-        break
+-    }
+-  }
+-
+-  const handleOptionClick = (option: SelectOption) => {
+-    if (option.disabled) return
+-    onChange?.(option.value)
+-    setIsOpen(false)
+-  }
+-
+-  return (
+-    <div ref={containerRef} className="lf-select" data-disabled={disabled || undefined}>
+-      <button
+-        type="button"
+-        className="lf-select-trigger"
+-        aria-haspopup="listbox"
+-        aria-expanded={isOpen}
+-        aria-label={ariaLabel}
+-        onClick={() => !disabled && setIsOpen(!isOpen)}
+-        onKeyDown={handleKeyDown}
+-        disabled={disabled}
+-      >
+-        <span className="lf-select-value">
+-          {selectedOption?.label || placeholder || '请选择'}
+-        </span>
+-        <span className="lf-select-arrow" aria-hidden="true">
+-          {isOpen ? '▴' : '▾'}
+-        </span>
+-      </button>
+-
+-      {isOpen && (
+-        <ul
+-          ref={listRef}
+-          className="lf-select-dropdown"
+-          role="listbox"
+-          aria-label={ariaLabel}
+-        >
+-          {options.map((option, index) => (
+-            <li
+-              key={option.value}
+-              role="option"
+-              aria-selected={option.value === value}
+-              aria-disabled={option.disabled}
+-              className="lf-select-option"
+-              data-highlighted={index === highlightedIndex || undefined}
+-              data-selected={option.value === value || undefined}
+-              data-disabled={option.disabled || undefined}
+-              onClick={() => handleOptionClick(option)}
+-              onMouseEnter={() => !option.disabled && setHighlightedIndex(index)}
+-            >
+-              {option.label}
+-            </li>
+-          ))}
+-        </ul>
+-      )}
+-    </div>
+-  )
++      }}>
++      <span className="lf-select-value">{options[selected]?.label || placeholder || '请选择'}</span>
++      <span className="lf-select-arrow" aria-hidden="true">{isOpen ? '▴' : '▾'}</span>
++    </button>
++    {isOpen && createPortal(<div className="lf-material material-portal lf-control-portal" data-theme={theme}>
++      <div ref={popup} id={id} className="lf-select-dropdown" role="listbox" aria-label={ariaLabel} style={style}>
++        {options.map((option, index) => <div key={option.value} id={id + '-' + index} role="option"
++          aria-selected={option.value === value} aria-disabled={option.disabled || undefined} className="lf-select-option"
++          data-highlighted={index === highlighted || undefined} data-selected={option.value === value || undefined} data-disabled={option.disabled || undefined}
++          onMouseDown={event => event.preventDefault()} onClick={() => choose(index)} onMouseEnter={() => !option.disabled && setHighlighted(index)}>{option.label}</div>)}
++      </div>
++    </div>, document.body)}
++  </div>
+ }
+--- a/frontend/src/components/controls/controls.css
++++ b/frontend/src/components/controls/controls.css
+@@ -32,3 +32,7 @@
+     --control-padding: 6px 12px;
+   }
+ }
++
++/* Keep the palette in the portal without adding a second page to document flow. */
++.lf-material.lf-control-portal { position:fixed; inset:0; min-height:0; background:transparent; pointer-events:none; z-index:1000; }
++.lf-control-portal > div { pointer-events:auto; }
+--- a/frontend/src/components/workspace/pro-workspace.css
++++ b/frontend/src/components/workspace/pro-workspace.css
+@@ -28,7 +28,7 @@
+ .pro-order-next,.pro-order-date { color:var(--color-label-muted); line-height:1.6; }
+ .pro-stage-dot { display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:var(--color-label-tertiary,var(--color-label-muted)); }
+ .pro-stage-dot.is-active { background:var(--color-action-primary-strong); }
+-.pro-order-row .workspace-action-link { min-height:36px; padding:6px 10px; font-size:var(--text-caption); white-space:normal; }
++.pro-order-row .workspace-action-link { min-height:36px; padding:6px 10px; font-size:var(--text-caption); white-space:nowrap; }
+ .pro-order-pagination { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:16px; border-top:1px solid var(--color-separator); font-size:var(--text-caption); color:var(--color-label-muted); }
+ .pro-access-status,.pro-application { background:var(--color-system-bg); border:1px solid var(--color-separator); border-radius:var(--radius-sm); padding:24px; margin-bottom:20px; }
+ .pro-access-heading { display:flex; align-items:center; gap:4px; }
+@@ -96,11 +96,35 @@
+ 
+ .pro-workspace-main .workspace-redesign-page .workspace-page-header { padding:0 0 24px; }
+ 
++/* Orders share one seven-column grid for headers and rows. */
++.pro-orders { --order-columns: 104px minmax(140px,1.2fr) 88px 58px minmax(140px,1.5fr) 80px 220px; }
++.pro-orders .pro-order-columns-with-cover,
++.pro-orders .pro-order-row-with-cover { grid-template-columns:var(--order-columns); gap:14px; }
++.pro-orders .pro-order-row-with-cover > div,
++.pro-orders .pro-order-info > div { min-width:0; }
++.pro-orders .pro-order-columns > span { white-space:nowrap; }
++.pro-orders .pro-order-actions { display:flex; align-items:center; gap:8px; min-width:220px; overflow-wrap:normal; }
++.pro-orders .pro-order-actions .workspace-action-link { flex-shrink:0; white-space:nowrap; }
++.pro-orders .pro-order-actions .lf-dropdown { flex-shrink:0; }
++.pro-orders .pro-order-more-trigger { white-space:nowrap; }
++.pro-order-sort-wrapper { display:flex; align-items:center; gap:8px; font-size:var(--text-body-sm); }
++.pro-orders .pro-order-cover { width:104px; }
++@media(max-width:1100px) and (min-width:801px) {
++ .pro-orders { --order-columns:80px minmax(110px,1fr) 75px 48px minmax(105px,1fr) 70px 140px; }
++ .pro-orders .pro-order-columns-with-cover,.pro-orders .pro-order-row-with-cover { gap:10px; }
++ .pro-orders .pro-order-actions { flex-direction:column; align-items:stretch; min-width:140px; }
++ .pro-orders .pro-order-cover { width:80px; height:60px; }
++ .pro-orders .pro-order-actions .workspace-action-link { justify-content:center; }
++}
++@media(max-width:800px) {
++ .pro-orders .pro-order-row-with-cover { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
++ .pro-orders .pro-order-cover { width:100%; }
++ .pro-orders .pro-order-actions { grid-column:1/-1; order:5; min-width:0; flex-wrap:wrap; }
++ .pro-orders .pro-order-search .pro-order-sort-wrapper { flex:1; }
++ .pro-orders .pro-order-sort-wrapper .lf-select { flex:1; }
++}
++
+ /* 带照片封面的订单行 */
+-.pro-order-row-with-cover {
+-  grid-template-columns: 120px minmax(140px,1.2fr) 115px 75px minmax(150px,1.6fr) 100px 145px;
+-  gap: 16px;
+-}
+ 
+ .pro-order-cover {
+   width: 120px;
+@@ -136,9 +160,6 @@
+ 
+ /* 响应式调整 */
+ @media(max-width:1100px) {
+-  .pro-order-row-with-cover {
+-    grid-template-columns: 100px minmax(125px,1.2fr) 105px 65px minmax(120px,1.2fr) 80px 130px;
+-  }
+   .pro-order-cover {
+     width: 100px;
+     height: 67px;
+@@ -146,10 +167,6 @@
+ }
+ 
+ @media(max-width:800px) {
+-  .pro-order-row-with-cover {
+-    grid-template-columns: 1fr 1fr;
+-    gap: 12px 20px;
+-  }
+   .pro-order-cover {
+     grid-column: 1 / -1;
+     width: 100%;
+--- a/frontend/src/pages/photographer/UnifiedPhotoWorkspace.tsx
++++ b/frontend/src/pages/photographer/UnifiedPhotoWorkspace.tsx
+@@ -1,259 +1,8 @@
+-import { useState, useEffect } from 'react'
+-import { useSearchParams, useNavigate } from 'react-router-dom'
+-import { useQuery } from '@tanstack/react-query'
+-import { Layout } from '@/components/Layout'
+-import { loadCatalog } from '@/api/photoCatalog'
+-import { getOrder } from '@/api/orders'
+-import { WorkspaceHeader } from '@/components/workspace/WorkspaceHeader'
+-import { useAuthStore } from '@/stores/auth'
+-import './UnifiedPhotoWorkspace.css'
++import { Navigate, useSearchParams } from 'react-router-dom'
+ 
+-type Tab = 'adjust' | 'analysis' | 'metadata' | 'collaborate'
+-
++/** Compatibility export only; App keeps the existing protected order routes. */
+ export function UnifiedPhotoWorkspace() {
+-  const [searchParams] = useSearchParams()
+-  const navigate = useNavigate()
+-  const orderId = searchParams.get('order') ? parseInt(searchParams.get('order')!) : undefined
+-  const photoId = searchParams.get('photo') ? parseInt(searchParams.get('photo')!) : undefined
+-  const user = useAuthStore(state => state.user)
+-
+-  const [activeTab, setActiveTab] = useState<Tab>('adjust')
+-  const [selectedPhotoId, setSelectedPhotoId] = useState<number | undefined>(photoId)
+-
+-  // 加载订单信息
+-  const orderQuery = useQuery({
+-    queryKey: ['order', orderId],
+-    queryFn: () => getOrder(orderId!),
+-    enabled: !!orderId,
+-  })
+-
+-  // 加载照片列表
+-  const catalogQuery = useQuery({
+-    queryKey: ['orderPhotos', orderId],
+-    queryFn: ({ signal }) => loadCatalog(orderId!, { signal }),
+-    enabled: !!orderId,
+-    staleTime: 60000,
+-  })
+-
+-  const photos = catalogQuery.data?.photos || []
+-
+-  // 如果没有选中照片，默认选中第一张
+-  useEffect(() => {
+-    if (!selectedPhotoId && photos.length > 0) {
+-      setSelectedPhotoId(photos[0].id)
+-    }
+-  }, [photos, selectedPhotoId])
+-
+-  const selectedPhoto = photos.find(p => p.id === selectedPhotoId)
+-
+-  return (
+-    <Layout>
+-      <div className="unified-workspace">
+-        <WorkspaceHeader
+-          title={`订单 #${orderId} - 影像工作台`}
+-          description="编辑照片、查看分析、管理交付"
+-          actions={
+-            <button
+-              className="workspace-secondary-link"
+-              onClick={() => navigate('/orders')}
+-            >
+-              ← 返回订单列表
+-            </button>
+-          }
+-        />
+-
+-        <div className="unified-workspace-body">
+-          {/* 左侧：照片列表 */}
+-          <aside className="unified-workspace-sidebar">
+-            <div className="unified-workspace-sidebar-header">
+-              <h3>照片列表</h3>
+-              <span className="photo-count">{photos.length} 张</span>
+-            </div>
+-            <div className="unified-photo-list">
+-              {photos.map(photo => (
+-                <button
+-                  key={photo.id}
+-                  className={`photo-list-item ${photo.id === selectedPhotoId ? 'is-selected' : ''}`}
+-                  onClick={() => setSelectedPhotoId(photo.id)}
+-                  data-cursor-card
+-                >
+-                  <img
+-                    src={`/api/v1/photos/${photo.id}/thumbnail?size=128`}
+-                    alt={photo.filename || `Photo ${photo.id}`}
+-                    loading="lazy"
+-                  />
+-                  <span className="photo-list-item-label">
+-                    {photo.filename || `照片 ${photo.id}`}
+-                  </span>
+-                </button>
+-              ))}
+-            </div>
+-          </aside>
+-
+-          {/* 中间：照片画布 */}
+-          <main className="unified-workspace-canvas">
+-            {selectedPhoto ? (
+-              <div className="photo-canvas">
+-                <img
+-                  src={`/api/v1/photos/${selectedPhoto.id}/preview`}
+-                  alt={selectedPhoto.filename || ''}
+-                  className="photo-canvas-image"
+-                />
+-                <div className="photo-canvas-controls">
+-                  <button className="canvas-control-button" title="缩小">🔍−</button>
+-                  <span className="canvas-zoom-indicator">100%</span>
+-                  <button className="canvas-control-button" title="放大">🔍+</button>
+-                  <button className="canvas-control-button" title="适应窗口">⬜</button>
+-                  <button className="canvas-control-button" title="原始尺寸">1:1</button>
+-                </div>
+-              </div>
+-            ) : (
+-              <div className="canvas-placeholder">
+-                <p>选择一张照片开始编辑</p>
+-              </div>
+-            )}
+-          </main>
+-
+-          {/* 右侧：工具面板 */}
+-          <aside className="unified-workspace-panel">
+-            <div className="unified-workspace-tabs">
+-              <button
+-                className={`unified-tab ${activeTab === 'adjust' ? 'is-active' : ''}`}
+-                onClick={() => setActiveTab('adjust')}
+-              >
+-                调整
+-              </button>
+-              <button
+-                className={`unified-tab ${activeTab === 'analysis' ? 'is-active' : ''}`}
+-                onClick={() => setActiveTab('analysis')}
+-              >
+-                分析
+-              </button>
+-              <button
+-                className={`unified-tab ${activeTab === 'metadata' ? 'is-active' : ''}`}
+-                onClick={() => setActiveTab('metadata')}
+-              >
+-                元数据
+-              </button>
+-              <button
+-                className={`unified-tab ${activeTab === 'collaborate' ? 'is-active' : ''}`}
+-                onClick={() => setActiveTab('collaborate')}
+-              >
+-                协作
+-              </button>
+-            </div>
+-
+-            <div className="unified-panel-content">
+-              {activeTab === 'adjust' && (
+-                <AdjustPanel photoId={selectedPhotoId} />
+-              )}
+-              {activeTab === 'analysis' && (
+-                <AnalysisPanel photoId={selectedPhotoId} orderId={orderId} />
+-              )}
+-              {activeTab === 'metadata' && (
+-                <MetadataPanel photo={selectedPhoto} />
+-              )}
+-              {activeTab === 'collaborate' && (
+-                <CollaboratePanel orderId={orderId} />
+-              )}
+-            </div>
+-          </aside>
+-        </div>
+-      </div>
+-    </Layout>
+-  )
++  const [search] = useSearchParams()
++  const orderId = Number(search.get('order'))
++  return <Navigate to={Number.isSafeInteger(orderId) && orderId > 0 ? '/orders/' + orderId + '/library' : '/orders'} replace />
+ }
+-
+-function AdjustPanel({ photoId }: { photoId?: number }) {
+-  return (
+-    <div className="panel-section">
+-      <h4>图片调整</h4>
+-      {photoId ? (
+-        <>
+-          <div className="adjust-control">
+-            <label>亮度</label>
+-            <input type="range" min="-100" max="100" defaultValue="0" />
+-          </div>
+-          <div className="adjust-control">
+-            <label>对比度</label>
+-            <input type="range" min="-100" max="100" defaultValue="0" />
+-          </div>
+-          <div className="adjust-control">
+-            <label>饱和度</label>
+-            <input type="range" min="-100" max="100" defaultValue="0" />
+-          </div>
+-          <div className="adjust-control">
+-            <label>清晰度</label>
+-            <input type="range" min="-100" max="100" defaultValue="0" />
+-          </div>
+-          <button className="panel-action-button">保存草稿</button>
+-          <button className="panel-action-button panel-action-primary">生成成品</button>
+-        </>
+-      ) : (
+-        <p className="panel-placeholder">选择照片后可进行调整</p>
+-      )}
+-    </div>
+-  )
+-}
+-
+-function AnalysisPanel({ photoId, orderId }: { photoId?: number; orderId?: number }) {
+-  return (
+-    <div className="panel-section">
+-      <h4>AI 分析结果</h4>
+-      {photoId ? (
+-        <>
+-          <div className="analysis-metric">
+-            <span className="metric-label">清晰度</span>
+-            <span className="metric-value">85/100</span>
+-          </div>
+-          <div className="analysis-metric">
+-            <span className="metric-label">曝光</span>
+-            <span className="metric-value">正常</span>
+-          </div>
+-          <div className="analysis-metric">
+-            <span className="metric-label">色彩</span>
+-            <span className="metric-value">良好</span>
+-          </div>
+-          <p className="analysis-note">建议：略微提高对比度可增强层次感</p>
+-        </>
+-      ) : (
+-        <p className="panel-placeholder">选择照片查看分析结果</p>
+-      )}
+-    </div>
+-  )
+-}
+-
+-function MetadataPanel({ photo }: { photo?: any }) {
+-  return (
+-    <div className="panel-section">
+-      <h4>照片元数据</h4>
+-      {photo ? (
+-        <>
+-          <div className="metadata-row">
+-            <span className="metadata-label">文件名</span>
+-            <span className="metadata-value">{photo.filename}</span>
+-          </div>
+-          <div className="metadata-row">
+-            <span className="metadata-label">拍摄时间</span>
+-            <span className="metadata-value">{photo.captured_at || '未知'}</span>
+-          </div>
+-          <div className="metadata-row">
+-            <span className="metadata-label">尺寸</span>
+-            <span className="metadata-value">{photo.width} × {photo.height}</span>
+-          </div>
+-        </>
+-      ) : (
+-        <p className="panel-placeholder">选择照片查看元数据</p>
+-      )}
+-    </div>
+-  )
+-}
+-
+-function CollaboratePanel({ orderId }: { orderId?: number }) {
+-  return (
+-    <div className="panel-section">
+-      <h4>修图协作</h4>
+-      <p className="panel-placeholder">协作功能开发中</p>
+-    </div>
+-  )
+-}
+--- a/frontend/src/pages/photographer/OrdersPage.test.tsx
++++ b/frontend/src/pages/photographer/OrdersPage.test.tsx
+@@ -1,13 +1,13 @@
+ import { describe, it, expect, vi, beforeEach } from 'vitest'
+-import { render, screen, within } from '@testing-library/react'
++import { render, screen, within, waitFor, fireEvent } from '@testing-library/react'
+ import userEvent from '@testing-library/user-event'
+-import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom'
++import { MemoryRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom'
+ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+ import { OrdersPage } from './OrdersPage'
+ import { listOrders } from '@/api/orders'
+ import { useAuthStore } from '@/stores/auth'
+ import { useBusinessSession } from '@/components/business/useBusinessSession'
+-import { loadCatalog, loadThumbnail } from '@/api/photoCatalog'
++import { loadCatalog, loadThumbnail, type PhotoAsset } from '@/api/photoCatalog'
+ import type { BusinessSession } from '@/api/business'
+ 
+ vi.mock('@/api/orders', () => ({ listOrders: vi.fn() }))
+@@ -22,11 +22,16 @@
+   vi.resetAllMocks(); sessionStorage.clear(); useAuthStore.getState().setSession(session.user, 'test-session')
+   vi.mocked(useBusinessSession).mockReturnValue({ data: session, isPending: false, isError: false } as unknown as ReturnType<typeof useBusinessSession>)
+   vi.mocked(loadCatalog).mockResolvedValue({ items: [], nextCursor: null, hasMore: false })
++  vi.stubGlobal('URL', class extends URL { static createObjectURL = vi.fn(() => 'blob:isolated-cover'); static revokeObjectURL = vi.fn() })
+   vi.mocked(loadThumbnail).mockResolvedValue(new Blob(['jpeg'], { type: 'image/jpeg' }))
+ })
+ function History() {
+   const navigate = useNavigate()
+   return <><button onClick={() => navigate(-1)}>后退</button><button onClick={() => navigate(1)}>前进</button></>
++}
++function LibraryTarget() {
++  const location = useLocation()
++  return <h1>{location.pathname + location.search}</h1>
+ }
+ function setup(path = '/orders') {
+   const user = userEvent.setup()
+@@ -34,6 +39,7 @@
+     <MemoryRouter initialEntries={[path]}><History /><Routes>
+       <Route path="/orders" element={<OrdersPage />} />
+       <Route path="/orders/:id" element={<h1>订单详情</h1>} />
++      <Route path="/orders/:id/library" element={<LibraryTarget />} />
+       <Route path="/dashboard" element={<h1>工作台目标</h1>} />
+       <Route path="/login" element={<h1>登录目标</h1>} />
+     </Routes></MemoryRouter>
+@@ -121,7 +127,7 @@
+   })
+ })
+ 
+-it('searches and sorts the loaded authorized orders without fetching per-row media', async () => {
++it('searches and sorts authorized orders while reusing loaded cover metadata', async () => {
+   vi.mocked(listOrders).mockResolvedValue([order, {...order,id:22,booking_id:88}])
+   const user=setup('/orders?stage=active')
+   await screen.findAllByRole('article')
+@@ -129,9 +135,92 @@
+   expect(screen.getAllByRole('article')).toHaveLength(1)
+   expect(screen.getByRole('article')).toHaveAccessibleName('订单 #22')
+   expect(screen.getByRole('link',{name:'订单 #22'})).toHaveAttribute('href','/orders/22?returnTo=%2Forders%3Fstage%3Dactive%26q%3D88')
+-  expect(loadCatalog).not.toHaveBeenCalled()
++  expect(loadCatalog).toHaveBeenCalledTimes(2)
+   expect(listOrders).toHaveBeenCalledTimes(1)
+   await user.clear(screen.getByRole('searchbox',{name:'搜索已读取的订单'}))
+-  await user.selectOptions(screen.getByRole('combobox',{name:'订单排序'}),'id_asc')
++  await user.click(screen.getByRole('combobox',{name:'订单排序'}))
++  await user.click(screen.getByRole('option',{name:'订单编号升序'}))
+   expect(screen.getAllByRole('article')[0]).toHaveAccessibleName('订单 #1')
+ })
++
++const cover = (id = 91, orderId = 1): PhotoAsset => ({ id, orderId, filename: 'sample.jpg', mimeType: 'image/jpeg', width: 800, height: 600, sizeBytes: 2000, createdAt: '2026-11-07T00:00:00Z', displayAspectRatio: 4/3, rating: 0, colorLabel: null, pickStatus: 'unmarked', annotationRevision: 0 })
++it('loads authenticated covers and opens the existing editor with recoverable order/list context', async () => {
++  vi.mocked(listOrders).mockResolvedValue([{ ...order, status: 'ANALYZING' }])
++  vi.mocked(loadCatalog).mockResolvedValue({ items: [cover()], nextCursor: null, hasMore: false })
++  const user = setup('/orders?stage=active&q=1')
++  expect(await screen.findByRole('img', { name: '订单 #1 照片封面' })).toHaveAttribute('src', 'blob:isolated-cover')
++  expect(loadCatalog).toHaveBeenCalledExactlyOnceWith(1, null, expect.any(AbortSignal))
++  expect(loadThumbnail).toHaveBeenCalledExactlyOnceWith(91, 256, expect.any(AbortSignal))
++  expect(screen.getByRole('link', { name: '进入修图' })).toHaveAttribute('href', expect.stringContaining('/orders/1/photos/91/edit?from=order&returnTo='))
++  await user.click(screen.getByRole('button', { name: '订单 #1 更多操作' }))
++  const menu = screen.getByRole('menu')
++  expect(menu.closest('.pro-order-collection')).toBeNull()
++  expect(within(menu).getByRole('menuitem', { name: '进入修图' })).toHaveFocus()
++  await user.keyboard('{End}')
++  expect(within(menu).getByRole('menuitem', { name: '查看分析结果' })).toHaveFocus()
++  await user.keyboard('{Escape}')
++  expect(screen.queryByRole('menu')).not.toBeInTheDocument()
++  expect(screen.getByRole('button', { name: '订单 #1 更多操作' })).toHaveFocus()
++})
++it('opens the existing library without adding unsupported catalog filter parameters', async () => {
++  vi.mocked(listOrders).mockResolvedValue([{ ...order, status: 'ANALYZING' }])
++  vi.mocked(loadCatalog).mockResolvedValue({ items: [cover()], nextCursor: null, hasMore: false })
++  const user = setup('/orders?stage=active&q=1')
++  await screen.findByRole('img')
++  await user.click(screen.getByRole('button', { name: '订单 #1 更多操作' }))
++  await user.click(screen.getByRole('menuitem', { name: '打开照片图库' }))
++  expect(screen.getByRole('heading', { name: '/orders/1/library' })).toBeInTheDocument()
++})
++it('preserves legacy-owner edits without company membership', async () => {
++  vi.mocked(listOrders).mockResolvedValue([{ ...order, company_id: null, status: 'ANALYZING' }])
++  vi.mocked(useBusinessSession).mockReturnValue({ data: { ...session, company: null, membership: null, legacy_access_available: true }, isPending: false, isError: false } as unknown as ReturnType<typeof useBusinessSession>)
++  vi.mocked(loadCatalog).mockResolvedValue({ items: [cover()], nextCursor: null, hasMore: false })
++  setup()
++  expect(await screen.findByRole('link', { name: '进入修图' })).toHaveAttribute('href', expect.stringContaining('/orders/1/photos/91/edit?from=order&returnTo='))
++})
++it('offers only read actions to company staff even when a cover is readable', async () => {
++  vi.mocked(listOrders).mockResolvedValue([{ ...order, status: 'ANALYZING' }])
++  vi.mocked(useBusinessSession).mockReturnValue({ data: { ...session, membership: { ...session.membership!, role: 'staff' } }, isPending: false, isError: false } as unknown as ReturnType<typeof useBusinessSession>)
++  vi.mocked(loadCatalog).mockResolvedValue({ items: [cover()], nextCursor: null, hasMore: false })
++  const user = setup()
++  await screen.findByRole('img')
++  expect(screen.getByRole('link', { name: '查看订单' })).toBeInTheDocument()
++  expect(screen.queryByRole('link', { name: '进入修图' })).not.toBeInTheDocument()
++  await user.click(screen.getByRole('button', { name: '订单 #1 更多操作' }))
++  expect(screen.getAllByRole('menuitem')).toHaveLength(1)
++  expect(screen.getByRole('menuitem', { name: '订单详情' })).toBeInTheDocument()
++})
++it('rejects a foreign-order catalog and does not request that photo', async () => {
++  vi.mocked(listOrders).mockResolvedValue([order])
++  vi.mocked(loadCatalog).mockResolvedValue({ items: [cover(99, 300)], nextCursor: null, hasMore: false })
++  setup()
++  expect(await screen.findByRole('alert')).toHaveTextContent('照片归属无效')
++  expect(loadThumbnail).not.toHaveBeenCalled()
++  expect(screen.queryByRole('link', { name: '进入修图' })).not.toBeInTheDocument()
++})
++it('finishes failed catalog state with a retry and distinguishes an empty catalog', async () => {
++  vi.mocked(listOrders).mockResolvedValue([order])
++  vi.mocked(loadCatalog).mockRejectedValueOnce(new Error('offline')).mockResolvedValueOnce({ items: [], nextCursor: null, hasMore: false })
++  const user = setup()
++  expect(await screen.findByText('照片请求失败')).toBeInTheDocument()
++  await user.click(screen.getByRole('button', { name: '重试订单 #1 照片信息' }))
++  expect(await screen.findByText('暂无照片')).toBeInTheDocument()
++})
++it('finishes a forbidden catalog with an explicit permission state', async () => {
++  vi.mocked(listOrders).mockResolvedValue([order])
++  vi.mocked(loadCatalog).mockRejectedValue({ isAxiosError: true, response: { status: 403 } })
++  setup()
++  expect(await screen.findByRole('alert')).toHaveTextContent('无照片访问权限')
++  expect(screen.queryByText('正在读取照片')).not.toBeInTheDocument()
++  expect(loadThumbnail).not.toHaveBeenCalled()
++  expect(screen.queryByRole('link', { name: '进入修图' })).not.toBeInTheDocument()
++})
++it('retries a failed image decode through the protected thumbnail pool', async () => {
++  vi.mocked(listOrders).mockResolvedValue([order])
++  vi.mocked(loadCatalog).mockResolvedValue({ items: [cover()], nextCursor: null, hasMore: false })
++  const user = setup()
++  fireEvent.error(await screen.findByRole('img'))
++  expect(screen.getByText('封面加载失败')).toBeInTheDocument()
++  await user.click(screen.getByRole('button', { name: '重试订单 #1 封面' }))
++  await waitFor(() => expect(loadThumbnail).toHaveBeenCalledTimes(2))
++})
+--- a/frontend/src/pages/photographer/OrdersPage.tsx
++++ b/frontend/src/pages/photographer/OrdersPage.tsx
+@@ -9,15 +9,16 @@
+ import { useAuthStore } from '@/stores/auth'
+ import { useBusinessSession } from '@/components/business/useBusinessSession'
+ import { hasOrderWriteAccess } from '@/api/business'
+-import { businessListPosition, rememberBusinessList, orderBusinessPath } from '@/utils/businessNavigation'
++import { businessListPosition, rememberBusinessList, orderBusinessPath, rememberOrderContext, withBusinessReturn } from '@/utils/businessNavigation'
+ import { filterOrderList, orderListSorts, type OrderListSort } from '@/utils/orderList'
+ import { useWorkspaceMedia } from '@/components/workspace/useWorkspaceMedia'
+ import { loadCatalog } from '@/api/photoCatalog'
+ import { useThumbnail } from '@/components/photo-library/useThumbnail'
+ import type { ThumbnailPool } from '@/components/photo-library/ThumbnailPool'
++import { usePhotoVisibility } from '@/components/order-photos/useOrderPhotoResources'
++import axios from 'axios'
+ import { Select, DropdownMenu } from '@/components/controls'
+ import '@/components/controls/controls.css'
+-import '@/components/workspace/pro-workspace-phase3.css'
+ 
+ const FILTERS = [{ value: 'all', label: '全部' }, { value: 'active', label: '进行中' }, { value: 'delivery', label: '待交付' }, { value: 'finished', label: '已结束' }] as const
+ export function OrdersPage() {
+@@ -55,7 +56,7 @@
+         <Button variant="plain" density="compact" loading={query.isFetching} onClick={() => { void query.refetch() }}>刷新订单</Button></div>
+       <div className="pro-order-search"><Input label="搜索已读取的订单" type="search" placeholder="订单、预约或摄影师编号" value={term} maxLength={100} onChange={event => change('q', event.target.value, true)} />
+         <div className="pro-order-sort-wrapper">
+-          <label htmlFor="order-sort">排序</label>
++          <span>排序</span>
+           <Select
+             options={[
+               { value: 'updated', label: '最近更新' },
+@@ -71,10 +72,10 @@
+       </div>
+       {query.isPending ? <LoadingState label="正在加载订单" /> : query.isError ? <ErrorState title="订单加载失败" onRetry={() => { void query.refetch() }} /> : <>
+         <p className="pro-result-summary" role="status">已读取 {orders.length} 个授权订单 · 当前符合 {filtered.length} 个{term ? ' · 搜索仅作用于已读取数据' : ''}</p>
+-        <div className="pro-order-columns" aria-hidden="true"><span>封面</span><span>订单 / 关联预约</span><span>当前阶段</span><span>摄影师</span><span>下一步</span><span>最近更新</span><span>操作</span></div>
++        <div className="pro-order-columns pro-order-columns-with-cover" aria-hidden="true"><span>封面</span><span>订单 / 关联预约</span><span>当前阶段</span><span>摄影师</span><span>下一步</span><span>最近更新</span><span>操作</span></div>
+         {!orders.length ? <EmptyState title="暂无订单" description="客户预约经确认后，在这里生成对应订单。" action={{ label: '查看待处理预约', onClick: () => { window.location.assign('/bookings?status=pending') } }} />
+           : !filtered.length ? <EmptyState title="没有符合筛选的订单" description="可以调整阶段或编号，查看已读取的其他订单。" action={{ label: '清除阶段筛选', onClick: clear }} />
+-            : <div className="pro-order-rows" aria-label="订单工作列表">{filtered.slice(0, limit).map(order => <OrderRow key={order.id} order={order} source={listPath} writable={!business.isError && hasOrderWriteAccess(business.data, order)} media={media} />)}</div>}
++            : <div className="pro-order-rows" aria-label="订单工作列表">{filtered.slice(0, limit).map(order => <OrderRow key={order.id} order={order} source={listPath} writable={!business.isPending && !business.isError && business.data?.user.id === user?.id && hasOrderWriteAccess(business.data, order)} media={media} />)}</div>}
+         {filtered.length > 12 && <div className="pro-order-pagination"><p>显示 {Math.min(limit, filtered.length)} / {filtered.length} 个订单</p>{filtered.length > limit && <Button density="compact" variant="gray" onClick={() => { rememberBusinessList(listPath, limit + 12); setLimits(value => ({ ...value, [listPath]: limit + 12 })) }}>加载更多订单</Button>}</div>}
+       </>}
+     </section>
+@@ -84,50 +85,55 @@
+ function OrderRow({ order, source, writable, media }: { order: Order; source: string; writable: boolean; media: ReturnType<typeof useWorkspaceMedia> }) {
+   const navigate = useNavigate()
+   const flow = workflowFor(order)
+-  const action = writable ? flow.action : { label: '查看订单', to: `/orders/${order.id}` }
+-  const remember = () => rememberBusinessList(source)
++  const detailAction = { label: '查看订单', to: '/orders/' + order.id }
++  const action = writable ? flow.action : detailAction
++  const remember = () => {
++    rememberBusinessList(source)
++    rememberOrderContext(order.id, withBusinessReturn(`/orders/${order.id}`, source))
++  }
++
++  const { ref, visible } = usePhotoVisibility()
+ 
+   // 加载订单照片封面
+   const summary = useQuery({
+-    queryKey: ['orderPhotos', order.id],
+-    queryFn: ({ signal }) => loadCatalog(order.id, { signal }),
+-    enabled: !!media.pool,
+-    staleTime: 60000,
++    queryKey: ['workspace-order-summary', media.userId, order.id],
++    queryFn: ({ signal }) => media.metadata.run(owned => loadCatalog(order.id, null, owned), signal),
++    enabled: media.allowed && visible,
++    staleTime: 60000, retry: false, refetchOnWindowFocus: false,
+   })
+-  const firstPhoto = summary.data?.photos?.[0]
++  const invalid = !!summary.data && (summary.data.items.some(item => item.orderId !== order.id) || new Set(summary.data.items.map(item => item.id)).size !== summary.data.items.length)
++  const firstPhoto = invalid ? undefined : summary.data?.items[0]
+   const hasPhotos = !!firstPhoto
+ 
+   // 智能主操作：有照片且有编辑权限 → 进入修图，否则查看订单
+-  const canEdit = writable && hasPhotos
+-  const primaryAction = canEdit ? '进入修图' : action.label
+-  const primaryPath = canEdit ? `/photos/editor?order=${order.id}` : orderBusinessPath(order.id, action.to, source)
+-
+-  // 更多操作菜单
++  const canEdit = writable && hasPhotos && flow.active
++  const fallbackAction = writable && summary.isSuccess && !invalid && !hasPhotos && flow.group === 'processing'
++    ? { label: '上传照片', to: '/orders/' + order.id + '/upload' } : action
++  const primaryAction = canEdit ? '进入修图' : fallbackAction.label
++  const editorPath = orderBusinessPath(order.id, '/orders/' + order.id + '/photos/' + firstPhoto?.id + '/edit?from=order', source)
++  const primaryPath = canEdit ? editorPath : orderBusinessPath(order.id, fallbackAction.to, source)
++  const go = (target: string) => { remember(); navigate(orderBusinessPath(order.id, target, source)) }
+   const moreActions = [
+     ...(hasPhotos && writable ? [
+-      { label: '进入修图', icon: '✏️', onClick: () => { remember(); navigate(`/photos/editor?order=${order.id}`) } },
+-      { label: '打开照片图库', icon: '🖼️', onClick: () => { remember(); navigate(`/photos?order=${order.id}`) } },
++      ...(flow.active ? [{ label: '进入修图', onClick: () => { remember(); navigate(editorPath) } }] : []),
++      // The library query is reserved for catalog filters; keep parent context in its existing session memory.
++      { label: '打开照片图库', onClick: () => { remember(); navigate('/orders/' + order.id + '/library') } },
+     ] : []),
+-    { label: '订单详情', icon: '📋', onClick: () => { remember(); navigate(orderBusinessPath(order.id, `/orders/${order.id}`, source)) } },
+-    ...(hasPhotos ? [
+-      { label: '查看分析结果', icon: '📊', onClick: () => { remember(); navigate(`/analysis/${order.id}`) } },
+-    ] : []),
+-    'separator' as const,
+-    ...(writable && flow.stage === '待交付' ? [
+-      { label: '准备交付', icon: '📦', onClick: () => { remember(); navigate(`/delivery/prepare?order=${order.id}`) } },
+-    ] : []),
+-  ].filter(Boolean)
++    { label: '订单详情', onClick: () => go('/orders/' + order.id) },
++    ...(hasPhotos && writable ? [{ label: '查看分析结果', onClick: () => go('/orders/' + order.id + '/analysis') }] : []),
++    ...(writable && flow.group === 'delivery' ? [{ label: '准备交付', onClick: () => go('/orders/' + order.id + '/delivery') }] : []),
++  ]
++  const denied = axios.isAxiosError(summary.error) && summary.error.response?.status === 403
+ 
+-  return <article className="pro-order-row pro-order-row-with-cover" aria-label={`订单 #${order.id}`} data-cursor-card>
++  return <article ref={ref} className="pro-order-row pro-order-row-with-cover" aria-label={`订单 #${order.id}`} data-cursor-card>
+     {/* 照片封面 */}
+     <div className="pro-order-cover">
+-      {firstPhoto?.id ? (
++      {firstPhoto && media.allowed && visible ? (
+         <OrderCoverPhoto id={firstPhoto.id} orderId={order.id} pool={media.pool} />
+       ) : (
+         <div className="pro-cover-placeholder">
+-          {summary.isLoading && <small>加载中</small>}
+-          {summary.isError && <small>加载失败</small>}
+-          {!summary.isLoading && !summary.isError && !firstPhoto && <small>暂无照片</small>}
++          <small role={invalid || denied ? 'alert' : undefined}>{!media.allowed ? '照片信息未读取' : !visible ? '照片封面' : denied ? '无照片访问权限' : invalid ? '照片归属无效' : summary.isError ? '照片请求失败' : summary.isSuccess ? '暂无照片' : '正在读取照片'}</small>
++          {media.allowed && (summary.isError || invalid) && <Button variant="plain" density="compact" aria-label={'重试订单 #' + order.id + ' 照片信息'} onClick={() => { void summary.refetch() }}>重试</Button>}
+         </div>
+       )}
+     </div>
+@@ -137,7 +143,7 @@
+       <div className="pro-order-id"><h2><Link onClick={remember} to={orderBusinessPath(order.id, `/orders/${order.id}`, source)}>订单 #{order.id}</Link></h2><span>关联预约 #{order.booking_id}{order.company_id === null ? ' · 本人历史' : ''}</span></div>
+       <div data-label="当前阶段"><span className={`pro-stage-dot ${flow.active ? 'is-active' : ''}`} aria-hidden="true" />{flow.stage}</div>
+       <div data-label="摄影师">#{order.photographer_id}</div>
+-      <div className="pro-order-next" data-label="下一步">{writable ? flow.description : '只读查看订单进度'}</div>
++      <div className="pro-order-next" data-label="下一步">{writable ? canEdit ? '打开订单照片，继续图片编辑。' : flow.description : '当前账号对此订单只有读取权限；请联系管理员核对归属。'}</div>
+       <div className="pro-order-date" data-label="最近更新"><time dateTime={order.updated_at || order.created_at}>{workspaceDate(order.updated_at || order.created_at)}</time></div>
+ 
+       {/* 主操作 + 更多操作菜单 */}
+@@ -170,8 +176,8 @@
+     <img src={state.url} alt={`订单 #${orderId} 照片封面`} loading="lazy" onError={() => setFailedUrl(state.url)} />
+   ) : (
+     <div className="pro-cover-placeholder">
+-      <small>{failed ? '封面加载失败' : '正在加载'}</small>
+-      {failed && <Button variant="plain" density="compact" onClick={() => { setFailedUrl(undefined); pool.retry(id, 256, true) }}>重试</Button>}
++      <small>{failed ? state.error === '没有权限读取这张照片' ? '无照片访问权限' : '封面加载失败' : '正在加载照片'}</small>
++      {failed && <Button variant="plain" density="compact" aria-label={'重试订单 #' + orderId + ' 封面'} onClick={() => { setFailedUrl(undefined); pool.retry(id, 256, true) }}>重试</Button>}
+     </div>
+   )
+ }
+--- a/frontend/src/pages/photographer/PhotoEditorPage.test.tsx
++++ b/frontend/src/pages/photographer/PhotoEditorPage.test.tsx
+@@ -40,11 +40,27 @@
+ }
+ beforeEach(() => {
+   vi.clearAllMocks()
++  sessionStorage.clear()
+   useAuthStore.setState({ user, token: 'test', isAuthenticated: true, verifiedToken: 'test' })
+   vi.stubGlobal('URL', class extends URL { static createObjectURL = vi.fn(() => 'blob:test'); static revokeObjectURL = vi.fn() })
+   vi.mocked(loadAsset).mockImplementation(async (_order, id) => asset(id))
+   vi.mocked(loadCatalog).mockResolvedValue({ items: [asset(2), asset(3)], hasMore: false, nextCursor: null })
+   vi.mocked(loadThumbnail).mockResolvedValue(new Blob(['jpeg'], { type: 'image/jpeg' }))
++})
++
++it('returns to this order with the original list query from the URL without session memory', async () => {
++  const { user, router } = show('/orders/1/photos/2/edit?from=order&returnTo=%2Forders%2F1%3FreturnTo%3D%252Forders%253Fstage%253Dactive%2526q%253D88')
++  await screen.findByText('真实照片工作台 2')
++  await user.click(screen.getByRole('button', { name: '← 返回订单' }))
++  expect(router.state.location.pathname).toBe('/orders/1')
++  expect(new URLSearchParams(router.state.location.search).get('returnTo')).toBe('/orders?stage=active&q=88')
++})
++
++it('refuses a different order in the editor return URL', async () => {
++  const { user, router } = show('/orders/1/photos/2/edit?from=order&returnTo=%2Forders%2F99')
++  await screen.findByText('真实照片工作台 2')
++  await user.click(screen.getByRole('button', { name: '← 返回订单' }))
++  expect(router.state.location.pathname).toBe('/orders/1')
+ })
+ it('does not request protected media when unauthenticated', () => {
+   useAuthStore.setState({ user: null, token: null, isAuthenticated: false }); show()
+--- a/frontend/src/pages/photographer/PhotoEditorPage.tsx
++++ b/frontend/src/pages/photographer/PhotoEditorPage.tsx
+@@ -10,7 +10,7 @@
+ import { useOrderPhotoResources } from '@/components/order-photos/useOrderPhotoResources'
+ import { ErrorState } from '@/components/ui'
+ import { useAuthStore } from '@/stores/auth'
+-import { orderContext } from '@/utils/businessNavigation'
++import { orderReturn } from '@/utils/businessNavigation'
+ import '@/components/order-photos/order-photos.css'
+ 
+ export function PhotoEditorPage() {
+@@ -30,7 +30,7 @@
+   })
+   let returnPath = `/orders/${orderId}/upload`, returnLabel = '← 返回照片', returnError: string | undefined
+   if (search.get('from') === 'order') {
+-    returnPath = orderContext(orderId)
++    returnPath = orderReturn(search.get('returnTo'), orderId)
+     returnLabel = '← 返回订单'
+   } else if (search.get('from') === 'library') {
+     try {
+--- /dev/null
++++ b/frontend/src/components/controls/useControlPopover.ts
+@@ -0,0 +1,36 @@
++import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
++
++/** Portal positioning shared by the existing menu and select controls. */
++export function useControlPopover(open: boolean, close: () => void, align: 'left' | 'right' = 'left', matchWidth = false) {
++  const anchor = useRef<HTMLDivElement>(null)
++  const popup = useRef<HTMLDivElement>(null)
++  const [style, setStyle] = useState<CSSProperties>({ visibility: 'hidden' })
++  useLayoutEffect(() => {
++    if (!open) return
++    const position = () => {
++      if (!anchor.current || !popup.current) return
++      const box = anchor.current.getBoundingClientRect()
++      const width = Math.min(Math.max(matchWidth ? box.width : 200, popup.current.offsetWidth), window.innerWidth - 16)
++      const below = window.innerHeight - box.bottom - 14
++      const above = box.top - 14
++      const upward = below < popup.current.scrollHeight && above > below
++      const maxHeight = Math.max(40, Math.min(320, upward ? above : below))
++      const height = Math.min(popup.current.scrollHeight, maxHeight)
++      setStyle({ position: 'fixed', left: Math.max(8, Math.min(align === 'right' ? box.right - width : box.left, window.innerWidth - width - 8)),
++        top: upward ? Math.max(8, box.top - height - 6) : box.bottom + 6, width, maxHeight, visibility: 'visible' })
++    }
++    position()
++    window.addEventListener('resize', position)
++    window.addEventListener('scroll', position, true)
++    return () => { window.removeEventListener('resize', position); window.removeEventListener('scroll', position, true) }
++  }, [open, align, matchWidth])
++  useEffect(() => {
++    if (!open) return
++    const outside = (event: PointerEvent) => {
++      if (!anchor.current?.contains(event.target as Node) && !popup.current?.contains(event.target as Node)) close()
++    }
++    document.addEventListener('pointerdown', outside)
++    return () => document.removeEventListener('pointerdown', outside)
++  }, [open, close])
++  return { anchor, popup, style }
++}
+--- /dev/null
++++ b/frontend/src/components/controls/controls.test.tsx
+@@ -0,0 +1,35 @@
++import { render, screen } from '@testing-library/react'
++import userEvent from '@testing-library/user-event'
++import { expect, it, vi } from 'vitest'
++import { Select } from './Select'
++import { DropdownMenu } from './DropdownMenu'
++
++it('selects by keyboard, skips disabled options, and closes on Tab', async () => {
++  const change = vi.fn()
++  const user = userEvent.setup()
++  render(<><Select aria-label="排序" value="a" onChange={change} options={[{value:'a',label:'A'},{value:'b',label:'B',disabled:true},{value:'c',label:'C'}]}/><button>之后</button></>)
++  const trigger = screen.getByRole('combobox')
++  await user.click(trigger)
++  expect(screen.getByRole('listbox').parentElement?.parentElement).toBe(document.body)
++  await user.keyboard('{ArrowDown}{Enter}')
++  expect(change).toHaveBeenCalledExactlyOnceWith('c')
++  expect(trigger).toHaveFocus()
++  await user.keyboard('{ArrowDown}{Tab}')
++  expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
++  expect(screen.getByRole('button',{name:'之后'})).toHaveFocus()
++})
++
++it('moves through enabled menu items, restores focus on Escape, and closes outside', async () => {
++  const action=vi.fn(), user=userEvent.setup()
++  render(<><DropdownMenu aria-label="操作" items={[{label:'首项',onClick:action},{label:'禁用',disabled:true},'separator',{label:'末项'}]}>更多</DropdownMenu><button>外部</button></>)
++  const trigger=screen.getByRole('button',{name:'操作'})
++  trigger.focus(); await user.keyboard('{ArrowUp}')
++  expect(screen.getByRole('menuitem',{name:'末项'})).toHaveFocus()
++  await user.keyboard('{Home}{ArrowDown}')
++  expect(screen.getByRole('menuitem',{name:'末项'})).toHaveFocus()
++  await user.keyboard('{Escape}')
++  expect(trigger).toHaveFocus()
++  await user.click(trigger); await user.click(screen.getByRole('button',{name:'外部'}))
++  expect(screen.queryByRole('menu')).not.toBeInTheDocument()
++  expect(action).not.toHaveBeenCalled()
++})

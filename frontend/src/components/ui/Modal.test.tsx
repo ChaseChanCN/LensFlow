@@ -135,4 +135,25 @@ describe('Modal', () => {
     await userEvent.tab({ shift: true })
     expect(screen.getByText('编辑区')).toHaveFocus()
   })
+  it('makes only overflowing dialog content keyboard reachable without changing small-dialog focus order', async () => {
+    let resized!: ResizeObserverCallback
+    const disconnected = vi.fn()
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: ResizeObserverCallback) { resized = callback }
+      observe() {}
+      disconnect = disconnected
+    })
+    const height = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(500)
+    const viewport = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(100)
+    const view = render(<Modal isOpen onClose={() => {}} title="长内容">可滚动说明</Modal>)
+    act(() => resized([], {} as ResizeObserver))
+    const content = screen.getByRole('region', { name: '长内容内容' })
+    await userEvent.tab()
+    expect(content).toHaveFocus()
+    height.mockReturnValue(80)
+    act(() => resized([], {} as ResizeObserver))
+    expect(screen.queryByRole('region', { name: '长内容内容' })).not.toBeInTheDocument()
+    view.unmount(); expect(disconnected).toHaveBeenCalled()
+    height.mockRestore(); viewport.mockRestore(); vi.unstubAllGlobals()
+  })
 })

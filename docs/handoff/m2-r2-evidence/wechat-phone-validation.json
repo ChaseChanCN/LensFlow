@@ -1,0 +1,5 @@
+{
+  "scope": "empty phone login input; no provider I/O",
+  "status": 422,
+  "code": "WECHAT_INVALID_INPUT"
+}

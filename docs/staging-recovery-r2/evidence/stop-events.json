@@ -1,0 +1,18 @@
+{
+  "localGateStops": [
+    "REMOTE_AUTHORIZATION_MISSING"
+  ],
+  "observedRemoteStopEvents": [],
+  "remoteStagesSkipped": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "serverProcessesStopped": 0,
+  "meaning": "No remote observations; absence of observed events does not imply healthy host"
+}

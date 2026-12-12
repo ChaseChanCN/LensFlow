@@ -1,0 +1,1 @@
+Command: python -m pytest -q -ra tests/test_customer_retouch_review.py tests/test_customer_bridge.py tests/test_selections.py tests/test_orders.py tests/test_deliveries.py tests/test_photo_capability.py tests/test_state_machine.py -p no:cacheprovider

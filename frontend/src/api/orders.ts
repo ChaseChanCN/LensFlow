@@ -5,6 +5,7 @@ export interface Order {
   id: number
   booking_id: number
   client_id: number
+  company_id?: number | null
   photographer_id: number
   status: OrderStatus
   created_at: string

@@ -1,0 +1,50 @@
+{
+  "at": "2026-11-13T07:33:15.067485+00:00",
+  "status": "BOUNDED_REAL_DEVICE_AUTH_ACCEPTANCE_COMPLETE_USER_CONFIRMED",
+  "jsonFilesParsed": 11,
+  "reportLinksChecked": 16,
+  "frozenOperatorBindingsUnchanged": true,
+  "previewImageBytesAndSHA256Matched": true,
+  "newSSHConnections": 0,
+  "providerCallsByThisValidation": 0,
+  "furtherPhoneAuthorizationAllowed": false,
+  "formalMiniProgramRelease": "NOT_VERIFIED",
+  "artifacts": {
+    "docs/handoff/cloud-release-evidence/wechat-window-01/result.json": {
+      "bytes": 2192,
+      "sha256": "03878c6ed3719d61699a05be750e4024a890c9d54095159ae788142e954169b4"
+    },
+    "docs/handoff/cloud-release-evidence/wechat-window-01/local-validation.json": {
+      "bytes": 747,
+      "sha256": "95dadc3b7e2706dc750f09debf26f2ee0c50e0502bde665822e2e0b915d134e2"
+    },
+    "docs/handoff/cloud-release-evidence/wechat-window-01/real-device-identity-01.json": {
+      "bytes": 1097,
+      "sha256": "7a0c35b4b6c3ec7bfb9918c7315a663dc4d25d6a5a69130c0ef09a466bff7994"
+    },
+    "docs/handoff/cloud-release-evidence/wechat-window-01/real-device-phone-01.json": {
+      "bytes": 973,
+      "sha256": "a470ac37ef3348ac6a17266232ed476f115c08623aa6a75edc9b7481b61c700a"
+    },
+    "docs/handoff/cloud-release-evidence/wechat-window-01/real-device-session-01.json": {
+      "bytes": 861,
+      "sha256": "0574e5e87c692151e775efd0a92e421892e0e38ebd84cfbb8e4cf7a4429650b0"
+    },
+    "docs/handoff/cloud-release-evidence/wechat-window-01/REAL_DEVICE_ACCEPTANCE.md": {
+      "bytes": 8710,
+      "sha256": "1ac37e31aa090299a39c069ed8f447cd97f5e48f7812776001dc567fd42b5368"
+    },
+    "docs/handoff/cloud-release-evidence/wechat-window-01/user-manual-preview-20261113.png": {
+      "bytes": 31985,
+      "sha256": "c3a297ae29fd25f9c1d8e7667e8e301a73654d8fd9e6ee7eaef15ad91ed4c6a4"
+    },
+    "docs/handoff/cloud-release-evidence/forward-02/acceptance-status.json": {
+      "bytes": 11466,
+      "sha256": "29de6ed7979677668da473bd6f0d2d7050603a27c94c5600fbed364f209964a3"
+    },
+    "docs/handoff/LENSFLOW_CLOUD_RELEASE_WECHAT_AUTH.md": {
+      "bytes": 38293,
+      "sha256": "d1a5732b581fc3ddc63693f6dc6c10a113c8809fa225ce47f90f54ae2bcefe8e"
+    }
+  }
+}

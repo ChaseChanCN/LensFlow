@@ -1,0 +1,13 @@
+{
+  "scopeSHA256": "6cd0f1a3144f6a0d79485e4a2af7c9a1c8040f9a5dd64ed0acc0a4ed81783f1f",
+  "files": {
+    "deploy\\roadshow\\RENEW_AUTH_WINDOW_01.md": "6cd0f1a3144f6a0d79485e4a2af7c9a1c8040f9a5dd64ed0acc0a4ed81783f1f",
+    "scripts\\roadshow\\renew_auth_window.py": "a4fe2302c0c8cc2a35dcc4fa862356142b6ecbd3fe074b5345106e36cde3499d",
+    "deploy\\roadshow\\remote_auth_window.py": "72a150bb995a1fa691ec507336b14ea06320192a92295f950d1f51fb2656ed31",
+    "scripts\\m2_r1_ops\\common.py": "78b7832940cdf047c0ca856fbbe7da78483166fa43970c683560bc4ec73176c1"
+  },
+  "remoteSourceSHA256": "d43b8d25b0997a1e0782b237fa8e8b5747c6dd30cde1dbf228de17131e9ceb49",
+  "maxSSHConnections": 1,
+  "clientTimeoutSeconds": 600,
+  "automaticRetry": false
+}

@@ -1,0 +1,23 @@
+{
+  "status": "REVIEW_REQUIRED",
+  "unexpectedMainChanges": [
+    ".ruff_cache/0.17.1/11928082057258107787",
+    ".ruff_cache/0.17.1/14912612624362386382",
+    ".ruff_cache/0.17.1/15242872438310721287",
+    ".ruff_cache/0.17.1/15447638351362955529",
+    ".ruff_cache/0.17.1/16142279413710098718",
+    ".ruff_cache/0.17.1/2129360637397937418",
+    ".ruff_cache/0.17.1/2184363074360200887",
+    ".ruff_cache/0.17.1/4389631786104176027",
+    ".ruff_cache/0.17.1/7609070346055843226",
+    ".ruff_cache/0.17.1/9239718175878307675",
+    ".ruff_cache/0.17.1/9458019966376823475",
+    "backend/.ruff_cache/0.17.1/11268789680135621604",
+    "backend/.ruff_cache/0.17.1/11307640055356509868"
+  ],
+  "clientChangedFiles": 0,
+  "headsAndBranchesPreserved": true,
+  "actualProductionEnvRead": false,
+  "developmentOrProductionBusinessDbConnected": false,
+  "sourceSymlinks": []
+}

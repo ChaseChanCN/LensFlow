@@ -1,0 +1,115 @@
+Command: python -m pytest -v -ra --tb=short tests/test_wechat_auth.py tests/test_unified_auth_m2.py -p no:cacheprovider
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+ISOLATED SQLite: C:/Users/Chase/Desktop/LensFlow/.agentwork/lf044-sqlite-08c081efe4b44c139c60a557d8bbf601/lensflow-pytest-yly5edz9/test.sqlite; storage sandbox: C:\Users\Chase\Desktop\LensFlow\.agentwork\lf044-sqlite-08c081efe4b44c139c60a557d8bbf601\lensflow-pytest-yly5edz9
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend
+configfile: pyproject.toml
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 87 items
+
+tests/test_wechat_auth.py::test_new_client_confirmation_bound_login_and_me PASSED [  1%]
+tests/test_wechat_auth.py::test_existing_sms_identity_requires_independent_link_proof PASSED [  2%]
+tests/test_wechat_auth.py::test_phone_first_customer_links_by_unified_identifier_without_second_user[phone] PASSED [  3%]
+tests/test_wechat_auth.py::test_phone_first_customer_links_by_unified_identifier_without_second_user[verified_email] PASSED [  4%]
+tests/test_wechat_auth.py::test_unified_wechat_link_does_not_treat_historical_email_as_verified PASSED [  5%]
+tests/test_wechat_auth.py::test_unified_wechat_link_cannot_merge_another_verified_phone PASSED [  6%]
+tests/test_wechat_auth.py::test_wechat_link_requires_one_unambiguous_private_identifier[fields0] PASSED [  8%]
+tests/test_wechat_auth.py::test_wechat_link_requires_one_unambiguous_private_identifier[fields1] PASSED [  9%]
+tests/test_wechat_auth.py::test_wechat_link_requires_one_unambiguous_private_identifier[fields2] PASSED [ 10%]
+tests/test_wechat_auth.py::test_wechat_link_requires_one_unambiguous_private_identifier[fields3] PASSED [ 11%]
+tests/test_wechat_auth.py::test_recycled_phone_or_different_wechat_cannot_take_over PASSED [ 12%]
+tests/test_wechat_auth.py::test_legacy_unverified_contact_is_never_matched_or_merged PASSED [ 13%]
+tests/test_wechat_auth.py::test_explicit_legacy_link_keeps_user_id_and_resources PASSED [ 14%]
+tests/test_wechat_auth.py::test_two_accounts_cannot_be_merged_by_phone_link PASSED [ 16%]
+tests/test_wechat_auth.py::test_registration_requires_name_and_explicit_current_consent[accept_terms-False] PASSED [ 17%]
+tests/test_wechat_auth.py::test_registration_requires_name_and_explicit_current_consent[accept_terms-1] PASSED [ 18%]
+tests/test_wechat_auth.py::test_registration_requires_name_and_explicit_current_consent[accept_terms-true] PASSED [ 19%]
+tests/test_wechat_auth.py::test_registration_requires_name_and_explicit_current_consent[name-   ] PASSED [ 20%]
+tests/test_wechat_auth.py::test_registration_requires_name_and_explicit_current_consent[name-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] PASSED [ 21%]
+tests/test_wechat_auth.py::test_registration_requires_name_and_explicit_current_consent[role-admin] PASSED [ 22%]
+tests/test_wechat_auth.py::test_registration_requires_name_and_explicit_current_consent[consent_version-unknown-policy] PASSED [ 24%]
+tests/test_wechat_auth.py::test_malicious_or_ambiguous_input_never_calls_wechat[body0] PASSED [ 25%]
+tests/test_wechat_auth.py::test_malicious_or_ambiguous_input_never_calls_wechat[body1] PASSED [ 26%]
+tests/test_wechat_auth.py::test_malicious_or_ambiguous_input_never_calls_wechat[body2] PASSED [ 27%]
+tests/test_wechat_auth.py::test_malicious_or_ambiguous_input_never_calls_wechat[body3] PASSED [ 28%]
+tests/test_wechat_auth.py::test_malicious_or_ambiguous_input_never_calls_wechat[body4] PASSED [ 29%]
+tests/test_wechat_auth.py::test_malicious_or_ambiguous_input_never_calls_wechat[body5] PASSED [ 31%]
+tests/test_wechat_auth.py::test_malicious_or_ambiguous_input_never_calls_wechat[body6] PASSED [ 32%]
+tests/test_wechat_auth.py::test_oversized_and_malformed_body_are_private PASSED [ 33%]
+tests/test_wechat_auth.py::test_platform_rejection_never_replays_code[40029-WECHAT_CODE_INVALID-401] PASSED [ 34%]
+tests/test_wechat_auth.py::test_platform_rejection_never_replays_code[40163-WECHAT_CODE_INVALID-401] PASSED [ 35%]
+tests/test_wechat_auth.py::test_platform_rejection_never_replays_code[40013-WECHAT_APP_MISMATCH-403] PASSED [ 36%]
+tests/test_wechat_auth.py::test_platform_rejection_never_replays_code[45011-WECHAT_PLATFORM_RATE_LIMIT-429] PASSED [ 37%]
+tests/test_wechat_auth.py::test_platform_rejection_never_replays_code[48001-WECHAT_PLATFORM_UNAVAILABLE-503] PASSED [ 39%]
+tests/test_wechat_auth.py::test_platform_rejection_never_replays_code[-1-WECHAT_EXCHANGE_UNCERTAIN-503] PASSED [ 40%]
+tests/test_wechat_auth.py::test_platform_rejection_never_replays_code[40001-WECHAT_TOKEN_INVALID-503] PASSED [ 41%]
+tests/test_wechat_auth.py::test_transport_unknown_is_durable_and_not_retried[failure0] PASSED [ 42%]
+tests/test_wechat_auth.py::test_transport_unknown_is_durable_and_not_retried[failure1] PASSED [ 43%]
+tests/test_wechat_auth.py::test_transport_unknown_is_durable_and_not_retried[failure2] PASSED [ 44%]
+tests/test_wechat_auth.py::test_transport_unknown_is_durable_and_not_retried[failure3] PASSED [ 45%]
+tests/test_wechat_auth.py::test_transport_unknown_is_durable_and_not_retried[failure4] PASSED [ 47%]
+tests/test_wechat_auth.py::test_transport_unknown_is_durable_and_not_retried[failure5] PASSED [ 48%]
+tests/test_wechat_auth.py::test_app_watermark_time_and_phone_structure[change0-WECHAT_APP_MISMATCH] PASSED [ 49%]
+tests/test_wechat_auth.py::test_app_watermark_time_and_phone_structure[change1-WECHAT_CODE_INVALID] PASSED [ 50%]
+tests/test_wechat_auth.py::test_app_watermark_time_and_phone_structure[change2-WECHAT_CODE_INVALID] PASSED [ 51%]
+tests/test_wechat_auth.py::test_app_watermark_time_and_phone_structure[change3-WECHAT_PHONE_UNSUPPORTED] PASSED [ 52%]
+tests/test_wechat_auth.py::test_app_watermark_time_and_phone_structure[change4-WECHAT_PHONE_UNSUPPORTED] PASSED [ 54%]
+tests/test_wechat_auth.py::test_app_watermark_time_and_phone_structure[change5-WECHAT_PHONE_UNSUPPORTED] PASSED [ 55%]
+tests/test_wechat_auth.py::test_app_watermark_time_and_phone_structure[change6-WECHAT_PHONE_UNSUPPORTED] PASSED [ 56%]
+tests/test_wechat_auth.py::test_login_code_is_separate_and_validated_before_paid_phone_api PASSED [ 57%]
+tests/test_wechat_auth.py::test_expired_proof_and_password_attempt_limit PASSED [ 58%]
+tests/test_wechat_auth.py::test_missing_configuration_fails_closed[wechat_auth_enabled-False] PASSED [ 59%]
+tests/test_wechat_auth.py::test_missing_configuration_fails_closed[wechat_app_id-bad-appid] PASSED [ 60%]
+tests/test_wechat_auth.py::test_missing_configuration_fails_closed[wechat_app_secret-] PASSED [ 62%]
+tests/test_wechat_auth.py::test_missing_configuration_fails_closed[wechat_auth_pepper-short] PASSED [ 63%]
+tests/test_wechat_auth.py::test_limits_are_persistent_and_ignore_forged_forwarded_ip PASSED [ 64%]
+tests/test_wechat_auth.py::test_disabled_role_or_disputed_account_never_gets_bridge_token PASSED [ 65%]
+tests/test_wechat_auth.py::test_bound_wechat_cannot_automatically_switch_phone PASSED [ 66%]
+tests/test_wechat_auth.py::test_same_codes_concurrent_have_one_platform_consumer PASSED [ 67%]
+tests/test_wechat_auth.py::test_concurrent_first_registration_never_creates_duplicate_user[True] PASSED [ 68%]
+tests/test_wechat_auth.py::test_concurrent_first_registration_never_creates_duplicate_user[False] PASSED [ 70%]
+tests/test_wechat_auth.py::test_token_cache_single_flight_expiry_and_invalid_token_refresh PASSED [ 71%]
+tests/test_wechat_auth.py::test_no_credentials_in_logs_validation_or_repr PASSED [ 72%]
+tests/test_wechat_auth.py::test_safety_defaults_and_https_transport PASSED [ 73%]
+tests/test_wechat_auth.py::test_openapi_distinguishes_final_token_from_confirmation PASSED [ 74%]
+tests/test_wechat_auth.py::test_unexpected_debug_error_does_not_reflect_credentials PASSED [ 75%]
+tests/test_wechat_auth.py::test_verified_non_client_identity_cannot_enroll_as_client[admin] PASSED [ 77%]
+tests/test_wechat_auth.py::test_verified_non_client_identity_cannot_enroll_as_client[photographer] PASSED [ 78%]
+tests/test_wechat_auth.py::test_real_tcp_wechat_to_sms_identity_and_booking_isolation PASSED [ 79%]
+tests/test_wechat_auth.py::test_migration_retains_sms_identities_and_refuses_binding_loss PASSED [ 80%]
+tests/test_unified_auth_m2.py::test_mock_only_in_test_and_never_returns_code PASSED [ 81%]
+tests/test_unified_auth_m2.py::test_sms_cannot_grant_privileged_role[photographer] PASSED [ 82%]
+tests/test_unified_auth_m2.py::test_sms_cannot_grant_privileged_role[admin] PASSED [ 83%]
+tests/test_unified_auth_m2.py::test_restart_and_concurrent_consume_have_one_winner PASSED [ 85%]
+tests/test_unified_auth_m2.py::test_configured_ttl_cooldown_and_attempts PASSED [ 86%]
+tests/test_unified_auth_m2.py::test_device_limit_does_not_replace_ip_limit PASSED [ 87%]
+tests/test_unified_auth_m2.py::test_persistent_logout_revokes_one_session_and_keeps_user PASSED [ 88%]
+tests/test_unified_auth_m2.py::test_disabled_user_and_invalid_token_are_rejected PASSED [ 89%]
+tests/test_unified_auth_m2.py::test_wechat_existing_identity_restores_without_phone_or_sms PASSED [ 90%]
+tests/test_unified_auth_m2.py::test_unknown_wechat_identity_requires_explicit_phone_without_creating_user PASSED [ 91%]
+tests/test_unified_auth_m2.py::test_wechat_restore_never_promotes_or_uses_stale_disabled_binding PASSED [ 93%]
+tests/test_unified_auth_m2.py::test_sms_only_account_explicit_wechat_binding_keeps_same_id PASSED [ 94%]
+tests/test_unified_auth_m2.py::test_authenticated_binding_refuses_another_users_phone PASSED [ 95%]
+tests/test_unified_auth_m2.py::test_operator_role_grant_is_explicit_and_preserves_identity PASSED [ 96%]
+tests/test_unified_auth_m2.py::test_auth_validation_never_echoes_secrets PASSED [ 97%]
+tests/test_unified_auth_m2.py::test_real_template_cannot_silently_outlive_its_five_minute_text PASSED [ 98%]
+tests/test_unified_auth_m2.py::test_migration_preserves_old_users_and_refuses_to_restore_logged_out_tokens PASSED [100%]
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_wechat_auth.py: 6 warnings
+tests/test_unified_auth_m2.py: 4 warnings
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+tests/test_unified_auth_m2.py::test_migration_preserves_old_users_and_refuses_to_restore_logged_out_tokens
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 87 passed, 12 warnings in 318.20s (0:05:18) =================
+Exit: 0

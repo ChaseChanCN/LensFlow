@@ -1,0 +1,30 @@
+{
+  "command": "python scripts/test_postgres.py --require-postgres -- -k lf045 -vv -s -p no:cacheprovider",
+  "executed_at_date": "2026-11-20",
+  "database_environment": "Owned SCRAM loopback PostgreSQL, synthetic source and restore databases",
+  "pg_dump": "18.6",
+  "pg_restore": "18.6",
+  "metrics": {
+    "backfill_ms": 250,
+    "f3_nonempty_tables": 15,
+    "f3_sequences_compared": 27,
+    "f3_tables_compared": 39,
+    "f3_to_g1_ms": 5625,
+    "lock_timeout_sqlstate": "55P03",
+    "native_dump_bytes": 163893,
+    "native_dump_sha256": "030db5873832441ae28dfdaaa059dc679963663328b357a80bf97bd78635da7f",
+    "server_version": "18.6",
+    "uuid_anchors_migrated": 6,
+    "uuid_anchors_reconciled": 8
+  },
+  "selected_test_passed": 1,
+  "selected_test_failed": 0,
+  "pytest_runtime_s": 43.11,
+  "exit": 0,
+  "source_hashes_match": true,
+  "cleanup": {
+    "disposable_databases_remaining": 0,
+    "postmaster_stopped": true,
+    "cluster_directory_removed": true
+  }
+}

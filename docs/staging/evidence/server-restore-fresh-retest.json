@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "{\"status\": \"PASS\", \"action\": \"RESTORE_TO_NEW_SCRATCH_ONLY\", \"restoredOID\": \"17406\", \"revision\": \"c9d1e3f5a767\", \"sourceDatabaseUntouched\": true, \"scratchCleaned\": true}\n",
+  "stderr": ""
+}

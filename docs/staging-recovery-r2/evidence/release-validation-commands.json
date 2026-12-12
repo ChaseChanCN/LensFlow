@@ -1,0 +1,9 @@
+{
+  "lintExit": 0,
+  "formatExit": 0,
+  "combinedToolTestsExit": 0,
+  "combinedToolTestLog": "all-tool-tests-release.log",
+  "legacyOperatorExit": 0,
+  "legacyOperatorLog": "legacy-operator-final.log",
+  "legacyOperatorTests": 18
+}

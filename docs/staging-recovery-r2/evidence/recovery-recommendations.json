@@ -1,0 +1,13 @@
+{
+  "outcome": "LOCAL_PREPARATION_COMPLETED",
+  "nextLevel": "LEVEL1_READ_ONLY_DIAGNOSTICS",
+  "nextLevelGranted": false,
+  "readyForLevel2": false,
+  "S1R3": "BLOCKED",
+  "existingBusinessConfirmed": false,
+  "currentHostSafeForReadOnly": "NOT_VERIFIED",
+  "independentServer": "CONDITIONAL_RECOMMENDATION_IF_MEASURED_SHARED_HOST_BUDGET_INSUFFICIENT",
+  "remoteRecovery": "NOT_PERFORMED",
+  "deployment": "NOT_AUTHORIZED",
+  "https": "DEFERRED"
+}

@@ -1,0 +1,15 @@
+.photo-workbench-v3 .workbench-analysis-panel { border-bottom:1px solid var(--color-separator); padding:0 0 var(--spacing-3); font-size:var(--text-caption); }
+.photo-workbench-v3 .workbench-analysis-panel > summary { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:44px; padding-inline:8px; border-radius:var(--radius-full); cursor:pointer; font-weight:600; }
+.photo-workbench-v3 .workbench-analysis-panel > summary::after { content:'⌄'; color:var(--color-label-muted); }
+.photo-workbench-v3 .workbench-analysis-panel:not([open]) > summary::after { content:'›'; }
+.photo-workbench-v3 .workbench-analysis-panel > summary > span:nth-child(2) { margin-left:auto; color:var(--color-label-muted); font-size:11px; font-weight:400; }
+.photo-workbench-v3 .workbench-analysis-panel > summary:focus-visible { outline:2px solid var(--color-focus-ring); outline-offset:2px; }
+.photo-workbench-v3 .workbench-analysis-note { margin:0 0 10px; font-size:11px; line-height:1.6; color:var(--color-label-muted); }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-analysis { padding:0; font-size:12px; line-height:1.6; }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-analysis p { margin:8px 0 0; color:var(--color-label-muted); }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-analysis dl { display:grid; grid-template-columns:1fr 1fr; gap:8px 12px; margin:10px 0 0; }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-analysis dl > div { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px; }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-analysis dt { color:var(--color-label-muted); }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-analysis dd { margin:0; font-variant-numeric:tabular-nums; }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-judgment { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+.photo-workbench-v3 .workbench-analysis-panel .order-photo-judgment strong { font-weight:500; }

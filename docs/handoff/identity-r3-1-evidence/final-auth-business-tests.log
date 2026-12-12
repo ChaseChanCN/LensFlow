@@ -1,0 +1,20 @@
+........................................................................ [ 28%]
+........................................................................ [ 56%]
+........................................................................ [ 84%]
+........................................                                 [100%]
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_wechat_auth.py::test_migration_retains_sms_identities_and_refuses_binding_loss
+tests/test_wechat_auth.py::test_migration_retains_sms_identities_and_refuses_binding_loss
+tests/test_wechat_auth.py::test_migration_retains_sms_identities_and_refuses_binding_loss
+tests/test_wechat_auth.py::test_migration_retains_sms_identities_and_refuses_binding_loss
+tests/test_wechat_auth.py::test_migration_retains_sms_identities_and_refuses_binding_loss
+tests/test_wechat_auth.py::test_migration_retains_sms_identities_and_refuses_binding_loss
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+256 passed, 7 warnings in 458.84s (0:07:38)

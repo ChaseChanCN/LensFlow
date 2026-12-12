@@ -33,4 +33,13 @@ describe('Button', () => {
     render(<Button size="lg" loading fullWidth className="custom-button">上传</Button>)
     expect(screen.getByRole('button', { name: '上传' })).toHaveClass('w-full', 'custom-button')
   })
+  it('opts into compact density without changing default buttons or accessible loading state', () => {
+    const view = render(<Button>普通按钮</Button>)
+    expect(screen.getByRole('button')).not.toHaveAttribute('data-ui-density')
+    view.rerender(<Button density="compact" loading aria-label="保存照片">保存照片</Button>)
+    const button = screen.getByRole('button', { name: '保存照片' })
+    expect(button).toHaveAttribute('data-ui-density', 'compact')
+    expect(button).toHaveAttribute('aria-busy', 'true')
+    expect(button).toBeDisabled()
+  })
 })

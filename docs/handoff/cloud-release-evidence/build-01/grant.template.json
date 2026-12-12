@@ -1,0 +1,11 @@
+{
+  "approved": false,
+  "planSHA256": "35732a02ec0d89904ec470b03b742b86584ae354ce8699717ef8024e1a0e30dd",
+  "issuedAt": "ABSOLUTE_UTC_REQUIRED",
+  "expiresAt": "ABSOLUTE_UTC_REQUIRED",
+  "userReference": "CURRENT_USER_CLOUD_RELEASE_AUTHORIZATION_REQUIRED",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "operation": "BUILD_API_ONLY"
+}

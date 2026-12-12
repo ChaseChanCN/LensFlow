@@ -1,0 +1,43 @@
+{
+  "before": {
+    "suites": 50,
+    "total": 990,
+    "passed": 966,
+    "failed": 24
+  },
+  "after": {
+    "suites": 50,
+    "total": 1010,
+    "passed": 989,
+    "failed": 21
+  },
+  "newFailures": [],
+  "resolvedFailures": [
+    "component/customer-delivery-pages.test.ts · M5原生页面与发布入口 显示名清洗，页面不传播storage_key或原始文件路径",
+    "component/wechat-auth-pages.test.ts · 真实原生授权入口与确认页面状态 未审核协议不能通过虚拟 checkbox 伪装同意",
+    "component/wechat-auth-pages.test.ts · 真实原生授权入口与确认页面状态 首次加载和显示页面不自动认证"
+  ],
+  "remainingFailures": [
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 getToken / setToken / clearToken M2 暂存 token 不持久化到普通 storage",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 getToken / setToken / clearToken clearToken 从 storage 移除",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 getToken / setToken / clearToken clearToken 后 getToken 返回 null",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 getToken / setToken / clearToken setToken 后 getToken 返回 token",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 isLoggedIn M2 仅持有 token 不代表 /auth/me 已验证",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 isLoggedIn clearToken 后 isLoggedIn false",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 loginWithMock / isMockSession M2 Mock 标记不建立已验证客户会话",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 loginWithMock / isMockSession isMockSession 在 mock 登录后 true",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 loginWithMock / isMockSession isMockSession 在普通 token 登录后 false",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 loginWithMock / isMockSession loginWithMock 返回 token 与 isMock 标记",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 logout logout 后 getToken 为 null",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 logout logout 后 isLoggedIn false",
+    "unit/auth-adapter.test.ts · AuthAdapter - 鉴权适配器 logout logout 后 isMockSession false",
+    "unit/m2-auth.test.ts · M2 微信授权分类与未配置环境阻断 桥接未配置时不请求、不产生身份或记录凭据",
+    "unit/m2-auth.test.ts · 统一短信客户身份 Mock 不生成 JWT 或向 HTTP 传送 Bearer",
+    "unit/mock-provider.test.ts · MockProvider - Mock 数据提供者 handleRequest handleRequest 对 orders 端点返回 OrderListResponse",
+    "unit/mock-provider.test.ts · MockProvider - Mock 数据提供者 handleRequest handleRequest 对 profile 端点返回 MockProfile",
+    "unit/mock-provider.test.ts · MockProvider - Mock 数据提供者 isAvailable isAvailable() 在 mock 模式下 true",
+    "unit/order-visual-cases.test.ts · Mock 订单视觉压力样例 只在明确的 Mock 环境启用压力样例",
+    "unit/wechat-bridge.test.ts · 一次性证明和真实同意边界 发布默认协议未获审核且无伪称正式协议正文",
+    "unit/wechat-bridge.test.ts · 服务端错误、冷却、凭据隐私与跨会话旧响应 默认无部署不调用 wx.login、HTTP 或伪造 JWT"
+  ]
+}

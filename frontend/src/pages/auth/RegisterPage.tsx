@@ -1,42 +1,47 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { register, extractErrorMessage } from '@/api/auth'
+import { register } from '@/api/auth'
+import { SmsFields } from './SmsFields'
+import { emptySms } from './smsState'
+import { useAuthRequest } from './useAuthRequest'
 import { useAuthStore } from '@/stores/auth'
-import { Button, Input, Select } from '@/components/ui'
+import { Button, Input } from '@/components/ui'
 import { PublicShell } from '@/components/material/PublicShell'
 
 export function RegisterPage() {
   const navigate = useNavigate()
-  const { setUser, setToken } = useAuthStore()
+  const { setSession } = useAuthStore()
   const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const [sms, setSms] = useState(emptySms)
   const [password, setPassword] = useState('')
-  const [role, setRole] = useState<'photographer' | 'client'>('client')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [confirmation, setConfirmation] = useState('')
+  const { run, error, loading, setError } = useAuthRequest()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError('')
-    setLoading(true)
-    try {
-      const data = await register({ email, password, name, role })
-      setToken(data.access_token)
-      setUser(data.user)
-      navigate(data.user.role === 'client' ? '/client' : '/dashboard')
-    } catch (err) {
-      setError(extractErrorMessage(err))
-    } finally {
-      setLoading(false)
+    if (loading) return
+    if (!sms.challenge) {
+      setError('请先获取本次手机号的短信验证码')
+      return
+    }
+    if (password !== confirmation) { setError('两次输入的密码不一致'); return }
+    const data = await run(signal => register({ phone: sms.phone, challenge_id: sms.challenge!.challenge_id, code: sms.code, name: name.trim(), password }, signal))
+    if (data) {
+      if (!data.user || !Number.isSafeInteger(data.user.id) || data.user.id <= 0
+        || !['client', 'photographer'].includes(data.user.role)) {
+        setError('注册结果不符合基础账户权限，请联系平台核验')
+        return
+      }
+      setSession(data.user, data.access_token)
+      navigate('/company/status')
     }
   }
 
   return (
-    <PublicShell><main className="material-register-layout">
-      <section className="material-register-story"><p className="material-eyeline">YOUR NEXT CREATION</p><h2>从一次相遇，<br /><span>到一组好作品。</span></h2><p>让预约、拍摄、选片与交付连成一条清晰的创作路径。<br />选择你的角色，开启属于你的影像空间。</p><div className="material-light-study" aria-hidden="true"><i/><i/><i/><i/><i/></div></section>
+    <PublicShell><main className="material-auth">
       <section className="material-login-panel" aria-labelledby="register-heading">
-        <h1 id="register-heading" className="mb-2 text-heading-xl font-bold tracking-tight text-label">创建账号</h1>
-        <p className="mb-8 text-center text-body-sm text-label-muted">加入 LensFlow</p>
+        <h1 id="register-heading">创建 LensFlow 账户</h1>
+        <p className="material-login-description">验证中国大陆手机号并设置密码。注册后可申请创建或加入工作室。</p>
 
         {error && (
           <div role="alert" id="register-error" className="mb-4 rounded-card bg-error-bg px-4 py-3 text-body-sm text-error-label">
@@ -49,7 +54,7 @@ export function RegisterPage() {
             <div className="border-b border-separator-opaque p-4">
               <Input
                 type="text"
-                name="name" label="姓名" aria-label="姓名" autoComplete="name" aria-describedby={error ? 'register-error' : undefined}
+                disabled={loading} maxLength={100} name="name" label="姓名" aria-label="姓名" autoComplete="name" aria-describedby={error ? 'register-error' : undefined}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="姓名"
@@ -57,43 +62,12 @@ export function RegisterPage() {
                 variant="grouped"
               />
             </div>
-            <div className="border-b border-separator-opaque p-4">
-              <Input
-                type="email"
-                name="email" label="邮箱" aria-label="邮箱" autoComplete="email" aria-describedby={error ? 'register-error' : undefined}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="邮箱"
-                required
-                variant="grouped"
-              />
-            </div>
-            <div className="border-b border-separator-opaque p-4">
-              <Input
-                type="password"
-                name="new-password" label="密码" aria-label="密码" autoComplete="new-password" aria-describedby={error ? 'register-error' : undefined}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="密码"
-                required
-                variant="grouped"
-              />
-            </div>
-            <div className="p-4">
-              <Select
-                name="role"
-                label="账号类型" aria-label="账号类型"
-                value={role}
-                onChange={(e) => setRole(e.target.value as 'photographer' | 'client')}
-                variant="grouped"
-              >
-                <option value="client">客户</option>
-                <option value="photographer">摄影师</option>
-              </Select>
-            </div>
+            <SmsFields value={sms} onChange={setSms} purpose="register" disabled={loading} />
+            <div className="border-t border-separator-opaque p-4"><Input type="password" name="password" label="设置密码" aria-label="设置密码" autoComplete="new-password" minLength={8} maxLength={128} disabled={loading} value={password} onChange={event => setPassword(event.target.value)} required variant="grouped" /></div>
+            <div className="border-t border-separator-opaque p-4"><Input type="password" name="confirm-password" label="确认密码" aria-label="确认密码" autoComplete="new-password" minLength={8} maxLength={128} disabled={loading} value={confirmation} onChange={event => setConfirmation(event.target.value)} required variant="grouped" /></div>
           </div>
-          <Button effect="beam" type="submit" fullWidth size="lg" loading={loading}>
-            注册
+          <Button className="material-primary-button" effect="beam" type="submit" fullWidth size="lg" loading={loading}>
+            验证并创建账户
           </Button>
         </form>
 

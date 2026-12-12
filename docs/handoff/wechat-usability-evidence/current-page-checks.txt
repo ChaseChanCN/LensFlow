@@ -1,0 +1,10 @@
+Command: node .agentwork/miniapp-ux-review/check.cjs
+Node v24.20.0
+OBSERVED search continuation: queries A/0, B/20, mixed A and B rows
+OBSERVED studio detail: valid studio data hidden after optional roster error
+OBSERVED order continuation: previous order visible, click blocked by next-page error
+OBSERVED reschedule: explicit error overwritten by the subsequent read
+OBSERVED retouch cancel: no decision sent, preview clear invoked
+OBSERVED retouch refresh fixture: stale picker index, feedback click produces no result
+OBSERVED private media: production mode cannot pass approval, even with supported mocked APIs
+Exit: 0

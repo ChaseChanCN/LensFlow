@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "scopeSHA256": "7bcabc0aa759e5f66988f364ca81db2ecc57d854d7c816744e0a3af60c9929d6",
+  "bindings": {
+    "scripts/cloud_release/preflight.py": "ceed3136792010bb11dfa55379fe22625816186088b7863e4044e737683a7045",
+    "deploy/cloud-release/remote_preflight.py": "abc0ef5d3817e967af0ebe320ac7887cf410370789ebccd09753ba7b859ae8cc",
+    "deploy/cloud-release/READONLY_SCOPE.md": "7bcabc0aa759e5f66988f364ca81db2ecc57d854d7c816744e0a3af60c9929d6"
+  },
+  "nonce": "180001b0ddb92d395e32cecb1e94c940",
+  "remoteSourceSHA256": "a7732907f94fa4b099d42724511fa6eb389181cfecfb036a16df8d4dad635435",
+  "ssh": {
+    "host": "8.138.5.87",
+    "port": 22,
+    "user": "root",
+    "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw"
+  },
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "clientTimeoutSeconds": 180,
+  "remoteTimeoutSeconds": 120,
+  "automaticRetry": false,
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false
+}

@@ -1,0 +1,11 @@
+{
+  "status": "SEALED_LOCAL_INPUTS_VERIFIED_PENDING_HUMAN_APPROVAL",
+  "planSHA256": "9ba6be7906f2a8caf33eb4e8fec5558449566e4b35040b45900124a77dc90a3a",
+  "sourceSHA256": "933d83ab28e1122e7b283b0dc584a5a18f621355a2faffffcc94cdbe19024f1f",
+  "bindingsVerified": 26,
+  "privateFilesVerified": 2,
+  "sshConnectionsStarted": 0,
+  "sendSmsCalls": 0,
+  "wechatPhoneCalls": 0,
+  "grantInstalled": false
+}

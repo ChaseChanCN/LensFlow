@@ -1,0 +1,11 @@
+{
+  "source": "Previous Edge current-component captures, explicitly synthetic; not newly captured on Nov 6",
+  "files": {
+    "dashboard-1440-light.png": "docs\\ux\\r1-evidence\\after-synthetic\\dashboard-admin-1440-light.png",
+    "dashboard-390-dark.png": "docs\\ux\\r1-evidence\\after-synthetic\\dashboard-admin-390-dark.png",
+    "orders-1440-light.png": "docs\\ux\\r1-evidence\\after-synthetic\\orders-1440-light.png",
+    "orders-390-light.png": "docs\\ux\\r1-evidence\\after-synthetic\\orders-390-light.png",
+    "company-unaffiliated-1440-light.png": "docs\\ux\\evidence\\09-unaffiliated-1440-light.png"
+  },
+  "companyStatusBefore": "Company screenshot is prior to R1 feedback/copy changes; structural baseline only; Nov6 source baseline stored separately"
+}

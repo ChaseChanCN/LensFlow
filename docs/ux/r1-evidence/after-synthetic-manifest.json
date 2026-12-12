@@ -1,0 +1,3008 @@
+{
+  "observedAt": "2026-11-03T14:21:06.668193+00:00",
+  "origin": "http://127.0.0.1:5188",
+  "browser": "Existing Edge via CDP 61250, new disposable context per screenshot",
+  "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+  "fixtureSource": "Existing AuditBrowser plus R1 local overrides",
+  "fixturePhoto": "backend/tests/fixtures/grace_hopper.jpg; repeated source pixels with distinct synthetic per-order IDs",
+  "baselineMainExecuted": false,
+  "realLoginUsed": false,
+  "realCredentialsUsed": false,
+  "protectedScreensAreSynthetic": true,
+  "realRoleAuthorizationVerified": false,
+  "allAPIRequestsIntercepted": true,
+  "backendRequestsForwarded": 0,
+  "backendWritesForwarded": 0,
+  "publicDirectoryForwarded": false,
+  "remoteSSHConnections": 0,
+  "scope": "Current local R1 components; no real business mutation or server integration verification",
+  "sourceHashesBefore": {
+    "frontend/src/pages/photographer/DashboardPage.tsx": "5cf4afa01e87a43922144cec064737ae9539eb69a038e8898d41a06b9deac89d",
+    "frontend/src/pages/photographer/dashboard-r1.css": "7ec7d8d899cef41596cf924d625e92e32cd3c0b50702aff24c26fac0fb01246f",
+    "frontend/src/pages/business/BookingsPage.tsx": "4ced90e34c231b06d3bf699bf66e58f7bc5876ccf4b8b2309ae7df363d76df33",
+    "frontend/src/pages/business/CompanyMembersPage.tsx": "f62c9d95af06ffd04b70acd93c2942298e110e5ed3e54ae777267d8fec31dba5",
+    "frontend/src/pages/photographer/OrdersPage.tsx": "4a991a4e1093da1befeea1a785bc3cdfb216d5c4a5dac093c551a45a8029855e",
+    "frontend/src/components/Layout.tsx": "9b8f8b6e77747ef4b07e5db7afffc8c1c75509530c57ae2c714242ffabc688bd",
+    "frontend/src/components/business/business-navigation.css": "ab6ed8f05d6d42056c21be959b78a047a5afd11285493f2f54a88536ebe14ffc",
+    "frontend/src/utils/dashboardTasks.ts": "48e075ded45cde1f5ce79daa8da1a75bfae41ebc9eae8194c1c098dfb5906464",
+    "frontend/src/utils/businessNavigation.ts": "1f44a330cb7e6c57eecb11d73be5f20435a169f07a6daa2246c4fc8ef1176c25"
+  },
+  "cases": [
+    {
+      "id": "dashboard-admin-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 973
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "工作台",
+        "待确认预约",
+        "预约 #5 · 人像（审计样本）",
+        "需你推进的订单",
+        "订单 #41 待交付",
+        "订单 #38 待上传",
+        "订单 #40 修图中",
+        "等待与安排",
+        "订单 #39 待选片",
+        "订单 #37 分析中"
+      ],
+      "actions": [
+        {
+          "label": "查看加入申请 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "核对并确认 →",
+          "href": "/bookings/5?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付 →",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "上传照片 →",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作 →",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/39?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/37?returnTo=%2Fdashboard",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n工作台\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n已加载成员中有 1 位等待加入审核。查看加入申请 →\n\n待确认预约\n查看全部预约 →\n预约 #5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n核对并确认 →\n需你推进的订单\n查看进行中订单 →\n订单 #41 待交付\n\n检查最终成品，再进入正式交付确认。\n\n准备正式交付 →\n订单 #38 待上传\n\n上传真实照片，开始初筛与质量分析。\n\n上传照片 →\n订单 #40 修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n继续修图协作 →\n等待与安排\n查看进行中订单 →\n订单 #39 待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n查看进度 →\n订单 #37 分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看进度 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-admin-1440-light.png",
+      "screenshotSHA256": "b5043a002741dfe4e656c61cbf1120d46dc6fef02b899b816d636da846da5cb7",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-admin-1440-dark",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 973
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "工作台",
+        "待确认预约",
+        "预约 #5 · 人像（审计样本）",
+        "需你推进的订单",
+        "订单 #41 待交付",
+        "订单 #38 待上传",
+        "订单 #40 修图中",
+        "等待与安排",
+        "订单 #39 待选片",
+        "订单 #37 分析中"
+      ],
+      "actions": [
+        {
+          "label": "查看加入申请 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "核对并确认 →",
+          "href": "/bookings/5?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付 →",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "上传照片 →",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作 →",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/39?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/37?returnTo=%2Fdashboard",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n工作台\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n已加载成员中有 1 位等待加入审核。查看加入申请 →\n\n待确认预约\n查看全部预约 →\n预约 #5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n核对并确认 →\n需你推进的订单\n查看进行中订单 →\n订单 #41 待交付\n\n检查最终成品，再进入正式交付确认。\n\n准备正式交付 →\n订单 #38 待上传\n\n上传真实照片，开始初筛与质量分析。\n\n上传照片 →\n订单 #40 修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n继续修图协作 →\n等待与安排\n查看进行中订单 →\n订单 #39 待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n查看进度 →\n订单 #37 分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看进度 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-admin-1440-dark.png",
+      "screenshotSHA256": "d391eea6faae0677be79280f4fea99d45ac080e9dc9abac28cef564aa5046552",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-admin-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1308
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "工作台",
+        "待确认预约",
+        "预约 #5 · 人像（审计样本）",
+        "需你推进的订单",
+        "订单 #41 待交付",
+        "订单 #38 待上传",
+        "订单 #40 修图中",
+        "等待与安排",
+        "订单 #39 待选片",
+        "订单 #37 分析中"
+      ],
+      "actions": [
+        {
+          "label": "查看加入申请 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "核对并确认 →",
+          "href": "/bookings/5?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付 →",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "上传照片 →",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作 →",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/39?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/37?returnTo=%2Fdashboard",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n工作台\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n已加载成员中有 1 位等待加入审核。查看加入申请 →\n\n待确认预约\n查看全部预约 →\n预约 #5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n核对并确认 →\n需你推进的订单\n查看进行中订单 →\n订单 #41 待交付\n\n检查最终成品，再进入正式交付确认。\n\n准备正式交付 →\n订单 #38 待上传\n\n上传真实照片，开始初筛与质量分析。\n\n上传照片 →\n订单 #40 修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n继续修图协作 →\n等待与安排\n查看进行中订单 →\n订单 #39 待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n查看进度 →\n订单 #37 分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看进度 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-admin-390-light.png",
+      "screenshotSHA256": "b02c03e1ecae54b391ac5ef8d5f2ced887bacba5ce84d7c6f59d659bd39489f7",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-admin-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1308
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "工作台",
+        "待确认预约",
+        "预约 #5 · 人像（审计样本）",
+        "需你推进的订单",
+        "订单 #41 待交付",
+        "订单 #38 待上传",
+        "订单 #40 修图中",
+        "等待与安排",
+        "订单 #39 待选片",
+        "订单 #37 分析中"
+      ],
+      "actions": [
+        {
+          "label": "查看加入申请 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "核对并确认 →",
+          "href": "/bookings/5?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付 →",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "上传照片 →",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作 →",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/39?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/37?returnTo=%2Fdashboard",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n工作台\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n已加载成员中有 1 位等待加入审核。查看加入申请 →\n\n待确认预约\n查看全部预约 →\n预约 #5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n核对并确认 →\n需你推进的订单\n查看进行中订单 →\n订单 #41 待交付\n\n检查最终成品，再进入正式交付确认。\n\n准备正式交付 →\n订单 #38 待上传\n\n上传真实照片，开始初筛与质量分析。\n\n上传照片 →\n订单 #40 修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n继续修图协作 →\n等待与安排\n查看进行中订单 →\n订单 #39 待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n查看进度 →\n订单 #37 分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看进度 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-admin-390-dark.png",
+      "screenshotSHA256": "e0325f081cf54586da39ab940e9ba0e0ba5b080dc6cd90dea83a2e7b651cc014",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "bookings-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/bookings?status=pending",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/bookings?status=pending",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "预约管理",
+        "#5 · 人像（审计样本）"
+      ],
+      "actions": [
+        {
+          "label": "刷新",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已取消",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "核对并确认预约 →",
+          "href": "/bookings/5?returnTo=%2Fbookings%3Fstatus%3Dpending",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n预约管理\n\n进入详情核对拍摄需求，再确认与分配摄影师。\n\n刷新\n全部\n待确认\n已确认\n已取消\n#5 · 人像（审计样本）\n待确认\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n审计样本，非真实预约\n\n核对并确认预约 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/bookings-1440-light.png",
+      "screenshotSHA256": "05af4fed1f11dba91343bce2eac7748cd209ea7862de19d977eff120c1f62374",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "bookings-1440-dark",
+      "profile": "company_admin",
+      "requestedPath": "/bookings?status=pending",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/bookings?status=pending",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "预约管理",
+        "#5 · 人像（审计样本）"
+      ],
+      "actions": [
+        {
+          "label": "刷新",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已取消",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "核对并确认预约 →",
+          "href": "/bookings/5?returnTo=%2Fbookings%3Fstatus%3Dpending",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n预约管理\n\n进入详情核对拍摄需求，再确认与分配摄影师。\n\n刷新\n全部\n待确认\n已确认\n已取消\n#5 · 人像（审计样本）\n待确认\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n审计样本，非真实预约\n\n核对并确认预约 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/bookings-1440-dark.png",
+      "screenshotSHA256": "d746f672329857753e16aaca5304285ccb8ced62e6eb1a9e8f7a07ddb781f318",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "bookings-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/bookings?status=pending",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/bookings?status=pending",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "预约管理",
+        "#5 · 人像（审计样本）"
+      ],
+      "actions": [
+        {
+          "label": "刷新",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已取消",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "核对并确认预约 →",
+          "href": "/bookings/5?returnTo=%2Fbookings%3Fstatus%3Dpending",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n预约管理\n\n进入详情核对拍摄需求，再确认与分配摄影师。\n\n刷新\n全部\n待确认\n已确认\n已取消\n#5 · 人像（审计样本）\n待确认\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n审计样本，非真实预约\n\n核对并确认预约 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/bookings-390-light.png",
+      "screenshotSHA256": "697f5e7ac718ae8187520394dc29e4f7730b5e896ed28bd12e30333aca17164c",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "bookings-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/bookings?status=pending",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/bookings?status=pending",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "预约管理",
+        "#5 · 人像（审计样本）"
+      ],
+      "actions": [
+        {
+          "label": "刷新",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已确认",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已取消",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "核对并确认预约 →",
+          "href": "/bookings/5?returnTo=%2Fbookings%3Fstatus%3Dpending",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n预约管理\n\n进入详情核对拍摄需求，再确认与分配摄影师。\n\n刷新\n全部\n待确认\n已确认\n已取消\n#5 · 人像（审计样本）\n待确认\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n审计样本，非真实预约\n\n核对并确认预约 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/bookings-390-dark.png",
+      "screenshotSHA256": "a07081d6f8ff60e6e5823d45b1005a95d28964bd1a762c8754af62452c68b55f",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "team-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "成员与摄影师",
+        "审计样本管理员 #7",
+        "审计样本待审员工 #8"
+      ],
+      "actions": [
+        {
+          "label": "← 返回原预约",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "保存预约设置",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "激活成员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝加入",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n\nTEAM MANAGEMENT\n\n成员与摄影师\n\n审计样本摄影工作室 · 审核员工身份后再激活。只有可预约摄影师会出现在客户预约目录中。\n\n← 返回原预约\n审计样本管理员 #7\n已激活\n\n公司创始人 / 管理员 · 可同时作为摄影师接受预约\n\n允许客户预约\n保存预约设置\n\n开启后出现在本公司可预约摄影师列表中，管理员身份保持不变。关闭不影响已有订单。\n\n审计样本待审员工 #8\n待审核\n成员 #8 角色\n员工（只读）\n摄影师\n允许客户预约\n激活成员\n拒绝加入\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/team-1440-light.png",
+      "screenshotSHA256": "5255874f7ff55671da5d23120006f59c10e0ce504f51dddb4b9e116084349731",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "team-1440-dark",
+      "profile": "company_admin",
+      "requestedPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "成员与摄影师",
+        "审计样本管理员 #7",
+        "审计样本待审员工 #8"
+      ],
+      "actions": [
+        {
+          "label": "← 返回原预约",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "保存预约设置",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "激活成员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝加入",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n\nTEAM MANAGEMENT\n\n成员与摄影师\n\n审计样本摄影工作室 · 审核员工身份后再激活。只有可预约摄影师会出现在客户预约目录中。\n\n← 返回原预约\n审计样本管理员 #7\n已激活\n\n公司创始人 / 管理员 · 可同时作为摄影师接受预约\n\n允许客户预约\n保存预约设置\n\n开启后出现在本公司可预约摄影师列表中，管理员身份保持不变。关闭不影响已有订单。\n\n审计样本待审员工 #8\n待审核\n成员 #8 角色\n员工（只读）\n摄影师\n允许客户预约\n激活成员\n拒绝加入\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/team-1440-dark.png",
+      "screenshotSHA256": "fda9d623da67ff126b7ec04ce55d881717d40789197742ee9bdfe49298bc2cc6",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "team-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "成员与摄影师",
+        "审计样本管理员 #7",
+        "审计样本待审员工 #8"
+      ],
+      "actions": [
+        {
+          "label": "← 返回原预约",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "保存预约设置",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "激活成员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝加入",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n\nTEAM MANAGEMENT\n\n成员与摄影师\n\n审计样本摄影工作室 · 审核员工身份后再激活。只有可预约摄影师会出现在客户预约目录中。\n\n← 返回原预约\n审计样本管理员 #7\n已激活\n\n公司创始人 / 管理员 · 可同时作为摄影师接受预约\n\n允许客户预约\n保存预约设置\n\n开启后出现在本公司可预约摄影师列表中，管理员身份保持不变。关闭不影响已有订单。\n\n审计样本待审员工 #8\n待审核\n成员 #8 角色\n员工（只读）\n摄影师\n允许客户预约\n激活成员\n拒绝加入\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/team-390-light.png",
+      "screenshotSHA256": "e3c0ca23fc45284a762d2b41c1d4b18b516d01cd1a6292540511bc1c5dea63ee",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "team-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/company/members?returnTo=%2Fbookings%2F5",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "成员与摄影师",
+        "审计样本管理员 #7",
+        "审计样本待审员工 #8"
+      ],
+      "actions": [
+        {
+          "label": "← 返回原预约",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "保存预约设置",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "激活成员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝加入",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n\nTEAM MANAGEMENT\n\n成员与摄影师\n\n审计样本摄影工作室 · 审核员工身份后再激活。只有可预约摄影师会出现在客户预约目录中。\n\n← 返回原预约\n审计样本管理员 #7\n已激活\n\n公司创始人 / 管理员 · 可同时作为摄影师接受预约\n\n允许客户预约\n保存预约设置\n\n开启后出现在本公司可预约摄影师列表中，管理员身份保持不变。关闭不影响已有订单。\n\n审计样本待审员工 #8\n待审核\n成员 #8 角色\n员工（只读）\n摄影师\n允许客户预约\n激活成员\n拒绝加入\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/team-390-dark.png",
+      "screenshotSHA256": "b52ae59361fff59881323efaff4dacd2538c6fff49abdca982b216046cceb33d",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "orders-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/orders?stage=active",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/orders?stage=active",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "订单",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "订单 #41"
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进行中",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待交付",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已结束",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis?returnTo=%2Forders%2F37%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #41",
+          "href": "/orders/41?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付↗",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n订单\n\n按工作阶段整理，找到需要继续推进的拍摄。\n\n6 个订单 · 按最近更新排列\n管理预约\n全部\n进行中\n待交付\n已结束\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n订单 #41\n待交付\n\n检查最终成品，再进入正式交付确认。\n\n1 张照片\n更新于 11月3日\n准备正式交付\n↗\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/orders-1440-light.png",
+      "screenshotSHA256": "e990f0471109f1f52f2124a4f2b0d290c2bc3088835466bef9197d3f16f424b7",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1037/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1038/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1039/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1040/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1041/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "orders-1440-dark",
+      "profile": "company_admin",
+      "requestedPath": "/orders?stage=active",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/orders?stage=active",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "订单",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "订单 #41"
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进行中",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待交付",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已结束",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis?returnTo=%2Forders%2F37%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #41",
+          "href": "/orders/41?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付↗",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n订单\n\n按工作阶段整理，找到需要继续推进的拍摄。\n\n6 个订单 · 按最近更新排列\n管理预约\n全部\n进行中\n待交付\n已结束\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n订单 #41\n待交付\n\n检查最终成品，再进入正式交付确认。\n\n1 张照片\n更新于 11月3日\n准备正式交付\n↗\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/orders-1440-dark.png",
+      "screenshotSHA256": "f8e3d5565d8c3dbebe292c7215d754a4352fd40ebb57dd75ec0265633dbe5183",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1037/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1038/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1039/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1040/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1041/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "orders-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/orders?stage=active",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/orders?stage=active",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1177
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "订单",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "订单 #41"
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进行中",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待交付",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已结束",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis?returnTo=%2Forders%2F37%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #41",
+          "href": "/orders/41?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付↗",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n订单\n\n按工作阶段整理，找到需要继续推进的拍摄。\n\n6 个订单 · 按最近更新排列\n管理预约\n全部\n进行中\n待交付\n已结束\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n订单 #41\n待交付\n\n检查最终成品，再进入正式交付确认。\n\n1 张照片\n更新于 11月3日\n准备正式交付\n↗\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/orders-390-light.png",
+      "screenshotSHA256": "021cfceb6c7b8442e2e64e33ba49ea975e8bee931cfef948a5945dec2d74b3e9",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1037/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1038/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1039/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1040/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1041/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "orders-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/orders?stage=active",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/orders?stage=active",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1177
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "订单",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "订单 #41"
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进行中",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待交付",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已结束",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis?returnTo=%2Forders%2F37%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        },
+        {
+          "label": "订单 #41",
+          "href": "/orders/41?returnTo=%2Forders%3Fstage%3Dactive",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付↗",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Forders%253Fstage%253Dactive",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n订单\n\n按工作阶段整理，找到需要继续推进的拍摄。\n\n6 个订单 · 按最近更新排列\n管理预约\n全部\n进行中\n待交付\n已结束\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n订单 #41\n待交付\n\n检查最终成品，再进入正式交付确认。\n\n1 张照片\n更新于 11月3日\n准备正式交付\n↗\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/orders-390-dark.png",
+      "screenshotSHA256": "f788314c29452dbae7a8f28f1256f9530be91437112e1226c485393a42e80fb1",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1037/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1038/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/photos/catalog",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1039/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1040/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/1041/thumbnail",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-photographer-1440-light",
+      "profile": "photographer",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "我的工作",
+        "待确认预约",
+        "预约 #5 · 人像（审计样本）",
+        "需你推进的订单",
+        "订单 #38 待上传",
+        "等待与安排",
+        "订单 #37 分析中"
+      ],
+      "actions": [
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "核对并确认 →",
+          "href": "/bookings/5?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "上传照片 →",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/37?returnTo=%2Fdashboard",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 摄影师\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n我的工作\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n待确认预约\n查看全部预约 →\n预约 #5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n核对并确认 →\n需你推进的订单\n查看进行中订单 →\n订单 #38 待上传\n\n上传真实照片，开始初筛与质量分析。\n\n上传照片 →\n等待与安排\n查看进行中订单 →\n订单 #37 分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看进度 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-photographer-1440-light.png",
+      "screenshotSHA256": "613b54353dada6cd68b681db51f73e8632349125ef11ea185ac39f97493d73a8",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-staff-390-dark",
+      "profile": "staff",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1099
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "公司工作动态",
+        "待确认预约动态",
+        "预约 #5 · 人像（审计样本）",
+        "公司订单进度",
+        "订单 #41 待交付",
+        "订单 #40 修图中",
+        "订单 #39 待选片",
+        "订单 #38 待上传"
+      ],
+      "actions": [
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "查看预约 →",
+          "href": "/bookings/5?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看订单 →",
+          "href": "/orders/41?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看订单 →",
+          "href": "/orders/40?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看订单 →",
+          "href": "/orders/39?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看订单 →",
+          "href": "/orders/38?returnTo=%2Fdashboard",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 员工 · 只读\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n公司工作动态\n\n只读查看公司业务进度。\n\n待确认预约动态\n查看全部预约 →\n预约 #5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n查看预约 →\n公司订单进度\n查看进行中订单 →\n订单 #41 待交付\n\n当前阶段：待交付，可查看订单与照片。\n\n查看订单 →\n订单 #40 修图中\n\n当前阶段：修图中，可查看订单与照片。\n\n查看订单 →\n订单 #39 待选片\n\n当前阶段：待选片，可查看订单与照片。\n\n查看订单 →\n订单 #38 待上传\n\n当前阶段：待上传，可查看订单与照片。\n\n查看订单 →\n\n首页显示4项，其余请进入订单管理。按工作阶段排列，同阶段按最近更新排列。\n\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-staff-390-dark.png",
+      "screenshotSHA256": "3de9497494ecd22511d02439d7a602de8873e900b75cb7942f23525954cb4517",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "company-pending-390-light",
+      "profile": "create-pending",
+      "requestedPath": "/company/status",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/company/status",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 83,
+          "left": -107
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 74,
+          "left": -98
+        }
+      ],
+      "headings": [
+        "企业入驻状态",
+        "审计样本摄影工作室"
+      ],
+      "actions": [
+        {
+          "label": "刷新审核状态",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n公司申请与访问状态\n组织管理\n⌄\n退出\n\nCOMPANY ACCESS\n\n企业入驻状态\n审计样本摄影工作室\n\n公司：等待审核\n\n成员：等待审核\n\n公司申请经平台审核通过后，创始人才能进入企业工作区。\n\n刷新审核状态\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/company-pending-390-light.png",
+      "screenshotSHA256": "5538af85a194045cc8ea9b77680c4b45ca773c887963851e5e65b21eb6619b3a",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "platform-1440-dark",
+      "profile": "platform",
+      "requestedPath": "/platform/companies",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/platform/companies",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "公司入驻审核",
+        "审计样本摄影工作室"
+      ],
+      "actions": [
+        {
+          "label": "通过入驻",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝申请",
+          "href": null,
+          "disabled": true
+        }
+      ],
+      "text": "◉LensFlow\n平台管理工作区\n公司审核\n退出\n\nPLATFORM OPERATIONS\n\n公司入驻审核\n\n平台审批与公司内部成员管理相互独立。\n\n公司状态\n全部状态\n待审核\n已审核\n已拒绝\n已暂停\n审计样本摄影工作室\n#3 · 待审核\n\n仅用于当前组件结构审计的合成资料\n\n申请人 #7 · 11/3/2026, 6:00:00 PM\n\n公司 #3 审核说明\n通过入驻\n拒绝申请\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/platform-1440-dark.png",
+      "screenshotSHA256": "7c99a60b97cbf0088b60a03c68e1f4c0f3a089c3971cd62a5e6c7b76279f63ae",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/platform/companies",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-blocked-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "unbookable",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1389
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "工作台",
+        "待确认预约",
+        "预约 #5 · 人像（审计样本）",
+        "需你推进的订单",
+        "订单 #41 待交付",
+        "订单 #38 待上传",
+        "订单 #40 修图中",
+        "等待与安排",
+        "订单 #39 待选片",
+        "订单 #37 分析中"
+      ],
+      "actions": [
+        {
+          "label": "设置成员与预约资格 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看加入申请 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "核对并确认 →",
+          "href": "/bookings/5?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付 →",
+          "href": "/orders/41/delivery?returnTo=%2Forders%2F41%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "上传照片 →",
+          "href": "/orders/38/upload?returnTo=%2Forders%2F38%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作 →",
+          "href": "/orders/40/retouch?returnTo=%2Forders%2F40%3FreturnTo%3D%252Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/39?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进度 →",
+          "href": "/orders/37?returnTo=%2Fdashboard",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n工作台\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n待确认预约暂时无人可分配。客户仍可提交预约，请先开放管理员或摄影师的预约资格。设置成员与预约资格 →\n\n已加载成员中有 1 位等待加入审核。查看加入申请 →\n\n待确认预约\n查看全部预约 →\n预约 #5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室 · 未指定摄影师\n\n核对并确认 →\n需你推进的订单\n查看进行中订单 →\n订单 #41 待交付\n\n检查最终成品，再进入正式交付确认。\n\n准备正式交付 →\n订单 #38 待上传\n\n上传真实照片，开始初筛与质量分析。\n\n上传照片 →\n订单 #40 修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n继续修图协作 →\n等待与安排\n查看进行中订单 →\n订单 #39 待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n查看进度 →\n订单 #37 分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看进度 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-blocked-390-light.png",
+      "screenshotSHA256": "99148fe411cae2d47142ba3b9ed7deb1f22cf3b9a8a878d88721d47fb76205a8",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-empty-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "empty",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [],
+      "headings": [
+        "工作台",
+        "待确认预约",
+        "先完成接单准备",
+        "需你推进的订单",
+        "等待与安排"
+      ],
+      "actions": [
+        {
+          "label": "查看加入申请 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "检查成员与预约资格 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n工作台\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n已加载成员中有 1 位等待加入审核。查看加入申请 →\n\n待确认预约\n查看全部预约 →\n\n暂无待确认预约，客户通过微信或 HarmonyOS 提交后会显示在这里。\n\n先完成接单准备\n\n确认团队成员及预约资格，客户预约后即可在详情中分配人员并建立订单。\n\n检查成员与预约资格 →\n需你推进的订单\n查看进行中订单 →\n\n暂时没有需要你主动推进的订单。\n\n等待与安排\n查看进行中订单 →\n\n当前没有等待或安排中的订单。\n\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-empty-1440-light.png",
+      "screenshotSHA256": "12e40a342f7563fa202ad422979171c7a35079d1fbe7c356f74a092c47967afe",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    },
+    {
+      "id": "dashboard-error-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "error",
+      "realServerData": false,
+      "realRoleAuthorizationVerified": false,
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1383
+      },
+      "horizontalOverflow": false,
+      "overflowElements": [
+        {
+          "tag": "DIV",
+          "class": "workspace-nav-menu",
+          "right": 160,
+          "left": -30
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        },
+        {
+          "tag": "A",
+          "class": "workspace-nav-link",
+          "right": 151,
+          "left": -21
+        }
+      ],
+      "headings": [
+        "工作台",
+        "待确认预约",
+        "预约加载失败",
+        "需你推进的订单",
+        "订单任务加载失败",
+        "等待与安排",
+        "订单任务加载失败"
+      ],
+      "actions": [
+        {
+          "label": "查看加入申请 →",
+          "href": "/company/members?returnTo=%2Fdashboard",
+          "disabled": false
+        },
+        {
+          "label": "查看全部预约 →",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "重试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "重试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "查看进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "重试",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉LensFlow\n审计样本摄影工作室 · 公司管理员\n工作台\n业务管理\n⌄\n组织管理\n⌄\n退出\n工作台\n\n先处理需要你推进的事项，等待中的工作单独列出。\n\n已加载成员中有 1 位等待加入审核。查看加入申请 →\n\n待确认预约\n查看全部预约 →\n预约加载失败\n\n请稍后重试。\n\n重试\n需你推进的订单\n查看进行中订单 →\n订单任务加载失败\n\n请稍后重试。\n\n重试\n等待与安排\n查看进行中订单 →\n订单任务加载失败\n\n请稍后重试。\n\n重试\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "screenshot": "after-synthetic/dashboard-error-390-dark.png",
+      "screenshotSHA256": "2b5a695239a95cc0622d6117fe3ec4314c20a603775eae226dac8da639569702",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "LOCAL_SYNTHETIC_GET",
+          "forwarded": false,
+          "status": 200
+        }
+      ],
+      "unsupportedReads": [],
+      "attemptedWrites": []
+    }
+  ],
+  "sourceHashesAfter": {
+    "frontend/src/pages/photographer/DashboardPage.tsx": "5cf4afa01e87a43922144cec064737ae9539eb69a038e8898d41a06b9deac89d",
+    "frontend/src/pages/photographer/dashboard-r1.css": "7ec7d8d899cef41596cf924d625e92e32cd3c0b50702aff24c26fac0fb01246f",
+    "frontend/src/pages/business/BookingsPage.tsx": "4ced90e34c231b06d3bf699bf66e58f7bc5876ccf4b8b2309ae7df363d76df33",
+    "frontend/src/pages/business/CompanyMembersPage.tsx": "f62c9d95af06ffd04b70acd93c2942298e110e5ed3e54ae777267d8fec31dba5",
+    "frontend/src/pages/photographer/OrdersPage.tsx": "4a991a4e1093da1befeea1a785bc3cdfb216d5c4a5dac093c551a45a8029855e",
+    "frontend/src/components/Layout.tsx": "9b8f8b6e77747ef4b07e5db7afffc8c1c75509530c57ae2c714242ffabc688bd",
+    "frontend/src/components/business/business-navigation.css": "ab6ed8f05d6d42056c21be959b78a047a5afd11285493f2f54a88536ebe14ffc",
+    "frontend/src/utils/dashboardTasks.ts": "48e075ded45cde1f5ce79daa8da1a75bfae41ebc9eae8194c1c098dfb5906464",
+    "frontend/src/utils/businessNavigation.ts": "1f44a330cb7e6c57eecb11d73be5f20435a169f07a6daa2246c4fc8ef1176c25"
+  },
+  "sourceStableDuringCapture": true,
+  "summary": {
+    "requested": 23,
+    "captured": 23,
+    "overflowCases": [],
+    "exceptionCases": [],
+    "unverifiedCases": [],
+    "apiWritesAttempted": 0
+  },
+  "completedAt": "2026-11-03T14:22:16.865819+00:00"
+}

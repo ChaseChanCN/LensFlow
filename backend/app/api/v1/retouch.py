@@ -1,32 +1,35 @@
 """Retouch API routes: S5-T05, S5-T06."""
 
-from fastapi import APIRouter, Depends, UploadFile
+from fastapi import APIRouter, Depends, Response, UploadFile
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.exceptions import (
     ConflictException,
-    ForbiddenException,
     NotFoundException,
     ValidationException,
 )
 from app.deps import require_role
-from app.models.order import Order, OrderTimeline
+from app.models.order import OrderTimeline
 from app.models.retouch import RetouchFeedback, RetouchTask, RetouchVersion
 from app.models.user import User
 from app.schemas.retouch import (
+    RetouchConfirmationRequest,
     RetouchFeedbackCreateRequest,
     RetouchFeedbackResponse,
     RetouchTaskResponse,
     RetouchTaskStatusUpdateRequest,
     RetouchVersionResponse,
+    ReviewDecision,
 )
 from app.services.customer_media import HEADERS
 from app.services.customer_workflow import order_access
 from app.services.notification_service import send_notification
 from app.services.order_state import OrderStateMachine, OrderStatus
+from app.services.retouch_review import RetouchReviewRequired, decide_review, latest_retouch_version
 from app.services.storage import get_storage
+from app.services.tenancy import require_photographer_capability
 
 MAX_FILE_SIZE = 20 * 1024 * 1024
 ALLOWED_MIME = {"image/jpeg", "image/png"}
@@ -57,21 +60,26 @@ def list_retouch_tasks(
     response_model=RetouchVersionResponse,
     status_code=201,
 )
-async def upload_retouch_version(
+def upload_retouch_version(
     task_id: int,
     file: UploadFile,
     current_user: User = Depends(require_role("photographer")),
     db: Session = Depends(get_db),
-):
+) -> RetouchVersion:
+    # Keep the blocking database and file operations on a worker thread.
     task = db.query(RetouchTask).filter(RetouchTask.id == task_id).first()
     if not task:
         raise NotFoundException("RetouchTask")
-    order_access(db, task.order_id, current_user, lock=True)
+    order = order_access(db, task.order_id, current_user, lock=True)
+    require_photographer_capability(db, current_user, order.company_id)
+    # Serialize late publication with the version-bound customer decision.
+    if order.status not in ("WAITING_RETOUCH", "RETOUCHING", "WAITING_CLIENT_CONFIRM"):
+        raise ConflictException("Retouch publication is closed for this order stage")
 
     if file.content_type not in ALLOWED_MIME:
         raise ValidationException(detail="Only JPEG/PNG images are supported")
 
-    content = await file.read(MAX_FILE_SIZE + 1)
+    content = file.file.read(MAX_FILE_SIZE + 1)
     if len(content) > MAX_FILE_SIZE:
         raise ValidationException(detail="File size exceeds 20MB limit")
     if len(content) == 0:
@@ -80,21 +88,16 @@ async def upload_retouch_version(
     storage = get_storage()
     storage_key = storage.save(file.filename or "retouch.jpg", content, file.content_type)
 
-    version_count = (
-        db.query(RetouchVersion).filter(RetouchVersion.retouch_task_id == task_id).count()
-    )
-    version_no = version_count + 1
-
+    previous_version = latest_retouch_version(db, task_id)
     version = RetouchVersion(
         retouch_task_id=task_id,
         storage_key=storage_key,
-        version_no=version_no,
+        version_no=previous_version.version_no + 1 if previous_version else 1,
     )
     db.add(version)
 
     task.status = "preview_uploaded"
 
-    order = db.query(Order).filter(Order.id == task.order_id).first()
     if order and order.status == OrderStatus.WAITING_RETOUCH.value:
         old_status = order.status
         new_status = OrderStateMachine.transition(
@@ -163,6 +166,7 @@ def list_retouch_versions(
 )
 def create_feedback(
     task_id: int,
+    response: Response,
     req: RetouchFeedbackCreateRequest,
     current_user: User = Depends(require_role("client")),
     db: Session = Depends(get_db),
@@ -170,48 +174,14 @@ def create_feedback(
     task = db.query(RetouchTask).filter(RetouchTask.id == task_id).first()
     if not task:
         raise NotFoundException("RetouchTask")
-    order_access(db, task.order_id, current_user, lock=True)
-
-    latest_version = (
-        db.query(RetouchVersion)
-        .filter(RetouchVersion.retouch_task_id == task_id)
-        .order_by(RetouchVersion.version_no.desc())
-        .first()
-    )
-
-    feedback = RetouchFeedback(
-        retouch_task_id=task_id,
-        version_id=latest_version.id if latest_version else None,
-        content=req.content,
-        author_id=current_user.id,
-    )
-    db.add(feedback)
-
-    order = db.query(Order).filter(Order.id == task.order_id).first()
-    if order and order.status == OrderStatus.WAITING_CLIENT_CONFIRM.value:
-        old_status = order.status
-        new_status = OrderStateMachine.transition(
-            from_status=OrderStatus.WAITING_CLIENT_CONFIRM,
-            to_status=OrderStatus.RETOUCHING,
-            actor_role=current_user.role,
-        )
-        order.status = new_status.value
-        timeline = OrderTimeline(
-            order_id=order.id,
-            from_status=old_status,
-            to_status=new_status.value,
-            actor_id=current_user.id,
-            action="request_changes",
-        )
-        db.add(timeline)
-
-    task.status = "rejected"
-    db.commit()
-    db.refresh(feedback)
-
+    order = order_access(db, task.order_id, current_user)
+    if not req.expected_versions:
+        raise RetouchReviewRequired()
+    decision = ReviewDecision(action="feedback", task_id=task_id, **req.model_dump())
+    result = decide_review(db, order.id, current_user, decision)
     send_notification(db, "retouch_feedback", order=order)
-
-    return feedback
+    response.headers.update(HEADERS)
+    return result.feedback
 
 
 @router.patch(
@@ -227,46 +197,20 @@ def update_task_status(
     task = db.query(RetouchTask).filter(RetouchTask.id == task_id).first()
     if not task:
         raise NotFoundException("RetouchTask")
-    order_access(db, task.order_id, current_user, lock=True)
+    if current_user.role == "client":
+        order_access(db, task.order_id, current_user)
+        raise RetouchReviewRequired()
 
-    if current_user.role == "client" and req.status not in ("confirmed", "rejected"):
-        raise ForbiddenException("Customers may only confirm or reject published work")
+    order = order_access(db, task.order_id, current_user, lock=True)
+    require_photographer_capability(db, current_user, order.company_id)
+    db.refresh(task)
+    working = ("pending", "in_progress")
+    if order.status not in (OrderStatus.WAITING_RETOUCH, OrderStatus.RETOUCHING):
+        raise ConflictException("Retouch work is closed for this order stage")
+    if req.status not in working or task.status not in (*working, "rejected", "preview_uploaded"):
+        raise ConflictException("Use version upload to publish a new retouch preview")
 
-    valid_statuses = ("pending", "in_progress", "preview_uploaded", "confirmed", "rejected")
-    if req.status not in valid_statuses:
-        raise ValidationException(detail=f"status must be one of {valid_statuses}")
-
-    if req.status == "confirmed":
-        if current_user.role != "client":
-            raise ValidationException(detail="Only client can confirm")
-        task.status = "confirmed"
-
-        order = db.query(Order).filter(Order.id == task.order_id).first()
-        if order and order.status == OrderStatus.RETOUCHING.value:
-            all_tasks = db.query(RetouchTask).filter(RetouchTask.order_id == order.id).all()
-            if all(t.status == "confirmed" for t in all_tasks):
-                old_status = order.status
-                new_status = OrderStateMachine.transition(
-                    from_status=OrderStatus.RETOUCHING,
-                    to_status=OrderStatus.WAITING_CLIENT_CONFIRM,
-                    actor_role="photographer",
-                )
-                order.status = new_status.value
-                timeline = OrderTimeline(
-                    order_id=order.id,
-                    from_status=old_status,
-                    to_status=new_status.value,
-                    actor_id=current_user.id,
-                    action="all_confirmed",
-                )
-                db.add(timeline)
-    elif req.status == "in_progress":
-        if current_user.role != "photographer":
-            raise ValidationException(detail="Only photographer can start retouch")
-        task.status = "in_progress"
-    else:
-        task.status = req.status
-
+    task.status = req.status
     db.commit()
     db.refresh(task)
     return task
@@ -299,59 +243,19 @@ def list_feedback(
 )
 def confirm_all_retouch(
     order_id: int,
+    response: Response,
+    req: RetouchConfirmationRequest | None = None,
     current_user: User = Depends(require_role("client")),
     db: Session = Depends(get_db),
 ):
-    order = order_access(db, order_id, current_user, lock=True)
-    if not db.query(RetouchTask.id).filter_by(order_id=order_id).first():
-        raise NotFoundException("RetouchTask")
-
-    if order.status == OrderStatus.RETOUCHING.value:
-        old_status = order.status
-        new_status = OrderStateMachine.transition(
-            from_status=OrderStatus.RETOUCHING,
-            to_status=OrderStatus.WAITING_CLIENT_CONFIRM,
-            actor_role="photographer",
-        )
-        order.status = new_status.value
-        timeline = OrderTimeline(
-            order_id=order.id,
-            from_status=old_status,
-            to_status=new_status.value,
-            actor_id=current_user.id,
-            action="upload_preview",
-        )
-        db.add(timeline)
-
-    if order.status != OrderStatus.WAITING_CLIENT_CONFIRM.value:
-        raise ConflictException(
-            message="Order must be in RETOUCHING or WAITING_CLIENT_CONFIRM state"
-        )
-
-    old_status = order.status
-    new_status = OrderStateMachine.transition(
-        from_status=OrderStatus.WAITING_CLIENT_CONFIRM,
-        to_status=OrderStatus.WAITING_DELIVERY,
-        actor_role=current_user.role,
+    # Keep this compatibility URL, but never turn an unversioned click into
+    # consent to versions the customer has not read. Ownership is still checked
+    # before the upgrade error, and this path cannot publish on a studio's behalf.
+    if req is None:
+        order_access(db, order_id, current_user)
+        raise RetouchReviewRequired()
+    result = decide_review(
+        db, order_id, current_user, ReviewDecision(action="confirm", **req.model_dump())
     )
-    order.status = new_status.value
-    timeline = OrderTimeline(
-        order_id=order.id,
-        from_status=old_status,
-        to_status=new_status.value,
-        actor_id=current_user.id,
-        action="confirm_retouch",
-    )
-    db.add(timeline)
-
-    tasks = db.query(RetouchTask).filter(RetouchTask.order_id == order_id).all()
-    for task in tasks:
-        task.status = "confirmed"
-
-    db.commit()
-
-    first_task = db.query(RetouchTask).filter(RetouchTask.order_id == order_id).first()
-    if first_task:
-        db.refresh(first_task)
-        return first_task
-    raise NotFoundException("RetouchTask")
+    response.headers.update(HEADERS)
+    return result.first_task

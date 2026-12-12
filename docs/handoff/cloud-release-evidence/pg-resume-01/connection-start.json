@@ -1,0 +1,8 @@
+{
+  "startedAt": "2026-11-10T13:25:40.283286+00:00",
+  "planSHA256": "93f59bbee6d4ed1c38086e467df455867e96280f7bd51b72de2921c010e7cdae",
+  "grantSHA256": "21581b2778af2390be8801fea6aef1566276658ad3e8d41a00e5029f10e0139d",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false
+}

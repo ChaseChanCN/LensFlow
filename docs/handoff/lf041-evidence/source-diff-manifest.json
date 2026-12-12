@@ -1,0 +1,3887 @@
+{
+  "capturedAt": "2026-11-19T22:02:44.330325+08:00",
+  "counts": {
+    "IDENTICAL": 32,
+    "DIFFERENT": 48,
+    "TEXT_ONLY": 91,
+    "CANONICAL_ONLY": 77,
+    "CANDIDATE_ONLY": 4
+  },
+  "applicationCounts": {
+    "IDENTICAL": 19,
+    "DIFFERENT": 32,
+    "TEXT_ONLY": 57,
+    "CANONICAL_ONLY": 45
+  },
+  "files": [
+    {
+      "path": "backend/Dockerfile",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/Dockerfile",
+        "bytes": 531,
+        "sha256": "2fb163566f9decaf35abc461d09abfa6e69e70808cbc5d9ca9ab34734344e6ba"
+      },
+      "candidate": {
+        "path": "backend/Dockerfile",
+        "bytes": 531,
+        "sha256": "2fb163566f9decaf35abc461d09abfa6e69e70808cbc5d9ca9ab34734344e6ba"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic.ini",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/alembic.ini",
+        "bytes": 588,
+        "sha256": "062177daa3d156c8d656095c99d566cf5fe5b584b04272ae4be86f179478cd97"
+      },
+      "candidate": {
+        "path": "backend/alembic.ini",
+        "bytes": 626,
+        "sha256": "87778b8255838602a17c066f61964a5aa74cda6a05d77cd5d7fd25a02b4af2f5"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/env.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/alembic/env.py",
+        "bytes": 1529,
+        "sha256": "06fc02312321bb93084374ffa14e681b8a5ae58abc13a83ee5b3da5c69805ef3",
+        "astSHA256": "147b2b45344b437761f612680e988653f930c58a5640a1bbb96499814b32910a"
+      },
+      "candidate": {
+        "path": "backend/alembic/env.py",
+        "bytes": 1587,
+        "sha256": "a4e476d0d309ee27276a32c83b1b0fa5847ff1ba62d643dd505a79fe114b203a",
+        "astSHA256": "147b2b45344b437761f612680e988653f930c58a5640a1bbb96499814b32910a"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+        "bytes": 16712,
+        "sha256": "21cceefc8ef5b6c3aa1cd62020e8f3eaf56763d4eadefb176382ed907ebbf735",
+        "astSHA256": "ac06de782e729e26ac742ae708b0788ab4886aee0da9b4da472f36dfb954fb72"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+        "bytes": 17027,
+        "sha256": "175947c949dd1697a804d57c73e0127a83e0c9590fcc5089298ed069efc236f0",
+        "astSHA256": "ac06de782e729e26ac742ae708b0788ab4886aee0da9b4da472f36dfb954fb72"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/a8c0e2f4b656_sms_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/a8c0e2f4b656_sms_auth.py",
+        "bytes": 3615,
+        "sha256": "03e61c5f60c20a92395a6981f772fe556e008e72721c371a5bfb5ac80531d8c2",
+        "astSHA256": "83b0555f551f779955dba84aab1e44f165bf149a6fc0cd4e6697c59e6260d3ed"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+        "bytes": 1579,
+        "sha256": "d0df012d5ef30f24b72a04b73d5af65d3c2b5b03478c93afb9af1d23725747cd",
+        "astSHA256": "c53ca4384b7c057eec06e8dd7eb5513243848d300c546be3af9f5f9d4e3c1469"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+        "bytes": 1617,
+        "sha256": "11c6fad43ae4bc190655dbc7db52521b32324d256d20223c410765b55f994265",
+        "astSHA256": "c53ca4384b7c057eec06e8dd7eb5513243848d300c546be3af9f5f9d4e3c1469"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+        "bytes": 1798,
+        "sha256": "45cd0c93fa9459f3bb77d438cd22f51284fd9f065ca538ba4418d93701db986a",
+        "astSHA256": "4aa1c8642095c3c44775131034280da2ae65256d5a3829929575f2cfd806db13"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+        "bytes": 1831,
+        "sha256": "ac721cebc206c669ad957c984d96079a64d8c77e0c7c08bd005ac4bcba573c88",
+        "astSHA256": "4aa1c8642095c3c44775131034280da2ae65256d5a3829929575f2cfd806db13"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py",
+        "bytes": 3211,
+        "sha256": "9d40671b34ad06cd318300a86d6c72777c6fc62e68d60cb52cab7ca3df0bdc1a",
+        "astSHA256": "4b27a4361cb2eb9918c798bb92cbb47fbc7b3ce53ef267a657d8bd7a716446f4"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/d0f2a4b6c878_photo_renditions.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/d0f2a4b6c878_photo_renditions.py",
+        "bytes": 2821,
+        "sha256": "6bb7544ac1a60c17b4658d6fd85bacc0018983c67dae8650fd4d1d8a521a1808",
+        "astSHA256": "2aefc1a33896d4fe6432eddff2f53865294884a43282f20854500fa4959e010e"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+        "bytes": 3877,
+        "sha256": "2ce4dd948e42d92802cfaa62d7880d8580c9b5b19c8d22e99b9fb6c64ddcedbe",
+        "astSHA256": "d780f4e9e7edab6a734499f7483252710b1164653a24705bb4b8909adf88b6e3"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+        "bytes": 3969,
+        "sha256": "a45709f7ab392283ad45be08578ebdbb3ab3a4dbda3958cdc45535f32a673436",
+        "astSHA256": "d780f4e9e7edab6a734499f7483252710b1164653a24705bb4b8909adf88b6e3"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/e1a3b5c7d989_auth_token_revocations.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/e1a3b5c7d989_auth_token_revocations.py",
+        "bytes": 1137,
+        "sha256": "0577a0fb6d3b8b61e4515f295091a56e5660acbca7718ccd59507097f3cf8199",
+        "astSHA256": "5353b568333486a1f02771d0a3f0823f493c539646a57d9981e05b1951a8c2be"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+        "bytes": 4873,
+        "sha256": "256a5219638c1e261c7850866ee3ffffa37ea65e5da321503f0987a946f2d041",
+        "astSHA256": "4bc37080ea608b5c886a77d329e11c0e5490772e89d8fdd939e24301918a0cff"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+        "bytes": 4997,
+        "sha256": "1e6a55cc21388fadcfa306c935fec38cbf495190f77472ed9bf34f2a24cae239",
+        "astSHA256": "4bc37080ea608b5c886a77d329e11c0e5490772e89d8fdd939e24301918a0cff"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/f2b4c6d8e090_company_tenants.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/f2b4c6d8e090_company_tenants.py",
+        "bytes": 4677,
+        "sha256": "778877bdb5479e3797cb94b566637cd192c6b051353078d5d5567d1d6316af5c",
+        "astSHA256": "eb1c93d9e97e3e69c1f176e9e7028a799908d068405f19d105ca8d8664f34c2e"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+        "bytes": 921,
+        "sha256": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a",
+        "astSHA256": "c1c992fd066a3d5c301d9319faac69ee0d6b6c40b0e87881a2b676cc92ae6ecc"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+        "bytes": 921,
+        "sha256": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a",
+        "astSHA256": "c1c992fd066a3d5c301d9319faac69ee0d6b6c40b0e87881a2b676cc92ae6ecc"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/f3c4a7b9d10e_identity_foundation.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/f3c4a7b9d10e_identity_foundation.py",
+        "bytes": 5445,
+        "sha256": "588a434bb16deee5c608e10928c81a66ff776079c57a301b5bd5925bcf5cb81c",
+        "astSHA256": "c94436f477111ebbc965875d72dd00de4c6a6f79fba41cb39dcc7039999f682e"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+        "bytes": 2018,
+        "sha256": "baea27d105768adf1b2c40f1a68e4daad76a3e0235e51402e1cf7f5dc3ef1f55",
+        "astSHA256": "c8974b7fefca6f71a35cd79c3b087261b7a1b2c6db0826f5131680908d7a0125"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+        "bytes": 2074,
+        "sha256": "c3770e5f08eb0a6a134ebdc52b71f76a3475c243da0f6783dff78b2e51e1a584",
+        "astSHA256": "c8974b7fefca6f71a35cd79c3b087261b7a1b2c6db0826f5131680908d7a0125"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+        "bytes": 6117,
+        "sha256": "9c95323816914bb41425c7faf52826641fb724cc31920b1c7f5507bd02ec32e9",
+        "astSHA256": "467b3e6bad6f6eff858533e56cf7ab5e4354214705341479f21e2d72d6a211cb"
+      },
+      "candidate": {
+        "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+        "bytes": 6117,
+        "sha256": "95c67e671aa69fd722878076349fb0981643afdfb9476bf6e612e8c55e3b9081",
+        "astSHA256": "5dfe931bc4bf99fdd9b50656a123a7b22fd63f5cb43cd174316156d73176eb62"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/__init__.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "candidate": {
+        "path": "backend/app/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/__init__.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/api/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "candidate": {
+        "path": "backend/app/api/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/private_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/api/private_auth.py",
+        "bytes": 3060,
+        "sha256": "172e83ce8e6f2c0cfcde69a6c307a4ff8492367f29b99da3652a5e65a68798b2",
+        "astSHA256": "9114e3ae09d1e56deac63d153814ef50cab98a421fe82a893f6b4f1d034a9a4d"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/__init__.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/api/v1/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/auth.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/auth.py",
+        "bytes": 5096,
+        "sha256": "137cc116c640decdc8e9c5a453fe557dae9b258342395cb0a43d47e241b4a580",
+        "astSHA256": "bdd5c59603718d04d189d4f9b864e3b81567cca24a721fbad605ebb73ac51446"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/auth.py",
+        "bytes": 2224,
+        "sha256": "a028099699d646de8bd8a8125fc507586ed417220d09d083ec39891c6acd702a",
+        "astSHA256": "31c4d3ddf2bf6656904ddfb3b4b7bbd433d4b5f5d27c9551c6055f00af5c9b16"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/bookings.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/bookings.py",
+        "bytes": 5635,
+        "sha256": "3613a499e81da4a3cebb14d663a3ff3e83641744c946611aff969354fcd7c8d1",
+        "astSHA256": "e95ff2628c68edd196c6fdb9b88afc01e327f65fd8418718e61fd5510de7d07b"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/bookings.py",
+        "bytes": 5219,
+        "sha256": "0c1a40eef2ba7c6ea948be10ac4290984bf62ef8f2379832d2c49cd2fe255223",
+        "astSHA256": "e119771ad5acee26c4ccd4499a4de7020b73675a9d04483bf6bbda3beff7ff76"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/companies.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/companies.py",
+        "bytes": 6571,
+        "sha256": "a29b79b54785ab767c34d2f6199437f5b280fa3146da756a0474c9b2af6bf25a",
+        "astSHA256": "8f9f9973764e1780780aa4f7a46e5c26d9b717faa1972038ed1418d30fa55465"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/customer.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/customer.py",
+        "bytes": 9065,
+        "sha256": "61ae3b26208b5f15bbd957ef8f359c625fed758202acab2ed4d2401bc1193b8d",
+        "astSHA256": "23fa2b494ceb3fe6c7173bd7bb9087168f70d407f9ca08293de10d8a37ada3be"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/customer.py",
+        "bytes": 9125,
+        "sha256": "c66b06c162457ba503002ccdd551ddfa1d9352729c57472147ab2909de6942ca",
+        "astSHA256": "23fa2b494ceb3fe6c7173bd7bb9087168f70d407f9ca08293de10d8a37ada3be"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/customer_retouch.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/api/v1/customer_retouch.py",
+        "bytes": 6044,
+        "sha256": "416f03b7461abd06e54bc53f1324456009ebff7314e2f9287c943dc809258a21",
+        "astSHA256": "5bbc9ed76f8ecbd9bbc749502d14ba89c453768af3053af36f0dd78a84ec3d16"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/customer_retouch.py",
+        "bytes": 6044,
+        "sha256": "416f03b7461abd06e54bc53f1324456009ebff7314e2f9287c943dc809258a21",
+        "astSHA256": "5bbc9ed76f8ecbd9bbc749502d14ba89c453768af3053af36f0dd78a84ec3d16"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/customer_services.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/api/v1/customer_services.py",
+        "bytes": 11861,
+        "sha256": "8cbde24d8241ff7fbd090f5a2dd4c443f63c6ed7f246f2400fa8d9020c528220",
+        "astSHA256": "9373079b670e2a12792c047baa5dbd4acefa3294cb6bc1351e2c2b754d24d810"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/customer_services.py",
+        "bytes": 11861,
+        "sha256": "8cbde24d8241ff7fbd090f5a2dd4c443f63c6ed7f246f2400fa8d9020c528220",
+        "astSHA256": "9373079b670e2a12792c047baa5dbd4acefa3294cb6bc1351e2c2b754d24d810"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/customer_sms_auth.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/api/v1/customer_sms_auth.py",
+        "bytes": 6004,
+        "sha256": "2cd71407f4f70bdd49899e4ce85f5becb85bd75b14aa18fba43dfc31a41aa23e",
+        "astSHA256": "bedbe09672b5740715165acd665fe992c7371f2896c4007b1c0534796c54a76d"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/customer_sms_auth.py",
+        "bytes": 6004,
+        "sha256": "2cd71407f4f70bdd49899e4ce85f5becb85bd75b14aa18fba43dfc31a41aa23e",
+        "astSHA256": "bedbe09672b5740715165acd665fe992c7371f2896c4007b1c0534796c54a76d"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/deliveries.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/deliveries.py",
+        "bytes": 6491,
+        "sha256": "219ce8c5066d258689c3d6be181d0a6001447084274302fb9cf4a9c75af8619e",
+        "astSHA256": "c6af562663390dc5496716eb7d4a9432b37d10c98ae91e9ab105311857989815"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/deliveries.py",
+        "bytes": 6653,
+        "sha256": "cf73f3b428f5240fa1466b78809a28242c2a59f4c09b4fd3ef91e35c1321ac7d",
+        "astSHA256": "a7faa9c9371ed74096127f4595830fa7898576555425ad4e89814640253d0c0d"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/email_identity.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/email_identity.py",
+        "bytes": 1671,
+        "sha256": "da05634a9b6b1e951019ee9d5ff8af5e2946de6c4b1cbbfdf30bde8942115026",
+        "astSHA256": "383e2eb014f8d47a7bc60ff3bebf54e446f705ef98b9c2a60ce72c8fac9b35d8"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/image_edit.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/image_edit.py",
+        "bytes": 3789,
+        "sha256": "8683f56df26696136159fe49ae21f624e7407e45881579ecd4d910117de72803",
+        "astSHA256": "75d3b9d0f5964babd2c9fe9b2b720d33b22f1df9474301757c89ad201147b602"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/image_edit.py",
+        "bytes": 3888,
+        "sha256": "19fdec5808bbf195342fb35e989a984d2d11a812357f922dc1fa2621c62f5622",
+        "astSHA256": "75d3b9d0f5964babd2c9fe9b2b720d33b22f1df9474301757c89ad201147b602"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/metadata_index.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/metadata_index.py",
+        "bytes": 6905,
+        "sha256": "27d317ef6130af99a1289bab580c08b52cb3197f0a9d85310196f77b956ee0d8",
+        "astSHA256": "6bb794cfdaf9c511364dcd8d8a90d4aea132b710df93a0a5bd482ad6b606c7dd"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/metadata_index.py",
+        "bytes": 7085,
+        "sha256": "d1cf2d872d513fff67e87a525834d34ba60db59b5c3b892291cc24220ad69710",
+        "astSHA256": "6bb794cfdaf9c511364dcd8d8a90d4aea132b710df93a0a5bd482ad6b606c7dd"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/metadata_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/metadata_overlay.py",
+        "bytes": 6597,
+        "sha256": "90e0adadcd06af37bf71aada66a7cac6def0a6c1bfbcda2e68fe18561fbfc8a7",
+        "astSHA256": "596a2d803f3a94e5d488c93e24336b165fa74abe54b5df168ad3a2a156663e95"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/metadata_overlay.py",
+        "bytes": 6806,
+        "sha256": "705a1971ad505107b084c56ab7521340723f7615c49c6e886cd96c306190c5cb",
+        "astSHA256": "596a2d803f3a94e5d488c93e24336b165fa74abe54b5df168ad3a2a156663e95"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/orders.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/orders.py",
+        "bytes": 4382,
+        "sha256": "044bf278f4907c7e755685b58eef9cc73849024b1c995f39ff9d53477c1d0a4c",
+        "astSHA256": "b1e68e5a0f5a499ce3779423250b2cde4f812a7cf43d7d8c6448a58ece091681"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/orders.py",
+        "bytes": 4114,
+        "sha256": "157fd9b7775e50c096b81a55a5474ef97ccdeb07a846b6c312e1ab59a1663d9a",
+        "astSHA256": "505b2a64edc2fdde21c86436f7869fa0bd126586cba5be2e4496f287cbff1cf5"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/password_initialization.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/password_initialization.py",
+        "bytes": 1885,
+        "sha256": "972b01f597aed6fea58e9a3c9e278c5ace31722b84bbbb4fd0971440ab7affa2",
+        "astSHA256": "b23846695c3605625eaa414eb9e2dd4ce2467b4e2e3d535371a54f5c921ec021"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/photo_annotation.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/photo_annotation.py",
+        "bytes": 2047,
+        "sha256": "560fb033fad1553a84ed43c5a3a78c4337508c14019e92feb87f39471e36dcbc",
+        "astSHA256": "207c09042602475ce151d48100d3234d39f9728452c122024357192b73258860"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/photo_annotation.py",
+        "bytes": 2081,
+        "sha256": "121ac76c455eadddf9c0c0b4e31c4ee05e6301ade92f1f8bab17c844f8fce988",
+        "astSHA256": "207c09042602475ce151d48100d3234d39f9728452c122024357192b73258860"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/photo_catalog.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/api/v1/photo_catalog.py",
+        "bytes": 4064,
+        "sha256": "e93036a9152e39122b1f4f5c169ca6b8e7ed8f4ef7e60b2b803195967b57c073",
+        "astSHA256": "02fc3ece2dcea6bf44e3ff5ab3442399cec1f7ad60b0b3837173b1e1095cfda0"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/photo_catalog.py",
+        "bytes": 4064,
+        "sha256": "e93036a9152e39122b1f4f5c169ca6b8e7ed8f4ef7e60b2b803195967b57c073",
+        "astSHA256": "02fc3ece2dcea6bf44e3ff5ab3442399cec1f7ad60b0b3837173b1e1095cfda0"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/photo_edit_draft.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/photo_edit_draft.py",
+        "bytes": 1461,
+        "sha256": "d3f4147500c0fa4e9ac9982b81a0929ce80a071fab40f87191aab89e21432c30",
+        "astSHA256": "71c2e236fe0e2a8f434a7b27d0cafddc3a8772a3336da89a347a2ab2d1488ffd"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/photo_edit_draft.py",
+        "bytes": 1498,
+        "sha256": "5a13300a2b88b57d89bd16322a68507ab9c495b645680bafa1a73792282b4bec",
+        "astSHA256": "71c2e236fe0e2a8f434a7b27d0cafddc3a8772a3336da89a347a2ab2d1488ffd"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/photo_metadata.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/photo_metadata.py",
+        "bytes": 2699,
+        "sha256": "c440802824237a74fc2304db3c0d3087d3515ff84ad6943e4d9550585640a97c",
+        "astSHA256": "32d92a805d16e8ffd55dd5dd765eb64b7ac9709f29e5ad57fb266bd86156b31f"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/photo_metadata.py",
+        "bytes": 2769,
+        "sha256": "58afcb8157312b0d547feb4ad1e60235b56715a8b2e35f5e998daa7d1e148e87",
+        "astSHA256": "32d92a805d16e8ffd55dd5dd765eb64b7ac9709f29e5ad57fb266bd86156b31f"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/photo_renditions.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/photo_renditions.py",
+        "bytes": 8430,
+        "sha256": "bec26b1e8ccf54a0caba28c590f7479f7d667ab7afec821c15f5f1c6f464e04c",
+        "astSHA256": "c12f3c955bae85284c8ac893bb8d9f30a6924f34e14893b8e5cc340b95dbead4"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/photos.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/photos.py",
+        "bytes": 7525,
+        "sha256": "043cf504e24acbc3541bd962addb55857851ef1162af2d1439e7205dfe48b382",
+        "astSHA256": "f9e1e697911fb79e60b8443d8a606f75ac2e64e923d868811cd1f833970934aa"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/photos.py",
+        "bytes": 6854,
+        "sha256": "06791bd08a395bb9606d8220d5b879d64224d74ee6ef8f6137a6001c487dbac3",
+        "astSHA256": "65e34e3d723683d1e02f7312f7dd063098fac81478983ff6265bd0f0b90c4453"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/retouch.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/retouch.py",
+        "bytes": 11385,
+        "sha256": "76543f17428464fcd84f215babfe0f0e21ed2615124c66a09dfceb3ca77e4148",
+        "astSHA256": "70cf4d6da5fb92242b5d580c2fcedc63803e102ab49a3b3b7300cc188ba23526"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/retouch.py",
+        "bytes": 12171,
+        "sha256": "69d6c69e5b007a0c229a7e0f00ccdaaf32085792f362e1381a44242c1e15d1c4",
+        "astSHA256": "b2958c2716c7565aa11a298d1a3b834ddaf39db9cfc6b92d64a83489e7192b44"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/selections.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/selections.py",
+        "bytes": 6606,
+        "sha256": "0139eafc6654fb2f6a257415e500a799a78d5bed76cc30772112341b2b3db80d",
+        "astSHA256": "74cc4db0f200426127b013eb7d9a4837907b68696e71f9673974c7f8f2821062"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/selections.py",
+        "bytes": 6467,
+        "sha256": "309c0aeb2587858883d514004d3dde33396b1edd551ca53df13438874a731258",
+        "astSHA256": "33fb644c675ef6bc085dbadc473e7b1525f9891319535a30a6b6c3090b999cf8"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/todos.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/api/v1/todos.py",
+        "bytes": 1690,
+        "sha256": "dadc2ba72324a1dc62f30516ca3cdd6eaecc4354521da99fd36025b09f37e8f5",
+        "astSHA256": "2e86df598b9edb38111840f81789299a2d519e560706385b71f87aedc373cc19"
+      },
+      "candidate": {
+        "path": "backend/app/api/v1/todos.py",
+        "bytes": 1193,
+        "sha256": "f1e5a628637a8b78447d2affb4c8675e837d1856522ab7e55382ec17d69c62e5",
+        "astSHA256": "68788890ea5d265e8500aaecb14920fcbfc221ca927afbc6f86becb7df165792"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/api/v1/wechat_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/api/v1/wechat_auth.py",
+        "bytes": 6869,
+        "sha256": "787706815d8f6efe8224321c352e34b4adf49cff2859c321c8176385afd75232",
+        "astSHA256": "59b3bb5b11b9a52dc7c99ab5426eeb06af7e428d2b5be6e5038915d1231f2b24"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/__init__.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/core/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "candidate": {
+        "path": "backend/app/core/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/auth_continuous.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/core/auth_continuous.py",
+        "bytes": 2797,
+        "sha256": "de2157fb30f0fa7737c40f602e3fdcc10252cafa0cce73fd771c5a72802735ff",
+        "astSHA256": "f9b03ba7cbe23b54664a7f920fb043edc2454e2a06e97789a4292743d71bbbc9"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/auth_pilot.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/core/auth_pilot.py",
+        "bytes": 10258,
+        "sha256": "ba7b0ae02c67d64a77fd95be8bfe02df7c746a81d73d90fd80f669435dc8d8e7",
+        "astSHA256": "6e5f0be171d7ce127cda9adfe3726ff3faca6c12aea207a679715c6a8893eedf"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/auth_staging.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/core/auth_staging.py",
+        "bytes": 4539,
+        "sha256": "1a1ca2ed91ed7a980d169daf9a6086de835fde61272be307304e7c10e4be0fe7",
+        "astSHA256": "b258d3ddbfe0dc207ae57cb480607eb3c0a234eb398c3c28a66c9fc9d719519f"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/core/config.py",
+        "bytes": 8209,
+        "sha256": "8a59fb1bc2950a4769a3c3930c862256bf2518a361fe85045e2eb065082c1c16",
+        "astSHA256": "84afc6d217970be59ba1f768fea53355bee06a984af7785595aa5f53b10a9512"
+      },
+      "candidate": {
+        "path": "backend/app/core/config.py",
+        "bytes": 3120,
+        "sha256": "e7bd23e85408cf1408a3c8a2c9421de234c96a6eb8bbb22e1e94b17a1acdd096",
+        "astSHA256": "eb5e31d799ae5e7b3657ab5b44ede9761ca715e6dd5270cdfc9d49295ddfb0c1"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/database.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/core/database.py",
+        "bytes": 2041,
+        "sha256": "c195c9214f0ef5a846e3c9e80a665ba2372436b627383163b677203bc656d541",
+        "astSHA256": "dc948d78614803bbb69fe80ecd8bb10073c332a814c2ece1141fdfc05b6e6488"
+      },
+      "candidate": {
+        "path": "backend/app/core/database.py",
+        "bytes": 1945,
+        "sha256": "f7a99aa672e6b9539666431dd6e57594fa8074466f0489c3e8a862e7a94dadf9",
+        "astSHA256": "ebd5b0a4d0e78aabbc8bbaae6dafbf60234479d76c266798e2b9b4f87657b6d6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/exceptions.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/core/exceptions.py",
+        "bytes": 3354,
+        "sha256": "1aa0821da2a708b0e39d7c7f5153dfe216f7ecab0f2dd054200d3cab8f6912d0",
+        "astSHA256": "2219b76de90c40981638157ee27fdbde2a9e7b58518a038059ff1dae44a5eca0"
+      },
+      "candidate": {
+        "path": "backend/app/core/exceptions.py",
+        "bytes": 3464,
+        "sha256": "9fe55e69725621058c4709985cc6b9bd8b81c1f936403ff4e61cb3949a7cc793",
+        "astSHA256": "2219b76de90c40981638157ee27fdbde2a9e7b58518a038059ff1dae44a5eca0"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/logging.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/core/logging.py",
+        "bytes": 1677,
+        "sha256": "18b7f98763f7050ddfb3f43397e68a70e229e42d7e7111a327334737d7851fe7",
+        "astSHA256": "d163c4b4de24e1f64e409dfac638f187ca62f05d826d7a9dc562ac40b4fdc050"
+      },
+      "candidate": {
+        "path": "backend/app/core/logging.py",
+        "bytes": 693,
+        "sha256": "33f454546b0df7cdbdfafcae4e9a8cb85d34970582345172a63a25578666ae97",
+        "astSHA256": "817997a07a0b8e5e942a8661d473eec4a6e460efcc11b1d2747635e08cff55a6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/security.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/core/security.py",
+        "bytes": 1917,
+        "sha256": "ec4a09c8ae79129f40811d4960bd12b3c8b99bf47362694f150eb13cf869f1e1",
+        "astSHA256": "8e6111b782a9f827704869e16c46c43aff51309a6291f4725ba194a7b3a695d5"
+      },
+      "candidate": {
+        "path": "backend/app/core/security.py",
+        "bytes": 1129,
+        "sha256": "a438c2ff3f4d7014ff525ce447d5f58ed944e34918ae5e2c3e78ea3b2ae7db74",
+        "astSHA256": "152836718a716c31638ea46a5a3d4dd02e66752be849282bdea59db1c1f48ec0"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/core/staging.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/core/staging.py",
+        "bytes": 5201,
+        "sha256": "6cc78f3fe38353e82d816e5194b4577523660e68feca88e85d320c653c55d979",
+        "astSHA256": "7b27c531ef31924631cf03e801ddedf650f9de7b4de76f731d436019791ba15e"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/deps.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/deps.py",
+        "bytes": 3274,
+        "sha256": "28dc335b3ec99c537313722657d4ede97f4f1c5fb6575ee862f91bc5405d651d",
+        "astSHA256": "dccff9f9bf5163eef995fbcedfa356afd0333a27abd3337d36f898f3841c890a"
+      },
+      "candidate": {
+        "path": "backend/app/deps.py",
+        "bytes": 1661,
+        "sha256": "2da61ac52ee2142d441ddd9e7298f7954b2f1a1f815817b80df6412ee31ba54c",
+        "astSHA256": "c2576f1bfece0842c9a1046d055f34bb52a6d3b09d8f8343261a0207e0859b50"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/main.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/main.py",
+        "bytes": 7572,
+        "sha256": "32ab3d63f88daf7767c05a49c37387c407a79133452ab1a6c4a58bcabf2d282b",
+        "astSHA256": "27daaf454f79ee9fba3504c335a37cd5917d29b91b3c1ae6013eca9593545307"
+      },
+      "candidate": {
+        "path": "backend/app/main.py",
+        "bytes": 5288,
+        "sha256": "469a9d1e69100df143edfdfcaf7bb6463c203734637014669519066ad2dd5176",
+        "astSHA256": "85bd20db2dfc2291b2c88a8d0eee256db4d3ecb6eca02162a9a28a07ce87ee32"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/__init__.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/models/__init__.py",
+        "bytes": 2494,
+        "sha256": "5180a4f3cba7c51900293ffc05abbee93289d2e1d9b5cac5ff0ec909d4781f7c",
+        "astSHA256": "b581302f3c07ec52dc0f76249917b5f70faacbca60d8649114a656f54084f092"
+      },
+      "candidate": {
+        "path": "backend/app/models/__init__.py",
+        "bytes": 1631,
+        "sha256": "5f1b488c758325633064979fa0fc3551573284d8d007a8355bff891973664e1a",
+        "astSHA256": "dba43e2484c237bd11047808a294559ca8bb95d6a0c32e0df1f510504e9c1a04"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/analysis.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/analysis.py",
+        "bytes": 1440,
+        "sha256": "347cce8c50c07c8db1575e08316548c73f294d2cee4815a324cd2c3a3335d548",
+        "astSHA256": "d7dbc733dc523cf74b2994a7aa72acb72a3181911190a951431fa9fb51e6341b"
+      },
+      "candidate": {
+        "path": "backend/app/models/analysis.py",
+        "bytes": 1472,
+        "sha256": "cd8b50cb0097ee20b030980917bea1a1c19b769bcaeb1ca12a900a2d9ac018f0",
+        "astSHA256": "d7dbc733dc523cf74b2994a7aa72acb72a3181911190a951431fa9fb51e6341b"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/audit.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/audit.py",
+        "bytes": 713,
+        "sha256": "fdec4dd8e8d3dda6ffc795746248735a3af4de3c1ddbbf4a88e1ca5dc8b566a3",
+        "astSHA256": "35b5c661021802ecb10a7a94838f005c43c3935725a365dac30ef760654f2776"
+      },
+      "candidate": {
+        "path": "backend/app/models/audit.py",
+        "bytes": 732,
+        "sha256": "522a4e3e09427adffa3d8bb855f33bd6d144c3cec42e7bf2d7af6bb803098ba4",
+        "astSHA256": "35b5c661021802ecb10a7a94838f005c43c3935725a365dac30ef760654f2776"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/auth_session.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/models/auth_session.py",
+        "bytes": 647,
+        "sha256": "84f679d951a516a5cad420ff6e5779333659e3070e3e94bfe4c440812c17c23b",
+        "astSHA256": "0058a4616c16b56cbf8dd8c48b6d3df33dd9a94efc64f50ed8a6e431001df35b"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/base.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/base.py",
+        "bytes": 567,
+        "sha256": "80795c1f2ac4ab2bc8121aef8b80fa5066a9c00ef8e23a89ff2c099ba07e0d87",
+        "astSHA256": "725b53d5cf33675456e925d2213b265cfa0afa7d2fe43ca736d09f287e644bdb"
+      },
+      "candidate": {
+        "path": "backend/app/models/base.py",
+        "bytes": 590,
+        "sha256": "0755e9200fa19a9d7f2d04790fc2dfda613516bb6c4d4d50251f5b0a0326d5f2",
+        "astSHA256": "725b53d5cf33675456e925d2213b265cfa0afa7d2fe43ca736d09f287e644bdb"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/booking.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/models/booking.py",
+        "bytes": 1187,
+        "sha256": "7199b7bdd84c0a37a9e9dc300a2dfecb4eab26f48b3bd5d261f839b9c2ca5542",
+        "astSHA256": "5ef4e8a9e49a17d1c4b4b4e33cc168885889a7095646d78255c1f08882ebc909"
+      },
+      "candidate": {
+        "path": "backend/app/models/booking.py",
+        "bytes": 1068,
+        "sha256": "8d00002b61e3b1c90c8014e5c1ffaad595117e0854ebbefc400406570defd466",
+        "astSHA256": "c76d62cefa82423b8ede76f8460962a62766b5bfa95d97c269ac935a72d15535"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/company.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/models/company.py",
+        "bytes": 3409,
+        "sha256": "b93798a93278c6f461f1f5d65a61b5324e7076af44444eed11dad55e7e382a8c",
+        "astSHA256": "127f2bf13aaa3853651f6ac1a6ff36d7f9a2b85a1876ff2e7c734a5a7ec25f41"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/customer_bridge.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/customer_bridge.py",
+        "bytes": 1534,
+        "sha256": "fbe4877712420423a4eb9accb0b56c1fac8e89243db8a1e15f94160e3e39b5b1",
+        "astSHA256": "73c86c0d8ff8ee3ddc059f92d7fa99f02d71c3c4ea0c0ba93903fbc83b530b33"
+      },
+      "candidate": {
+        "path": "backend/app/models/customer_bridge.py",
+        "bytes": 1572,
+        "sha256": "ef0fb1c82525f08ecd757f03d876e0b22878b6c6086b91207990d2ad045fd9b0",
+        "astSHA256": "73c86c0d8ff8ee3ddc059f92d7fa99f02d71c3c4ea0c0ba93903fbc83b530b33"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/customer_service.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/models/customer_service.py",
+        "bytes": 2171,
+        "sha256": "d03d59bf1943d9c7edbb6ad188a4ffeb941630dc886f397c9ef2adf911f2c1af",
+        "astSHA256": "7d2ded24913417e5774850da5e8dd7d3cb095e9047fa117a563f2cf3c955abe2"
+      },
+      "candidate": {
+        "path": "backend/app/models/customer_service.py",
+        "bytes": 2171,
+        "sha256": "d03d59bf1943d9c7edbb6ad188a4ffeb941630dc886f397c9ef2adf911f2c1af",
+        "astSHA256": "7d2ded24913417e5774850da5e8dd7d3cb095e9047fa117a563f2cf3c955abe2"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/delivery.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/delivery.py",
+        "bytes": 558,
+        "sha256": "ef2b4d270bdffebead490871539b700392560aa215498ef1a1dabe3d3e25b0dd",
+        "astSHA256": "d0d4ae1809a4267308ee6c0ca91fd0c9849c449324a53ef6b0dbb76741904d22"
+      },
+      "candidate": {
+        "path": "backend/app/models/delivery.py",
+        "bytes": 575,
+        "sha256": "4e937fa5701be720f66e64b577c8e8fde962573a18a5efb647b6ce14591d19c4",
+        "astSHA256": "d0d4ae1809a4267308ee6c0ca91fd0c9849c449324a53ef6b0dbb76741904d22"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/email_identity.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/models/email_identity.py",
+        "bytes": 2280,
+        "sha256": "780a64585d7fed71408685ed9a5f6edc68673dbf06cdb05debc8a653533e0e73",
+        "astSHA256": "dda2c20b9de948cf9d2d817e1b22eca34db36aa6ee320542d8e8b71e7d0ba360"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/notification.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/notification.py",
+        "bytes": 1133,
+        "sha256": "b3daa6a332597578a4365987bb9da400bc52aa110f6ded73f3b585d3d5dc22e8",
+        "astSHA256": "3bb8379f7145dcde9686dd559a301ecdd43cbb397950c0f1519f10786def6463"
+      },
+      "candidate": {
+        "path": "backend/app/models/notification.py",
+        "bytes": 1159,
+        "sha256": "86bc35f964ae97dc2fb3319b98465ffd64c37342f1655558e5ed641131ea1b35",
+        "astSHA256": "3bb8379f7145dcde9686dd559a301ecdd43cbb397950c0f1519f10786def6463"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/order.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/models/order.py",
+        "bytes": 1821,
+        "sha256": "11e78042cdf15c5ab39c4dc03401e3a08dfa38b87c6cf7bcdb9e625924590de0",
+        "astSHA256": "ced27271bf6d90c3c41fe70de6fefaa25d1f5e22867f480441dbf4aa1ec55c58"
+      },
+      "candidate": {
+        "path": "backend/app/models/order.py",
+        "bytes": 1702,
+        "sha256": "da35440c4536e2f2218d5cc8522876a740b3e6a7ffa2402201300ffd25d1b998",
+        "astSHA256": "72cf720f05e227f1d3793a65e7230c8bffe415160d7fe0e8e600c02f4063a3fc"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/photo.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/photo.py",
+        "bytes": 756,
+        "sha256": "eb9227107be55d4e8ef8ff106221dda45191ce1060e25bbe7fe0ee881a8529f6",
+        "astSHA256": "bc92edf89a8faf009332ecded59f34d99f990a5141d11ea12f347ab90922da2a"
+      },
+      "candidate": {
+        "path": "backend/app/models/photo.py",
+        "bytes": 774,
+        "sha256": "e464569a7e432d8a6fd39615ea3b9550ee7d1723c723ee165053221e15634ef8",
+        "astSHA256": "bc92edf89a8faf009332ecded59f34d99f990a5141d11ea12f347ab90922da2a"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/photo_asset_annotation.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/photo_asset_annotation.py",
+        "bytes": 1457,
+        "sha256": "e72fa39a7d1dc6c5a39416e9d772b9b85aa8d5f39307305b493ae6ba95a22ab5",
+        "astSHA256": "523b7a2c9762aecf13ec8939ac76fa48dbbec0b5657fe579427464a6f69749a3"
+      },
+      "candidate": {
+        "path": "backend/app/models/photo_asset_annotation.py",
+        "bytes": 1478,
+        "sha256": "de9383004812e7c93f93068c284cc045810a1535ce64fa0ec0c08b9013ea6f1c",
+        "astSHA256": "523b7a2c9762aecf13ec8939ac76fa48dbbec0b5657fe579427464a6f69749a3"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/photo_edit_draft.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/photo_edit_draft.py",
+        "bytes": 1041,
+        "sha256": "718c9957814d217d7234f3efc9f294cc0a2779e1b63d1ce09b943cad87d55edf",
+        "astSHA256": "3ac670a52ac8b9a3ce821d53d81c0a63db25b653d2b1239727b497542ab72c19"
+      },
+      "candidate": {
+        "path": "backend/app/models/photo_edit_draft.py",
+        "bytes": 1065,
+        "sha256": "0376ed40b477eaec551bfd63aa3149e1bc0c79374ee53e9d7fe9b2dfac3ad03d",
+        "astSHA256": "3ac670a52ac8b9a3ce821d53d81c0a63db25b653d2b1239727b497542ab72c19"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/photo_metadata_index.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/photo_metadata_index.py",
+        "bytes": 3886,
+        "sha256": "134f5742017510a9f84b579f3dfdb63aacd26e1e335b07735efc0d14286e3ea8",
+        "astSHA256": "fb050df432775fc71cd4ee0b3a6dab3498a7b369134e7d1852a5cc46eee56f12"
+      },
+      "candidate": {
+        "path": "backend/app/models/photo_metadata_index.py",
+        "bytes": 3963,
+        "sha256": "a4edf3b33c0fd93275e4b220b3555f4d3ae826bc1b04801c533a7eed6f1f5747",
+        "astSHA256": "fb050df432775fc71cd4ee0b3a6dab3498a7b369134e7d1852a5cc46eee56f12"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/photo_metadata_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/photo_metadata_overlay.py",
+        "bytes": 4933,
+        "sha256": "88577f49436eb79781f092ca0c1bb8344bd0d1adbb59acc5cd517cb04083227c",
+        "astSHA256": "c957310babb3ea9e6927978f8a5e00aaf0083573f4ef113747c9c719544be611"
+      },
+      "candidate": {
+        "path": "backend/app/models/photo_metadata_overlay.py",
+        "bytes": 5045,
+        "sha256": "c6912b453171de7bf6f92d3efe127c59da41fdf07ff03b5909ad03880a4db29a",
+        "astSHA256": "c957310babb3ea9e6927978f8a5e00aaf0083573f4ef113747c9c719544be611"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/photo_rendition.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/models/photo_rendition.py",
+        "bytes": 2350,
+        "sha256": "662c113f19d07f40dfd53fca8245df896b0760157cb8229cc921d450392c51f5",
+        "astSHA256": "5cbd7a2a7fe811c355d5164513c52d503c877f88bb14ca7e512be6ef7e652c18"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/retouch.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/retouch.py",
+        "bytes": 1684,
+        "sha256": "cf3a3adf19f33da051f47682986371f00ed4eac96ab9f694d29b88492ccb52ed",
+        "astSHA256": "410d8aba98631d0ac0ee38052b678e032155101559c76e50b7e0b853ec667093"
+      },
+      "candidate": {
+        "path": "backend/app/models/retouch.py",
+        "bytes": 1726,
+        "sha256": "fd6122a284cb239e8900b085863f83cd3dd9d2eb0daf08851f988e3f5f5f598c",
+        "astSHA256": "410d8aba98631d0ac0ee38052b678e032155101559c76e50b7e0b853ec667093"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/selection.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/selection.py",
+        "bytes": 1470,
+        "sha256": "8d884589aff7c629c97a2422e47a9eb13393f3123bc0473eba3372f2bf318e9d",
+        "astSHA256": "b497ebf7ea7363d80593f6d12326a60279e9ef3b3ae73b351e56c8c4f15ed8e1"
+      },
+      "candidate": {
+        "path": "backend/app/models/selection.py",
+        "bytes": 1509,
+        "sha256": "d6991d8743004c2339cc8c561940c09a8e099f7da6d3adc22fee5c5d199c6d1b",
+        "astSHA256": "b497ebf7ea7363d80593f6d12326a60279e9ef3b3ae73b351e56c8c4f15ed8e1"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/sms_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/models/sms_auth.py",
+        "bytes": 2470,
+        "sha256": "44a0a02dd6e285947ca15b7369aba5ba6f74cd682f7b7ffec82b07c635cb4da5",
+        "astSHA256": "3e8879fe8e41fd929da5f15610b4f497ec3c80aa47ed3d692254e02accb93ddf"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/todo.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/models/todo.py",
+        "bytes": 781,
+        "sha256": "1376e24dd84e80dc4bb4e2a7cdc0c70259650b96f3c3540f5a1328e5e0d1e056",
+        "astSHA256": "855f8b4ba469e46372bdbaadc82dfac8d06355ec6f9db68ed116af4d4f0b76b3"
+      },
+      "candidate": {
+        "path": "backend/app/models/todo.py",
+        "bytes": 801,
+        "sha256": "04623b93d4524910c297050ecbcf1109bf393170b1263838ead34af64af4813f",
+        "astSHA256": "855f8b4ba469e46372bdbaadc82dfac8d06355ec6f9db68ed116af4d4f0b76b3"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/user.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/models/user.py",
+        "bytes": 791,
+        "sha256": "41277da0f37703323c7d014a342ee6ca2f90621c6151006bebe7d6fd41e5803c",
+        "astSHA256": "e834cbdb50ec2a2eed179199f6952a078016b59c4da3f74667eeacb02b93a88b"
+      },
+      "candidate": {
+        "path": "backend/app/models/user.py",
+        "bytes": 800,
+        "sha256": "48e719e91b74685c51e7d3e62f6e93e70aea42a8e887f8b519d9ba64fb2fc5dd",
+        "astSHA256": "6f5453a104236abdb49626e131b9c6b078832a8f6736077a7354d71a8ff031cc"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/models/wechat_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/models/wechat_auth.py",
+        "bytes": 2922,
+        "sha256": "c4dc83276b8aed8e22e52eeef6273b3cc9b1178f8aa779fd44e5b00435a85ff5",
+        "astSHA256": "3065d2238d4d0bb267be9f3091cdc2357e995aea98b64db27b82fdc0ece8be8b"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/__init__.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/schemas/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/analysis.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/analysis.py",
+        "bytes": 670,
+        "sha256": "83bf7b2b3fb975800043c56f319bffc697a7ac516fdcdc71694ad2f9235212d5",
+        "astSHA256": "63df826723bc89bc263550a91e365adc3c7d158e31c5cf110dc5c31bf23202e4"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/analysis.py",
+        "bytes": 698,
+        "sha256": "37a80bd7da4fc706c5f60a36c296e1b998b156d003686d1eaa4695a284bc5cbe",
+        "astSHA256": "63df826723bc89bc263550a91e365adc3c7d158e31c5cf110dc5c31bf23202e4"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/auth.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/schemas/auth.py",
+        "bytes": 1564,
+        "sha256": "d1dd5a3c3db189dfe0274c54da062cffce055247a4d6e70e804d1aed6f58b5db",
+        "astSHA256": "7d5f8ea0b81b6d67f86382878cc3aa0570c0d214dc2be63d21c00080582e0a15"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/auth.py",
+        "bytes": 929,
+        "sha256": "2cc0a33a5b0abbabc5a7bb1913cb22b29400cf591ea353bd4e6dc53e55414d7d",
+        "astSHA256": "24b7cacf46088b2168ed41c97a08ef5f0c697d8c8276d89bd752a7dfb8bdc702"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/booking.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/schemas/booking.py",
+        "bytes": 2169,
+        "sha256": "871da77745d4209eb2ba8291819c9a3927cd8df6b9d36541e017283b0338b0d2",
+        "astSHA256": "94b4f4ae6e83f27eab86ddfa3661dc0a34d22d74084c9f36c43c500210b9ba4f"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/booking.py",
+        "bytes": 2057,
+        "sha256": "e155e873daed0c56090f6a4cd5317354a884e3ff87bd2f7c83fe9c970d4df45d",
+        "astSHA256": "ef437bd6c632a2d4cae342227073c96515d565c680a194e2518698bd74add444"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/catalog_filters.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/catalog_filters.py",
+        "bytes": 2444,
+        "sha256": "94048774d27b57f087b674d1bed797b70eb0da1befe1d6abdd303318942bee2e",
+        "astSHA256": "156a0709552a61dec8e4a44846d2b04c675c448e3dd1e284604f8dbacea83020"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/catalog_filters.py",
+        "bytes": 2496,
+        "sha256": "8cff65cfd6ef739cbf1f64aaa83272234b15de60dd6428f12a63dee0b58425bc",
+        "astSHA256": "156a0709552a61dec8e4a44846d2b04c675c448e3dd1e284604f8dbacea83020"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/company.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/company.py",
+        "bytes": 4380,
+        "sha256": "a2a047bba687dcb246022980bc53209776b0ca291261b42c996790ec3a4207ee",
+        "astSHA256": "b53e4cf14e48898d6be16a382ff9715bdc1b4ba9f98ff503c8c3a407a2eb32d9"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/customer.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/customer.py",
+        "bytes": 3381,
+        "sha256": "59de27db0d13fbdff2d12dab7e5941e4cb56a9a15a39e663c043d2b7c9ac67c4",
+        "astSHA256": "04f5730ffa538881208fc1cfdfedb43bb7dfc985859a97b64843c0a3cf0b0fad"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/customer.py",
+        "bytes": 3497,
+        "sha256": "f805ef0db7e5c17d05ced49c12d9c612c270c2c56f87b38a9e2a2392b7d81175",
+        "astSHA256": "04f5730ffa538881208fc1cfdfedb43bb7dfc985859a97b64843c0a3cf0b0fad"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/delivery.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/delivery.py",
+        "bytes": 266,
+        "sha256": "7914ec70cb9a8d367e1b6373f6faab6593466fa6a094339197218b52f5d28263",
+        "astSHA256": "66dd69646efdbcacde159ab87e36dbb77d67585b92c0cce3bcae320b07883fb6"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/delivery.py",
+        "bytes": 281,
+        "sha256": "bcf9783755d2ab06fed90e9f01cc0f306562f533220799672247588bd19c97d1",
+        "astSHA256": "66dd69646efdbcacde159ab87e36dbb77d67585b92c0cce3bcae320b07883fb6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/email_identity.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/email_identity.py",
+        "bytes": 1277,
+        "sha256": "59da03c5d4b7c03f3ddeef3c2c832b8e5354bb679d092ca8039b64f15669e197",
+        "astSHA256": "9751a8706c1b2a54acf7a614228386f83e0064fa24de56cc1f48a6f286ee9188"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/image_edit.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/schemas/image_edit.py",
+        "bytes": 2606,
+        "sha256": "f5dda6fc2a1dd8b8b46a9dc8b298bbac0f1205d338c7faeeb7832ce593d3deda",
+        "astSHA256": "5e3c007991c48b00142a191dc199404ce7f484481ed9ba935ec50bddb081a527"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/image_edit.py",
+        "bytes": 2606,
+        "sha256": "f5dda6fc2a1dd8b8b46a9dc8b298bbac0f1205d338c7faeeb7832ce593d3deda",
+        "astSHA256": "5e3c007991c48b00142a191dc199404ce7f484481ed9ba935ec50bddb081a527"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/metadata_filters.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/metadata_filters.py",
+        "bytes": 4442,
+        "sha256": "567805aa7e5d38521f7d0e9f5296b4612c2f25218ad71c1321abea56e602287e",
+        "astSHA256": "d3912549a985a51561b08c5f1545d4c663504b3132a4599e705db09c5fc757f2"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/metadata_filters.py",
+        "bytes": 4559,
+        "sha256": "0cd23a70f2f534f410fc71f90f1bf97c9b6099ee52839d357fa001b621b0fa9f",
+        "astSHA256": "d3912549a985a51561b08c5f1545d4c663504b3132a4599e705db09c5fc757f2"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/metadata_index.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/metadata_index.py",
+        "bytes": 3168,
+        "sha256": "7d12473404d549358d35800dbcd827e06616140e9eb2149490dc22ef47a0839e",
+        "astSHA256": "9070948c3915dde16032147b67e78abe0025cacf236adf3740a43f0160a6fd25"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/metadata_index.py",
+        "bytes": 3291,
+        "sha256": "412f05c7c3bcc45ff243ba1940250cb1b57e8be735b0795e70df8e17884eba8d",
+        "astSHA256": "9070948c3915dde16032147b67e78abe0025cacf236adf3740a43f0160a6fd25"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/metadata_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/metadata_overlay.py",
+        "bytes": 5224,
+        "sha256": "740c6552259a045d2342c1fb3cf2929a175fd31c443226ec5b642a5c4ddb5080",
+        "astSHA256": "163bf4ab7519998aea2679a8a3ea881a6729b4621ce291531c1e12b331ba41d2"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/metadata_overlay.py",
+        "bytes": 5388,
+        "sha256": "50adc66052f19ea024cbbb54c3b306825bf9f8b58b773b34fb8673a979b90653",
+        "astSHA256": "163bf4ab7519998aea2679a8a3ea881a6729b4621ce291531c1e12b331ba41d2"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/order.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/schemas/order.py",
+        "bytes": 838,
+        "sha256": "0222ba132e29bd4a864437664d18ef6273aed422d99d675609e49895ac2a683f",
+        "astSHA256": "1ce5dc57d7f745bbea552e903198886758281e22ee9efb0c3227bc689c4655a4"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/order.py",
+        "bytes": 803,
+        "sha256": "c6b83be19df4ea1962ec9479de3ea5929268272fb69464f00fcfe7a3509546f9",
+        "astSHA256": "d072d4163cae54843ec471763721e04c693613e6a650160e566605152a78b05c"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/password_initialization.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/password_initialization.py",
+        "bytes": 1715,
+        "sha256": "a869534a22bb19de305f290180101b13257df31ed753dba3bc3802067a4fcd19",
+        "astSHA256": "15bee993741c5263a1f17f19eee7fc5980d110af0369af222f47969c8ef87cbf"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/photo.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/photo.py",
+        "bytes": 470,
+        "sha256": "ea5ba0479d1ac0ccfaaf390024448eba22ea143af30073403ed892751c119e3f",
+        "astSHA256": "5e51dc2f58f75c6df177ff542b9887bc3f6466414bb9e1abc7398fe4d54a6561"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/photo.py",
+        "bytes": 495,
+        "sha256": "c6a4e4fdfda71f73d84fcf7782b8a26033e0ee5beff7a838fed3a850b2f43edc",
+        "astSHA256": "5e51dc2f58f75c6df177ff542b9887bc3f6466414bb9e1abc7398fe4d54a6561"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/photo_annotation.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/photo_annotation.py",
+        "bytes": 2330,
+        "sha256": "8be65c59bacdb56fdd21dc0fefe50a787009b5dd19b2257b43404a1e1311acc1",
+        "astSHA256": "ba795d5e10dc1bd560fd04212a580f473e95009465546a7da49d8efb4b0a2afa"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/photo_annotation.py",
+        "bytes": 2405,
+        "sha256": "5ce9612988175f1016f04d839b09b47d7e04768f94801ffbe1e67b247709eb17",
+        "astSHA256": "ba795d5e10dc1bd560fd04212a580f473e95009465546a7da49d8efb4b0a2afa"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/photo_catalog.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/photo_catalog.py",
+        "bytes": 812,
+        "sha256": "b98ab5847d3c6dc0d4dd56f60f562f4b665928fcc16324eb930724723d29e905",
+        "astSHA256": "39511b3049cb40ab62b827aedd3fa0a156a92deea7de4e77c7abe9ff0aefd3b1"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/photo_catalog.py",
+        "bytes": 842,
+        "sha256": "9c6f56f87e49ba84a2eee25d2e5f13a3e97bedd2dada40a089056644749e0272",
+        "astSHA256": "39511b3049cb40ab62b827aedd3fa0a156a92deea7de4e77c7abe9ff0aefd3b1"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/photo_edit_draft.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/photo_edit_draft.py",
+        "bytes": 847,
+        "sha256": "bfc4f6a8414b3c88248c31fa5e9008981f842617152dc775b79fa7fbf919d2ee",
+        "astSHA256": "6049440c6cd760a8bf3de08187ee3306ce0bd74f48fdf22705c99e5aa410c74a"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/photo_edit_draft.py",
+        "bytes": 874,
+        "sha256": "57a1253dbcab8ba31e048e341a29339ffca958c913aaddb7e8f36792b4fccd84",
+        "astSHA256": "6049440c6cd760a8bf3de08187ee3306ce0bd74f48fdf22705c99e5aa410c74a"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/photo_metadata.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/photo_metadata.py",
+        "bytes": 2458,
+        "sha256": "9c3043c49cdb3226b39d890e9ab96866ebe4882e04eb344505fc11c953190ba8",
+        "astSHA256": "c4d9114c0f41c921633b336c153cd29268e1e74605b9ed61d0a3f6ed40edccd1"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/photo_metadata.py",
+        "bytes": 2535,
+        "sha256": "5d3872c6348b70c43efa578c09a4bfd4939afc04b26f71a02439ea067fc78999",
+        "astSHA256": "c4d9114c0f41c921633b336c153cd29268e1e74605b9ed61d0a3f6ed40edccd1"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/photo_rendition.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/photo_rendition.py",
+        "bytes": 1351,
+        "sha256": "20a06d8da2ba443205f05a7c12eadb238ccaceacafb12cf65d0a7fdbdeba8fc1",
+        "astSHA256": "67384f9ffdea677e64cbaf199f6b8a85da2caa6061fd862c2b6fac0fba8f03f9"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/retouch.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/schemas/retouch.py",
+        "bytes": 1483,
+        "sha256": "9e16a6fd98260b9de8fa323154b8c827deaef5495e33be95d9929c38276e01cb",
+        "astSHA256": "9dc5aa2c8d25686626ef4172324c4a76a68155c61822cbca74d5e6d068a1b8e3"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/retouch.py",
+        "bytes": 891,
+        "sha256": "d85a701a86d9eff0af218f29fe5cb29ba70e91ad47c9f69fb5a582aa51840dbe",
+        "astSHA256": "072db3f6378d61286147e0b3efa3ef5c05b38d6778ffd934d444fbcc4759f398"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/selection.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/selection.py",
+        "bytes": 1240,
+        "sha256": "b7065dc7751ddf6521e001750b5ab45d12945283ba6ada18790ca5d58fa70651",
+        "astSHA256": "87cce61a2757932e2eac2820f80fae89e2fc52274196b2afe6c28e9c77de0485"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/selection.py",
+        "bytes": 1288,
+        "sha256": "fdd98cf6ea800266d87406f7bb66e1a2272d0f4c68e7109c984243d5d7d3b63c",
+        "astSHA256": "87cce61a2757932e2eac2820f80fae89e2fc52274196b2afe6c28e9c77de0485"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/sms_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/sms_auth.py",
+        "bytes": 1935,
+        "sha256": "e0b3a34fdeb52c2bba1f34c00d50a340188cddd859ee55b49680138ebdf3f4ff",
+        "astSHA256": "967439e96eabe6b8ecf24538d527cad9922d13dc02ba08239cd2d90cd020adbc"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/todo.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/todo.py",
+        "bytes": 386,
+        "sha256": "b90afd36c171e2270cf30fd61295c9d751477c48ff430c54d7732a76e39f1bff",
+        "astSHA256": "a2c2538f55853278d632e7794ce4c7456b6730b35b696a290d88b31600fc9f4c"
+      },
+      "candidate": {
+        "path": "backend/app/schemas/todo.py",
+        "bytes": 408,
+        "sha256": "7a746828474fb39bd3a3007f239b16cce0de995979efd91b598629bfafde2e6e",
+        "astSHA256": "a2c2538f55853278d632e7794ce4c7456b6730b35b696a290d88b31600fc9f4c"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/schemas/wechat_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/schemas/wechat_auth.py",
+        "bytes": 3802,
+        "sha256": "b535ff3b0ad0fe4439fc42e1747349db5cdc9a42f59a5ab75d0de03ef1cdb935",
+        "astSHA256": "52c23a689c18ada304a070d28ccd9d3532402d371a541ad45c66d2bc2b894c78"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/__init__.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/services/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "candidate": {
+        "path": "backend/app/services/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/aliyun_sms.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/aliyun_sms.py",
+        "bytes": 4832,
+        "sha256": "715fdae28bc9af652f14cb7678b6a2ce3394ae287e179a56a4955c1b687c1f51",
+        "astSHA256": "a20c11e8175b84d97b08add713e4c186aa470b6ffbf5f652482a3cccc9c688b0"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/auth_pilot.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/auth_pilot.py",
+        "bytes": 2292,
+        "sha256": "d674dbbabd3b7e2081f9074a15a539ddc3e7fd4cbb3959041cd64830d5ae302e",
+        "astSHA256": "50a1acd7b2123bc38e2aacdab0255d99845622688ba264f980a4dc4bd7c46baf"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/auth_session.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/auth_session.py",
+        "bytes": 1909,
+        "sha256": "04cd369848e7aac8af266f4bd368b137d5212176cd541b547686b2a393ed94c3",
+        "astSHA256": "d25ff4f1e48c8d269089c18a17a250ca2e5a36e523649848d38bbd30fba850e6"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/companies.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/companies.py",
+        "bytes": 13733,
+        "sha256": "3ddcfa3c825cb682c31c258bca0d22ece9006cb9011d956d380f14b3f74a4952",
+        "astSHA256": "bedf3161abe6e21a64a5d7ab4ce855f039e8c88c23b85aeeb57a7cafac0916c1"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/customer_media.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/customer_media.py",
+        "bytes": 9586,
+        "sha256": "ae5920d5cc1aa7807eca90335c717fa8c27d7f26390bb0d46987fb15b840c10a",
+        "astSHA256": "b233a3461ca4be6d0ac6969f2adcf8b486d48b1de8f1df1cdd7fb1aa7a9ced87"
+      },
+      "candidate": {
+        "path": "backend/app/services/customer_media.py",
+        "bytes": 9504,
+        "sha256": "880ffdfaa44bba239ce2decf16138142a4ee39fe9ce2e07fa0a0aa9a28f72885",
+        "astSHA256": "03874b0004159e76e1156eea34208da60d7dcbbda947604ed76f3e0086ab59cd"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/customer_principal.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/services/customer_principal.py",
+        "bytes": 5647,
+        "sha256": "3c399099aa284d5cc13be29b737e443c90f39781bd47243c8cb6d7221ef8603f",
+        "astSHA256": "09ae60e0e1e9b63794e6163285bf367d51a3e254c4d5383903ae634074cf7136"
+      },
+      "candidate": {
+        "path": "backend/app/services/customer_principal.py",
+        "bytes": 5647,
+        "sha256": "3c399099aa284d5cc13be29b737e443c90f39781bd47243c8cb6d7221ef8603f",
+        "astSHA256": "09ae60e0e1e9b63794e6163285bf367d51a3e254c4d5383903ae634074cf7136"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/customer_service_orders.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/services/customer_service_orders.py",
+        "bytes": 12073,
+        "sha256": "3abf852cbd509c8107b646de1a53ea6212f54b079c7dbfb401a9d0aacde133cb",
+        "astSHA256": "462fb2fe0440ca13dd6c979b4a8581f085a80ec0900d88649c927b635e8858b2"
+      },
+      "candidate": {
+        "path": "backend/app/services/customer_service_orders.py",
+        "bytes": 12073,
+        "sha256": "3abf852cbd509c8107b646de1a53ea6212f54b079c7dbfb401a9d0aacde133cb",
+        "astSHA256": "462fb2fe0440ca13dd6c979b4a8581f085a80ec0900d88649c927b635e8858b2"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/customer_workflow.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/customer_workflow.py",
+        "bytes": 12625,
+        "sha256": "ccd7920a1e85a3564905a5d145fba25fb30443f9aadd191b9f384d71ff264f8c",
+        "astSHA256": "37adf359fc751ab8f78bb6f7671f74821bb71373c80bca0a349ee679b7a873a7"
+      },
+      "candidate": {
+        "path": "backend/app/services/customer_workflow.py",
+        "bytes": 12979,
+        "sha256": "d9c8b081d4de5fd64662b47bac381ecddba15efb684fef13ef5deb8b53070da6",
+        "astSHA256": "6fdb5450d3decc8f3d50fb3d247f7194db4f22627f65dfc4bcf23e743b4327bc"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/email_identity.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/email_identity.py",
+        "bytes": 12551,
+        "sha256": "65d9b85cce89450796480a3fc1b7ca4f0a788c5b1150619c9d67ac993e94e661",
+        "astSHA256": "fe934b82ee6a9078a6ac7c9785f127c23525b1a54458f9127f8260abd0d345e7"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/email_provider.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/email_provider.py",
+        "bytes": 4312,
+        "sha256": "0619241cb6dadf572917de7fd2bbe9df1c88c885a7588122d07cd7968ccb1091",
+        "astSHA256": "acb0741da47ab67b49e2ec176cec9de122c298cffbb74cc3a0f1934aeb301ff3"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/image_analyzer.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/image_analyzer.py",
+        "bytes": 2896,
+        "sha256": "498f802c1a775ddbf0b7ef6a5556d00b90b14e01b0152c645941397c697bb63a",
+        "astSHA256": "b459c9be189fada23b8edb1f604ff695b4af48c5590d77e31ba1692fd2b39bec"
+      },
+      "candidate": {
+        "path": "backend/app/services/image_analyzer.py",
+        "bytes": 2995,
+        "sha256": "3539ef9237d2fd5b72e5f967fb4a23565e3cce5d7127b959367ed0c04011a0e5",
+        "astSHA256": "b459c9be189fada23b8edb1f604ff695b4af48c5590d77e31ba1692fd2b39bec"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/image_editor.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/image_editor.py",
+        "bytes": 7201,
+        "sha256": "53edd381147c26027d3770b40370c1ad7b32549959ede0d6c521c28050fd788f",
+        "astSHA256": "e9c79932792231bedeb79ab98f82c2ef9f4111505569bc67956388443a040ca0"
+      },
+      "candidate": {
+        "path": "backend/app/services/image_editor.py",
+        "bytes": 7007,
+        "sha256": "d716ed208c1fb2862782f6e521fc0c4ba2bcfbe6e9011ae607eed3bd3fb7151f",
+        "astSHA256": "86f0dcbb6e46dcd4f6b1e800868f330bf0705663d39a3ef2ec25ab7c5395cb9b"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/image_geometry.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/image_geometry.py",
+        "bytes": 2172,
+        "sha256": "52a26b7327d2033cfcc4b0962b82829e7c915c1b0fa2cf0c8445dbb304bd9263",
+        "astSHA256": "d6a87220077ce453aab9087d9dec44868b874360e3ff420b26fdd54fa27b62de"
+      },
+      "candidate": {
+        "path": "backend/app/services/image_geometry.py",
+        "bytes": 2235,
+        "sha256": "185f29fbf728f03470dc5ad4c85d970ae73f188ade0a6dc15706591a56b7bd38",
+        "astSHA256": "d6a87220077ce453aab9087d9dec44868b874360e3ff420b26fdd54fa27b62de"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/keyword_search.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/keyword_search.py",
+        "bytes": 3046,
+        "sha256": "f05d7baebd037e6a433bf369da91ecb2de5acfe9942495a4cb2c7f62407804ff",
+        "astSHA256": "f32de613b8a549dfe8e501203cd3afd3a96f485950bd0b91b88052bb3bbaddeb"
+      },
+      "candidate": {
+        "path": "backend/app/services/keyword_search.py",
+        "bytes": 3135,
+        "sha256": "893fe1b280fe88335e1aa90cc9d1427507165e035f9c23600f01c7ab543c830a",
+        "astSHA256": "f32de613b8a549dfe8e501203cd3afd3a96f485950bd0b91b88052bb3bbaddeb"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/metadata_embedded.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/metadata_embedded.py",
+        "bytes": 9133,
+        "sha256": "ef81736c6fe10ea0746bdf16e9a5eb27e35d902ce53efda8a9ffea40a04bf8de",
+        "astSHA256": "062f2f3f2a2de068c301e6ac43abd2a3c998ba850cc60ad224b81236ab57cf05"
+      },
+      "candidate": {
+        "path": "backend/app/services/metadata_embedded.py",
+        "bytes": 9398,
+        "sha256": "87ffef0c5828276c68b16b7e064ec993fd2cb17b6ba031b4df1b19661b08bd91",
+        "astSHA256": "062f2f3f2a2de068c301e6ac43abd2a3c998ba850cc60ad224b81236ab57cf05"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/metadata_index.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/metadata_index.py",
+        "bytes": 15763,
+        "sha256": "7cff30db6bd87bf3b8fd72ef1c3c3c3e345b65aa8f65952874f3e2ec3760ae57",
+        "astSHA256": "6a438146063836409c52fe6ebbd565fa14617dfb18523c1a60015e322c7e95dc"
+      },
+      "candidate": {
+        "path": "backend/app/services/metadata_index.py",
+        "bytes": 16186,
+        "sha256": "b0b38b1d10a54c2d5e25a4f3e0b6b9aac938068716e4eec5f904d05465ab89ae",
+        "astSHA256": "6a438146063836409c52fe6ebbd565fa14617dfb18523c1a60015e322c7e95dc"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/metadata_issues.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/metadata_issues.py",
+        "bytes": 5841,
+        "sha256": "99e925478e95d9f0ebe28edef14f30bcb104e8751c830bfb91f3b691ad13c96d",
+        "astSHA256": "a8a9ddf8418e1e91501ea9a63908d7c407bc9183dcc510aa79b9e9aee8a571de"
+      },
+      "candidate": {
+        "path": "backend/app/services/metadata_issues.py",
+        "bytes": 6009,
+        "sha256": "510e8745fcba5b25c2c332ae0d3cb01ba202e25ed392c24b0ef563b7095108db",
+        "astSHA256": "a8a9ddf8418e1e91501ea9a63908d7c407bc9183dcc510aa79b9e9aee8a571de"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/metadata_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/metadata_overlay.py",
+        "bytes": 14010,
+        "sha256": "4d5dcb3778003428b35e7f0c2b02fa980bd166f8d62c1e7b6424642ce8d7bace",
+        "astSHA256": "d4625d6996db64abc6f70bfe3e3eaeeef669788399ffea4ab8c9e8414ccc87e0"
+      },
+      "candidate": {
+        "path": "backend/app/services/metadata_overlay.py",
+        "bytes": 14379,
+        "sha256": "d329ea9345c81eb1ac8012882208af231f74b567d1543c4cfa96d36082598681",
+        "astSHA256": "d4625d6996db64abc6f70bfe3e3eaeeef669788399ffea4ab8c9e8414ccc87e0"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/metadata_search.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/metadata_search.py",
+        "bytes": 4924,
+        "sha256": "7f43315dde7b6ce69c458a98ca63cabe614e7643ecd92954cc71e1a921d0c80f",
+        "astSHA256": "1669689fbd0783bd1c3d773e8b646b66cae42315c33908b267b6859d36247741"
+      },
+      "candidate": {
+        "path": "backend/app/services/metadata_search.py",
+        "bytes": 5054,
+        "sha256": "0f8269fad57f51c0eae4a2eaa8b4d0c909fdb6dba034b23191d8831974ccb1e5",
+        "astSHA256": "1669689fbd0783bd1c3d773e8b646b66cae42315c33908b267b6859d36247741"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/metadata_segments.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/metadata_segments.py",
+        "bytes": 9407,
+        "sha256": "2a004ed6c5019e5185a470940e1ef94c90fcfc2b08b34a78059cb05f6eab1b7d",
+        "astSHA256": "31892adb1b180de7c402de37c968e3a58742b7de7a74cca290246586e0a375f2"
+      },
+      "candidate": {
+        "path": "backend/app/services/metadata_segments.py",
+        "bytes": 9667,
+        "sha256": "d7c002242684696c183dbaa19d5e90663309d48c3832abff252a287b450f5aca",
+        "astSHA256": "31892adb1b180de7c402de37c968e3a58742b7de7a74cca290246586e0a375f2"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/metadata_sidecar.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/metadata_sidecar.py",
+        "bytes": 1598,
+        "sha256": "e1f40bb6f3857a80df52d65f858acc9d5d787b274b5069a6f8539dcd7b3af3f7",
+        "astSHA256": "011b1d84c5b130fe371bd1540197706e3b66a1527b1fd2c8b14ad0b2828640a8"
+      },
+      "candidate": {
+        "path": "backend/app/services/metadata_sidecar.py",
+        "bytes": 1641,
+        "sha256": "68a6996a9a3a305e512bd811a85f55d5f343d409c0edab797f11b26ae807ac52",
+        "astSHA256": "011b1d84c5b130fe371bd1540197706e3b66a1527b1fd2c8b14ad0b2828640a8"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/notification_service.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/notification_service.py",
+        "bytes": 2198,
+        "sha256": "91b9f6c94a331b8ebc89dd09e5e6db4923c68808db933474142e5e8d0c42914c",
+        "astSHA256": "9d132a2cdd3c09ac31f46852d6b18788dec3f88edfbdda53bb2093055afa665d"
+      },
+      "candidate": {
+        "path": "backend/app/services/notification_service.py",
+        "bytes": 2100,
+        "sha256": "1c08da012c58cea095fce69471068d11581c68d03cd606c0f65698dfe4915b12",
+        "astSHA256": "c3b07219f85df93cb0cb23f719d01df94b3a699c356ecddd631f310c8fd3582b"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/notifier.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/notifier.py",
+        "bytes": 3739,
+        "sha256": "e555b1cb29dc43fa93b5221ad49be07786ea12265d95642c88083c9025291528",
+        "astSHA256": "72d9a4b551452c47771605d692de30c99f748779bbdeed519413bb5ff0d95d84"
+      },
+      "candidate": {
+        "path": "backend/app/services/notifier.py",
+        "bytes": 3861,
+        "sha256": "3ff691731a803cbf3e6a0a05917d30ccb742e291f7743db111cad46a7420f605",
+        "astSHA256": "72d9a4b551452c47771605d692de30c99f748779bbdeed519413bb5ff0d95d84"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/order_state.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/order_state.py",
+        "bytes": 4524,
+        "sha256": "9699e1189b66bef01794fff0429f8a3826999295a6fcc18c7326e6d3a3c532c5",
+        "astSHA256": "7be4a2285aa22464797c577c71e060ff04f784b7a1ab5d61076960dd065587fe"
+      },
+      "candidate": {
+        "path": "backend/app/services/order_state.py",
+        "bytes": 4653,
+        "sha256": "889707e065485e5e9c08d2b6aed111f006f5be3f932b4cd178b495bbf2574d2d",
+        "astSHA256": "7be4a2285aa22464797c577c71e060ff04f784b7a1ab5d61076960dd065587fe"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/password_initialization.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/password_initialization.py",
+        "bytes": 7423,
+        "sha256": "e234b956bbce1b6677e4d16da640a03c087a49d9cdeb9d1386e9ce3d30695bf0",
+        "astSHA256": "64536395a53fc456f766fd7646a52868387c64816400cd5ac7657a4a38a530fb"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/phone_identity_trust.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/phone_identity_trust.py",
+        "bytes": 603,
+        "sha256": "4e692d9cc84e96cc752a048b52e09edd7fd95f9a7ac7a307c4c7fac74faa5ada",
+        "astSHA256": "866688327b7b1d5d550ae46035ac8f0ab11edce728a3ceafd817a59a542d6c06"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/photo_access.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/photo_access.py",
+        "bytes": 2085,
+        "sha256": "52e608a6526a27f3d05675402d703c4a463a580bb6c193a423039a4c5951ac91",
+        "astSHA256": "d18b78613d20e7a618a70535f56ffe7f32bdea1f531a088756c233522fff0fea"
+      },
+      "candidate": {
+        "path": "backend/app/services/photo_access.py",
+        "bytes": 1182,
+        "sha256": "1919dd74f51041d4e7340f8c52027d4923e4077eb15f81eba855628a49ba1ddf",
+        "astSHA256": "167211bdc12c7425e41bd518c3437087f0d81c23b47b1913fc00a91bf5813eed"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/photo_annotation.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/photo_annotation.py",
+        "bytes": 4795,
+        "sha256": "fd1f19e0535f43888a58b32a8ddfd853760a74e0267d850be435ead97ea94033",
+        "astSHA256": "8271b1141ebd175675a00b400f27283129e8c3c9a9687f656980ff5ff2dedc79"
+      },
+      "candidate": {
+        "path": "backend/app/services/photo_annotation.py",
+        "bytes": 4736,
+        "sha256": "9ce5fedf355f3872c6dec69cebffd3e6979b2d9596cea829d567654eb6ba05f8",
+        "astSHA256": "f68de33110520a940e4800ef5b9c289eff0d59579579c564ada2ee4231e98d9c"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/photo_catalog.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/services/photo_catalog.py",
+        "bytes": 7513,
+        "sha256": "6d3e71477617eb4ad22552d9c286e8f9533fbd1187c2e24acee867843c6ed968",
+        "astSHA256": "47c382585edb9f7bc06a9271f01bcf0ccffe3635a3369e9707744b57ec5bdbfd"
+      },
+      "candidate": {
+        "path": "backend/app/services/photo_catalog.py",
+        "bytes": 7513,
+        "sha256": "6d3e71477617eb4ad22552d9c286e8f9533fbd1187c2e24acee867843c6ed968",
+        "astSHA256": "47c382585edb9f7bc06a9271f01bcf0ccffe3635a3369e9707744b57ec5bdbfd"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/photo_edit_draft.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/photo_edit_draft.py",
+        "bytes": 4713,
+        "sha256": "13be18cbeae9d6753b4559fa5d3f1eb8d22df115ea70329d1005227b08ec94ac",
+        "astSHA256": "3375c509045a090fe97217237838f020f2b323ff70f64421557b14407809775c"
+      },
+      "candidate": {
+        "path": "backend/app/services/photo_edit_draft.py",
+        "bytes": 4844,
+        "sha256": "484715bc56e7b0765758ddc901dd73f3b119ad44bbd611f318bddc86e7b56aa7",
+        "astSHA256": "3375c509045a090fe97217237838f020f2b323ff70f64421557b14407809775c"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/photo_metadata.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/services/photo_metadata.py",
+        "bytes": 12233,
+        "sha256": "0c756faa2970ed56fffb881b2182318e3191b072f7465f452d287ad5348061b1",
+        "astSHA256": "e188ee8e12b1f865070f5f6969adf234c4753d78f0ebab2de0d5924470df3faa"
+      },
+      "candidate": {
+        "path": "backend/app/services/photo_metadata.py",
+        "bytes": 12541,
+        "sha256": "00b5ed8b89e29ed1f6e4ecb9654e95ba297e3a5f933bbc1e5f1edda6bf589f9f",
+        "astSHA256": "e188ee8e12b1f865070f5f6969adf234c4753d78f0ebab2de0d5924470df3faa"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/photo_renditions.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/photo_renditions.py",
+        "bytes": 10741,
+        "sha256": "0101c5664e905a8722d1665951d309d7d1451f1591ba44b9297e157a01fa8c28",
+        "astSHA256": "3d7497daf7817d81836d407cc31f446585403232d70392c00a3b6de9f3b987cb"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/rendition_thumbnails.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/rendition_thumbnails.py",
+        "bytes": 6984,
+        "sha256": "82a22699f2715ccb2864f6573aac09be623941d8181cb1738cf350a1d2bc51bd",
+        "astSHA256": "dae2051e785b10a2d8b2762c05e9a652985d616e3a920884e8d23c502242eb6e"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/schema_readiness.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/schema_readiness.py",
+        "bytes": 3569,
+        "sha256": "6e54f672f6f086d938eaf94549ce1b24834823366dd9f1006cf30be4d5a96fe1",
+        "astSHA256": "d36f9dafae1ebf98814ce1a56682903654e9756d86ba3ea7e352ffc8a2109619"
+      },
+      "candidate": {
+        "path": "backend/app/services/schema_readiness.py",
+        "bytes": 2214,
+        "sha256": "f94ee6ba414c076e946951b0fc8fe304887f91b918a7704a08a61e90abff84f3",
+        "astSHA256": "7434e96a33a6587cf6abe2278dc2a513a63e30a3902fea58dfa5bc1d3f1e9a35"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/sms_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/sms_auth.py",
+        "bytes": 14156,
+        "sha256": "8c37d27f4e70323696aedde3982eca164ce4a85487ce3cac0dc301a3aefad020",
+        "astSHA256": "42b1b23c74ab5c855f7d074f26e88bb9318912d6e2e956a9d1c8984b5db25ce4"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/sms_provider.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/sms_provider.py",
+        "bytes": 2536,
+        "sha256": "b48b9f7813eb3526b493936e40d0916ad8ffac25bcf1eb00242f0186b8899767",
+        "astSHA256": "b414720871d24113a49734d66aa2dcab24c559c9562ab964d0864345f300d035"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/sms_recipient.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/sms_recipient.py",
+        "bytes": 667,
+        "sha256": "644b961e044e315470d77973e327ea013a7068ea8ec5878e72274c4e53c9e956",
+        "astSHA256": "c92634227a2196691c67d7e090575f04e105f3a0a30d133efaf54405b9dea3d9"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/staging_synthetic_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/staging_synthetic_auth.py",
+        "bytes": 3886,
+        "sha256": "8a7fa45af47e91c3d5be6dff32a29f265e0e741f5feab6b6a43d36973d3785da",
+        "astSHA256": "ffe51337d4453a75658e8bd7dbad0ecb6f206361c1728d8e604d430cbfc4fdfb"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/storage.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/app/services/storage.py",
+        "bytes": 5394,
+        "sha256": "bcc1c0e0b1ddf31817f424703b9894eca65ba69118391435292f27daacf288ff",
+        "astSHA256": "bb028a70ca144da34e473c23f3e851cdd2dac1e7208e8497146bc692159c498f"
+      },
+      "candidate": {
+        "path": "backend/app/services/storage.py",
+        "bytes": 4571,
+        "sha256": "e268108a419d2f315b2e708e438df0154645d2cdcf3a7d161bf2a7a13bd075b1",
+        "astSHA256": "81787fc66bd85417f1b7b78f1c73fc48c30ab523884a1f437ecb821c19c01ff2"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/tenancy.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/tenancy.py",
+        "bytes": 5004,
+        "sha256": "f59ac57706a26e169dbe708320fda54be79b723b38194f3b6ad7a3d1f0745556",
+        "astSHA256": "19128a990cc8abe8d4ccd649f52e6566453a6e36f7681b81305c7df6b30fe40d"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/thumbnails.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/app/services/thumbnails.py",
+        "bytes": 6898,
+        "sha256": "dec1a926443b9d108d20c0d1ae7e951442eb5b5a6ff92faf4648747ae7f8c277",
+        "astSHA256": "05b23dc4b5c1db1258a404f1ded48b53074ce603760aba12bcb39ef65c97ed1d"
+      },
+      "candidate": {
+        "path": "backend/app/services/thumbnails.py",
+        "bytes": 6898,
+        "sha256": "dec1a926443b9d108d20c0d1ae7e951442eb5b5a6ff92faf4648747ae7f8c277",
+        "astSHA256": "05b23dc4b5c1db1258a404f1ded48b53074ce603760aba12bcb39ef65c97ed1d"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/wechat_api.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/wechat_api.py",
+        "bytes": 9006,
+        "sha256": "bd4fbefb21ba8748a11e435480d4fd80e15e8c6abd55c936d96f60f0f22eb5d4",
+        "astSHA256": "3c05e5844d54e862bab137a2b45fe44a62e37b417bb93905d6e4de01aca2e0ae"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/services/wechat_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/app/services/wechat_auth.py",
+        "bytes": 14953,
+        "sha256": "8f9284dc276c8f233c1d0b657be0f110b7952e8789aeb0025e2c57b79f38f0cf",
+        "astSHA256": "1e08d9d08ccccda97f7e9542d38ad66c1c6a8f636a9d8002a70f6f9c84f025df"
+      },
+      "candidate": null,
+      "applicationScope": true
+    },
+    {
+      "path": "backend/app/types.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/app/types.py",
+        "bytes": 114,
+        "sha256": "1e23d6aa3681f8a0c1a404f996cdc073cd54bc73c3758f856ac5262d1de46046",
+        "astSHA256": "fb65a842851e65d2ff1c6d8d3391a6724786b82bd1872ddcc129ae7d749fe527"
+      },
+      "candidate": {
+        "path": "backend/app/types.py",
+        "bytes": 119,
+        "sha256": "62d2282c8e8be5916d7dd9178d4c66b7b76f693d3574b01cf4b2828973b6fa13",
+        "astSHA256": "fb65a842851e65d2ff1c6d8d3391a6724786b82bd1872ddcc129ae7d749fe527"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/pyproject.toml",
+        "bytes": 1218,
+        "sha256": "d996d6465f009451e1fe21e179fb3fc7cbc1e2f0748f7ba9d71c9e91fd263a36"
+      },
+      "candidate": {
+        "path": "backend/pyproject.toml",
+        "bytes": 1218,
+        "sha256": "d996d6465f009451e1fe21e179fb3fc7cbc1e2f0748f7ba9d71c9e91fd263a36"
+      },
+      "applicationScope": true
+    },
+    {
+      "path": "backend/scripts/ai_accuracy.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/scripts/ai_accuracy.py",
+        "bytes": 3092,
+        "sha256": "a88498bfc7b65cdae58157a4764ac07d03d9379248faa2f0a1c267d1efcce196",
+        "astSHA256": "ccd6d9d4d803fcadad8aab8384f779d5c99a21a399aa05d838253b8926823c50"
+      },
+      "candidate": {
+        "path": "backend/scripts/ai_accuracy.py",
+        "bytes": 3199,
+        "sha256": "77a8bfc28a962f489135c1056be655d6a6d540ccb47cf64e14b4732b92306496",
+        "astSHA256": "ccd6d9d4d803fcadad8aab8384f779d5c99a21a399aa05d838253b8926823c50"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/audit_wechat_bridge.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/scripts/audit_wechat_bridge.py",
+        "bytes": 2441,
+        "sha256": "c4cf41ef3b58d68563bfae55353b333c07ffaed5d25e760caa7b5b2835a43845",
+        "astSHA256": "5d11b5498c5cf5decd83dc6abde296194c7e10dcd772819517868481cce78672"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/benchmark_postgres.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/scripts/benchmark_postgres.py",
+        "bytes": 9727,
+        "sha256": "1f70ea45b4fe8b944663f7064ba8dd1144829abd0cee68edac687cf3413087e8",
+        "astSHA256": "4b9c0b8a979f2049fc4abba7e90347c5d36f6d8dd6ea4237389171ae9f05c1d9"
+      },
+      "candidate": {
+        "path": "backend/scripts/benchmark_postgres.py",
+        "bytes": 9954,
+        "sha256": "fe56f44b7d1df58e3f5bedac04ffc7f4c0511e21f17b0bd1da09ea1c2d6040a8",
+        "astSHA256": "4b9c0b8a979f2049fc4abba7e90347c5d36f6d8dd6ea4237389171ae9f05c1d9"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/check_design_system_flow.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/scripts/check_design_system_flow.py",
+        "bytes": 7578,
+        "sha256": "237171cf575485b29d7552c7b6e36d4c7802dfebc3aa00bee85391cf468fe6fb",
+        "astSHA256": "6015cb95d9ffba27bad18624641beb84bb663fd15eec18563285c2c18cb8b702"
+      },
+      "candidate": {
+        "path": "backend/scripts/check_design_system_flow.py",
+        "bytes": 7578,
+        "sha256": "237171cf575485b29d7552c7b6e36d4c7802dfebc3aa00bee85391cf468fe6fb",
+        "astSHA256": "6015cb95d9ffba27bad18624641beb84bb663fd15eec18563285c2c18cb8b702"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/create_admin.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/scripts/create_admin.py",
+        "bytes": 1900,
+        "sha256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+        "astSHA256": "eb2fc76af63598019f935951857f439002747bd9f859c70f6226a22f1423a8e7"
+      },
+      "candidate": {
+        "path": "backend/scripts/create_admin.py",
+        "bytes": 1888,
+        "sha256": "cee0d8ad017419600a16efbc9bc6d531c0f10a4be39c10f80db1dbb035845580",
+        "astSHA256": "80d1dc73a5d0316dfe55a5c1d5acf6d9fabf4e8e6fcbb3e14b0081f007ee0540"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/export_wechat_contract.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/scripts/export_wechat_contract.py",
+        "bytes": 2736,
+        "sha256": "75e626db5c2e1aced1e0d3af9c7ce0bed90975ad272d518f3c62bfa14f042cd2",
+        "astSHA256": "79ff2427f411895d16088f3712d7030adf9db85732c77041d32a9222466f798e"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/finalize_wechat_bridge.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/scripts/finalize_wechat_bridge.py",
+        "bytes": 12314,
+        "sha256": "57bd20a10901bb62b96821c82adc8caf1eafe345a550cd7f91c654d38c393fa2",
+        "astSHA256": "fbe0855ad7c0579f78a120f1f957055efb5fd446d6472632bcf11f0b026aff96"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/grant_photographer.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/scripts/grant_photographer.py",
+        "bytes": 1586,
+        "sha256": "7a1500a8d30f9e7861be5e2d044050448a1d2018306a393ea37f140ecf72b161",
+        "astSHA256": "ecfe599e746775cbec1197cdbeafaa5c800efcef7f53c5df917d023f4dc7bb2a"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/m2_integration_server.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/scripts/m2_integration_server.py",
+        "bytes": 6964,
+        "sha256": "101583b7d3fdcae0189e73c43bd79a17084a4f135296bed89f5f85d3d7638597",
+        "astSHA256": "839a97294c38f2eea838cd89f63cb46c263c23079512da9d47ab7d1d3dab8401"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/m2_r1_postgres.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/scripts/m2_r1_postgres.py",
+        "bytes": 21117,
+        "sha256": "297ca6a826a9221815edaf3e135d972e31791935cd55003c9daaa5ff5e076f76",
+        "astSHA256": "e1ae530249cfb1f874573223ae29ac1ca3d34516911305df1c06c19f82035ae4"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/postgres_sandbox.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/scripts/postgres_sandbox.py",
+        "bytes": 7465,
+        "sha256": "52b370d0bc71d2f27e475923997e4ac1648fd3fff5cea73ac5c733d214a59928",
+        "astSHA256": "3c7f5ff2ba5a844a14f078152757d88a77066de6eb89baacb12bdbcca5ff23aa"
+      },
+      "candidate": {
+        "path": "backend/scripts/postgres_sandbox.py",
+        "bytes": 7573,
+        "sha256": "51c08bd171692f34c1bf1aa778605263c5b65d7ff91e67d792839b3f0939a34c",
+        "astSHA256": "ce9e9089edaef7d80d1d66b173129961a5ea0fdd57f68e8af530d9a212b515e5"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/roadshow_demo.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/scripts/roadshow_demo.py",
+        "bytes": 6210,
+        "sha256": "1cf5793225cdd2e1395fb90fdbb69ab280876c7e77d4799ba6b8be89de56c68c",
+        "astSHA256": "3cd48554f7749003c5787b6f265e4fd3411b2f3f8c41e77af05eb96d37a24987"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/run_design_system_acceptance.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/scripts/run_design_system_acceptance.py",
+        "bytes": 1389,
+        "sha256": "feb302a176453687df5d159a06669ca5d526d9bb0c5565450b72ba24e94dadb7",
+        "astSHA256": "92d41df77768a69fed4315ad930bba7e1ac93b7ed9f3a30475ada8f42f05caa8"
+      },
+      "candidate": {
+        "path": "backend/scripts/run_design_system_acceptance.py",
+        "bytes": 1389,
+        "sha256": "feb302a176453687df5d159a06669ca5d526d9bb0c5565450b72ba24e94dadb7",
+        "astSHA256": "92d41df77768a69fed4315ad930bba7e1ac93b7ed9f3a30475ada8f42f05caa8"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/seed_demo.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/scripts/seed_demo.py",
+        "bytes": 1856,
+        "sha256": "a76e0faf7eeb9256109f8bf80cd631af7ff2b5a41491b9afca59c9565b614887",
+        "astSHA256": "4a423fb8ca1c63753d444d0b49e793152c3446619f427264fd271f9b69422bde"
+      },
+      "candidate": {
+        "path": "backend/scripts/seed_demo.py",
+        "bytes": 1926,
+        "sha256": "de09b9b4fd7adaee3a4136b67a5ca9068259533d948bd7586ad397cd5f94ac3d",
+        "astSHA256": "4a423fb8ca1c63753d444d0b49e793152c3446619f427264fd271f9b69422bde"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/test_postgres.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/scripts/test_postgres.py",
+        "bytes": 4490,
+        "sha256": "bf51b4344fcc03332dfc42c7cd89578086cf7b2650327c77f154efc936da202a",
+        "astSHA256": "527db704c4a5840822b1c482066bc4191b71bb682f6646ec5c691d0f49b08d67"
+      },
+      "candidate": {
+        "path": "backend/scripts/test_postgres.py",
+        "bytes": 4612,
+        "sha256": "f5c8c9272d41f6725a7f3f9a589a699514e33ffb44e1c990fb13db8f635e5837",
+        "astSHA256": "527db704c4a5840822b1c482066bc4191b71bb682f6646ec5c691d0f49b08d67"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/verify_customer_bridge_http.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/scripts/verify_customer_bridge_http.py",
+        "bytes": 13812,
+        "sha256": "a6f2f82a453a80c65c7883e95d1a8fa17438f92e215d749ed7b1671b27f837c6",
+        "astSHA256": "105661c9afd6b954ef05272829fab7f6ee719bb71b51abf9fc6d568d77f5ed9d"
+      },
+      "candidate": {
+        "path": "backend/scripts/verify_customer_bridge_http.py",
+        "bytes": 14157,
+        "sha256": "a701fa4ace6caabd66a4bf9a76e3596d070766fd6721b84dcbc57cbd661d030b",
+        "astSHA256": "105661c9afd6b954ef05272829fab7f6ee719bb71b51abf9fc6d568d77f5ed9d"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/verify_metadata_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/scripts/verify_metadata_overlay.py",
+        "bytes": 17962,
+        "sha256": "459accd36e71202a12609deb08fb431b96ef582a5dcf46ab6e80d78432d09c7d",
+        "astSHA256": "cfdf5d806e998de6fba00c00a1f49dae575fe48a84ad2decb4613c991c8df24f"
+      },
+      "candidate": {
+        "path": "backend/scripts/verify_metadata_overlay.py",
+        "bytes": 18400,
+        "sha256": "927dd4b77f1e5e261325f42ac55cc9b5ca526f68e2dc3f2daa8f89e254a958b1",
+        "astSHA256": "cfdf5d806e998de6fba00c00a1f49dae575fe48a84ad2decb4613c991c8df24f"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/scripts/verify_postgres_http.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/scripts/verify_postgres_http.py",
+        "bytes": 17184,
+        "sha256": "51cb8afb71848b7de64ba23f64912670462320f2dac2e96a711c3b79551aa7b2",
+        "astSHA256": "89d682296e8928af768065e50f788e442edd575449238a516ac12ebf0db2843e"
+      },
+      "candidate": {
+        "path": "backend/scripts/verify_postgres_http.py",
+        "bytes": 17603,
+        "sha256": "aa07bf3fd7b3e2e40a42547c52bfe920a9fc2bfb95551f1d6c76f2c2037e71aa",
+        "astSHA256": "89d682296e8928af768065e50f788e442edd575449238a516ac12ebf0db2843e"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/__init__.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "candidate": {
+        "path": "backend/tests/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "astSHA256": "3543b4693a36a1098850b8bc928887694ed59a6deb7d3dfd0339de01f55a77b6"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/conftest.py",
+        "bytes": 4259,
+        "sha256": "44e39dc264a14e890942945d64eafd044b0b3033ddd00d5bf2865b7a324d44e2",
+        "astSHA256": "8d6e635f2135b69e07d9c6d2897bf076a9b8e0925a2264acc8401aa67ecef7ba"
+      },
+      "candidate": {
+        "path": "backend/tests/conftest.py",
+        "bytes": 3899,
+        "sha256": "39982609551029c00f2d5517cde665207eea52d2afae0a337306533606970e8d",
+        "astSHA256": "dc2fea51f0240de20562049158c1d6d6aed5ecd5a94f705db9241010540786f6"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/fixtures/metadata-manifest.json",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/fixtures/metadata-manifest.json",
+        "bytes": 4346,
+        "sha256": "f7f7e96fec377d0503c0aad727b617037e1cbca44458413765083adc05f580f8"
+      },
+      "candidate": {
+        "path": "backend/tests/fixtures/metadata-manifest.json",
+        "bytes": 4434,
+        "sha256": "53354faab414cb7dd638a3a668b2a000551e0db13a37436ec6d97456b51e1571"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/media_fixtures.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/media_fixtures.py",
+        "bytes": 1567,
+        "sha256": "401d76d45edb69dc5f1122d75dce6fb56f39a1e857f66b8c41a19a9c882096a6",
+        "astSHA256": "f5ff401894c196e0ecbb82cb73115beb04d5b3f7d4b8463f38d68e0df5c92c11"
+      },
+      "candidate": {
+        "path": "backend/tests/media_fixtures.py",
+        "bytes": 1567,
+        "sha256": "401d76d45edb69dc5f1122d75dce6fb56f39a1e857f66b8c41a19a9c882096a6",
+        "astSHA256": "f5ff401894c196e0ecbb82cb73115beb04d5b3f7d4b8463f38d68e0df5c92c11"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/metadata_samples.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/metadata_samples.py",
+        "bytes": 4029,
+        "sha256": "bd619dba10c46fba2d9f3afb722246a345b439c1839f3158311ce7f20f069482",
+        "astSHA256": "466943751fe1fb03b2a3c2ff4091d50541f6b6ded86bee65f664171dafdfb979"
+      },
+      "candidate": {
+        "path": "backend/tests/metadata_samples.py",
+        "bytes": 4142,
+        "sha256": "b59530738af3ec8581b74f456fb8f488cbb08cffe0e70686a814ee4568137541",
+        "astSHA256": "466943751fe1fb03b2a3c2ff4091d50541f6b6ded86bee65f664171dafdfb979"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/__init__.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/__init__.py",
+        "bytes": 71,
+        "sha256": "5810dd66ba35cc19caf729e3440f2f061b2d50d0a1604dde36571b614564a973",
+        "astSHA256": "faf54e91dfd5ed0b28d5edb5716807a2c53986344be20b5d1433b099c0983eaf"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/__init__.py",
+        "bytes": 72,
+        "sha256": "29174bb7060845bc0209d969af4fdc2a2eb76874d13c3429f9693fe996a9f798",
+        "astSHA256": "faf54e91dfd5ed0b28d5edb5716807a2c53986344be20b5d1433b099c0983eaf"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/c4_workers.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/c4_workers.py",
+        "bytes": 1411,
+        "sha256": "7ca13bb296cf72d6e33790dd608e6b1d8d9efd040ebb89d89717aa695ac6d1a8",
+        "astSHA256": "b02f879d1694cb164109d37e18eaad7ad18d4f9d4e64706ba6d8d1799c339f46"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/c4_workers.py",
+        "bytes": 1448,
+        "sha256": "b1183536ca8422b0ae0fbfc9bd962727d8da57006a655363947c339533782f90",
+        "astSHA256": "b02f879d1694cb164109d37e18eaad7ad18d4f9d4e64706ba6d8d1799c339f46"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/conftest.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/postgres/conftest.py",
+        "bytes": 3657,
+        "sha256": "635cc78a05ebee184087effeda5f43511cb9402ae9092b804a35ee32371e072d",
+        "astSHA256": "2f025665aa757b74e3745e6154a3147d373fb73b9f866e7600bbc8a61e5341a6"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/conftest.py",
+        "bytes": 4631,
+        "sha256": "b52e55f60c4e5dfd9b4ad118e8657494dff0718a02f04a880b0b1191a5e059bb",
+        "astSHA256": "2f81e8a3ce265e1ac9cb9b533d135c478340e94c73f58808faf1a555dbf9d046"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/pg_workers.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/pg_workers.py",
+        "bytes": 4310,
+        "sha256": "ffb19385c1fa90a3220dcf3f37f0f2430435e6e7f74c4b38a608d69c725d298a",
+        "astSHA256": "e530c236b9d57f485bd83cf840738298da3d0b6bd2bdca307ec234932d78d7d5"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/pg_workers.py",
+        "bytes": 4430,
+        "sha256": "f7dedee34b1c47582bf72cee6fb5aafb8a66342896c397df9d01cfe1ad0521b8",
+        "astSHA256": "e530c236b9d57f485bd83cf840738298da3d0b6bd2bdca307ec234932d78d7d5"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/pytest.ini",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/postgres/pytest.ini",
+        "bytes": 152,
+        "sha256": "acadd3177b728c9bbdc709cbfb6421fcb5125972179f13093d16eefc120022eb"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/pytest.ini",
+        "bytes": 158,
+        "sha256": "707ef348413340abcea15828b4337fb16039d8003b67a7c66804786e688971fb"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_concurrency.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/test_concurrency.py",
+        "bytes": 7920,
+        "sha256": "0d82ee77a9689440fe6a8b7d3e0aca4f9dee8161113b3aa23b12899e8bd484ae",
+        "astSHA256": "84d16f109551a2753967fe1bd7042b3749aa08c27ced60c5958f479bdb63de06"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/test_concurrency.py",
+        "bytes": 8134,
+        "sha256": "25a036782fe47ab8fe9d0eed545564856c527b8fe8d44222b0eb67176e973dd7",
+        "astSHA256": "84d16f109551a2753967fe1bd7042b3749aa08c27ced60c5958f479bdb63de06"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_customer_bridge.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/test_customer_bridge.py",
+        "bytes": 7988,
+        "sha256": "d4022b02013e2c0445b65db994ca3c139bb73f4b7b2a2d17d4da9b88ccef7d79",
+        "astSHA256": "f493be33866dcf3ceb1ecdb48e5acc0c807501a3501217f25e992468135c8edd"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/test_customer_bridge.py",
+        "bytes": 8209,
+        "sha256": "f457221b21498c3f98e656fd72f00c53b84f17757390da65a31e10815864c64b",
+        "astSHA256": "f493be33866dcf3ceb1ecdb48e5acc0c807501a3501217f25e992468135c8edd"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_customer_sms_login.py",
+      "comparison": "CANDIDATE_ONLY",
+      "canonical": null,
+      "candidate": {
+        "path": "backend/tests/postgres/test_customer_sms_login.py",
+        "bytes": 11624,
+        "sha256": "7ec5512962886174fe427fd6aecfb42f9e68d94a7f29c25639a0681fe4d0c83e",
+        "astSHA256": "c0e0f16be0cd17ccefc26894af26ac955ee26353124298ba31398f44668f86ce"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_metadata_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/test_metadata_overlay.py",
+        "bytes": 4870,
+        "sha256": "99af326016ac416069ce76a7d5223abaa1c6e28998f145e542ec2122d7b661d0",
+        "astSHA256": "a1cbadf36e052066212bd4cc4f376ebb84e9e89e02228d5cfe8f56fe80ffe322"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/test_metadata_overlay.py",
+        "bytes": 5009,
+        "sha256": "76922f48d87fa9a975537aaece452adfc953bc37caa25262379a44c963e08c6c",
+        "astSHA256": "a1cbadf36e052066212bd4cc4f376ebb84e9e89e02228d5cfe8f56fe80ffe322"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_migrations.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/test_migrations.py",
+        "bytes": 7032,
+        "sha256": "ad69eb8f8af7cab0c048df3d43af34e8356cd1fce23659be3fb6fd47cade8e0e",
+        "astSHA256": "1e5bfc1b4b82dc0287c713b49b439d2a27d05ae99f83622d9122b29c7d92e5bd"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/test_migrations.py",
+        "bytes": 7204,
+        "sha256": "b6d50aab35fd28da66904abc1c375101b7dca247639ca04daa39b1212f932bd0",
+        "astSHA256": "1e5bfc1b4b82dc0287c713b49b439d2a27d05ae99f83622d9122b29c7d92e5bd"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_queries.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/test_queries.py",
+        "bytes": 4953,
+        "sha256": "58e511bf1e1eed50e067e98ab68560a4697ebefd116395d801eddc74a8c04dae",
+        "astSHA256": "c4dff7a584f084339d8486eede9c243c7eee1ae08032da6bcda9bbcb9a6ecf3c"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/test_queries.py",
+        "bytes": 5072,
+        "sha256": "8e2b59ee2281dd0d2a5ee1e82b9c4665b53e587da791d98eba6b08c429dd500e",
+        "astSHA256": "c4dff7a584f084339d8486eede9c243c7eee1ae08032da6bcda9bbcb9a6ecf3c"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_retouch_cloud_scope.py",
+      "comparison": "CANDIDATE_ONLY",
+      "canonical": null,
+      "candidate": {
+        "path": "backend/tests/postgres/test_retouch_cloud_scope.py",
+        "bytes": 5169,
+        "sha256": "d7ac38884d47a1e53f418cdf8ce5b3a6d593def56e9e35b3d3d7fe34aa6837d4",
+        "astSHA256": "41529e0650f47326fb1c35459c5d2451840476ce34d3e79fa3531ec703fbd8c1"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_retouch_review.py",
+      "comparison": "CANDIDATE_ONLY",
+      "canonical": null,
+      "candidate": {
+        "path": "backend/tests/postgres/test_retouch_review.py",
+        "bytes": 6987,
+        "sha256": "1cd91c0648664abbe158ea29a0664f1641cd7ce6235cdcf5171f7bf9019da87c",
+        "astSHA256": "b61befb205eed19185237c6512492b57d50b32821388fb8fdd349fcb952853bf"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_runtime.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/postgres/test_runtime.py",
+        "bytes": 12070,
+        "sha256": "db700134aafcc83016093fc7fb559d6e85556422b7a419d5dba9ab55b69a94b2",
+        "astSHA256": "787bdf153f62f2e0fd6b8b052fc993dc7d9d52f6df033047467ce3fe1205c63b"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/test_runtime.py",
+        "bytes": 12070,
+        "sha256": "db700134aafcc83016093fc7fb559d6e85556422b7a419d5dba9ab55b69a94b2",
+        "astSHA256": "787bdf153f62f2e0fd6b8b052fc993dc7d9d52f6df033047467ce3fe1205c63b"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_sandbox_guards.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/postgres/test_sandbox_guards.py",
+        "bytes": 4089,
+        "sha256": "ca055638b0fefd9d6159a33c2218bd284fbe37398db3e1fddd1f4c359a7408a7",
+        "astSHA256": "4a276164fe95bbd11211a77292c3ac8d03a02a033bcaa40226d4bed01bd6ca52"
+      },
+      "candidate": {
+        "path": "backend/tests/postgres/test_sandbox_guards.py",
+        "bytes": 4226,
+        "sha256": "f019d3b3b431e24810f64b1a8a197a74601806282a5addcae340f89315330486",
+        "astSHA256": "4a276164fe95bbd11211a77292c3ac8d03a02a033bcaa40226d4bed01bd6ca52"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/postgres/test_unified_orders.py",
+      "comparison": "CANDIDATE_ONLY",
+      "canonical": null,
+      "candidate": {
+        "path": "backend/tests/postgres/test_unified_orders.py",
+        "bytes": 12506,
+        "sha256": "8c37b59d2370d2932b8980682fe4505ce7ccf236058af7fc56cfd046bd0e4c92",
+        "astSHA256": "b99b1d56a501d30049a2a5e04deeeaae950de1148426a5dbf9871428ae98dc0b"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/retouch_acceptance.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/retouch_acceptance.py",
+        "bytes": 907,
+        "sha256": "820b49edc313badb7d24243a1e53482d746398cbebc018e9a1749eb335276ee0",
+        "astSHA256": "d2c14674d2184de4264454002bc58329bd29851aedbee6c58950b9518d5db345"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/tenant_fixtures.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/tenant_fixtures.py",
+        "bytes": 2058,
+        "sha256": "941969b52add1e4f55cb6aa8b5cfb6a71d06fb4cb4531e10040c43afe0fb15f6",
+        "astSHA256": "794aa2d0239c531a81aab4a364902f2c5c28bc525173d80292ae6ef9f207f516"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_analyzer.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_analyzer.py",
+        "bytes": 4167,
+        "sha256": "4ae870184a9561ef4a1523417229a443c05c601ba256b80175cf61029862e6fa",
+        "astSHA256": "e17477ddc09f511d8a31aad373fefdf014d929cbdd493bd13a3cc7b298051a19"
+      },
+      "candidate": {
+        "path": "backend/tests/test_analyzer.py",
+        "bytes": 4287,
+        "sha256": "2ba19bff2b72aaed9a31ca4933b069242bb18c91b35dd39098f64349d22364a4",
+        "astSHA256": "e17477ddc09f511d8a31aad373fefdf014d929cbdd493bd13a3cc7b298051a19"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_auth.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_auth.py",
+        "bytes": 9459,
+        "sha256": "da1afdbe796b0b355f5a7b463e0be164ae601921739c5d824df97287540fec2a",
+        "astSHA256": "535cc0be9a95acfe220c67ecabca4ffe16fedc3f473c109457861058b568aae2"
+      },
+      "candidate": {
+        "path": "backend/tests/test_auth.py",
+        "bytes": 5428,
+        "sha256": "eda8e73f294b57597ac277a6aa5f57842cc718e88f1a3f42da02393d34bf0d73",
+        "astSHA256": "1f67656811eaaad713950f8380ebec20e095dbf065bcaf6056e189739b1bc119"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_auth_continuous_policy.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_auth_continuous_policy.py",
+        "bytes": 16819,
+        "sha256": "a08ecdb1762e645ab84f4614a1d6745be7c564b443f41aa7b09cc3e37826064d",
+        "astSHA256": "b5df626b6ea5e6bdf10d5de9be06c1ee556078213f2e4421e741094a1c3edcc2"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_auth_continuous_services.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_auth_continuous_services.py",
+        "bytes": 14368,
+        "sha256": "d8d3aa30d242619f9d55053f3091a2b816af2e4d89447fb51d45fc9f3b6fe372",
+        "astSHA256": "017843bcb22482ebe06cf470eaca7c37fe1ee9b82c5bb2ac2de30f9f179386e9"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_auth_pilot.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_auth_pilot.py",
+        "bytes": 9850,
+        "sha256": "be3252d16176245902019bcd57a1497dd34bb69db60a4da1acf2850474eb6dae",
+        "astSHA256": "269c0bc4222e4a829622b0c5ae4ef900eb554689cfab233774bf8633089babaa"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_auth_staging_profile.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_auth_staging_profile.py",
+        "bytes": 4366,
+        "sha256": "6709034dd0260ea8428091c280be492bb98c7476601dd2f014dde59399dcabc1",
+        "astSHA256": "2062f587ec36e276b916c607bda8dab2917a0801036b9a10a7204fd24857d084"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_catalog_filters.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_catalog_filters.py",
+        "bytes": 7889,
+        "sha256": "4fe414e31feabfe894f7d8a6b56142886e7c88e0e14a60329b22ec19da1ff9ab",
+        "astSHA256": "ee62389b0c2aa2c0da1305784bee6a013c74b4bfb5fe195d980ea8a0083fd857"
+      },
+      "candidate": {
+        "path": "backend/tests/test_catalog_filters.py",
+        "bytes": 7889,
+        "sha256": "4fe414e31feabfe894f7d8a6b56142886e7c88e0e14a60329b22ec19da1ff9ab",
+        "astSHA256": "ee62389b0c2aa2c0da1305784bee6a013c74b4bfb5fe195d980ea8a0083fd857"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_cloud_release_auth_pilot.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_cloud_release_auth_pilot.py",
+        "bytes": 17827,
+        "sha256": "04659ebe1a609b4bc45ad6e60f8cb94ed1f8e75d717aa75d4b8176912a80bc59",
+        "astSHA256": "4f28243b303187483bc89d2f5cfba6afe4b43125d61a8593955d5d1c04fa4137"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_company_tenancy.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_company_tenancy.py",
+        "bytes": 33959,
+        "sha256": "57dea6d1096a85c83783f4f29d321b691eb79b795e45df8e0bf9d90dea0155c9",
+        "astSHA256": "2114161b33c41cd1ceaef6ec95e17bbab049b4c342b756e02744e6cb43b10e78"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_customer_bridge.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_customer_bridge.py",
+        "bytes": 22318,
+        "sha256": "491e23d044b615330c84e17929f5d5d478028e13ab770eb2f2e185918b10fcfb",
+        "astSHA256": "efd21e72425cca50acb11f69d45bef874c2c510e43298a58689525a0da33cc91"
+      },
+      "candidate": {
+        "path": "backend/tests/test_customer_bridge.py",
+        "bytes": 22207,
+        "sha256": "ce730a5e9bda6c30158d420b100d22702ea16b1aba72e61d09b42a3eae677e5d",
+        "astSHA256": "91d41fa87dd14542590d778d5322ecc1eee6fdad3c37fb0aa8745b70cdedcff4"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_customer_retouch_review.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_customer_retouch_review.py",
+        "bytes": 11253,
+        "sha256": "5b1482b6f6e96f1dc452d62fcdf14cd906e8331fa15de6fbf835c8f9a9e52e55",
+        "astSHA256": "dffe7a6fc2a01e39598d03a6d397f20c7af674dfdfbecf3991c8a015b74f1652"
+      },
+      "candidate": {
+        "path": "backend/tests/test_customer_retouch_review.py",
+        "bytes": 9583,
+        "sha256": "89a07341e4b25a0fb2c6d8b29922947a3a23ecd6d0a646f7715ff329ef4923ed",
+        "astSHA256": "76bdc68d46dab2c9c7c58606af53282f307a033409f087ffd69a7b9f0a1ea348"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_deliveries.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_deliveries.py",
+        "bytes": 14289,
+        "sha256": "04541ea0a0288a42d76fef7d64e486df4247a76c9065550cdabdc4375143f5e5",
+        "astSHA256": "3fc05a5026c3e3a7e4082a128d06dd759f314e6bd997e3e478819940270b4904"
+      },
+      "candidate": {
+        "path": "backend/tests/test_deliveries.py",
+        "bytes": 13315,
+        "sha256": "2d14a97f9465810d823fe306e0421be298e09b1e2f7544ca3b047b83eee608c8",
+        "astSHA256": "1535bf9174123f8d156060a2336049bb280bb6d997286a1be8de4652001ca026"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_draft_migration.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_draft_migration.py",
+        "bytes": 3013,
+        "sha256": "931005a961ad5b1853abb17999d0d0f364385eecff26746cc8e0de5a4a2845a7",
+        "astSHA256": "e48f0ad1583475f38c6358c8bc34dd854be0bcd129fba018d5ecda9c07de85fd"
+      },
+      "candidate": {
+        "path": "backend/tests/test_draft_migration.py",
+        "bytes": 3013,
+        "sha256": "931005a961ad5b1853abb17999d0d0f364385eecff26746cc8e0de5a4a2845a7",
+        "astSHA256": "e48f0ad1583475f38c6358c8bc34dd854be0bcd129fba018d5ecda9c07de85fd"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_dual_customer_scope.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_dual_customer_scope.py",
+        "bytes": 13938,
+        "sha256": "ee79fb8598bc5b7ed6e2f17a53869aeadf874ab3b40075739f53322504812d14",
+        "astSHA256": "62373ade00aee97accf3f93640fe388a72c55a6bdc2bf24ce9efdec31e6da8e1"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_email_identity.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_email_identity.py",
+        "bytes": 14630,
+        "sha256": "e6820edb27eb9c0664a2c3d0f7b8aef4d19356279cdf541b9365b1b0977ea8e7",
+        "astSHA256": "fe9810b5a36638931df2ad722765ff057ca7b6c3c3d9a0c522a13480d748e7bf"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_geometry_contract.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_geometry_contract.py",
+        "bytes": 2146,
+        "sha256": "199663672ba6ccc3432066ea792246eb04e083b9486eb05e0bd019df3df84da8",
+        "astSHA256": "2dbf345c74f8abddf880d50c5ade201ce059ccb7e2dcd19d9191e81136bbc5e8"
+      },
+      "candidate": {
+        "path": "backend/tests/test_geometry_contract.py",
+        "bytes": 2203,
+        "sha256": "9b2d608cec1769eca97091f8dd27fa170c31cbf75333ac41282ab66672f9b706",
+        "astSHA256": "2dbf345c74f8abddf880d50c5ade201ce059ccb7e2dcd19d9191e81136bbc5e8"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_health.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_health.py",
+        "bytes": 1086,
+        "sha256": "b0556d7dd6823a520feca3365eb3f1038c91e733f4457c7d3c00d5946486963b",
+        "astSHA256": "109815929a30909ba9237ee0c1c96e3d6686a1cca4663b88e3330906ec0ebf7c"
+      },
+      "candidate": {
+        "path": "backend/tests/test_health.py",
+        "bytes": 1122,
+        "sha256": "b68c6f2a280c131360e2f9d3188fc1ab1f5dbec18ce5e4fae2986873bea03d0b",
+        "astSHA256": "109815929a30909ba9237ee0c1c96e3d6686a1cca4663b88e3330906ec0ebf7c"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_identity_migration.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_identity_migration.py",
+        "bytes": 7382,
+        "sha256": "646fabf567d64f97744d858840f0c9f669eac6b6fd39e10dd7bbbc26bcd2b4c2",
+        "astSHA256": "b73c034cf062cfae7423c061ef11ef6c07d0680af5eb862b700979e6dcd3d567"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_image_export.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_image_export.py",
+        "bytes": 14200,
+        "sha256": "a5c396bb348af684d6fca84d56ba7aa0ba9582312fbfc054612156b3a60e6998",
+        "astSHA256": "4bab3b34e32977a45123e8dbff04056201ead5dc116f12f00a8b07b34aed539c"
+      },
+      "candidate": {
+        "path": "backend/tests/test_image_export.py",
+        "bytes": 13483,
+        "sha256": "fb170b080505616c54fade20952756a53ac2f782c8a47c8d7e611b7da009e456",
+        "astSHA256": "5880b748bc05fb1ba7a54ed276b7a2d4b9d4be709c08cc37a9d053d8031b76c9"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_image_geometry.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_image_geometry.py",
+        "bytes": 7690,
+        "sha256": "93cb445e458ad31e4bee63af8ba93ab76c9143339349260ae2712b8fa27d48d6",
+        "astSHA256": "ae1d627ade2059f0bbb8ba53ca9d6fd9ec02898f5b8aa3e180c78ac3373e93af"
+      },
+      "candidate": {
+        "path": "backend/tests/test_image_geometry.py",
+        "bytes": 7868,
+        "sha256": "d1a4caea17e55ed741fec2456731111ed869030df9730f80364edb3202c63dfe",
+        "astSHA256": "ae1d627ade2059f0bbb8ba53ca9d6fd9ec02898f5b8aa3e180c78ac3373e93af"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_image_preview.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_image_preview.py",
+        "bytes": 5619,
+        "sha256": "51bfbb5152f3c3e7717852473d5709728cb219056315b7980dcfcc8d451730a6",
+        "astSHA256": "3bdb80d5b5e86303bfccbbc50afe344354c28c0a488309caae8a6e3c865b1dc1"
+      },
+      "candidate": {
+        "path": "backend/tests/test_image_preview.py",
+        "bytes": 5619,
+        "sha256": "51bfbb5152f3c3e7717852473d5709728cb219056315b7980dcfcc8d451730a6",
+        "astSHA256": "3bdb80d5b5e86303bfccbbc50afe344354c28c0a488309caae8a6e3c865b1dc1"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_isolation.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_isolation.py",
+        "bytes": 969,
+        "sha256": "ade07c4d69758a24012009292922a98f8aedb2a55768d0c6d4d343d91d1c7450",
+        "astSHA256": "cbf19d505241015e8d8ac98a66a63ca72054255a13ad9842813dabef951171d5"
+      },
+      "candidate": {
+        "path": "backend/tests/test_isolation.py",
+        "bytes": 997,
+        "sha256": "c19b930528b4a18c08e37c513c5bbbf500ce35eeab4babff31e682685e420ee6",
+        "astSHA256": "cbf19d505241015e8d8ac98a66a63ca72054255a13ad9842813dabef951171d5"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_m2_r1_admin_operator.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_m2_r1_admin_operator.py",
+        "bytes": 3017,
+        "sha256": "ce3d02f5efb888ed2a7aa300223f1f47652538208a2f87b7094dabaf00e72b5d",
+        "astSHA256": "f20aa341b43f9a75f42ffc12fcc81eb4449272828149014b1b951c8c0fa26120"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_metadata_compatibility.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_metadata_compatibility.py",
+        "bytes": 11359,
+        "sha256": "2791b23752ec68654b35167755c7e30367adf08515ed4ff6f0fd57c3f2493a1a",
+        "astSHA256": "c595ff9409a417b863b505bcb7ac32c13028e2c71ac32ae65a30a5313e8d5529"
+      },
+      "candidate": {
+        "path": "backend/tests/test_metadata_compatibility.py",
+        "bytes": 11629,
+        "sha256": "ff195387054c02ee0596f0a94e07d062eaca54971a00dc97788a6a5f1bf0eaf0",
+        "astSHA256": "c595ff9409a417b863b505bcb7ac32c13028e2c71ac32ae65a30a5313e8d5529"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_metadata_index.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_metadata_index.py",
+        "bytes": 19715,
+        "sha256": "a4b82104292c9e0b4913d49c13b191b9be5f9b53ae8482c3a5a8509584e014ed",
+        "astSHA256": "f724cebcc366b26875528a473aea99c8e30ade7de495f4ec2163f3018d14f278"
+      },
+      "candidate": {
+        "path": "backend/tests/test_metadata_index.py",
+        "bytes": 20225,
+        "sha256": "7a6a1ab02ee77c8069acfff414c13915155addbb01d48b68b237a49b8009e82b",
+        "astSHA256": "f724cebcc366b26875528a473aea99c8e30ade7de495f4ec2163f3018d14f278"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_metadata_index_edges.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_metadata_index_edges.py",
+        "bytes": 7191,
+        "sha256": "1db5256c6b05f4ca3b1d7fd81a1150ef30c76185d9da99ca7be0c77fa1c4d42e",
+        "astSHA256": "727f7b32ececfb23b656591d6557618bc0c903bd0702290fa1e75850f2a278bc"
+      },
+      "candidate": {
+        "path": "backend/tests/test_metadata_index_edges.py",
+        "bytes": 7376,
+        "sha256": "4918a29e140a5253f4fca7eb307a28ce31404d51dec0b3d7efb73af8a8e3df0a",
+        "astSHA256": "727f7b32ececfb23b656591d6557618bc0c903bd0702290fa1e75850f2a278bc"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_metadata_issues.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_metadata_issues.py",
+        "bytes": 7453,
+        "sha256": "00aa30b77574a2ef28efc30815b6187aeed2953ced3e8c9c1abb80c6baf56647",
+        "astSHA256": "aa4eab98d54682f5229ab44a3f4457e5c1d0cd705ddb04d69c7bc0a17a9a5538"
+      },
+      "candidate": {
+        "path": "backend/tests/test_metadata_issues.py",
+        "bytes": 7644,
+        "sha256": "729d934d4d93e5c9b1ce60821971e87322839842809384b8b0c50a339a1e47ee",
+        "astSHA256": "aa4eab98d54682f5229ab44a3f4457e5c1d0cd705ddb04d69c7bc0a17a9a5538"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_metadata_overlay.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_metadata_overlay.py",
+        "bytes": 22736,
+        "sha256": "e1fd91247c989e3d8fc758fcc71a461614ce1a736af3addba3249c72e601bfc0",
+        "astSHA256": "070baf273f14b22b5296ea18919fe780af859372434a86a52f83c02473b3f93e"
+      },
+      "candidate": {
+        "path": "backend/tests/test_metadata_overlay.py",
+        "bytes": 23313,
+        "sha256": "5ec1ac8786aedd537f76c54e91fdb9000b8561023f597efba07c23d9ea3b6350",
+        "astSHA256": "070baf273f14b22b5296ea18919fe780af859372434a86a52f83c02473b3f93e"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_metadata_reliability.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_metadata_reliability.py",
+        "bytes": 7071,
+        "sha256": "4c0bee0b6e6e96e2fab1e4e11a117a9b5ee7929011199b1fa312a23ee580d920",
+        "astSHA256": "168a4264ef3cfaf0bcc040877244b7d750ee7737cc8b19d7876e233ff6fb0159"
+      },
+      "candidate": {
+        "path": "backend/tests/test_metadata_reliability.py",
+        "bytes": 7250,
+        "sha256": "938d97d1b1ef3bd87b854c68f968d5c5d0a18731ea5104cd23dbf204be35abf4",
+        "astSHA256": "168a4264ef3cfaf0bcc040877244b7d750ee7737cc8b19d7876e233ff6fb0159"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_notifications.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_notifications.py",
+        "bytes": 3664,
+        "sha256": "ba7e6f083862215033c84cd8d74c46fb49e49f9d9f9813e653bc77bbabb8ff20",
+        "astSHA256": "15209ae0906b4022ec5cf06e8123635328f065eb123ace27b94cdc24dd9b3ca5"
+      },
+      "candidate": {
+        "path": "backend/tests/test_notifications.py",
+        "bytes": 3780,
+        "sha256": "2eeb63c8a23b3e062c89b677110fb7ed8826f6c81fecfb774eca3b8c1c39b900",
+        "astSHA256": "15209ae0906b4022ec5cf06e8123635328f065eb123ace27b94cdc24dd9b3ca5"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_orders.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_orders.py",
+        "bytes": 14572,
+        "sha256": "a062b03efb694cb7f141405dc924dfd4c5efe01292cd172969b6882f6c444a17",
+        "astSHA256": "ebd113a503c27b9563b3d1cc80c9ccac14600ddf59e177eb3067adf6eb0f823f"
+      },
+      "candidate": {
+        "path": "backend/tests/test_orders.py",
+        "bytes": 13278,
+        "sha256": "a8a932a8806266b25bb334978dc3fe58c5a39a2dbd6c50bd814f66b93800a059",
+        "astSHA256": "22487099870aeeeb3c6e3408a7c3e3ceeed81a2e0e9ff297dc184ebdbcc64ec9"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_password_initialization.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_password_initialization.py",
+        "bytes": 18239,
+        "sha256": "3a59aec21d29381d2fdefa96608d8893c4f9b5e823cc52cba2a48b6e717befbe",
+        "astSHA256": "0269fc3cb685c8a62ed18f806c0cf8e2b82a1cd55c0566e5f8acd771bc8151b5"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photo_access.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_photo_access.py",
+        "bytes": 1492,
+        "sha256": "75fd8afecae1c28a40d83ff90139d0b299d5b54593c656ed6c3621688df80c09",
+        "astSHA256": "6727a27aeb81bf4ca80397d1c7b6fcd2af96f2eb8d7a838df36619e869712cff"
+      },
+      "candidate": {
+        "path": "backend/tests/test_photo_access.py",
+        "bytes": 1492,
+        "sha256": "75fd8afecae1c28a40d83ff90139d0b299d5b54593c656ed6c3621688df80c09",
+        "astSHA256": "6727a27aeb81bf4ca80397d1c7b6fcd2af96f2eb8d7a838df36619e869712cff"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photo_annotation.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_photo_annotation.py",
+        "bytes": 10326,
+        "sha256": "c9a6ec49a0df494d6fff2732aff2b8ec4656bf6b58870163106409a4d2138e26",
+        "astSHA256": "1445505013f008d0b655636cb8ab3c2e004ceb0499419f5a9db9bfbc39b3bd87"
+      },
+      "candidate": {
+        "path": "backend/tests/test_photo_annotation.py",
+        "bytes": 10230,
+        "sha256": "79a5f6e8a56e89f953d36fc01db034127587e89b684d6d35ec0b7d3afb817501",
+        "astSHA256": "ba9d977c6b06267ea9ca7d4558d48448ce777f7bb17c4269cdc9f70e2f8dcf9d"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photo_capability.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_photo_capability.py",
+        "bytes": 12221,
+        "sha256": "89a5a4f4ba9ed104f18498a610d20c8584502490c1e291d574825be35f38ff9f",
+        "astSHA256": "9b600df5a2a067aa9167cd70c7733aad80a6e8e4d5b03021162781699a50ca30"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photo_catalog.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_photo_catalog.py",
+        "bytes": 11041,
+        "sha256": "8cf9eb229860373703b7d37c2bd11c0d4228aab0704d44d87c273c2290ac60ee",
+        "astSHA256": "4534956f7d052fb78f317b3a5b798826719acea48a183c0f5bae89d02aa44136"
+      },
+      "candidate": {
+        "path": "backend/tests/test_photo_catalog.py",
+        "bytes": 11041,
+        "sha256": "8cf9eb229860373703b7d37c2bd11c0d4228aab0704d44d87c273c2290ac60ee",
+        "astSHA256": "4534956f7d052fb78f317b3a5b798826719acea48a183c0f5bae89d02aa44136"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photo_edit_draft.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_photo_edit_draft.py",
+        "bytes": 6385,
+        "sha256": "6c4bc0716b8527ebd2d4e478203d35a388734e05408eb894c633eb198d35d0e4",
+        "astSHA256": "934151efa008ae773d521b74fe3b9b90963c54f0d745292c72d5c6b1d2ef7d18"
+      },
+      "candidate": {
+        "path": "backend/tests/test_photo_edit_draft.py",
+        "bytes": 6385,
+        "sha256": "6c4bc0716b8527ebd2d4e478203d35a388734e05408eb894c633eb198d35d0e4",
+        "astSHA256": "934151efa008ae773d521b74fe3b9b90963c54f0d745292c72d5c6b1d2ef7d18"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photo_metadata.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_photo_metadata.py",
+        "bytes": 17042,
+        "sha256": "cf4107cee5fe903dabf878bc5b87765cd2622702379637e73609e86d1835643a",
+        "astSHA256": "12ad7f68bb402af116825d062d50f3361f69471c095e4ff1dcfc0eb5d6a46ea3"
+      },
+      "candidate": {
+        "path": "backend/tests/test_photo_metadata.py",
+        "bytes": 17452,
+        "sha256": "4fe840f39f91b256cd5ba41f865649fb199f20fdfaa33346e38e87e34eea8426",
+        "astSHA256": "12ad7f68bb402af116825d062d50f3361f69471c095e4ff1dcfc0eb5d6a46ea3"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photo_renditions.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_photo_renditions.py",
+        "bytes": 18614,
+        "sha256": "6b46d4fb92ff17d4ad8227c768576d1ec00543eb7ef2e29906dffb1d41561b6a",
+        "astSHA256": "b3123ae4d2ec468d9e25f9e732386c51b1bd68e503c87c5dd0525194d926cb19"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_photos.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_photos.py",
+        "bytes": 11942,
+        "sha256": "61eb0171cc168beed999041ff1b813737ee1aec656a8ce3ced1db84285d80f45",
+        "astSHA256": "53c37c6ba0290530b17b4cd650096a5d1111053455d1dde895ab3fe24298c6aa"
+      },
+      "candidate": {
+        "path": "backend/tests/test_photos.py",
+        "bytes": 11166,
+        "sha256": "8177a7813c4cfb9ac9a550d537c938af40d30e331a0ec30bfa25bd3c23cbd39c",
+        "astSHA256": "d6b6cbdf8b36fed1bb943a1ff8174f222cbdc18d587421dad8df1ee0fe0bc7ae"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_registration_security.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_registration_security.py",
+        "bytes": 3356,
+        "sha256": "6ebd00865a490dc6693e904948ff9e7898db18e8c0ee753dabf274aa1ff72088",
+        "astSHA256": "a6b48f8b8658f7f7d0634106b8d28d637a431b1d14ddf80db5b571cc7c3cd491"
+      },
+      "candidate": {
+        "path": "backend/tests/test_registration_security.py",
+        "bytes": 1916,
+        "sha256": "e90828561243a198c0a64b787b3c89e307ad6ac2c4992b923321fa00986beb9d",
+        "astSHA256": "86ac26267ad02a7d136303033300e343ffad365dcbc39167ce6360f466687335"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_rendition_migration.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_rendition_migration.py",
+        "bytes": 3067,
+        "sha256": "20c5931097d698d99891311bd54b34de9987b589ecae61a2d3c69ac96a52286e",
+        "astSHA256": "f0d2643c1b85f268538400718fc7eb95786e674b1a27842fabe5a8745721694c"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_rendition_thumbnails.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_rendition_thumbnails.py",
+        "bytes": 9292,
+        "sha256": "bdd648c26ff80454bcbbc5e9cc1cb964df67281d507712e52c5114d659296706",
+        "astSHA256": "244718e9dc40c6a81c80f8fa47b5b90aa99a115a542bbc3ebd1842e6ab80de25"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_selections.py",
+      "comparison": "DIFFERENT",
+      "canonical": {
+        "path": "backend/tests/test_selections.py",
+        "bytes": 17283,
+        "sha256": "4d514e7b88725087a3b0c12817f71a04dd11ecfe14379d10783b48b23eb40c7d",
+        "astSHA256": "c6a9f05271554a8133fb54ef79fee405c75de3243d02b8102e03725d0c93b26f"
+      },
+      "candidate": {
+        "path": "backend/tests/test_selections.py",
+        "bytes": 16482,
+        "sha256": "c744ce164dcf23921d08c45169f1239baf98a4d4d9cc570bec7b313ebb4f0d4b",
+        "astSHA256": "6f5ffa7f8c6c426786530d98fb2d1411a91e8c521be78a65de2d603268db0cf9"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_sms_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_sms_auth.py",
+        "bytes": 19837,
+        "sha256": "76b7227795be3aad6cfb065f4f5382d3e6ff8178f2d4137dd66094d0066990cd",
+        "astSHA256": "38fc57cbb08f3977af6a8e19229458c1bffe813aea41d452accbb768376e3476"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_staging_security.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_staging_security.py",
+        "bytes": 3833,
+        "sha256": "0898c5214cca11665e31f95eea852edea59d721c79c1728f6a4970b1ab0e772a",
+        "astSHA256": "b0ee1ff3a3c6674df1258dd26dd008e8a296e755b4c89e9b5517ea5cec26cf4c"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_staging_synthetic_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_staging_synthetic_auth.py",
+        "bytes": 14915,
+        "sha256": "bccebb3b7bb76a67959adde814937338ccf5db4ab21074bc6ce80098974ced5c",
+        "astSHA256": "7f4167b93acf665a5883e8846405883f24e874062eab4ec2b70edb2dd0476a0e"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_staging_v2_http.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_staging_v2_http.py",
+        "bytes": 2068,
+        "sha256": "664bb84b2dc7a7b4dcd80cfdace5a5b27ca5ac59a85bbc417a2a3d2566391ae1",
+        "astSHA256": "f9d50a282fb6a128ca31b1b090063d60baf076a9fdd7bc74f39b8b2ed6acbb4a"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_state_machine.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_state_machine.py",
+        "bytes": 5566,
+        "sha256": "23031da518c15bbf974aaf8b7e4c5f7922939e492d489d648d7aa959b7af8730",
+        "astSHA256": "248d24607581ed28e12a98646f8a50aefe76e1880da3c47c19ae89d13c6cb1b9"
+      },
+      "candidate": {
+        "path": "backend/tests/test_state_machine.py",
+        "bytes": 5715,
+        "sha256": "c43527c0b034b1e03e8fffcd54bc5d610ddc279ada221d873af2932faedb533c",
+        "astSHA256": "248d24607581ed28e12a98646f8a50aefe76e1880da3c47c19ae89d13c6cb1b9"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_storage.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_storage.py",
+        "bytes": 1606,
+        "sha256": "ea0f7b07a2a130bed5030f44043f132314c0c83ac1d4653fdf2d378789ef8102",
+        "astSHA256": "2bb20973c45e1fff02502573ebc1ec2d5da83484c636b28a19041bbd6140df2a"
+      },
+      "candidate": {
+        "path": "backend/tests/test_storage.py",
+        "bytes": 1658,
+        "sha256": "a06ce56eb066e49940c9cf28235cce638fc58befd2ab4db543effa77e4aa1998",
+        "astSHA256": "2bb20973c45e1fff02502573ebc1ec2d5da83484c636b28a19041bbd6140df2a"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_storage_security.py",
+      "comparison": "TEXT_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_storage_security.py",
+        "bytes": 1497,
+        "sha256": "1cf5b529e6392f5c7508631449894e034a846c5311006ca9d65033a4d0c11dc1",
+        "astSHA256": "f078b248dbdd8824358a52373e11afb98aecec96c15791afd1db84992a30ce11"
+      },
+      "candidate": {
+        "path": "backend/tests/test_storage_security.py",
+        "bytes": 1547,
+        "sha256": "7e057fd8efe27122297d2f95d722f2607e9c1d88ddb40dfdba6ebbbac025521c",
+        "astSHA256": "f078b248dbdd8824358a52373e11afb98aecec96c15791afd1db84992a30ce11"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_unified_auth_m2.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_unified_auth_m2.py",
+        "bytes": 14501,
+        "sha256": "1d871da1eb59c3cf7c2829342ba22cdf69c502d3afb2b9c52ea8739e4b606c69",
+        "astSHA256": "fa2b2ec5caf11b11296382651ba21bd7ff3408316f01e20aaa3cfd73725d58c4"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_unified_flow.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_unified_flow.py",
+        "bytes": 6342,
+        "sha256": "365eb03c47c4886c5c47a69129285344d77b709289d4b35a9e48e56f0c8e0a16",
+        "astSHA256": "0339d8b906d3fac832eb82bcce1ee5a6fa7368e215f1d846bc857f1bbe492201"
+      },
+      "candidate": {
+        "path": "backend/tests/test_unified_flow.py",
+        "bytes": 6342,
+        "sha256": "365eb03c47c4886c5c47a69129285344d77b709289d4b35a9e48e56f0c8e0a16",
+        "astSHA256": "0339d8b906d3fac832eb82bcce1ee5a6fa7368e215f1d846bc857f1bbe492201"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_unified_orders.py",
+      "comparison": "IDENTICAL",
+      "canonical": {
+        "path": "backend/tests/test_unified_orders.py",
+        "bytes": 9233,
+        "sha256": "a21a7e2a0045d8e93a6a373156f29702615ea6f80b490c45d29be54d3cbea00f",
+        "astSHA256": "13cec929f41a4deef220fd85033b31de487211e8b620b0dbb4c3bed4324723c2"
+      },
+      "candidate": {
+        "path": "backend/tests/test_unified_orders.py",
+        "bytes": 9233,
+        "sha256": "a21a7e2a0045d8e93a6a373156f29702615ea6f80b490c45d29be54d3cbea00f",
+        "astSHA256": "13cec929f41a4deef220fd85033b31de487211e8b620b0dbb4c3bed4324723c2"
+      },
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_upload_pool_lifecycle.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_upload_pool_lifecycle.py",
+        "bytes": 3635,
+        "sha256": "415f5a666db575ba09b78d88bd05c7b1870be806063a6c7853f5c5674f902138",
+        "astSHA256": "3bf2c1e48986cd4929fda7d289f542e5d71418d5192451561fb41116790e822a"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_wechat_auth.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_wechat_auth.py",
+        "bytes": 36037,
+        "sha256": "ced330fec51b6f307daa9111f59c6c87071fcb7f59f4a397edb58c7a98fd03b5",
+        "astSHA256": "2fbbe0a3c246c55556046a87e2458a5ad67aa64a50d5364aa9ca869ac7a5f1f6"
+      },
+      "candidate": null,
+      "applicationScope": false
+    },
+    {
+      "path": "backend/tests/test_wechat_live_http.py",
+      "comparison": "CANONICAL_ONLY",
+      "canonical": {
+        "path": "backend/tests/test_wechat_live_http.py",
+        "bytes": 3208,
+        "sha256": "42a97d1fd2540b887603ffbcbfc6333c08d8690033461effb8298290e782605c",
+        "astSHA256": "253177439fff283f97f72d912fea6e7e9c5cc03a9491af868d87be26d6972c61"
+      },
+      "candidate": null,
+      "applicationScope": false
+    }
+  ]
+}

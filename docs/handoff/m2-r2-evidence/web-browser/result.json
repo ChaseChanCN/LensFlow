@@ -1,0 +1,26 @@
+{
+  "status": "REAL_BROWSER_RENDER_VERIFIED_AUTH_NOT_VERIFIED",
+  "origin": "http://127.0.0.1:5188",
+  "realProviderCalls": false,
+  "checks": [
+    "Actual default SMS form; password fields hidden until selected",
+    "1440px and 390px light/dark rendered with no horizontal overflow",
+    "Password compatibility entry reveals email/password fields",
+    "Intercepted transport failure preserves phone input and enables manual retry; zero upstream SMS calls",
+    "Real HTTPS API proxy rejects anonymous /auth/me with 401",
+    "Actual registration page renders; no account created or SMS sent"
+  ],
+  "captures": [
+    "1440-light-sms.png",
+    "1440-dark-sms.png",
+    "390-light-sms.png",
+    "390-dark-sms.png",
+    "390-password-compatibility.png",
+    "390-network-error-no-send.png",
+    "390-client-registration.png"
+  ],
+  "browser": "Edg/156.0.4314.50",
+  "interceptedNetworkFailureRequests": 1,
+  "registerText": "创建账号",
+  "uncaughtExceptions": []
+}

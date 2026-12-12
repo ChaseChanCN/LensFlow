@@ -1,0 +1,205 @@
+{
+  "artifacts": [
+    {
+      "path": "../LF041_API_COMPATIBILITY_MATRIX.md",
+      "bytes": 174764,
+      "sha256": "542e130b58944e433905a9943b0e03a0eb286e8e130ada137755d59b20255a72"
+    },
+    {
+      "path": "../LF041_BACKEND_BASELINE_AUDIT.md",
+      "bytes": 20968,
+      "sha256": "1ac046ff93bf2686759f630f8eea2efa8a0b331b2c6909fe2c2a59b2eee70037"
+    },
+    {
+      "path": "../LF041_MIGRATION_REVIEW.md",
+      "bytes": 9661,
+      "sha256": "19be0c050a851e85a91ae55c251e0007526765a5910f20af22c1656e35f49ba4"
+    },
+    {
+      "path": "../LF041_TO_LF042_HANDOFF.md",
+      "bytes": 9955,
+      "sha256": "7a92cff1a61b43a226a9f76808c4299ef7cacf6b71e5afa9393e4953892c8a94"
+    },
+    {
+      "path": "api-compatibility-matrix.json",
+      "bytes": 427097,
+      "sha256": "a48aefbf2d38f7478d395d2e4f1ab511b51aa1b8a057629c9eaaf016ec9a2f4c"
+    },
+    {
+      "path": "assemble_review.py",
+      "bytes": 23208,
+      "sha256": "6009ab7753d086b66b04217699917577f5f0f90878b702c7fdcbde238b00865a"
+    },
+    {
+      "path": "audit-integrity.json",
+      "bytes": 631,
+      "sha256": "d2832fc684f021677ef08a931784780215c1bf3a3d60bd6b78cbc6c1a942ff56"
+    },
+    {
+      "path": "candidate-git-status.txt",
+      "bytes": 252192,
+      "sha256": "838da26741a98da947c5ae278987584d9822a3b6c000acca333822423c962e2c"
+    },
+    {
+      "path": "candidate-head-tree.txt",
+      "bytes": 111906,
+      "sha256": "2a5bba62547baeb7fc0fca9b937dfa3e3c97a4b31d0e8b629acfb1ed4e150c9a"
+    },
+    {
+      "path": "candidate-route-inventory.json",
+      "bytes": 51721,
+      "sha256": "169be173a8aba7738a9f4485757e53fc0d2a5bb52c4222fbca90a1917961c710"
+    },
+    {
+      "path": "candidate-source-sha256.json",
+      "bytes": 95764,
+      "sha256": "a3954b822034395f3251e0cf0a4c71bb73d17ad35a7c0aefed9786aa6419d4ff"
+    },
+    {
+      "path": "candidate-staged.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate-tracked.diff",
+      "bytes": 14440,
+      "sha256": "4064a1f3ec1a9eb802a96a853cc4d2d50444ffe04d5c1bea7b8222823abc4d1e"
+    },
+    {
+      "path": "canonical-git-status.txt",
+      "bytes": 247622,
+      "sha256": "eb2471b17dcc2dc67727daa60a0b0b19ea2453fcaf78b53e0bbe91d3f8ee89a3"
+    },
+    {
+      "path": "canonical-head-tree.txt",
+      "bytes": 112790,
+      "sha256": "f7804222a4629eedcf23d08f94c272b666e0420d67eb899f29602772b01b31b3"
+    },
+    {
+      "path": "canonical-route-inventory.json",
+      "bytes": 74104,
+      "sha256": "ba9705678380eae1b41f48a1d5c5dfa1884868d18785b568a149579531ca9310"
+    },
+    {
+      "path": "canonical-source-sha256.json",
+      "bytes": 116142,
+      "sha256": "310dc7899234d50ab0e6eb99b31458be929a6d0ece6abea3b2d4ac86d9292a81"
+    },
+    {
+      "path": "canonical-staged.diff",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "canonical-tracked.diff",
+      "bytes": 476725,
+      "sha256": "7a001bddca2d4560bb51db462a96b5f915305b7f3e244ed2bc312e71d89adbd1"
+    },
+    {
+      "path": "client-call-sites.json",
+      "bytes": 36405,
+      "sha256": "63e2311a37f821a2e4a05b467f725d3e6137e007bd469b852c6d2f7b9be32e5d"
+    },
+    {
+      "path": "collect_audit.py",
+      "bytes": 13859,
+      "sha256": "374d17bf14a309d5ebd9ae7825cfac85ef1a2207ed53efe8e2c3df4efcc3a3d1"
+    },
+    {
+      "path": "configuration-sources.json",
+      "bytes": 8527,
+      "sha256": "eb54bd86a48ace471449d8520a8a60b11c08d69602d85e497f6f85fb8aa84ea2"
+    },
+    {
+      "path": "dependency-inventory.json",
+      "bytes": 6246,
+      "sha256": "982d91c3317a07bff3e5e1007e2412b8feecfa4d7b5b809c8fdd370efc3f7a0a"
+    },
+    {
+      "path": "head-tree-inventory.json",
+      "bytes": 341,
+      "sha256": "021daee089b9b1fa8e00fce3111fbe7330cc93247639fc3fd73cc6fb29ea230c"
+    },
+    {
+      "path": "historical-deployment-comparison.json",
+      "bytes": 53490,
+      "sha256": "9f5e792997e8eca09eafffcd3f6aca4f61b53508fd72526feb2c70841692aaab"
+    },
+    {
+      "path": "historical-evidence-index.json",
+      "bytes": 2343,
+      "sha256": "24f650cd6508efc11cf87d9dab9a5c8d2e2349189f1c13309fe9856330479030"
+    },
+    {
+      "path": "merge-decision-matrix.json",
+      "bytes": 138909,
+      "sha256": "7fc3a80b9fdeebc66b553c41d809a55db6cf02c168afd39508d7557d1429e354"
+    },
+    {
+      "path": "migration-graph.json",
+      "bytes": 9972,
+      "sha256": "185759280553a67d334aeb474d3d9b9194f60b70304473223ce22d4bc84732d2"
+    },
+    {
+      "path": "missing-internal-imports.json",
+      "bytes": 1510,
+      "sha256": "4bf5ee1af446cf5a53e6506067abd1ebda1d1aef2e65aee2bdf86cfe2d966dc1"
+    },
+    {
+      "path": "pre-audit-development-provenance.json",
+      "bytes": 7767,
+      "sha256": "a5ee9c3e3ce02807f03ee31c23f95279d5de417e212a596420d427c62ea0322a"
+    },
+    {
+      "path": "repository-baselines.json",
+      "bytes": 39792,
+      "sha256": "da2a0ddf64eebba9cd9607688fb8c352f4f5b0f25ed765510889319b6b6d28be"
+    },
+    {
+      "path": "request-response-schema-inventory.json",
+      "bytes": 169584,
+      "sha256": "5eb2d49faddf461f4f36ed0e0d4d3497340fdf9f2e0d1ac6b6f234365e5ea72a"
+    },
+    {
+      "path": "risk-register.json",
+      "bytes": 15403,
+      "sha256": "0817dcc27838b24cebd6460ca6c773175d506eda9b3b0f5cf6f318293b7f5f5d"
+    },
+    {
+      "path": "scope-and-execution.json",
+      "bytes": 1001,
+      "sha256": "ec2648989d9fc490842752edaefc692352a86f67f649ba9ec71cb479b850b5fb"
+    },
+    {
+      "path": "semantic-module-deltas.json",
+      "bytes": 11187,
+      "sha256": "7e80e0754492a943b427a6019a07a24c63a4b0e76fa3ebcffd1e724537c8bb40"
+    },
+    {
+      "path": "source-additions-check.json",
+      "bytes": 125,
+      "sha256": "217efd47eb51e8728528fb1bd9585adada46c99e5512cf56738c11fc735d5f58"
+    },
+    {
+      "path": "source-diff-manifest.json",
+      "bytes": 154879,
+      "sha256": "3efac343fed24107bd747385e8bab3f47383a821885dc5351e98eca8181af1b2"
+    },
+    {
+      "path": "source-excerpts.json",
+      "bytes": 27098,
+      "sha256": "0deb3e6a1de2d9cdb9ef1bca65f06a52f32ead86b6992bd60a24fcd9c6c77526"
+    },
+    {
+      "path": "verify_audit.py",
+      "bytes": 5633,
+      "sha256": "88c13f59b1e96255ffd81862f9a18952959c64b8398953be9135e92b3e4eaeff"
+    },
+    {
+      "path": "write_matrix_report.py",
+      "bytes": 13023,
+      "sha256": "32702a2981a332f04990781638ba160e29d2aa751b0c764f267945113f0cb5d9"
+    }
+  ],
+  "scope": "Hashes bind audit content, not a deployment approval"
+}

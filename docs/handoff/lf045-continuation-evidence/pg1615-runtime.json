@@ -1,0 +1,36 @@
+{
+  "archive_sha256": "25e6fcdfb8caec38691bf461125e7564508760666f7b8e5dc6a5f0818f58f81e",
+  "extracted_files": 1635,
+  "programs": [
+    {
+      "program": "postgres",
+      "version": "postgres (PostgreSQL) 16.15",
+      "sha256": "8192a1b2e02f9546b4fc775519c5ca719f2bfa1d6a4a7ac6f3258c5e4da39e5d"
+    },
+    {
+      "program": "initdb",
+      "version": "initdb (PostgreSQL) 16.15",
+      "sha256": "98b243b81a86747112bc1d314bcc5775300623b91e4e243d71d945e3f857ea5a"
+    },
+    {
+      "program": "pg_ctl",
+      "version": "pg_ctl (PostgreSQL) 16.15",
+      "sha256": "43146839d9af8c1eddf05a05d451d502af5bd0fb93db604b6691b5a22f6331f8"
+    },
+    {
+      "program": "psql",
+      "version": "psql (PostgreSQL) 16.15",
+      "sha256": "53b009551f935194b98f2c53e490693b39b765ff59aeae0cd0080281b1e55465"
+    },
+    {
+      "program": "pg_dump",
+      "version": "pg_dump (PostgreSQL) 16.15",
+      "sha256": "85443fe2ed9184dc899e81d33ae36d7d9a012af81cf9f8badbf6e20bafd016d2"
+    },
+    {
+      "program": "pg_restore",
+      "version": "pg_restore (PostgreSQL) 16.15",
+      "sha256": "f89672637af3fcf01f85b3c8b88cdc5876beaca58e9b0a9f45038cfefa3c9c5d"
+    }
+  ]
+}

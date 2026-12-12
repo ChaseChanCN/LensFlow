@@ -1,0 +1,23 @@
+{
+  "command": [
+    "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "scripts/staging_recovery/tests",
+    "scripts/staging_recovery/r2/tests",
+    "scripts/staging_rollback/tests",
+    "scripts/staging/unit_tests",
+    "scripts/staging_v2/tests",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exitCode": 0,
+  "seconds": 5.313,
+  "summary": "511 passed, 1 skipped in 4.63s",
+  "sourceSHA256": "318960140e184c3de818944c879cb616e1c26441280bf69cca883c4acb1b9831",
+  "syntheticUnitOnly": true,
+  "realNetworkOrSMSUsed": false,
+  "priorInvocationIssue": "Collection failed in unintended PostgreSQL integration directory before any fixture execution; retained in test-results-final.json. Corrected to original scripts/staging/unit_tests suite."
+}

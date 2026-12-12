@@ -1,0 +1,13 @@
+{
+  "status": "NOT_VERIFIED",
+  "sourcePromoted": false,
+  "sourceMigrated": false,
+  "servicesReplaced": false,
+  "reason": "COPY_GATE_ADMISSION_FAILED",
+  "connectionClosed": true,
+  "calls": {
+    "status": 1,
+    "authenticate": 0
+  },
+  "at": "2026-11-11T04:46:39.752734+00:00"
+}

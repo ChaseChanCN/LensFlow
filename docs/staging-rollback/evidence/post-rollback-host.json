@@ -1,0 +1,12 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_AUTHORIZATION_REQUIRED",
+  "source": null,
+  "collectedAt": null,
+  "liveVerification": false,
+  "baseline": "REMOTE_BASELINE_NOT_VERIFIED",
+  "actual": null,
+  "hostKey": null,
+  "oldIdentityReused": false,
+  "oldResourceSnapshotReused": false
+}

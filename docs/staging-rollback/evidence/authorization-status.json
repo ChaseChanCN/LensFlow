@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "status": "REMOTE_READONLY_AUTHORIZATION_REQUIRED",
+  "postRollbackGrant": false,
+  "oldHostKeyReused": false,
+  "oldAddressTreatedAsCurrent": false,
+  "connectionAttempts": 0,
+  "sshConnections": 0,
+  "consoleAccesses": 0,
+  "remoteRequests": 0,
+  "remoteCommands": 0,
+  "remoteWriteOperations": 0,
+  "level2": "NOT_AUTHORIZED",
+  "level3": "NOT_AUTHORIZED"
+}

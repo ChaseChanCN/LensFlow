@@ -2,7 +2,7 @@ import { geometryPixels,type Geometry } from '@/utils/imageGeometry'
 import { previewCropWindow } from '@/utils/previewGeometry'
 /** All display sampling uses the same full-resolution ROI as export, including fractional preview edges. */
 export function canvasGeometry(pixels:ImageData,g:Geometry,fullWidth:number,fullHeight:number){
-  const transformed=geometryPixels(pixels.data,pixels.width,pixels.height,{...g,crop:null})
+  const transformed=geometryPixels(pixels.data,pixels.width,pixels.height,{...g,crop:null},fullWidth,fullHeight)
   if(!g.crop)return transformed
   const crop=previewCropWindow(transformed.width,transformed.height,fullWidth,fullHeight,g)
   const input=document.createElement('canvas'),output=document.createElement('canvas')

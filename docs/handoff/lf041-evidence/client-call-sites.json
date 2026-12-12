@@ -1,0 +1,1046 @@
+[
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders",
+    "file": "frontend/src/api/auth.test.ts",
+    "line": 49,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/sms/codes",
+    "file": "frontend/src/api/auth.ts",
+    "line": 24,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/business/register",
+    "file": "frontend/src/api/auth.ts",
+    "line": 29,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/login",
+    "file": "frontend/src/api/auth.ts",
+    "line": 37,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/sms/link-login",
+    "file": "frontend/src/api/auth.ts",
+    "line": 42,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/logout",
+    "file": "frontend/src/api/auth.ts",
+    "line": 47,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/auth/me",
+    "file": "frontend/src/api/auth.ts",
+    "line": 51,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/auth/email",
+    "file": "frontend/src/api/auth.ts",
+    "line": 57,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/email/codes",
+    "file": "frontend/src/api/auth.ts",
+    "line": 60,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/email/verify",
+    "file": "frontend/src/api/auth.ts",
+    "line": 63,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "DELETE",
+    "expression": "/api/v1/auth/email",
+    "file": "frontend/src/api/auth.ts",
+    "line": 66,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/bookings",
+    "file": "frontend/src/api/bookings.ts",
+    "line": 28,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/bookings",
+    "file": "frontend/src/api/bookings.ts",
+    "line": 33,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/bookings/${id}",
+    "file": "frontend/src/api/bookings.ts",
+    "line": 38,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/bookings/${id}",
+    "file": "frontend/src/api/bookings.ts",
+    "line": 53,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/bookings/${id}/confirm",
+    "file": "frontend/src/api/bookings.ts",
+    "line": 58,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/bookings/${id}/cancel",
+    "file": "frontend/src/api/bookings.ts",
+    "line": 65,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/business/register",
+    "file": "frontend/src/api/business.ts",
+    "line": 18,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/login",
+    "file": "frontend/src/api/business.ts",
+    "line": 21,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/business/session",
+    "file": "frontend/src/api/business.ts",
+    "line": 24,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/companies",
+    "file": "frontend/src/api/business.ts",
+    "line": 27,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/companies/${id}/photographers",
+    "file": "frontend/src/api/business.ts",
+    "line": 30,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/business/join",
+    "file": "frontend/src/api/business.ts",
+    "line": 36,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/platform/companies",
+    "file": "frontend/src/api/business.ts",
+    "line": 39,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/platform/companies/${id}/review",
+    "file": "frontend/src/api/business.ts",
+    "line": 42,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/company/members",
+    "file": "frontend/src/api/business.ts",
+    "line": 44,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/company/members/${id}",
+    "file": "frontend/src/api/business.ts",
+    "line": 46,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/company/members/${id}/bookability",
+    "file": "frontend/src/api/business.ts",
+    "line": 49,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/company/members/${id}/photographer",
+    "file": "frontend/src/api/business.ts",
+    "line": 52,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/delivery",
+    "file": "frontend/src/api/deliveries.ts",
+    "line": 12,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${orderId}/delivery",
+    "file": "frontend/src/api/deliveries.ts",
+    "line": 22,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/orders/${orderId}/archive",
+    "file": "frontend/src/api/deliveries.ts",
+    "line": 29,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/deliveries/${deliveryId}/download",
+    "file": "frontend/src/api/deliveries.ts",
+    "line": 40,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${photoId}/preview",
+    "file": "frontend/src/api/imageEdit.ts",
+    "line": 18,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/photos/${photoId}/preview",
+    "file": "frontend/src/api/imageEdit.ts",
+    "line": 30,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/photos/${photoId}/export",
+    "file": "frontend/src/api/imageEdit.ts",
+    "line": 37,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/metadata-index/status",
+    "file": "frontend/src/api/metadataIndex.ts",
+    "line": 41,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${orderId}/metadata-index",
+    "file": "frontend/src/api/metadataIndex.ts",
+    "line": 43,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/photos/metadata-facets",
+    "file": "frontend/src/api/metadataIndex.ts",
+    "line": 50,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/photos/timeline",
+    "file": "frontend/src/api/metadataIndex.ts",
+    "line": 64,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${positiveId(orderId)}/metadata-index/issues",
+    "file": "frontend/src/api/metadataIndex.ts",
+    "line": 92,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/photos/${id}/metadata-index",
+    "file": "frontend/src/api/metadataIndex.ts",
+    "line": 99,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${id}/metadata",
+    "file": "frontend/src/api/metadataIndex.ts",
+    "line": 119,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${id}/metadata-effective",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 50,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PUT",
+    "expression": "/api/v1/photos/${id}/metadata-overlay",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 51,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "DELETE",
+    "expression": "/api/v1/photos/${id}/metadata-overlay",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 52,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${id}/metadata-sidecar.xmp",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 53,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/photos/metadata-overlays/revisions",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 56,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/photos/metadata-overlays/batch",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 61,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/metadata-keywords/status",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 67,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${orderId}/metadata-keywords/rebuild",
+    "file": "frontend/src/api/metadataOverlay.ts",
+    "line": 68,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders",
+    "file": "frontend/src/api/orders.ts",
+    "line": 28,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${id}",
+    "file": "frontend/src/api/orders.ts",
+    "line": 33,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/orders/${id}/status",
+    "file": "frontend/src/api/orders.ts",
+    "line": 42,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${id}/timeline",
+    "file": "frontend/src/api/orders.ts",
+    "line": 50,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/auth/password",
+    "file": "frontend/src/api/passwordInitialization.ts",
+    "line": 28,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/password/initialization-code",
+    "file": "frontend/src/api/passwordInitialization.ts",
+    "line": 33,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/auth/password/initialize",
+    "file": "frontend/src/api/passwordInitialization.ts",
+    "line": 52,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${id}/annotation",
+    "file": "frontend/src/api/photoAnnotations.ts",
+    "line": 12,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PUT",
+    "expression": "/api/v1/photos/${a.photoId}/annotation",
+    "file": "frontend/src/api/photoAnnotations.ts",
+    "line": 13,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/photos/annotations/batch",
+    "file": "frontend/src/api/photoAnnotations.ts",
+    "line": 18,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/photos/catalog",
+    "file": "frontend/src/api/photoCatalog.ts",
+    "line": 21,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/photos/${photoId}/asset",
+    "file": "frontend/src/api/photoCatalog.ts",
+    "line": 29,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${photoId}/thumbnail",
+    "file": "frontend/src/api/photoCatalog.ts",
+    "line": 35,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${photoId}/edit-draft",
+    "file": "frontend/src/api/photoEditDraft.ts",
+    "line": 23,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PUT",
+    "expression": "/api/v1/photos/${photoId}/edit-draft",
+    "file": "frontend/src/api/photoEditDraft.ts",
+    "line": 27,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${photoId}/metadata",
+    "file": "frontend/src/api/photoMetadata.ts",
+    "line": 53,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${orderId}/photos/${photoId}/renditions",
+    "file": "frontend/src/api/photoRenditions.ts",
+    "line": 22,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/renditions/${id}/thumbnail",
+    "file": "frontend/src/api/photoRenditions.ts",
+    "line": 32,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/renditions/${id}",
+    "file": "frontend/src/api/photoRenditions.ts",
+    "line": 37,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/renditions/${id}/content",
+    "file": "frontend/src/api/photoRenditions.ts",
+    "line": 43,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${row.order_id}/renditions/${row.id}/retry",
+    "file": "frontend/src/api/photoRenditions.ts",
+    "line": 48,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${orderId}/photos",
+    "file": "frontend/src/api/photos.ts",
+    "line": 43,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/photos",
+    "file": "frontend/src/api/photos.ts",
+    "line": 50,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "DELETE",
+    "expression": "/api/v1/orders/${orderId}/photos/${photoId}",
+    "file": "frontend/src/api/photos.ts",
+    "line": 58,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${photoId}/analysis",
+    "file": "frontend/src/api/photos.ts",
+    "line": 65,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/photos/${photoId}/analysis",
+    "file": "frontend/src/api/photos.ts",
+    "line": 66,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "PATCH",
+    "expression": "/api/v1/analysis/${analysisId}/review",
+    "file": "frontend/src/api/photos.ts",
+    "line": 75,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/retouch-tasks",
+    "file": "frontend/src/api/retouch.ts",
+    "line": 30,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/retouch-tasks/${taskId}/versions",
+    "file": "frontend/src/api/retouch.ts",
+    "line": 40,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/retouch-tasks/${taskId}/versions",
+    "file": "frontend/src/api/retouch.ts",
+    "line": 51,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/retouch-tasks/${taskId}/feedback",
+    "file": "frontend/src/api/retouch.ts",
+    "line": 59,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/retouch-tasks/${taskId}/feedback",
+    "file": "frontend/src/api/retouch.ts",
+    "line": 68,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${orderId}/confirm-retouch",
+    "file": "frontend/src/api/retouch.ts",
+    "line": 81,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/orders/${orderId}/selection-set",
+    "file": "frontend/src/api/selections.ts",
+    "line": 34,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/selection-sets/${selectionSetId}",
+    "file": "frontend/src/api/selections.ts",
+    "line": 42,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/orders/${orderId}/selection-set",
+    "file": "frontend/src/api/selections.ts",
+    "line": 47,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "POST",
+    "expression": "/api/v1/selection-sets/${selectionSetId}/submit",
+    "file": "frontend/src/api/selections.ts",
+    "line": 56,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "canonical",
+    "method": "GET",
+    "expression": "/api/v1/selection-sets/${selectionSetId}/submission",
+    "file": "frontend/src/api/selections.ts",
+    "line": 66,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/auth/me",
+    "file": "miniprogram/services/auth.ts",
+    "line": 76,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/auth/customer/sms/session",
+    "file": "miniprogram/services/auth.ts",
+    "line": 108,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/auth/me",
+    "file": "miniprogram/services/auth.ts",
+    "line": 163,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/auth/logout",
+    "file": "miniprogram/services/auth.ts",
+    "line": 174,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/bookings?after=${after}&limit=20",
+    "file": "miniprogram/services/bookings.ts",
+    "line": 65,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/bookings/${id}",
+    "file": "miniprogram/services/bookings.ts",
+    "line": 76,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/companies?q=${encodeURIComponent(query.trim())}&limit=${limit}&offset=${offset}",
+    "file": "miniprogram/services/companies.ts",
+    "line": 16,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/companies/${id}",
+    "file": "miniprogram/services/companies.ts",
+    "line": 24,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/companies/${id}/photographers",
+    "file": "miniprogram/services/companies.ts",
+    "line": 30,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/orders/${order}/deliveries?limit=20&after=${after}",
+    "file": "miniprogram/services/customer-delivery.ts",
+    "line": 32,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/orders/${id}/photos?limit=20&after=${after}",
+    "file": "miniprogram/services/customer-gallery.ts",
+    "line": 48,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/orders/${id}/selection",
+    "file": "miniprogram/services/customer-gallery.ts",
+    "line": 50,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "PUT",
+    "expression": "/customer/orders/${id}/selection",
+    "file": "miniprogram/services/customer-gallery.ts",
+    "line": 53,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/customer/orders/${id}/selection/submit",
+    "file": "miniprogram/services/customer-gallery.ts",
+    "line": 57,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/orders?limit=20&after=${after}",
+    "file": "miniprogram/services/customer-orders.ts",
+    "line": 52,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/orders/${id}",
+    "file": "miniprogram/services/customer-orders.ts",
+    "line": 58,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/customer/media-grants",
+    "file": "miniprogram/services/delivery-runtime.ts",
+    "line": 24,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/customer/media-grants",
+    "file": "miniprogram/services/delivery-runtime.ts",
+    "line": 27,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/customer/media-grants",
+    "file": "miniprogram/services/gallery-runtime.ts",
+    "line": 30,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/orders/${id}/retouch-review",
+    "file": "miniprogram/services/retouch-runtime.ts",
+    "line": 29,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/orders/${snapshot.order_id}/retouch-review",
+    "file": "miniprogram/services/retouch-runtime.ts",
+    "line": 40,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/customer/orders/${snapshot.order_id}/retouch-review",
+    "file": "miniprogram/services/retouch-runtime.ts",
+    "line": 45,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/customer/media-grants",
+    "file": "miniprogram/services/retouch-runtime.ts",
+    "line": 55,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/service-orders/${id}",
+    "file": "miniprogram/services/service-orders.ts",
+    "line": 40,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "GET",
+    "expression": "/customer/service-orders/by-booking/${id}",
+    "file": "miniprogram/services/service-orders.ts",
+    "line": 41,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "POST",
+    "expression": "/customer/service-orders/${id}/cancel",
+    "file": "miniprogram/services/service-orders.ts",
+    "line": 42,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  },
+  {
+    "repository": "candidate",
+    "method": "PATCH",
+    "expression": "/customer/service-orders/${id}/schedule",
+    "file": "miniprogram/services/service-orders.ts",
+    "line": 43,
+    "evidence": "VERIFIED_SOURCE",
+    "limitation": "literal/template call-site extraction; dynamic wrappers require manual review"
+  }
+]

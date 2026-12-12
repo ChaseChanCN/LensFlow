@@ -1,0 +1,108 @@
+{
+  "observedAt": "2026-11-03T12:57:31.432555+00:00",
+  "status": "AUDIT_AND_DESIGN_DELIVERED_NOT_IMPLEMENTED",
+  "requiredDocuments": [
+    "ROADSHOW_UX_AUDIT.md",
+    "ROADSHOW_NAVIGATION_MAP.md",
+    "ROADSHOW_USER_JOURNEYS.md",
+    "ROADSHOW_DASHBOARD_SPEC.md",
+    "ROADSHOW_UX_WIREFRAMES.md",
+    "ROADSHOW_IMPLEMENTATION_PLAN.md"
+  ],
+  "documentChecks": {
+    "utf8": true,
+    "codeFencesPaired": true,
+    "noTrailingWhitespace": true,
+    "issues": []
+  },
+  "dashboardModuleSevenPointChecks": {
+    "D0": {
+      "目标用户": true,
+      "用途": true,
+      "真实数据源": true,
+      "优先级": true,
+      "精确点击路由": true,
+      "空状态": true,
+      "无权限状态": true
+    },
+    "D1": {
+      "目标用户": true,
+      "用途": true,
+      "真实数据源": true,
+      "优先级": true,
+      "精确点击路由": true,
+      "空状态": true,
+      "无权限状态": true
+    },
+    "D2": {
+      "目标用户": true,
+      "用途": true,
+      "真实数据源": true,
+      "优先级": true,
+      "精确点击路由": true,
+      "空状态": true,
+      "无权限状态": true
+    },
+    "D3": {
+      "目标用户": true,
+      "用途": true,
+      "真实数据源": true,
+      "优先级": true,
+      "精确点击路由": true,
+      "空状态": true,
+      "无权限状态": true
+    },
+    "D4": {
+      "目标用户": true,
+      "用途": true,
+      "真实数据源": true,
+      "优先级": true,
+      "精确点击路由": true,
+      "空状态": true,
+      "无权限状态": true
+    },
+    "D5": {
+      "目标用户": true,
+      "用途": true,
+      "真实数据源": true,
+      "优先级": true,
+      "精确点击路由": true,
+      "空状态": true,
+      "无权限状态": true
+    },
+    "D6": {
+      "目标用户": true,
+      "用途": true,
+      "真实数据源": true,
+      "优先级": true,
+      "精确点击路由": true,
+      "空状态": true,
+      "无权限状态": true
+    }
+  },
+  "productFilesCompared": 893,
+  "changedProductFiles": [],
+  "browser": {
+    "totalCaptures": 39,
+    "publicCurrentUI": 9,
+    "syntheticProtectedRenders": 30,
+    "viewports": [
+      390,
+      1440
+    ],
+    "overflowSamples": [],
+    "uncaughtExceptionSamples": [],
+    "realProtectedAccountSessionUsed": false,
+    "backendWritesForwarded": 0,
+    "ownedBrowserContextsClosed": true,
+    "remainingOriginalTab": "about:blank"
+  },
+  "remoteSSHConnections": 0,
+  "businessDatabaseChangesExecuted": false,
+  "productCodeModified": false,
+  "commitPushDeployExecuted": false,
+  "typescriptLintAppTests": "NOT_RUN_DOCUMENTATION_ONLY",
+  "proposedUXImplemented": false,
+  "realUserBlindUsabilityTest": "NOT_VERIFIED",
+  "mermaidRendering": "NOT_VERIFIED_SYNTAX_REVIEW_ONLY"
+}

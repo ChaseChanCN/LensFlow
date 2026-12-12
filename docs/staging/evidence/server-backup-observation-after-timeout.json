@@ -1,0 +1,8 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "0\n{\"status\": \"PASS\", \"namespace\": \"lensflow_s1_7559cb5ce249331c\", \"sourceDatabaseOID\": \"16385\", \"file\": \"a2b5be35b2645d9f.dump\", \"bytes\": 128568, \"sha256\": \"4cde7b90634770bce465b108e0a66fdb251d0e237df6d67c9662b7f7e26b92c1\", \"sourceSHA\": \"b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305\", \"contains\": \"SYNTHETIC_STAGING_DATA_ONLY\", \"manifest\": \"/opt/lensflow-staging-s1-20261024/source-final/deploy/staging/.runtime/lensflow_s1_7559cb5ce249331c/backups/a2b5be35b2645d9f.json\"}\n",
+  "stderr": "",
+  "previousRestoreResult": "NOT_VERIFIED; tool result lost",
+  "originalBackup": "PASS; read from retained manifest; not replayed"
+}

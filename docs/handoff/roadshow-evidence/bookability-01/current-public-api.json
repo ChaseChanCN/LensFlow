@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-11-03T11:42:12.961380+00:00",
+  "method": "PUBLIC_HTTPS_GET_ONLY",
+  "sshConnections": 0,
+  "checks": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/ready",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/companies/1",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/companies/1/photographers",
+      "status": 200,
+      "photographerIds": []
+    }
+  ]
+}

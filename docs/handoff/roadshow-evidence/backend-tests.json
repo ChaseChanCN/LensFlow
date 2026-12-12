@@ -1,0 +1,32 @@
+{
+  "scope": "LOCAL_ONLY_NO_REAL_PROVIDER",
+  "commands": [
+    {
+      "command": "pytest auth sms customer_bridge photo_access photo_annotation company_tenancy",
+      "passed": 103,
+      "warnings": 10,
+      "seconds": 139.31
+    },
+    {
+      "command": "pytest company_tenancy auth_pilot sms_auth wechat_auth",
+      "passed": 116,
+      "warnings": 12,
+      "seconds": 215.92
+    },
+    {
+      "command": "pytest orders photos selections deliveries photo_renditions",
+      "passed": 79,
+      "warnings": 1,
+      "seconds": 204.33
+    },
+    {
+      "command": "pytest auth_pilot auth_staging_profile (final zero phone budget)",
+      "passed": 34,
+      "warnings": 1,
+      "seconds": 46.34
+    }
+  ],
+  "countsOverlap": true,
+  "developmentStorageGuard": "VERIFIED_BY_PYTEST_SESSION_FIXTURE",
+  "fullUnrelatedS1SuiteRun": false
+}

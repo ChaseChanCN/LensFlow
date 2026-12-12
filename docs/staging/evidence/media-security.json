@@ -1,0 +1,93 @@
+{
+  "status": "VERIFIED_BACKEND_HTTP_AND_LOCAL_TLS",
+  "sourceSHA": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+  "media": [
+    {
+      "variant": "thumbnail",
+      "bytes": 2244,
+      "sha256": "3518cb0cda05945ffb476c719e418eb5d3bdb342f328f7efe7b4d727123183de",
+      "contentType": "image/jpeg",
+      "cacheControl": "private, no-store, max-age=0",
+      "vary": "Authorization, Origin",
+      "nosniff": "nosniff"
+    },
+    {
+      "variant": "preview",
+      "bytes": 7536,
+      "sha256": "02f6887096f2975a24747d79aca6c9a8b92be797332bde45fab44625a6aa610b",
+      "contentType": "image/jpeg",
+      "cacheControl": "private, no-store, max-age=0",
+      "vary": "Authorization, Origin",
+      "nosniff": "nosniff"
+    }
+  ],
+  "download": {
+    "bytes": 6291456,
+    "width": 2400,
+    "height": 1800,
+    "sha256": "94841a024b15475084d695e64a0f9d71ff829af59da259c9785ddb5c89072e94",
+    "sourceSHAEqual": true,
+    "contentDisposition": "attachment; filename*=UTF-8''SYNTHETIC_FINAL_6MiB.jpg"
+  },
+  "ownershipAndQueryFailures": [
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/customer/media-grants",
+      "status": 404,
+      "duration_ms": 54.2,
+      "bytes": 70,
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/customer/media-grants",
+      "status": 403,
+      "duration_ms": 49.9,
+      "bytes": 62,
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/customer/media",
+      "status": 422,
+      "duration_ms": 44.24,
+      "bytes": 134,
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/customer/media",
+      "status": 422,
+      "duration_ms": 44.18,
+      "bytes": 134,
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/customer/media",
+      "status": 401,
+      "duration_ms": 45.07,
+      "bytes": 104,
+      "redirect": false
+    },
+    {
+      "method": "GET",
+      "endpoint": "/api/v1/customer/media",
+      "status": 401,
+      "duration_ms": 44.9,
+      "bytes": 101,
+      "redirect": false
+    },
+    {
+      "method": "POST",
+      "endpoint": "/api/v1/customer/media-grants",
+      "status": 403,
+      "duration_ms": 47.71,
+      "bytes": 62,
+      "redirect": false
+    }
+  ],
+  "originalPixels": "synthetic source; original delivery bytes preserved",
+  "realCustomerMediaUsed": false,
+  "platformLimit": "Does not certify WeChat no-redirect behavior or device storage/export"
+}

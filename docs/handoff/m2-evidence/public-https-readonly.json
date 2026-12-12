@@ -1,0 +1,91 @@
+{
+  "recorded_at": "2026-11-02T01:55:16.311737+00:00",
+  "remote_writes": false,
+  "identity_source": "CodeArts Handoff only; image/source not observable via public health",
+  "observations": [
+    {
+      "url": "http://lensflow.icu/",
+      "status": 301,
+      "location": "https://lensflow.icu/",
+      "content_type": "text/html",
+      "cache_control": null,
+      "cors": null,
+      "environment": null
+    },
+    {
+      "url": "https://lensflow.icu/",
+      "status": 200,
+      "location": null,
+      "content_type": "text/html",
+      "cache_control": null,
+      "cors": null,
+      "environment": null
+    },
+    {
+      "url": "https://lensflow.icu/health",
+      "status": 200,
+      "location": null,
+      "content_type": "application/json",
+      "cache_control": null,
+      "cors": null,
+      "environment": "staging, staging",
+      "body": {
+        "status": "ok",
+        "app": "LensFlow",
+        "env": "staging",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "url": "https://lensflow.icu/ready",
+      "status": 200,
+      "location": null,
+      "content_type": "application/json",
+      "cache_control": null,
+      "cors": null,
+      "environment": "staging, staging",
+      "body": {
+        "status": "ready"
+      }
+    },
+    {
+      "url": "https://lensflow.icu/api/v1/auth/me",
+      "status": 401,
+      "location": null,
+      "content_type": "application/json",
+      "cache_control": "private, no-store, max-age=0",
+      "cors": null,
+      "environment": "staging, staging"
+    },
+    {
+      "url": "https://lensflow.icu/api/v1/orders",
+      "status": 401,
+      "location": null,
+      "content_type": "application/json",
+      "cache_control": "private, no-store, max-age=0",
+      "cors": null,
+      "environment": "staging, staging"
+    },
+    {
+      "url": "https://lensflow.icu/api/v1/photos/1/preview",
+      "status": 401,
+      "location": null,
+      "content_type": "application/json",
+      "cache_control": "private, no-store, max-age=0",
+      "cors": null,
+      "environment": "staging, staging"
+    }
+  ],
+  "tls": {
+    "verified": true,
+    "version": "TLSv1.3",
+    "not_before": "Nov  2 00:51:50 2026 GMT",
+    "not_after": "Jan 31 00:51:49 2027 GMT",
+    "subject_alt_name": [
+      [
+        "DNS",
+        "lensflow.icu"
+      ]
+    ]
+  }
+}

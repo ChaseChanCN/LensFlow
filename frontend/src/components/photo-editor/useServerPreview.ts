@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { imageErrorMessage, renderPhotoPreview } from '@/api/imageEdit'
 import { editsKey, isZeroEdit, type ImageEdits } from '@/utils/imageEdit'
 import { decodePhoto, type PhotoResource } from './imageResource'
+import { previewWhenAvailable } from './previewRetry'
 
 export const PREVIEW_DEBOUNCE_MS = 650
 type SyncState = {
@@ -24,7 +25,7 @@ export function useServerPreview(photoId: number, edit: ImageEdits, base?: Photo
       setState({ key, base, status: 'syncing' })
       void (async () => {
         try {
-          const blob = await renderPhotoPreview(photoId, edit, controller.signal)
+          const blob = await previewWhenAvailable(() => renderPhotoPreview(photoId, edit, controller.signal), controller.signal)
           if (!active) return
           const resource = await decodePhoto(blob)
           if (!active) { resource.dispose(); return }

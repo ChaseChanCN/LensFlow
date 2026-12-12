@@ -1,0 +1,55 @@
+{
+  "platform": "Windows",
+  "dataset": "synthetic",
+  "server_version": "16.15",
+  "server_version_num": 160015,
+  "archive_sha256": "25e6fcdfb8caec38691bf461125e7564508760666f7b8e5dc6a5f0818f58f81e",
+  "suites": [
+    {
+      "stage": "lf042",
+      "passed": 16,
+      "pytest_exit": 0,
+      "sha256": "4d2b9ed9f1a76390ecd8b44f5fcd58d4ea221dfc1e95f525652e2f1a189d51ec"
+    },
+    {
+      "stage": "lf043",
+      "passed": 20,
+      "pytest_exit": 0,
+      "sha256": "d1062de619862d57acabc9be5665d29dd2d174ec118b84c27bfa5081cae479f6"
+    },
+    {
+      "stage": "lf044",
+      "passed": 33,
+      "pytest_exit": 0,
+      "sha256": "3e3ff992d9fc62d3a5cb2c15786787ee014c720bac97d7835cb9520bf5a7f691"
+    },
+    {
+      "stage": "lf045",
+      "passed": 1,
+      "pytest_exit": 0,
+      "sha256": "237009940cb4f2911c3ae233b82b7d9f2551653cdc595fb5988437e9d7c831f4"
+    }
+  ],
+  "total_passed": 70,
+  "original_aggregate_exit": 1,
+  "original_aggregate_issue": "pytest -vv imported-test display suffix in the LF043 comparison",
+  "normalized_validator_exit": 0,
+  "normalized_validator_sha256": "23f3cc137adf6ce61b1ae9c5b04a1384368bc9a8740605ac1946ea3248b1a1bd",
+  "lf043_same_node_ids": true,
+  "migration": {
+    "backfill_ms": 110,
+    "f3_nonempty_tables": 15,
+    "f3_sequences_compared": 27,
+    "f3_tables_compared": 39,
+    "f3_to_g1_ms": 2875,
+    "lock_timeout_sqlstate": "55P03",
+    "native_dump_bytes": 162893,
+    "native_dump_sha256": "ea87bb70e21f187380877049d7133f664a445217e1d885cff31ccddd57758b09",
+    "server_version": "16.15",
+    "uuid_anchors_migrated": 6,
+    "uuid_anchors_reconciled": 8
+  },
+  "databases_remaining": 0,
+  "postmaster_stopped": true,
+  "cluster_directory_removed": true
+}

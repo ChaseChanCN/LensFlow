@@ -1,0 +1,16 @@
+{
+  "status": "DEVTOOLS_CONNECTED_REAL_PLATFORM_AUTH_NOT_VERIFIED",
+  "providerExchangeCalls": 0,
+  "realPhoneAuthorization": false,
+  "device": {
+    "platform": "devtools",
+    "sdk": "3.17.6"
+  },
+  "page": "pages/home/home",
+  "configuration": {
+    "appId": "wx17b8a71f38932e97",
+    "mode": "mock",
+    "enabled": false,
+    "consentApproved": false
+  }
+}

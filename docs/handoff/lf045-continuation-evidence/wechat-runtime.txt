@@ -1,0 +1,164 @@
+Read-only WeChat project. Native DevTools was not started. No external request, login, provider or write to sibling repo.
+Existing boundary: tests/setup.ts installs in-memory wx storage and fail-only wx.request. Individual Jest cases inject synthetic HTTP, identity, transport and Map-backed file results.
+Base extension order: ["ts","js","json"]
+Effective extension order: ["js","ts","json"]
+Effective environment: C:\Users\Chase\Desktop\LensFlow-Wechat\node_modules\jest-environment-node\build\index.js
+Effective offline test setup: ["C:\\Users\\Chase\\Desktop\\LensFlow-Wechat\\tests\\setup.ts"]
+Effective transform: [["^.+\\.tsx?$","C:\\Users\\Chase\\Desktop\\LensFlow-Wechat\\node_modules\\ts-jest\\dist\\index.js",{}]]
+Command: node <WeChat>/node_modules/jest/bin/jest.js --config <base plus JS-first override> --runInBand --no-cache --coverage=false --runTestsByPath <four absolute suite paths> --json --outputFile <main workspace>
+Suites: C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\unified-login.test.ts, C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\unified-orders.test.ts, C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\retouch-review.test.ts, C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\private-media.test.ts
+PASS ../LensFlow-Wechat/tests/unit/private-media.test.ts (11.739 s)
+  M4 grant and JPEG boundaries
+    √ accepts actual cross-realm ArrayBuffer and rejects forged tags or typed views (22 ms)
+    √ TTL begins before grant request and is capped at 120s with clock tolerance (6 ms)
+    √ rejects unsafe grant case 0 (117 ms)
+    √ rejects unsafe grant case 1 (1 ms)
+    √ rejects unsafe grant case 2 (1 ms)
+    √ rejects unsafe grant case 3 (2 ms)
+    √ rejects unsafe grant case 4 (1 ms)
+    √ rejects unsafe grant case 5
+    √ rejects unsafe grant case 6 (1 ms)
+    √ rejects unsafe grant case 7 (1 ms)
+    √ rejects unsafe grant case 8 (1 ms)
+    √ reads actual JPEG dimensions and rejects rendition mismatch (3 ms)
+    √ rejects malformed JPEG SOI (1 ms)
+    √ rejects malformed JPEG EOI (1 ms)
+    √ rejects malformed JPEG SOF (2 ms)
+    √ rejects malformed JPEG SOS (2 ms)
+    √ rejects malformed JPEG length (1 ms)
+    √ rejects non-buffer and excessive bytes (2 ms)
+  M4 actual media service with controlled transport/files
+    √ fixed photo context, decoded file and no credential in returned handle (12 ms)
+    √ deduplicates identical jobs without extending TTL on cache hit (2 ms)
+    √ grant/download delay consumes original TTL (2 ms)
+    √ expiry clears cache and files without automatic grant refresh (2 ms)
+    √ clock rollback immediately invalidates all handles (2 ms)
+    √ account switch clears cache, old scope and file state (1 ms)
+    √ order invalidation clears only that scope and has no public fallback (5 ms)
+    √ rejects unsafe media response {"status":206} (2 ms)
+    √ rejects unsafe media response {"status":302} (2 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"text/html"}} (2 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"image/jpeg","content-length":"1"}} (1 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"image/jpeg","content-length":"NaN"}} (2 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"image/jpeg","location":"https://evil.invalid"}} (1 ms)
+    √ rejects unsafe media response {"redirected":true} (2 ms)
+    √ denies scope on media HTTP 401 (2 ms)
+    √ denies scope on media HTTP 403 (2 ms)
+    √ denies scope on media HTTP 404 (2 ms)
+    √ 503 preserves unrelated authorization and never retries (2 ms)
+    √ 429 respects bounded Retry-After with no auto retry (2 ms)
+    √ at most 3 active jobs and bounded queue (2 ms)
+    √ only one preview transfer is active and at most two preview files retained (5 ms)
+    √ 64 requests retain no more than 32 controlled files (54 ms)
+    √ cancel one waiter preserves shared request for the other (2 ms)
+    √ all consumers cancelled reject late bytes and prevent files (2 ms)
+    √ late file after cancelled write is removed (2 ms)
+    √ file write failure is bounded and never displayed (3 ms)
+    √ file decode failure is bounded and never displayed (3 ms)
+    √ membership withdrawal invalidates already decoded file (2 ms)
+  M4 WeChat binary adapter source behavior
+    √ requires canonical HTTPS origin and verified native capability (2 ms)
+    √ uses arraybuffer, manual redirect, bounded chunks and exact MediaGrant header (2 ms)
+    √ aborts on observed redirect header before accepting bytes (1 ms)
+    √ stops accumulated chunks before exceeding application budget (1 ms)
+  M4 owned WeChat file store
+    √ startup sweeps owned residual files only (2 ms)
+    √ random controlled names, explicit unlink, no path traversal (3 ms)
+    √ rejects invalid or excessive input before any write 0 (1 ms)
+    √ rejects invalid or excessive input before any write 1 (1 ms)
+    √ rejects invalid or excessive input before any write 2 (1 ms)
+    √ rejects invalid native random output rather than predictable names 0 (1 ms)
+    √ rejects invalid native random output rather than predictable names 1 (1 ms)
+    √ rejects invalid native random output rather than predictable names 2
+    √ startup failed cleanup fails closed (2 ms)
+
+PASS ../LensFlow-Wechat/tests/unit/unified-login.test.ts
+  √ rejects invalid phone 138 before sending (3 ms)
+  √ rejects invalid phone 12800000000 before sending (10 ms)
+  √ rejects invalid phone 1380000000x before sending (2 ms)
+  √ requires consent and never asks the visitor to choose registration/login (2 ms)
+  √ honours server cooling without retrying an uncertain send with TTL 60 (2 ms)
+  √ honours server cooling without retrying an uncertain send with TTL 180 (1 ms)
+  √ honours server cooling without retrying an uncertain send with TTL 300 (2 ms)
+  √ honours server cooling without retrying an uncertain send with TTL 600 (1 ms)
+  √ fails closed on an invalid uncertain-send TTL 59 (2 ms)
+  √ fails closed on an invalid uncertain-send TTL 601 (1 ms)
+  √ fails closed on an invalid uncertain-send TTL 120.5 (2 ms)
+  √ fails closed on an invalid uncertain-send TTL 300 (1 ms)
+  √ fails closed on an invalid uncertain-send TTL undefined
+  √ wrong OTP can be corrected while success requires independent auth/me verification (2 ms)
+  √ retains server attempt authority but refuses expired OTP locally and allows explicit resend (1 ms)
+  √ locks duplicate verification, clears unknown credentials, and never persists the OTP (1 ms)
+  √ a late OTP response cannot restore a cleared account or accept another customer identity (1 ms)
+  √ rejects a non-customer token projection and never saves it (5 ms)
+  √ policy changes invalidate the pending enrolment consent (1 ms)
+  √ phone input strips non-digits and incomplete input cannot request SMS (3 ms)
+  √ SMS navigation keeps only the whitelisted business target, never phone/code (4 ms)
+  √ five digits, deletion and a six-digit paste use one input and one verification (8 ms)
+  √ hiding or unloading the code page removes every digit (1 ms)
+  √ my tab confirms guest state then opens exactly one login (2 ms)
+  √ restorable my-tab session reaches the existing profile without opening login (1 ms)
+  √ network restore error stays retryable and is never treated as a new user (2 ms)
+  √ closing the profile login returns home and does not reopen itself (1 ms)
+  √ SMS child pages keep the original profile gate pending until the whole auth chain closes (1 ms)
+  √ existing bound WeChat identity does not ask for another phone authorization (1 ms)
+  √ only a confirmed unbound identity activates the same native phone button (4 ms)
+  √ both login methods retain legal destination {"next":"profile"} (1 ms)
+  √ both login methods retain legal destination {"next":"booking","companyId":12,"photographerId":9} (1 ms)
+  √ both login methods retain legal destination {"next":"serviceDetail","serviceId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"} (1 ms)
+  √ both login methods retain legal destination {"next":"gallery","id":8} (1 ms)
+  √ both login methods retain legal destination {"next":"retouch","id":8}
+  √ both login methods retain legal destination {"next":"delivery","id":8}
+  √ error copy never asks the customer to choose registration or exposes provider internals (1 ms)
+  √ switching to SMS ignores a late native phone callback from the previous gesture (1 ms)
+
+PASS ../LensFlow-Wechat/tests/unit/unified-orders.test.ts
+  √ accepts a server-owned opaque identity and rejects display numbers or URLs (36 ms)
+  √ rejects unsafe or inconsistent DTO {"client_id":7} (105 ms)
+  √ rejects unsafe or inconsistent DTO {"actions":["delivery"]} (3 ms)
+  √ rejects unsafe or inconsistent DTO {"production_order_id":9,"status":"RETOUCHING","actions":["selection"]} (2 ms)
+  √ rejects unsafe or inconsistent DTO {"link_conflict":true,"can_cancel":true} (1 ms)
+  √ rejects unsafe or inconsistent DTO {"preferred_time":"25:10"} (1 ms)
+  √ pending and rejected bookings have customer-facing states without becoming production orders (105 ms)
+  √ drops a response if the account changes during the request (1 ms)
+  √ passes the server cursor unchanged and does not scan production pages (1 ms)
+  √ creates through the unified endpoint with the original idempotency key (3 ms)
+  √ validates optional intent time without changing the production state (1 ms)
+  √ uses first-letter branding when no real public logo exists and never fabricates a rating (2 ms)
+  √ accepts only an exact same-origin public logo bound to that studio (1 ms)
+  √ opens a studio as a public page before requesting authentication (1 ms)
+  √ keeps an invalid photographer explicit and requires the user to choose studio allocation (2 ms)
+  √ preserves a legal explicit photographer in the booking route (1 ms)
+  √ whitelists a service login target without accepting a return URL or private fields (1 ms)
+  √ login returns to the existing unified detail rather than growing the stack (1 ms)
+  √ media returns to its matching service context and repeat tab selection creates nothing (1 ms)
+  √ account change clears unified list contents and cursors immediately (1 ms)
+  √ account change while cancellation is awaiting confirmation cannot submit (2 ms)
+  √ login never resumes an ancestor booking belonging to a different studio (1 ms)
+
+PASS ../LensFlow-Wechat/tests/unit/retouch-review.test.ts
+  √ requires successfully loaded versions before separate retouch confirmation (5 ms)
+  √ fresh server version invalidates consent and never writes stale version (2 ms)
+  √ feedback is bound to the selected task and same expected version set (1 ms)
+  √ unknown network write outcome requires explicit re-read (1 ms)
+  √ unknown invalid-ack write outcome requires explicit re-read
+  √ unknown conflict write outcome requires explicit re-read (3 ms)
+  √ double tap while rechecking cannot duplicate writes (5 ms)
+  √ account switch discards a late response and all reviewed IDs (1 ms)
+  √ session rejection before write requires new review (1 ms)
+  √ read failure preserves ability to retry without pretending no works exist (1 ms)
+  √ rejects inconsistent editable state and duplicate versions (47 ms)
+  √ legacy per-task confirmation is still eligible for the separate final review (1 ms)
+
+Test Suites: 4 passed, 4 total
+Tests:       131 passed, 131 total
+Snapshots:   0 total
+Time:        19.488 s
+Ran all test suites within paths "C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\unified-login.test.ts", "C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\unified-orders.test.ts", "C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\retouch-review.test.ts", "C:\Users\Chase\Desktop\LensFlow-Wechat\tests\unit\private-media.test.ts".
+Test results written to: .agentwork\lf045-wechat-runtime\jest-result.json
+Jest exit: 0
+Resolved application files: ["miniprogram/config/account-consent.js","miniprogram/config/env.js","miniprogram/models/theme.js","miniprogram/pages/login/login.js","miniprogram/pages/orders/orders.js","miniprogram/pages/profile/profile.js","miniprogram/pages/service-order/service-order.js","miniprogram/pages/sms-code/sms-code.js","miniprogram/pages/sms-phone/sms-phone.js","miniprogram/pages/studio-detail/studio-detail.js","miniprogram/pages/studios/studios.js","miniprogram/services/auth.js","miniprogram/services/binary-buffer.js","miniprogram/services/bookings.js","miniprogram/services/companies.js","miniprogram/services/customer-gallery.js","miniprogram/services/customer-navigation.js","miniprogram/services/customer-orders.js","miniprogram/services/http.js","miniprogram/services/order-progress.js","miniprogram/services/order-status-mapper.js","miniprogram/services/page-theme.js","miniprogram/services/private-media-acceptance.js","miniprogram/services/private-media-platform.js","miniprogram/services/private-media.js","miniprogram/services/request-scope.js","miniprogram/services/retouch-runtime.js","miniprogram/services/service-orders.js","miniprogram/services/session-start.js","miniprogram/services/studio-discovery.js","miniprogram/services/wechat-phone.js","miniprogram/styles/theme.js","miniprogram/styles/tokens.js"]
+Resolved test support files: ["tests/helpers/m4.ts","tests/setup.ts"]
+Runtime test totals: {"suites":4,"tests":131,"passed":131,"failed":0,"pending":0}
+All five required compiled service modules resolved with zero application TS fallbacks.
+Exit: 0

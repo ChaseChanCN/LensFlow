@@ -1,0 +1,20 @@
+{
+  "host_total_mib": 1613,
+  "baseline_peak_mib": null,
+  "baseline_verified": false,
+  "swap_mib": 1024,
+  "available_mib": null,
+  "swap_used_mib": null,
+  "daemon_kernel_reserve_mib": null,
+  "peak_margin_mib": 256,
+  "measurement_age_seconds": null,
+  "measurement_window_seconds": null,
+  "test_concurrency": 1,
+  "containers_mib": {
+    "api": 256,
+    "pg": 160,
+    "proxy": 32
+  },
+  "source": "historical server-initial-audit.json; no current measurements",
+  "historicalAvailableMiBSingleSnapshotOnly": 590
+}

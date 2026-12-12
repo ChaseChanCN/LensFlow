@@ -1,0 +1,3617 @@
+{
+  "observedAt": "2026-11-03T12:33:29.947618+00:00",
+  "origin": "http://127.0.0.1:5188",
+  "browser": "Existing isolated Edge via local CDP 61250",
+  "primaryBrowserToolFailure": "failed to write kernel assets: system cannot find path (os error 3)",
+  "realLoginUsed": false,
+  "realCredentialsUsed": false,
+  "remoteSSHConnections": 0,
+  "backendWritesForwarded": 0,
+  "publicAnonymousDirectoryGETOnly": true,
+  "protectedScreensAreSynthetic": true,
+  "cases": [
+    {
+      "id": "01-landing-1440-dark",
+      "profile": "public",
+      "requestedPath": "/",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1225
+      },
+      "headings": [
+        "每一次拍摄，都值得流畅抵达。",
+        "从团队开始",
+        "让创作流动",
+        "把作品交到手中"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "开启创作空间 ↗",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "申请公司入驻 →",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "申请企业入驻 →",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进入工作台 →",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "管理团队订单 →",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\nTHE FEELING OF FLOW\n登录\n注册\n\nTHE FEELING OF FLOW\n\n每一次拍摄，\n都值得流畅抵达。\n\n从第一份拍摄需求，到最后一张成片。\nLensFlow 连接预约、素材、选片与交付，让创作始终清晰。\n\n开启创作空间\n↗\n申请公司入驻 →\n01 / CONNECT\n从团队开始\n\n创建摄影工作室，或加入公司，让预约与拍摄安排汇聚于同一个工作区。\n\n申请企业入驻 →\n02 / CREATE\n让创作流动\n\n上传素材、查看分析、协作修图，把精力留给画面本身。\n\n进入工作台 →\n03 / DELIVER\n把作品交到手中\n\n管理客户选片、修图进展与正式交付，为团队保留清晰的工作记录。\n\n管理团队订单 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [],
+      "screenshot": "01-landing-1440-dark.png"
+    },
+    {
+      "id": "02-landing-390-light",
+      "profile": "public",
+      "requestedPath": "/",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1801
+      },
+      "headings": [
+        "每一次拍摄，都值得流畅抵达。",
+        "从团队开始",
+        "让创作流动",
+        "把作品交到手中"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "开启创作空间 ↗",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "申请公司入驻 →",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "申请企业入驻 →",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进入工作台 →",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "管理团队订单 →",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n登录\n注册\n\nTHE FEELING OF FLOW\n\n每一次拍摄，\n都值得流畅抵达。\n\n从第一份拍摄需求，到最后一张成片。\nLensFlow 连接预约、素材、选片与交付，让创作始终清晰。\n\n开启创作空间\n↗\n申请公司入驻 →\n01 / CONNECT\n从团队开始\n\n创建摄影工作室，或加入公司，让预约与拍摄安排汇聚于同一个工作区。\n\n申请企业入驻 →\n02 / CREATE\n让创作流动\n\n上传素材、查看分析、协作修图，把精力留给画面本身。\n\n进入工作台 →\n03 / DELIVER\n把作品交到手中\n\n管理客户选片、修图进展与正式交付，为团队保留清晰的工作记录。\n\n管理团队订单 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [],
+      "screenshot": "02-landing-390-light.png"
+    },
+    {
+      "id": "03-login-1440-light",
+      "profile": "public",
+      "requestedPath": "/login",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/login",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 984
+      },
+      "headings": [
+        "让光，成为你的作品。",
+        "企业工作区"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "短信登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "密码登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "关联旧账号",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "发送验证码",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "注册",
+          "href": "/register",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n/   THE CREATIVE SPACE\nMEMBER ACCESS / 01\n\nTHE FEELING OF FLOW\n\n让光，\n成为你的作品。\n\n从一次预约，到最后一张成片。\n为你的灵感，留出专注的空间。\n\nLIGHT / FORM / PERSPECTIVE\n\n为摄影工作室、企业与创作团队而设计。\n\nWELCOME TO YOUR WORKSPACE\n企业工作区\n\n使用公司成员手机号登录。客户请使用微信小程序或 HarmonyOS。\n\n短信登录\n密码登录\n关联旧账号\n手机号\n发送验证码\n验证码\n登录\n\n没有账号？注册\n\n◈ 你的作品，从这里开始。\nLensFlow / Photography in flow\nLESS DISTRACTION. MORE CREATION.",
+      "uncaughtExceptions": [],
+      "apiRequests": [],
+      "screenshot": "03-login-1440-light.png"
+    },
+    {
+      "id": "04-login-390-dark",
+      "profile": "public",
+      "requestedPath": "/login",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/login",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1123
+      },
+      "headings": [
+        "让光，成为你的作品。",
+        "企业工作区"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "短信登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "密码登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "关联旧账号",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "发送验证码",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "注册",
+          "href": "/register",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n/   THE CREATIVE SPACE\n\nTHE FEELING OF FLOW\n\n让光，\n成为你的作品。\n\n从一次预约，到最后一张成片。\n为你的灵感，留出专注的空间。\n\nWELCOME TO YOUR WORKSPACE\n企业工作区\n\n使用公司成员手机号登录。客户请使用微信小程序或 HarmonyOS。\n\n短信登录\n密码登录\n关联旧账号\n手机号\n发送验证码\n验证码\n登录\n\n没有账号？注册\n\n◈ 你的作品，从这里开始。\nLensFlow / Photography in flow\nLESS DISTRACTION. MORE CREATION.",
+      "uncaughtExceptions": [],
+      "apiRequests": [],
+      "screenshot": "04-login-390-dark.png"
+    },
+    {
+      "id": "05-register-join-1440-light",
+      "profile": "public",
+      "requestedPath": "/register",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/register",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1267
+      },
+      "headings": [
+        "与团队一起，让创作流动。",
+        "企业成员注册"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "发送验证码",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "加入已有公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "创建新公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "提交注册与公司申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "登录",
+          "href": "/login",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\nTHE FEELING OF FLOW\n登录\n注册\n\nYOUR CREATIVE TEAM\n\n与团队一起，\n让创作流动。\n\n统一管理公司预约、订单与影像交付。\n加入已有公司，或申请工作室入驻。\n\n企业成员注册\n\n验证 +86 手机号，并关联公司。现有客户身份不会转换为企业管理员。\n\n姓名\n手机号\n发送验证码\n验证码\n选择你的公司\n加入已有公司\n创建新公司\n搜索已审核公司\n申请加入的公司\n请选择公司\n时隙摄影工作室\n\n加入申请需要公司管理员确认。审核前无法查看公司客户资料。\n\n提交注册与公司申请\n\n已有账号？登录\n\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/companies",
+          "policy": "ANONYMOUS_PUBLIC_DIRECTORY_GET"
+        }
+      ],
+      "screenshot": "05-register-join-1440-light.png"
+    },
+    {
+      "id": "06-register-join-390-dark",
+      "profile": "public",
+      "requestedPath": "/register",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/register",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1484
+      },
+      "headings": [
+        "与团队一起，让创作流动。",
+        "企业成员注册"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "发送验证码",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "加入已有公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "创建新公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "提交注册与公司申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "登录",
+          "href": "/login",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n登录\n注册\n\nYOUR CREATIVE TEAM\n\n与团队一起，\n让创作流动。\n\n统一管理公司预约、订单与影像交付。\n加入已有公司，或申请工作室入驻。\n\n企业成员注册\n\n验证 +86 手机号，并关联公司。现有客户身份不会转换为企业管理员。\n\n姓名\n手机号\n发送验证码\n验证码\n选择你的公司\n加入已有公司\n创建新公司\n搜索已审核公司\n申请加入的公司\n请选择公司\n时隙摄影工作室\n\n加入申请需要公司管理员确认。审核前无法查看公司客户资料。\n\n提交注册与公司申请\n\n已有账号？登录\n\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/companies",
+          "policy": "ANONYMOUS_PUBLIC_DIRECTORY_GET"
+        }
+      ],
+      "screenshot": "06-register-join-390-dark.png"
+    },
+    {
+      "id": "07-register-create-1440-light",
+      "profile": "public",
+      "requestedPath": "/register",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/register",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1422
+      },
+      "headings": [
+        "与团队一起，让创作流动。",
+        "企业成员注册"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "发送验证码",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "加入已有公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "创建新公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "提交注册与公司申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "登录",
+          "href": "/login",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\nTHE FEELING OF FLOW\n登录\n注册\n\nYOUR CREATIVE TEAM\n\n与团队一起，\n让创作流动。\n\n统一管理公司预约、订单与影像交付。\n加入已有公司，或申请工作室入驻。\n\n企业成员注册\n\n验证 +86 手机号，并关联公司。现有客户身份不会转换为企业管理员。\n\n姓名\n手机号\n发送验证码\n验证码\n选择你的公司\n加入已有公司\n创建新公司\n公司 / 工作室名称\n公司介绍\n公开联系电话（选填）\n\n平台审核通过后，你将成为公司管理员。此申请是 LensFlow 平台入驻登记。\n\n提交注册与公司申请\n\n已有账号？登录\n\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/companies",
+          "policy": "ANONYMOUS_PUBLIC_DIRECTORY_GET"
+        }
+      ],
+      "screenshot": "07-register-create-1440-light.png"
+    },
+    {
+      "id": "08-register-create-390-dark",
+      "profile": "public",
+      "requestedPath": "/register",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/register",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1618
+      },
+      "headings": [
+        "与团队一起，让创作流动。",
+        "企业成员注册"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "发送验证码",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "加入已有公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "创建新公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "提交注册与公司申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "登录",
+          "href": "/login",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n登录\n注册\n\nYOUR CREATIVE TEAM\n\n与团队一起，\n让创作流动。\n\n统一管理公司预约、订单与影像交付。\n加入已有公司，或申请工作室入驻。\n\n企业成员注册\n\n验证 +86 手机号，并关联公司。现有客户身份不会转换为企业管理员。\n\n姓名\n手机号\n发送验证码\n验证码\n选择你的公司\n加入已有公司\n创建新公司\n公司 / 工作室名称\n公司介绍\n公开联系电话（选填）\n\n平台审核通过后，你将成为公司管理员。此申请是 LensFlow 平台入驻登记。\n\n提交注册与公司申请\n\n已有账号？登录\n\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/companies",
+          "policy": "ANONYMOUS_PUBLIC_DIRECTORY_GET"
+        }
+      ],
+      "screenshot": "08-register-create-390-dark.png"
+    },
+    {
+      "id": "09-unaffiliated-1440-light",
+      "profile": "unaffiliated",
+      "requestedPath": "/company/status",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/status",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "公司与成员状态"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "加入已有公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "创建新公司",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "提交公司申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "刷新审核状态",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n公司\n退出\n\nCOMPANY ACCESS\n\n公司与成员状态\n选择你的公司\n加入已有公司\n创建新公司\n公司 / 工作室名称\n公司介绍\n公开联系电话（选填）\n\n平台审核通过后，你将成为公司管理员。此申请是 LensFlow 平台入驻登记。\n\n提交公司申请\n刷新审核状态\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "09-unaffiliated-1440-light.png"
+    },
+    {
+      "id": "10-create-pending-1440-light",
+      "profile": "create-pending",
+      "requestedPath": "/company/status",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/status",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "公司与成员状态",
+        "审计样本摄影工作室"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "刷新审核状态",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n公司\n退出\n\nCOMPANY ACCESS\n\n公司与成员状态\n审计样本摄影工作室\n\n公司：等待审核\n\n成员：等待审核\n\n公司申请经平台审核通过后，创始人才能进入企业工作区。\n\n刷新审核状态\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "10-create-pending-1440-light.png"
+    },
+    {
+      "id": "11-create-pending-390-dark",
+      "profile": "create-pending",
+      "requestedPath": "/company/status",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/status",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "公司与成员状态",
+        "审计样本摄影工作室"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "刷新审核状态",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n公司\n退出\n\nCOMPANY ACCESS\n\n公司与成员状态\n审计样本摄影工作室\n\n公司：等待审核\n\n成员：等待审核\n\n公司申请经平台审核通过后，创始人才能进入企业工作区。\n\n刷新审核状态\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "11-create-pending-390-dark.png"
+    },
+    {
+      "id": "12-join-pending-390-light",
+      "profile": "join-pending",
+      "requestedPath": "/company/status",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/status",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "公司与成员状态",
+        "审计样本摄影工作室"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "刷新审核状态",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n公司\n退出\n\nCOMPANY ACCESS\n\n公司与成员状态\n审计样本摄影工作室\n\n公司：已审核\n\n成员：等待审核\n\n请联系公司管理员核验加入申请。\n\n刷新审核状态\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "12-join-pending-390-light.png"
+    },
+    {
+      "id": "13-rejected-390-light",
+      "profile": "rejected",
+      "requestedPath": "/company/status",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/status",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1002
+      },
+      "headings": [
+        "公司与成员状态",
+        "审计样本摄影工作室"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "提交公司申请",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "刷新审核状态",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n公司\n退出\n\nCOMPANY ACCESS\n\n公司与成员状态\n审计样本摄影工作室\n\n公司：未通过审核\n\n成员：未通过审核\n\n审核说明：合成审核说明\n\n重新提交公司入驻申请\n公司 / 工作室名称\n公司介绍\n公开联系电话（选填）\n\n平台审核通过后，你将成为公司管理员。此申请是 LensFlow 平台入驻登记。\n\n提交公司申请\n刷新审核状态\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "13-rejected-390-light.png"
+    },
+    {
+      "id": "14-dashboard-admin-1440-dark",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1263
+      },
+      "headings": [
+        "审计样本摄影工作室",
+        "待确认预约",
+        "继续工作",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "最近成品",
+        "最近结束的订单"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": "page"
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "#5 · 人像（审计样本）",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "确认预约",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch",
+          "disabled": false
+        },
+        {
+          "label": "查看其余 1 个进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看成品 →",
+          "href": "/orders/37/delivery-library?state=ready",
+          "disabled": false
+        },
+        {
+          "label": "订单 #42",
+          "href": "/orders/42",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n审计样本摄影工作室\n\n找到下一步，继续你的摄影工作。\n\n管理预约\n待确认预约\n1 项待确认\n#5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室\n\n预约 #5 分配摄影师\n选择本公司可预约摄影师\n审计样本管理员\n确认预约\n继续工作\n5 个订单进行中\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n查看其余 1 个进行中订单 →\n最近成品\n\n照片 #101 · V1\n订单 #37 · 11月3日\n\n查看成品 →\n最近结束的订单\n订单 #42\n已交付\n11月3日\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/renditions",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "14-dashboard-admin-1440-dark.png"
+    },
+    {
+      "id": "15-dashboard-admin-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1810
+      },
+      "headings": [
+        "审计样本摄影工作室",
+        "待确认预约",
+        "继续工作",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "最近成品",
+        "最近结束的订单"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": "page"
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "#5 · 人像（审计样本）",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "确认预约",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch",
+          "disabled": false
+        },
+        {
+          "label": "查看其余 1 个进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看成品 →",
+          "href": "/orders/37/delivery-library?state=ready",
+          "disabled": false
+        },
+        {
+          "label": "订单 #42",
+          "href": "/orders/42",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n审计样本摄影工作室\n\n找到下一步，继续你的摄影工作。\n\n管理预约\n待确认预约\n1 项待确认\n#5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室\n\n预约 #5 分配摄影师\n选择本公司可预约摄影师\n审计样本管理员\n确认预约\n继续工作\n5 个订单进行中\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n40\n照片封面\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n正在读取照片\n更新于 11月3日\n继续修图协作\n↗\n查看其余 1 个进行中订单 →\n最近成品\n\n照片 #101 · V1\n订单 #37 · 11月3日\n\n查看成品 →\n最近结束的订单\n订单 #42\n已交付\n11月3日\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/renditions",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "15-dashboard-admin-390-light.png"
+    },
+    {
+      "id": "16-dashboard-photographer-1440-light",
+      "profile": "photographer",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "审计样本摄影工作室",
+        "待确认预约",
+        "继续工作",
+        "订单 #37",
+        "订单 #38",
+        "最近成品"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": "page"
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "#5 · 人像（审计样本）",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "确认预约",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload",
+          "disabled": false
+        },
+        {
+          "label": "查看成品 →",
+          "href": "/orders/37/delivery-library?state=ready",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n公司\n退出\n审计样本摄影工作室\n\n找到下一步，继续你的摄影工作。\n\n管理预约\n待确认预约\n1 项待确认\n#5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室\n\n确认预约\n继续工作\n2 个订单进行中\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n最近成品\n\n照片 #101 · V1\n订单 #37 · 11月3日\n\n查看成品 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/renditions",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "16-dashboard-photographer-1440-light.png"
+    },
+    {
+      "id": "17-dashboard-staff-1440-light",
+      "profile": "staff",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1199
+      },
+      "headings": [
+        "审计样本摄影工作室",
+        "待确认预约",
+        "继续工作",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "最近成品",
+        "最近结束的订单"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": "page"
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "#5 · 人像（审计样本）",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch",
+          "disabled": false
+        },
+        {
+          "label": "查看其余 1 个进行中订单 →",
+          "href": "/orders?stage=active",
+          "disabled": false
+        },
+        {
+          "label": "查看成品 →",
+          "href": "/orders/37/delivery-library?state=ready",
+          "disabled": false
+        },
+        {
+          "label": "订单 #42",
+          "href": "/orders/42",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n公司\n退出\n审计样本摄影工作室\n\n找到下一步，继续你的摄影工作。\n\n管理预约\n待确认预约\n1 项待确认\n#5 · 人像（审计样本）\n\n拍摄日期 11月5日 · 工作室\n\n继续工作\n5 个订单进行中\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n查看其余 1 个进行中订单 →\n最近成品\n\n照片 #101 · V1\n订单 #37 · 11月3日\n\n查看成品 →\n最近结束的订单\n订单 #42\n已交付\n11月3日\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/renditions",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "17-dashboard-staff-1440-light.png"
+    },
+    {
+      "id": "18-staff-write-denied-390-light",
+      "profile": "staff",
+      "requestedPath": "/orders/37/analysis",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders/37/analysis",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "当前成员为只读权限"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "返回订单",
+          "href": "/orders",
+          "disabled": false
+        }
+      ],
+      "text": "当前成员为只读权限\n\n请联系公司管理员调整权限。照片编辑、上传和导出需要摄影师或公司管理员权限。\n\n返回订单",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "18-staff-write-denied-390-light.png"
+    },
+    {
+      "id": "19-dashboard-empty-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "empty",
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "审计样本摄影工作室",
+        "从一次拍摄开始",
+        "待确认预约",
+        "最近成品"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": "page"
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "查看成品 →",
+          "href": "/orders/37/delivery-library?state=ready",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n审计样本摄影工作室\n\n找到下一步，继续你的摄影工作。\n\n管理预约\n从一次拍摄开始\n\n客户通过客户端预约，确认并分配摄影师后，拍摄订单会出现在这里。\n\n待确认预约\n\n暂无待确认预约，新的预约会显示在这里。\n\n最近成品\n\n照片 #101 · V1\n订单 #37 · 11月3日\n\n查看成品 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/renditions",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "19-dashboard-empty-1440-light.png"
+    },
+    {
+      "id": "20-dashboard-error-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "error",
+      "status": "CAPTURED",
+      "finalPath": "/dashboard",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "审计样本摄影工作室",
+        "继续工作",
+        "待确认预约",
+        "最近成品"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": "page"
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "查看成品 →",
+          "href": "/orders/37/delivery-library?state=ready",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n审计样本摄影工作室\n\n找到下一步，继续你的摄影工作。\n\n管理预约\n继续工作\n待确认预约\n最近成品\n\n照片 #101 · V1\n订单 #37 · 11月3日\n\n查看成品 →\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/renditions",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 503
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 503
+        }
+      ],
+      "screenshot": "20-dashboard-error-390-light.png"
+    },
+    {
+      "id": "21-bookings-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/bookings",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/bookings",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "预约管理"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": "page"
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "刷新",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "#5 · 人像（审计样本）",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "确认预约",
+          "href": null,
+          "disabled": true
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n预约管理\n\n客户通过微信小程序与 HarmonyOS 选择公司后提交预约。\n\n刷新\n#5 · 人像（审计样本）\n待确认\n\n2026-11-05 · 工作室 · 未指定摄影师\n\n审计样本，非真实预约\n\n预约 #5 分配摄影师\n选择本公司可预约摄影师\n审计样本管理员\n确认预约\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "21-bookings-1440-light.png"
+    },
+    {
+      "id": "22-bookings-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/bookings",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/bookings",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "预约管理"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": "page"
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "刷新",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "#5 · 人像（审计样本）",
+          "href": "/bookings/5",
+          "disabled": false
+        },
+        {
+          "label": "确认预约",
+          "href": null,
+          "disabled": true
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n预约管理\n\n客户通过微信小程序与 HarmonyOS 选择公司后提交预约。\n\n刷新\n#5 · 人像（审计样本）\n待确认\n\n2026-11-05 · 工作室 · 未指定摄影师\n\n审计样本，非真实预约\n\n预约 #5 分配摄影师\n选择本公司可预约摄影师\n审计样本管理员\n确认预约\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "22-bookings-390-dark.png"
+    },
+    {
+      "id": "23-booking-detail-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/bookings/5",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/bookings/5",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1042
+      },
+      "headings": [
+        "预约 #5"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "← 返回",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "修改详情",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "确认预约",
+          "href": null,
+          "disabled": true
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n预约 #5\n← 返回\n\n预约信息\n\n状态\n待确认\n拍摄类型\n人像（审计样本）\n期望日期\n2026-11-05\n拍摄地点\n工作室\n拍摄时长\n2 小时\n联系方式\n合成资料\n\n备注\n\n审计样本，非真实预约\n\n操作\n\n修改详情\n预约 #5 分配摄影师\n选择本公司可预约摄影师\n审计样本管理员\n确认预约\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/bookings/5",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/companies/3/photographers",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "23-booking-detail-1440-light.png"
+    },
+    {
+      "id": "24-orders-1440-dark",
+      "profile": "company_admin",
+      "requestedPath": "/orders?stage=active",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders?stage=active",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "订单",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "订单 #41"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": "page"
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进行中",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待交付",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已结束",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch",
+          "disabled": false
+        },
+        {
+          "label": "订单 #41",
+          "href": "/orders/41",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付↗",
+          "href": "/orders/41/delivery",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n订单\n\n按工作阶段整理，找到需要继续推进的拍摄。\n\n6 个订单 · 按最近更新排列\n管理预约\n全部\n进行中\n待交付\n已结束\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n订单 #41\n待交付\n\n检查最终成品，再进入正式交付确认。\n\n1 张照片\n更新于 11月3日\n准备正式交付\n↗\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "24-orders-1440-dark.png"
+    },
+    {
+      "id": "25-orders-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/orders?stage=active",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders?stage=active",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1140
+      },
+      "headings": [
+        "订单",
+        "订单 #37",
+        "订单 #38",
+        "订单 #39",
+        "订单 #40",
+        "订单 #41"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": "page"
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "管理预约",
+          "href": "/bookings",
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进行中",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待交付",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "已结束",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "订单 #37",
+          "href": "/orders/37",
+          "disabled": false
+        },
+        {
+          "label": "查看分析↗",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "订单 #38",
+          "href": "/orders/38",
+          "disabled": false
+        },
+        {
+          "label": "上传照片↗",
+          "href": "/orders/38/upload",
+          "disabled": false
+        },
+        {
+          "label": "订单 #39",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "查看选片进度↗",
+          "href": "/orders/39",
+          "disabled": false
+        },
+        {
+          "label": "订单 #40",
+          "href": "/orders/40",
+          "disabled": false
+        },
+        {
+          "label": "继续修图协作↗",
+          "href": "/orders/40/retouch",
+          "disabled": false
+        },
+        {
+          "label": "订单 #41",
+          "href": "/orders/41",
+          "disabled": false
+        },
+        {
+          "label": "准备正式交付↗",
+          "href": "/orders/41/delivery",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n订单\n\n按工作阶段整理，找到需要继续推进的拍摄。\n\n6 个订单 · 按最近更新排列\n管理预约\n全部\n进行中\n待交付\n已结束\n订单 #37\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n1 张照片\n更新于 11月3日\n查看分析\n↗\n订单 #38\n待上传\n\n上传真实照片，开始初筛与质量分析。\n\n1 张照片\n更新于 11月3日\n上传照片\n↗\n订单 #39\n待选片\n\n等待客户完成选片，可查看当前订单与照片。\n\n1 张照片\n更新于 11月3日\n查看选片进度\n↗\n订单 #40\n修图中\n\n继续处理照片，查看修图版本和客户反馈。\n\n1 张照片\n更新于 11月3日\n继续修图协作\n↗\n订单 #41\n待交付\n\n检查最终成品，再进入正式交付确认。\n\n1 张照片\n更新于 11月3日\n准备正式交付\n↗\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/38/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/39/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/40/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "25-orders-390-light.png"
+    },
+    {
+      "id": "26-order-detail-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/orders/37",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders/37",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1029
+      },
+      "headings": [
+        "订单 #37",
+        "分析中",
+        "照片管理",
+        "订单图库 · 1"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": "page"
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "← 返回订单列表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "查看分析",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "照片与上传",
+          "href": "#order-photos",
+          "disabled": false
+        },
+        {
+          "label": "分析复核",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "筛选与标记 →",
+          "href": "/orders/37/library",
+          "disabled": false
+        },
+        {
+          "label": "修图协作",
+          "href": "/orders/37/retouch",
+          "disabled": false
+        },
+        {
+          "label": "成品库",
+          "href": "/orders/37/delivery-library",
+          "disabled": false
+        },
+        {
+          "label": "点击选择 JPEG 照片",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进入修图",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "",
+          "href": "/orders/37/photos/101/edit?from=order",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n订单 #37\n预约 #5\n创建于 11月3日\n← 返回订单列表\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看分析\n01\n照片与上传\n原图与订单图库\n02\n分析复核\n筛选与标记 →\n03\n修图协作\n选片后的任务与反馈\n04\n成品库\n已保存的私有版本\n05\n正式交付\n等待订单进入交付阶段\n照片管理\n点击选择 JPEG 照片\n仅支持 JPEG 格式，单文件不超过 20MB\n进入修图\n订单图库 · 1\ngrace_hopper-audit-fixture.jpg\n#101\nAI · 需复核\n中风险\n清晰度\n120.0\n亮度\n128.0\n高光比例\n2.0%\n暗部比例\n3.0%\n\n复核：未复核\n\n操作记录\n暂无记录\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/timeline",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/analysis",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "26-order-detail-1440-light.png"
+    },
+    {
+      "id": "27-order-detail-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/orders/37",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders/37",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1132
+      },
+      "headings": [
+        "订单 #37",
+        "分析中",
+        "照片管理",
+        "订单图库 · 1"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": "page"
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "← 返回订单列表",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "查看分析",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "照片与上传",
+          "href": "#order-photos",
+          "disabled": false
+        },
+        {
+          "label": "分析复核",
+          "href": "/orders/37/analysis",
+          "disabled": false
+        },
+        {
+          "label": "筛选与标记 →",
+          "href": "/orders/37/library",
+          "disabled": false
+        },
+        {
+          "label": "修图协作",
+          "href": "/orders/37/retouch",
+          "disabled": false
+        },
+        {
+          "label": "成品库",
+          "href": "/orders/37/delivery-library",
+          "disabled": false
+        },
+        {
+          "label": "点击选择 JPEG 照片",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "进入修图",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "",
+          "href": "/orders/37/photos/101/edit?from=order",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n订单 #37\n预约 #5\n创建于 11月3日\n← 返回订单列表\n分析中\n\n查看照片分析结果，检查需要人工复核的照片。\n\n查看分析\n照片与上传\n分析复核\n筛选与标记 →\n修图协作\n成品库\n正式交付\n照片管理\n点击选择 JPEG 照片\n仅支持 JPEG 格式，单文件不超过 20MB\n进入修图\n订单图库 · 1\ngrace_hopper-audit-fixture.jpg\n#101\nAI · 需复核\n中风险\n清晰度\n120.0\n亮度\n128.0\n高光比例\n2.0%\n暗部比例\n3.0%\n\n复核：未复核\n\n操作记录\n暂无记录\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/timeline",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos/catalog",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/analysis",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/thumbnail",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "27-order-detail-390-dark.png"
+    },
+    {
+      "id": "28-team-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/company/members",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/members",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "成员与摄影师",
+        "审计样本管理员 #7",
+        "审计样本待审员工 #8"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": "page"
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "保存预约设置",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "激活成员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝加入",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n\nTEAM MANAGEMENT\n\n成员与摄影师\n\n审计样本摄影工作室 · 审核员工身份后再激活。只有可预约摄影师会出现在客户预约目录中。\n\n审计样本管理员 #7\n已激活\n\n公司创始人 / 管理员 · 可同时作为摄影师接受预约\n\n允许客户预约\n保存预约设置\n\n开启后出现在本公司可预约摄影师列表中，管理员身份保持不变。关闭不影响已有订单。\n\n审计样本待审员工 #8\n待审核\n成员 #8 角色\n员工（只读）\n摄影师\n允许客户预约\n激活成员\n拒绝加入\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "28-team-1440-light.png"
+    },
+    {
+      "id": "29-team-390-dark",
+      "profile": "company_admin",
+      "requestedPath": "/company/members",
+      "width": 390,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/members",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "成员与摄影师",
+        "审计样本管理员 #7",
+        "审计样本待审员工 #8"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": "page"
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "保存预约设置",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "激活成员",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝加入",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n\nTEAM MANAGEMENT\n\n成员与摄影师\n\n审计样本摄影工作室 · 审核员工身份后再激活。只有可预约摄影师会出现在客户预约目录中。\n\n审计样本管理员 #7\n已激活\n\n公司创始人 / 管理员 · 可同时作为摄影师接受预约\n\n允许客户预约\n保存预约设置\n\n开启后出现在本公司可预约摄影师列表中，管理员身份保持不变。关闭不影响已有订单。\n\n审计样本待审员工 #8\n待审核\n成员 #8 角色\n员工（只读）\n摄影师\n允许客户预约\n激活成员\n拒绝加入\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/company/members",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "29-team-390-dark.png"
+    },
+    {
+      "id": "30-company-active-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/company/status",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/company/status",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "公司与成员状态",
+        "审计样本摄影工作室"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": null
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "进入企业工作台 →",
+          "href": "/dashboard",
+          "disabled": false
+        },
+        {
+          "label": "刷新审核状态",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n\nCOMPANY ACCESS\n\n公司与成员状态\n审计样本摄影工作室\n\n公司：已审核\n\n成员：成员已激活\n\n进入企业工作台 →\n刷新审核状态\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "30-company-active-390-light.png"
+    },
+    {
+      "id": "31-platform-1440-dark",
+      "profile": "platform",
+      "requestedPath": "/platform/companies",
+      "width": 1440,
+      "theme": "dark",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/platform/companies",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "公司入驻审核",
+        "审计样本摄影工作室"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/platform/companies",
+          "current": null
+        },
+        {
+          "label": "公司审核",
+          "href": "/platform/companies",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "通过入驻",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝申请",
+          "href": null,
+          "disabled": true
+        }
+      ],
+      "text": "◉\nLensFlow\n公司审核\n退出\n\nPLATFORM OPERATIONS\n\n公司入驻审核\n\n平台审批与公司内部成员管理相互独立。\n\n公司状态\n全部状态\n待审核\n已审核\n已拒绝\n已暂停\n审计样本摄影工作室\n#3 · 待审核\n\n仅用于当前组件结构审计的合成资料\n\n申请人 #7 · 11/3/2026, 6:00:00 PM\n\n公司 #3 审核说明\n通过入驻\n拒绝申请\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/platform/companies",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "31-platform-1440-dark.png"
+    },
+    {
+      "id": "32-platform-390-light",
+      "profile": "platform",
+      "requestedPath": "/platform/companies",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/platform/companies",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "公司入驻审核",
+        "审计样本摄影工作室"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/platform/companies",
+          "current": null
+        },
+        {
+          "label": "公司审核",
+          "href": "/platform/companies",
+          "current": "page"
+        }
+      ],
+      "actions": [
+        {
+          "label": "通过入驻",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "拒绝申请",
+          "href": null,
+          "disabled": true
+        }
+      ],
+      "text": "◉\nLensFlow\n公司审核\n退出\n\nPLATFORM OPERATIONS\n\n公司入驻审核\n\n平台审批与公司内部成员管理相互独立。\n\n公司状态\n全部状态\n待审核\n已审核\n已拒绝\n已暂停\n审计样本摄影工作室\n#3 · 待审核\n\n仅用于当前组件结构审计的合成资料\n\n申请人 #7 · 11/3/2026, 6:00:00 PM\n\n公司 #3 审核说明\n通过入驻\n拒绝申请\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/platform/companies",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "32-platform-390-light.png"
+    },
+    {
+      "id": "33-analysis-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/orders/37/analysis",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders/37/analysis",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1021
+      },
+      "headings": [
+        "AI 分析结果",
+        "#101 grace_hopper-audit-fixture.jpg"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": "page"
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "← 返回",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "照片图库",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "基础修图",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "保留",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "剔除",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "待定",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n\nA CLOSER LOOK / INTELLIGENCE\n\nAI 分析结果\n\n订单 #37\n\n← 返回\n照片图库\n✳\nINTELLIGENCE / OVERVIEW\n\n已加载 1 张照片，分析建议与人工复核结果见下方。\n\n01\n基础修图\nFRAME / 101\n#101 grace_hopper-audit-fixture.jpg\n图像分析\n清晰度\n120.0\n亮度\n128.0\n高光比例\n2.0%\n暗部比例\n3.0%\nAI 建议\n需复核\n风险等级\nmedium\n复核状态\n未复核\n保留\n剔除\n待定\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/photos",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/photos/101/analysis",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "33-analysis-1440-light.png"
+    },
+    {
+      "id": "34-retouch-empty-390-light",
+      "profile": "company_admin",
+      "requestedPath": "/orders/37/retouch",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders/37/retouch",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 960
+      },
+      "headings": [
+        "修图协作",
+        "暂无修图任务"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": "page"
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "← 返回",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n修图协作\n\n订单 #37\n\n← 返回\n暂无修图任务\n\n选片完成后，修图任务会显示在这里。\n\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/37/retouch-tasks",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "34-retouch-empty-390-light.png"
+    },
+    {
+      "id": "35-delivery-1440-light",
+      "profile": "company_admin",
+      "requestedPath": "/orders/41/delivery",
+      "width": 1440,
+      "theme": "light",
+      "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+      "fixtureState": "populated",
+      "status": "CAPTURED",
+      "finalPath": "/orders/41/delivery",
+      "viewport": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "scrollHeight": 1040
+      },
+      "headings": [
+        "交付",
+        "暂无交付成片",
+        "从交付库选择成品",
+        "交付库响应身份或状态无效"
+      ],
+      "navigation": [
+        {
+          "label": "◉LensFlow/   CREATIVE WORKSPACE",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "工作台",
+          "href": "/dashboard",
+          "current": null
+        },
+        {
+          "label": "预约",
+          "href": "/bookings",
+          "current": null
+        },
+        {
+          "label": "订单",
+          "href": "/orders",
+          "current": "page"
+        },
+        {
+          "label": "交付库",
+          "href": "/delivery-library",
+          "current": null
+        },
+        {
+          "label": "成员",
+          "href": "/company/members",
+          "current": null
+        },
+        {
+          "label": "公司",
+          "href": "/company/status",
+          "current": null
+        }
+      ],
+      "actions": [
+        {
+          "label": "← 返回",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "重试",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "查看此订单交付库 →",
+          "href": "/orders/41/delivery-library",
+          "disabled": false
+        },
+        {
+          "label": "点击选择成片文件支持 JPEG/PNG/ZIP，最大 100MB",
+          "href": null,
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n工作台\n预约\n订单\n交付库\n成员\n公司\n退出\n交付\n\n订单 #41\n\n← 返回\n暂无交付成片\n\n摄影师交付后，成片会显示在这里。\n\n订单状态\n\n当前状态\n待交付\n从交付库选择成品\n\n选择已保存的版本，确认后通过现有流程正式交付客户。\n\n交付库响应身份或状态无效\n\n请稍后重试。\n\n重试\n查看此订单交付库 →\n\n或上传本地成片\n\n点击选择成片文件\n支持 JPEG/PNG/ZIP，最大 100MB\nLensFlow / Creative workspace\n专注影像，让创作流动。",
+      "uncaughtExceptions": [],
+      "apiRequests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/auth/me",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/business/session",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/delivery",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 404
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/orders/41/renditions",
+          "policy": "REPLAY_GET_ONLY",
+          "status": 200
+        }
+      ],
+      "screenshot": "35-delivery-1440-light.png"
+    },
+    {
+      "id": "36-anonymous-dashboard-390-light",
+      "profile": "public",
+      "requestedPath": "/dashboard",
+      "width": 390,
+      "theme": "light",
+      "evidenceMode": "PUBLIC_CURRENT_UI",
+      "fixtureState": null,
+      "status": "CAPTURED",
+      "finalPath": "/login",
+      "viewport": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "scrollHeight": 1123
+      },
+      "headings": [
+        "让光，成为你的作品。",
+        "企业工作区"
+      ],
+      "navigation": [],
+      "actions": [
+        {
+          "label": "",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "短信登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "密码登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "关联旧账号",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "发送验证码",
+          "href": null,
+          "disabled": true
+        },
+        {
+          "label": "登录",
+          "href": null,
+          "disabled": false
+        },
+        {
+          "label": "注册",
+          "href": "/register",
+          "disabled": false
+        }
+      ],
+      "text": "◉\nLensFlow\n/   THE CREATIVE SPACE\n\nTHE FEELING OF FLOW\n\n让光，\n成为你的作品。\n\n从一次预约，到最后一张成片。\n为你的灵感，留出专注的空间。\n\nWELCOME TO YOUR WORKSPACE\n企业工作区\n\n使用公司成员手机号登录。客户请使用微信小程序或 HarmonyOS。\n\n短信登录\n密码登录\n关联旧账号\n手机号\n发送验证码\n验证码\n登录\n\n没有账号？注册\n\n◈ 你的作品，从这里开始。\nLensFlow / Photography in flow\nLESS DISTRACTION. MORE CREATION.",
+      "uncaughtExceptions": [],
+      "apiRequests": [],
+      "screenshot": "36-anonymous-dashboard-390-light.png"
+    }
+  ]
+}

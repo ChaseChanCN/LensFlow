@@ -1,0 +1,16 @@
+{
+  "status": "PREPARED_NOT_AUTHORIZED_NOT_CONNECTED",
+  "tests": {
+    "passed": 27,
+    "skipped": 0
+  },
+  "ruff": "All checks passed",
+  "programBytes": 16248,
+  "programSHA256": "dcbff35fc477ad8c38b486540ed1b016cdeec0d40be7eaae010761353cd1aa4f",
+  "windowsCommandCharacters": 22487,
+  "oldProgramStillOriginal": true,
+  "oldWrapperStillMatchesConsumedPlan": true,
+  "newSSHConnections": 0,
+  "oldGrantReused": false,
+  "newExecutorCreated": false
+}

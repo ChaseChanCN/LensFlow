@@ -2,10 +2,10 @@ export type UserRole = 'photographer' | 'client' | 'admin'
 
 export interface User {
   id: number
-  email: string
+  email: string | null
   name: string
   role: UserRole
-  phone?: string
+  phone?: string | null
   created_at: string
 }
 
@@ -32,6 +32,7 @@ export type OrderStatus =
 
 export interface Order {
   id: number
+  company_id?: number | null
   booking_id: number
   client_id: number
   photographer_id: number

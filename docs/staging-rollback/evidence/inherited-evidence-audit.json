@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "S1": {
+    "ok": true,
+    "status": "VERIFIED_FROZEN_EVIDENCE",
+    "historical": {
+      "ok": true,
+      "entries": 165,
+      "failures": []
+    },
+    "freezeReferencesIncludingArchives": {
+      "ok": true,
+      "entries": 5,
+      "failures": []
+    },
+    "originalFilesModified": false,
+    "remoteContact": false
+  },
+  "S1R": {
+    "ok": true,
+    "entries": 89,
+    "failures": []
+  },
+  "S1R2": {
+    "ok": true,
+    "entries": 73,
+    "failures": []
+  }
+}

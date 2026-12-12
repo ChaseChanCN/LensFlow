@@ -1,0 +1,77 @@
+{
+  "scope": "OWNED_LOCAL_TEST_ONLY",
+  "phone_verification": "controlled_fixture; NOT PHONE_VERIFIED",
+  "business_writes": false,
+  "checks": [
+    {
+      "identity": "platform_admin",
+      "user_id": 1,
+      "login_status": 200,
+      "me_status": 200,
+      "company_status": null,
+      "membership": null,
+      "order_ids": [],
+      "foreign_order_status": 403
+    },
+    {
+      "identity": "company_admin",
+      "user_id": 2,
+      "login_status": 200,
+      "me_status": 200,
+      "company_status": "approved",
+      "membership": {
+        "role": "company_admin",
+        "status": "active",
+        "is_photographer": true,
+        "is_bookable": false
+      },
+      "order_ids": [
+        1,
+        2
+      ]
+    },
+    {
+      "identity": "photographer",
+      "user_id": 3,
+      "login_status": 200,
+      "me_status": 200,
+      "company_status": "approved",
+      "membership": {
+        "role": "photographer",
+        "status": "active",
+        "is_photographer": true,
+        "is_bookable": true
+      },
+      "order_ids": [
+        1
+      ],
+      "members_status": 403
+    },
+    {
+      "identity": "customer_fixture",
+      "user_id": 4,
+      "login_status": 200,
+      "me_status": 200,
+      "directory_user_ids": [
+        3
+      ]
+    }
+  ],
+  "database": {
+    "schema": "f3c4a7b9d10e",
+    "integrity": "ok",
+    "foreign_key_errors": 0,
+    "counts": {
+      "users": 4,
+      "phone_identities": 4,
+      "email_identities": 0,
+      "companies": 1,
+      "company_memberships": 2,
+      "bookings": 3,
+      "orders": 2,
+      "photos": 2,
+      "order_timelines": 6,
+      "photo_renditions": 0
+    }
+  }
+}

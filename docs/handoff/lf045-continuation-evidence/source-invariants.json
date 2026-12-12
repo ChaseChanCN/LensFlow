@@ -1,0 +1,12 @@
+[
+  {
+    "repo": "canonical",
+    "file_count": 575,
+    "unexpected": []
+  },
+  {
+    "repo": "candidate",
+    "file_count": 493,
+    "unexpected": []
+  }
+]

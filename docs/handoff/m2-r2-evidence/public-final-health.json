@@ -1,0 +1,10 @@
+{
+  "utc": "2026-11-02T15:10:10.318004+00:00",
+  "checks": {
+    "/health": 200,
+    "/ready": 200,
+    "/api/v1/auth/me": 401
+  },
+  "extraSshConnections": 0,
+  "backendSourceStillFrozen": true
+}

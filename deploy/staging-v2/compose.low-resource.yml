@@ -1,0 +1,17 @@
+# Additional guard overlay. Base already includes these limits; may not raise them.
+services:
+  api:
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.50
+    pids_limit: 64
+  db:
+    mem_limit: 160m
+    memswap_limit: 160m
+    cpus: 0.50
+    pids_limit: 64
+  proxy:
+    mem_limit: 32m
+    memswap_limit: 32m
+    cpus: 0.25
+    pids_limit: 32

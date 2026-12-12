@@ -1,0 +1,26 @@
+{
+  "scopeSHA256": "f87d3b9a98aae537333ec235adb68b6860dc473c2de2a4d39d8a3880600820cc",
+  "bindings": {
+    "deploy\\roadshow\\APPROVAL_REQUEST.md": "f87d3b9a98aae537333ec235adb68b6860dc473c2de2a4d39d8a3880600820cc",
+    "deploy\\roadshow\\remote_upgrade.py": "72018a96008bffb0c4242cd1529651b10a9ec575d7761d11cfd8ff094edbfa20",
+    "scripts\\roadshow\\launch_approved.py": "867e4e2c6b7dd46b28b416af1835003d6355053dcaf399f66c91f343c43aeab6",
+    "scripts\\m2_r1_ops\\common.py": "78b7832940cdf047c0ca856fbbe7da78483166fa43970c683560bc4ec73176c1",
+    "scripts\\m2_r1_ops\\execute.py": "879ae4c38a873b5729b1d5228461da73231295fa5bf3c103f1c3fc2023446754",
+    "artifacts\\roadshow\\20261103-030119-589647a43224\\lensflow-roadshow-api.docker.tar": "520d950fef89884ee00fdf911722980c3a7f64fd0352149f35b770197cdd0201",
+    "deploy\\roadshow\\compose.override.template.json": "2170cf58a9cedebb1b52be9ef3ce8c53f928cf3f8874ecdb5e0882ecfcb11f4d",
+    "deploy\\roadshow\\RELEASE_MANIFEST.json": "619f9d9f5531937b417c49e9a738a0e2905825da88e06a7e953afd4f3a85f4c6",
+    "artifacts\\roadshow\\20261103-030119-589647a43224\\release.json": "0b203fc33b2779113a111ba882f0b715d5e185e77f360ac968b5698eae03d9bb"
+  },
+  "remoteSourceSHA256": {
+    "upload": "7672bab247ee04a887fc62f3a9b5499404179f22e1e4498dd697673cefd1a306",
+    "execute": "51cbe92e582eb92ed4144636f0a780c7f38e833f9953f23df2e9fbff26b77801"
+  },
+  "grantSHA256": "9ca020ba687830651ee503a60fe200cbe123c4285b73bea14affccc5da3d2931",
+  "automaticRetry": false,
+  "privateFileHashes": {
+    "C:\\Users\\Chase\\AppData\\Local\\LensFlow\\Roadshow\\business-participant.dpapi": "7f60488f9e7312a9cbdeff4d3c702967602e0794ea060fa335f7260e8bf726f5",
+    "C:\\Users\\Chase\\AppData\\Local\\LensFlow\\M2-R2\\participant.dpapi": "661e078b561814827f35779aa299ce30f4491d7f38b17e6ee4c7afffb6b0bcf6",
+    "C:\\Users\\Chase\\AppData\\Local\\LensFlow\\M2-R2\\wechat-subject-1.dpapi": "d683ee4db8c262636c61ab91d9c35a43b36f0cd9b2ebfcb0853e265f52c1f1a6",
+    "C:\\Users\\Chase\\AppData\\Local\\LensFlow\\M2-R1\\L3-02\\admin-credential.dpapi": "9f0605ef041b0d1d47dc77fd526c5c431d1b8585efbf61aa68cee8974694df2e"
+  }
+}

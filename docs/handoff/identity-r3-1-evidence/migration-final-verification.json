@@ -1,0 +1,76 @@
+{
+  "scope": "EXTERNAL_ISOLATED_SQLITE_COPIES_ONLY",
+  "previous": "f2b4c6d8e090",
+  "head": "f3c4a7b9d10e",
+  "cases": {
+    "fresh": {
+      "operations": [
+        {
+          "operation": "upgrade",
+          "revision": "f3c4a7b9d10e",
+          "exit_code": 0
+        },
+        {
+          "operation": "downgrade",
+          "revision": "f2b4c6d8e090",
+          "exit_code": 0
+        },
+        {
+          "operation": "upgrade",
+          "revision": "f3c4a7b9d10e",
+          "exit_code": 0
+        }
+      ],
+      "integrity": "ok",
+      "foreign_keys": "ok",
+      "prior_table_counts_preserved": true,
+      "sms_challenge_provenance_column": true
+    },
+    "restored": {
+      "operations": [
+        {
+          "operation": "upgrade",
+          "revision": "f3c4a7b9d10e",
+          "exit_code": 0
+        },
+        {
+          "operation": "downgrade",
+          "revision": "f2b4c6d8e090",
+          "exit_code": 0
+        },
+        {
+          "operation": "upgrade",
+          "revision": "f3c4a7b9d10e",
+          "exit_code": 0
+        }
+      ],
+      "integrity": "ok",
+      "foreign_keys": "ok",
+      "prior_table_counts_preserved": true,
+      "sms_challenge_provenance_column": true
+    },
+    "backfill": {
+      "founder_default_not_photographer": true,
+      "photographer_bookability_preserved": true,
+      "old_phone_trusted_migration": true,
+      "old_sms_provenance": "sms",
+      "constraints": "passed"
+    },
+    "bound-email": {
+      "downgrade_refused": true,
+      "schema_and_identity_retained": true
+    },
+    "fixture-phone": {
+      "downgrade_refused": true,
+      "schema_and_identity_retained": true
+    }
+  },
+  "postgresql": {
+    "offline_ddl_compiled": true,
+    "live_database": "NOT_VERIFIED",
+    "network_connections": 0
+  },
+  "source_backup_sha256": "b0232c8d49eac7d6bbae7cc184ee2ad813662d6c257df654ee432d109c56f277",
+  "source_backup_unchanged": true,
+  "evidence_directory": "C:/Users/Chase/LensFlow-Recovery/20261108-identity-r3-1/migration-final-20261109-174014"
+}

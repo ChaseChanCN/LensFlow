@@ -1,0 +1,454 @@
+{
+  "recordedAt": "2026-10-24T04:15:50.646759+00:00",
+  "status": "FROZEN_LOCAL_S1R",
+  "excludes": [
+    "docs/staging-recovery/evidence/evidence-sha256.json"
+  ],
+  "files": [
+    {
+      "file": "docs/staging-recovery/01-incident-timeline.md",
+      "bytes": 5474,
+      "sha256": "8c9512c04419aa11778d917ae502980656927de46eb823ac8a5d928ad5ff312f"
+    },
+    {
+      "file": "docs/staging-recovery/02-incident-hypotheses.md",
+      "bytes": 2448,
+      "sha256": "62c40e6e84562721cf3e316aeea72a470ba19cb57be810b7065c07e7204fe342"
+    },
+    {
+      "file": "docs/staging-recovery/03-low-resource-staging-design.md",
+      "bytes": 2672,
+      "sha256": "0e78375cec849ed8ce512c6f277ca01531b5291cc39d9c796a97b539f899fab3"
+    },
+    {
+      "file": "docs/staging-recovery/04-frozen-evidence-integrity.md",
+      "bytes": 1711,
+      "sha256": "4b320a01885a19ffe63ecb3e040c76a047ad95a6f98a3be7bbb13b6ede646194"
+    },
+    {
+      "file": "docs/staging-recovery/05-server-readonly-investigation-plan.md",
+      "bytes": 2171,
+      "sha256": "360109ac5d5e4c44109a1f5e48645037963308bd260351aee27aea23635ec3b7"
+    },
+    {
+      "file": "docs/staging-recovery/06-existing-services-protection.md",
+      "bytes": 1421,
+      "sha256": "d27095c8f8ad488c2e965458f8ca5d247c9c5fa2770fa931b1eb5257d5bbfdef"
+    },
+    {
+      "file": "docs/staging-recovery/07-docker-resource-ownership.md",
+      "bytes": 2390,
+      "sha256": "e7f6c8d49fba2954108aa0907600e9a88c4251d8f4172a949463c7e5d2054fb5"
+    },
+    {
+      "file": "docs/staging-recovery/08-postgresql-integrity-plan.md",
+      "bytes": 2176,
+      "sha256": "f9a4b3d59bc7c4484ed92d7b48b16d7b6cfdc7307c6cc5ebfa98510f7e87b78e"
+    },
+    {
+      "file": "docs/staging-recovery/09-authorization-and-change-gates.md",
+      "bytes": 2044,
+      "sha256": "4e862a995417ccf6d5279889c377221ab1b34fa26bc823e20f5332ba82ba9d15"
+    },
+    {
+      "file": "docs/staging-recovery/10-recovery-runbook.md",
+      "bytes": 2847,
+      "sha256": "feeb768fb1d0a6be143cb76067bae93f269a221442582ad4af23bce2afe1b07a"
+    },
+    {
+      "file": "docs/staging-recovery/11-staging-deployment-hardening.md",
+      "bytes": 2072,
+      "sha256": "68f16d4afe3f53040d1a8e48c85dca51f67aae67fb89febd824dd015fa6c9d96"
+    },
+    {
+      "file": "docs/staging-recovery/12-recovery-tool-test-results.md",
+      "bytes": 3010,
+      "sha256": "220baaf510c8316d8c5d78dc34a9c654cda927f64c672996cd46b057883f3b18"
+    },
+    {
+      "file": "docs/staging-recovery/13-public-https-deferred-plan.md",
+      "bytes": 1402,
+      "sha256": "ccd614c76cad12e24af7d55632aa1f238b445cead85c7e47c28ce0a86ca6c22d"
+    },
+    {
+      "file": "docs/staging-recovery/14-known-unknowns-and-blockers.md",
+      "bytes": 1782,
+      "sha256": "494d2fb24c2839d562ae1049ac95fb8586e2012dcc75678654885313f6ca11bc"
+    },
+    {
+      "file": "docs/staging-recovery/15-s1r-delivery-report.md",
+      "bytes": 6366,
+      "sha256": "0e7cea35d848870241d3ed46e4fddfd35892979b002392447bab7b6bc86230fe"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/authorization-gates.json",
+      "bytes": 469,
+      "sha256": "bd162f40b84a41e7d43c10913538f3a7551797f503e23e306b3975fb3bd32102"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/candidate-command.log",
+      "bytes": 34364,
+      "sha256": "09098418af06f33bdfa86a5d57e8095a93ad95ed5d8948d155be81c6fced0126"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/candidate-release-command.log",
+      "bytes": 34359,
+      "sha256": "aeea1308b25132e3f61824945514dc0cb8d09e522624ff16243d35b0df7094f2"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/candidate-release.json",
+      "bytes": 931,
+      "sha256": "86ee69e46d2734ba66e46d52fe2edc39c67de16c5d08a9029b290e8d68c7048e"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/candidate-verification.json",
+      "bytes": 1199,
+      "sha256": "ba7a1066e2b86cb1dae1a001705ad378d4d44cc520ca699b818b6994ddb92847"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/canonical-base-source.json",
+      "bytes": 315,
+      "sha256": "ce59cd4bb99d101f27d879de4d5b5a123aae064c58a2b5503316f713843350aa"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/changed-files.json",
+      "bytes": 5587,
+      "sha256": "6a43b3ebef71dc26c1e7a646f83de0e9629a1ff67116f7661a742dfdf36b8adc"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/configuration-audit.json",
+      "bytes": 4074,
+      "sha256": "7cc15e02f4c319f8855efc4f0d9a06822084be248469832cdcbd50465e3efc4c"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/configuration-command.log",
+      "bytes": 2681,
+      "sha256": "dc29fc45d649a2570ca08ff135e50679b0183aaae12c0e5efe597af12214a82e"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/format-fifth.log",
+      "bytes": 46,
+      "sha256": "fabf15efebc7d1edf4b8f39f361516e7a26fed494610ef879b708e825591c6ae"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/format-final.log",
+      "bytes": 28,
+      "sha256": "8ade315b1e0580eeffa789a3559681b6b76cc93be8fc8c8de4c4d02ae9f2384f"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/format-first.log",
+      "bytes": 45,
+      "sha256": "597201372b702a0a95085fbbea9f72718fae6020df8a25ca99e96a45de6b3b1a"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/format-fourth.log",
+      "bytes": 25,
+      "sha256": "4f35e4da7af32adc3738ccb198d51a575d11e336324ed475c378945c57c51c8a"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/format-release.log",
+      "bytes": 28,
+      "sha256": "8ade315b1e0580eeffa789a3559681b6b76cc93be8fc8c8de4c4d02ae9f2384f"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/format-second.log",
+      "bytes": 45,
+      "sha256": "ebcd4e46c8b377c753b76543a9d1dcf625a8740d1f25f7ede5f2a1e831871bcf"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/format-third.log",
+      "bytes": 45,
+      "sha256": "1cca61efb294e48b9ba81549114ec5c53a764fcb8ad82f2a7e58957482cf2410"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/frozen-evidence-audit.json",
+      "bytes": 310,
+      "sha256": "bb12f15022377b681ac7aced6896066994d7bbf1a00814c9bad89883e7cd8ff5"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/incident-timeline.json",
+      "bytes": 6822,
+      "sha256": "5449d06fdfd2cb25030b99d094559fa631954e1ccb1f34e64cb2af9b3137565d"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/legacy-operator-command.json",
+      "bytes": 127,
+      "sha256": "b35ebad693c8c49ca7e01abed702f0a6b51f15af992a1ff5e52cee729144b43b"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/legacy-operator-final.log",
+      "bytes": 2146,
+      "sha256": "d455f06c8402336df2cf52be417891ac0b50d6abfaa56d08bb8346a52e537fc0"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-fifth.log",
+      "bytes": 513,
+      "sha256": "ab8db79ae12fd563d4282033b4c540685c128f500c9ef6dc0d2cd17342091a15"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-final.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-first.log",
+      "bytes": 8172,
+      "sha256": "a414c49bb16234e62eca808302786d4270744ddeaf769072cc5b62ffe7a76caa"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-fourth.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-release.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-retest.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-second.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/lint-third.log",
+      "bytes": 972,
+      "sha256": "ab22c20b09dea2540844cd8377ba247ac156d94a2a1684c9220faf40e969ebb0"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/no-grant-cli-check.log",
+      "bytes": 110,
+      "sha256": "68577de3ba696338cbe00abb431a38b6eba457224230ef804db0b99bdc85ff75"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/no-grant-request.json",
+      "bytes": 162,
+      "sha256": "7fefa0af1dda10a9b3e06fa289cf6b411dfce1fecad6dd40772dcea53af7ba72"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/protected-roots.json",
+      "bytes": 376,
+      "sha256": "0582902620464178619b9f3ea8934ea432c098867047a9360c87a6da205055c1"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/refusal-command-results.json",
+      "bytes": 115,
+      "sha256": "c727b2be64819d45250ab6045cea0cd8674f7c89eeb38c5c81452707a00fb95b"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/release-validation-commands.json",
+      "bytes": 166,
+      "sha256": "f839172c474b2fa5aec6ac6407e247aabc423f9efc556a626a2e7093578da0c1"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/remote-status.json",
+      "bytes": 525,
+      "sha256": "d74fbdf0b82648639b4d5d34c47b4bd69896bd511345d0acfe5afa5214454841"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/resource-budget.json",
+      "bytes": 487,
+      "sha256": "c5345ca45d718be5d002262d81274365c9569fe349b861e7859ccff15071fab5"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/resource-cli-check.log",
+      "bytes": 406,
+      "sha256": "461dd0dbe5e98b7f344a2ea686610adc1c7603e3fdd161d9a71b55cadcd27ee6"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/resource-input.json",
+      "bytes": 541,
+      "sha256": "a51b8e0baa220041af02867ba69d5f18ec83eaa7f4b469e1b7a2837ca56c9643"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/s1r-candidate-initial.json",
+      "bytes": 42232,
+      "sha256": "4446d3a29039a037ba718c738f0df4356fc18a09218bce3f3ae84bc30d6eaa08"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/s1r-candidate.json",
+      "bytes": 42227,
+      "sha256": "7c803c2edf4bbbb4ef01781dfe48c434482f3114f0b4da51e49eb2c0c58c17b8"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/scope-verification.json",
+      "bytes": 504,
+      "sha256": "f2fbf6faf47cbc721b8d76aae22dd10eadf552ce1e6e4015c85c3264bbc5567f"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/source-lineage.json",
+      "bytes": 645,
+      "sha256": "740735da02fa0a2e5d797b5b9159d88f4f21c9771eec19362c513403ba990975"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/syntax-final.json",
+      "bytes": 78,
+      "sha256": "d5a1cffa7834329ec208b5fb7616d43ba1fbc95d93a045edc85194a2f8563076"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/syntax-release.json",
+      "bytes": 93,
+      "sha256": "fada42245a13fc9de7d120c62364ae2fbb1cdd55f76e4ca3b4b20b8db902e0a6"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/timeline-command.log",
+      "bytes": 5819,
+      "sha256": "cb3aa9f3abda6da43b48326f32c66453f3e1854b1d78a8ce4e0992d59bd80e20"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-test-results.json",
+      "bytes": 1002,
+      "sha256": "4dbfe02cf66fd7c3e186af626570af9538bf99efb5ad67beb906f2f5a00c6de3"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-final.log",
+      "bytes": 194,
+      "sha256": "cb6e209181c21ee3098ba4475ea5ab94f98b47e1078fff2c18863235863bd14a"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-final.xml",
+      "bytes": 17708,
+      "sha256": "64005c12f8f72b5258d6a3febd63bb293618d5df9d5e4dea3f154e61c59aaad9"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-first.log",
+      "bytes": 194,
+      "sha256": "81993b3bf693bdf74870802e3737ba69048ba321092df8c49986da0ac0e732d6"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-first.xml",
+      "bytes": 14519,
+      "sha256": "3d8a82a8ad34cfbf8f3c0e53a0ae8366ef91ec97e55046ce9d1b251c23b13b10"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-release.log",
+      "bytes": 194,
+      "sha256": "68f7fd98cdd99aadda705b1b8331a1e9a4b2966f05dff0af6ed9da9d3449bb32"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-release.xml",
+      "bytes": 18609,
+      "sha256": "580aa193f4d0636ef091836e6fa778247dcd3b0ce55d672300ab625555971a7d"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-second.log",
+      "bytes": 194,
+      "sha256": "1e1a5e8b13214e977239acb32ec742d504e5620d2e3888b85ae8edc5eb18a122"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/tool-tests-second.xml",
+      "bytes": 17313,
+      "sha256": "0d5495edcf1100ccb275fa87014be3369547f881ae1c8ded0145d29cb145b7fe"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/validation-commands.json",
+      "bytes": 143,
+      "sha256": "b35eeb14f395a576e41f47665eab638d87c50180a45e324e431071161a51e9c7"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/workspace-after.json",
+      "bytes": 3454101,
+      "sha256": "77b95b66d5b33c0d34e6e56c74fbeb8d94a13c141e0e642ae274de85e2ea113b"
+    },
+    {
+      "file": "docs/staging-recovery/evidence/workspace-before.json",
+      "bytes": 3432269,
+      "sha256": "a69c898a31cc9c6782e64c606bdad17adfa726e4f159d00c7adee1c68726ef02"
+    },
+    {
+      "file": "scripts/staging_recovery/__init__.py",
+      "bytes": 81,
+      "sha256": "c3b8f3f48a90a0cf990ae1bf108da76a2f7059018ddfa69bfd5ea00993ecff25"
+    },
+    {
+      "file": "scripts/staging_recovery/analyze_resource_budget.py",
+      "bytes": 3762,
+      "sha256": "d73c225846b6bcf765c5a83d583da7d6c0833166052c8716859a29239804b2ce"
+    },
+    {
+      "file": "scripts/staging_recovery/audit_frozen_evidence.py",
+      "bytes": 1554,
+      "sha256": "1ed38d6c1712a3de7380091bebdc504e4e0ad735efd83bfe2f92c3598527b5cd"
+    },
+    {
+      "file": "scripts/staging_recovery/build_incident_timeline.py",
+      "bytes": 6123,
+      "sha256": "cc86065ac8c68c5f87d223389d91984b63adba60aed2adbe33f055f57d0b8867"
+    },
+    {
+      "file": "scripts/staging_recovery/check_release_lineage.py",
+      "bytes": 1578,
+      "sha256": "5edf8d277879e4ed7759b7061236a69f3d803c43f3a35981fe7dbcce06b1f712"
+    },
+    {
+      "file": "scripts/staging_recovery/common.py",
+      "bytes": 4326,
+      "sha256": "f00908c35550d6f0039b08b730c63206c32e7c9af24242eb90e42b7c907ad9ef"
+    },
+    {
+      "file": "scripts/staging_recovery/finalize_local.py",
+      "bytes": 9676,
+      "sha256": "fee316f4e38e9c39f79a0a8cce32a0ba640cf9bab98388e744a2d5f613644b85"
+    },
+    {
+      "file": "scripts/staging_recovery/inspect_configuration.py",
+      "bytes": 4902,
+      "sha256": "6293e4e4c5ffa915776e536210c6628173a16ecfb2556b1b5fa92fb80c02bbad"
+    },
+    {
+      "file": "scripts/staging_recovery/package_candidate.py",
+      "bytes": 3528,
+      "sha256": "47aa10e4a5c9650ef7f2452d423d3a3fbe6696eb3cc1817f8a7ac39f42cf065f"
+    },
+    {
+      "file": "scripts/staging_recovery/redact_diagnostics.py",
+      "bytes": 2253,
+      "sha256": "ddb3cb3c941b17451d3dcc0ae7bb9ff8a6f970d0bc03f3d0fa35f95b4b57e728"
+    },
+    {
+      "file": "scripts/staging_recovery/tests/test_capsule.py",
+      "bytes": 4001,
+      "sha256": "44dcdae0dfb169ed9bbe48d03caeea80ad3a8665b8d02d47f76acf863a949659"
+    },
+    {
+      "file": "scripts/staging_recovery/tests/test_safety.py",
+      "bytes": 18335,
+      "sha256": "f022f43a88f4ccc440b050a5bc5861c7d0402e701bb45582baf9ff61ffb31ebe"
+    },
+    {
+      "file": "scripts/staging_recovery/validate_recovery_plan.py",
+      "bytes": 6337,
+      "sha256": "9ff6a42172fe108f16ff5e342e58c27a920bd01e06ef7455a1349ab0de613111"
+    },
+    {
+      "file": "scripts/staging_recovery/validate_resource_identity.py",
+      "bytes": 2867,
+      "sha256": "f7a72e512990e597a6d499551f843db1cf0126a956fff546d5c6c04e0e27e2f2"
+    },
+    {
+      "file": "deploy/staging-recovery/compose.low-resource.override.yml",
+      "bytes": 1376,
+      "sha256": "45aee6d2e4ae579ed4c1400194f3bc448c958eae9c1534b0630709fc9df633ba"
+    },
+    {
+      "file": "deploy/staging-recovery/README.md",
+      "bytes": 2281,
+      "sha256": "1f8064c82633a4bf4f5b5318478b3f9d3b24070489d41011371a82389388d305"
+    },
+    {
+      "file": "artifacts/staging-recovery/lensflow-s1r-candidate-10f220057f7e.tar.gz",
+      "bytes": 345286,
+      "sha256": "ab8f5df8011db030db4787217a68cda57421c1a64f1d4dd95f20b05ef43c3e34"
+    },
+    {
+      "file": "artifacts/staging-recovery/lensflow-s1r-candidate-637f05870d83.tar.gz",
+      "bytes": 345730,
+      "sha256": "be6fc6d7a620e91a93c65fbf48ecc5539f646db7d8d7c3bddb548838887288da"
+    }
+  ]
+}

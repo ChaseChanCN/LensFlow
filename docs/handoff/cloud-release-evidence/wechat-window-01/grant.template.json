@@ -1,0 +1,21 @@
+{
+  "approved": false,
+  "planSHA256": "f136eb8787d48754df70c3b9a53ba45d4f112cba7bac10c8a90571b28145a5e6",
+  "scopeSHA256": "74ad7a0de729ee27ffb00bfd4736d9dac18241590ddf8e50aaaae35801471129",
+  "issuedAt": "ABSOLUTE_UTC_AFTER_FRESH_APPROVAL",
+  "expiresAt": "AT_MOST_FOUR_HOURS_LATER",
+  "humanReference": "FRESH_PRECISE_USER_AUTHORIZATION_REQUIRED",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "freeWechatPhoneQuotaConfirmed": true,
+  "permissions": {
+    "newSMS": 0,
+    "wechatPhoneExchanges": 1,
+    "wechatRequestCumulativeLimit": 20,
+    "newAccounts": 0,
+    "businessWrites": 0,
+    "imageBuilds": 0,
+    "migrations": 0
+  }
+}

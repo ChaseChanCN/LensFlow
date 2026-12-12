@@ -1,0 +1,8 @@
+{
+  "isolatedDatabaseRemoved": true,
+  "privateControlRemoved": true,
+  "temporaryUploadsRemoved": true,
+  "apiWasLoopback": true,
+  "earlierFailedRunTempRetained": "lensflow-roadshow-http-fk1jlk9n",
+  "earlierFailedRunCleanup": "AUTOMATIC_REVIEW_REJECTED_BLOCKED_BY_POLICY"
+}

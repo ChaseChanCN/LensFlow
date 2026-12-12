@@ -54,3 +54,24 @@ it('rotating or flipping after a crop preserves exactly the same integer pixel c
     }
   }
 })
+it('composes a covered straighten with quarter-turns, flips, and a crop', () => {
+  const source = new Uint8ClampedArray(7 * 5 * 4)
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 7; x++) {
+    const base = 20 + 13 * x + 11 * y
+    source.set([base, base + 6, base + 12, 255], (y * 7 + x) * 4)
+  }
+  const geometry = { ...identityGeometry(), rotation_quadrants: 1, flip_horizontal: true, straighten_degrees: 18 }
+  const image = geometryPixels(source, 7, 5, geometry)
+  expect([image.width, image.height]).toEqual([5, 7])
+  const reference = [[0, 0, 38], [2, 0, 46], [3, 1, 62], [2, 3, 81], [1, 5, 99], [4, 6, 123]]
+  for (const [x, y, red] of reference) {
+    expect(Math.abs(image.data[(y * 5 + x) * 4] - red)).toBeLessThanOrEqual(1)
+  }
+  const flipped = geometryPixels(source, 7, 5, flipGeometry(geometry, 'horizontal'))
+  const expected = geometryPixels(image.data, 5, 7, { ...identityGeometry(), flip_horizontal: true })
+  expect(flipped.data).toEqual(expected.data)
+  const cropped = geometryPixels(source, 7, 5, { ...geometry, crop: { x: 0, y: 0, width: 0.6, height: 0.4 } })
+  expect(cropped.data).toEqual(geometryPixels(image.data, 5, 7, {
+    ...identityGeometry(), crop: { x: 0, y: 0, width: 0.6, height: 0.4 },
+  }).data)
+})

@@ -7,7 +7,6 @@ import { ExportPhotoButton } from './ExportPhotoButton'
 import { EditPanel } from './EditPanel'
 vi.mock('@/api/imageEdit', () => ({ exportPhoto: vi.fn(), imageErrorMessage: vi.fn(async () => '图像处理服务忙，请稍后重试') }))
 vi.mock('@/utils/download', () => ({ saveBlob: vi.fn() }))
-vi.mock('@/components/ui', () => ({ Button: ({ loading, children, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { loading?: boolean }) => <button {...props} disabled={loading}>{children}</button> }))
 beforeEach(() => vi.clearAllMocks())
 afterEach(() => vi.restoreAllMocks())
 it('downloads the backend full-size JPEG blob using the clicked parameter snapshot', async () => {

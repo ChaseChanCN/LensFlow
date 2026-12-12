@@ -1,0 +1,14 @@
+[
+  {
+    "exit": 0,
+    "name": "build"
+  },
+  {
+    "exit": 0,
+    "name": "vitest"
+  },
+  {
+    "exit": 0,
+    "name": "lint"
+  }
+]

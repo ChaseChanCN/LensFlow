@@ -1,0 +1,63 @@
+{
+  "ok": true,
+  "status": "VERIFIED_HISTORICAL_EVIDENCE",
+  "S1": {
+    "ok": true,
+    "status": "VERIFIED_FROZEN_EVIDENCE",
+    "historical": {
+      "ok": true,
+      "entries": 165,
+      "failures": []
+    },
+    "freezeReferencesIncludingArchives": {
+      "ok": true,
+      "entries": 5,
+      "failures": []
+    },
+    "originalFilesModified": false,
+    "remoteContact": false
+  },
+  "S1R": {
+    "ok": true,
+    "entries": 89,
+    "failures": []
+  },
+  "versionsMatched": true,
+  "documentsReviewed": [
+    "docs/staging/01-current-architecture-audit.md",
+    "docs/staging/02-isolation-and-threat-model.md",
+    "docs/staging/03-compose-and-container-design.md",
+    "docs/staging/04-environment-and-secrets.md",
+    "docs/staging/05-postgresql-migration-validation.md",
+    "docs/staging/06-postgresql-concurrency.md",
+    "docs/staging/07-private-media-security.md",
+    "docs/staging/08-https-and-reverse-proxy.md",
+    "docs/staging/09-synthetic-test-data.md",
+    "docs/staging/10-backend-e2e-validation.md",
+    "docs/staging/11-health-and-observability.md",
+    "docs/staging/12-wechat-integration-handoff.md",
+    "docs/staging/13-harmonyos-integration-handoff.md",
+    "docs/staging/14-release-security-gates.md",
+    "docs/staging/15-backup-restore-and-cleanup.md",
+    "docs/staging/16-test-results.md",
+    "docs/staging/17-blockers-and-external-requirements.md",
+    "docs/staging/18-staging-delivery-report.md",
+    "docs/staging/19-freeze-and-server-incident-20261024.md",
+    "docs/staging-recovery/01-incident-timeline.md",
+    "docs/staging-recovery/02-incident-hypotheses.md",
+    "docs/staging-recovery/03-low-resource-staging-design.md",
+    "docs/staging-recovery/04-frozen-evidence-integrity.md",
+    "docs/staging-recovery/05-server-readonly-investigation-plan.md",
+    "docs/staging-recovery/06-existing-services-protection.md",
+    "docs/staging-recovery/07-docker-resource-ownership.md",
+    "docs/staging-recovery/08-postgresql-integrity-plan.md",
+    "docs/staging-recovery/09-authorization-and-change-gates.md",
+    "docs/staging-recovery/10-recovery-runbook.md",
+    "docs/staging-recovery/11-staging-deployment-hardening.md",
+    "docs/staging-recovery/12-recovery-tool-test-results.md",
+    "docs/staging-recovery/13-public-https-deferred-plan.md",
+    "docs/staging-recovery/14-known-unknowns-and-blockers.md",
+    "docs/staging-recovery/15-s1r-delivery-report.md"
+  ],
+  "S1RManifestSHA256": "2f736745e28a8334f8e46ae5f2c09a9accbde3010c1a820db5bf04e49f3f9f0d"
+}

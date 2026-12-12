@@ -1,0 +1,22 @@
+{
+  "status": "REAL_SMS_AND_WECHAT_SAME_CLIENT_BUSINESS_VERIFIED",
+  "userId": 5,
+  "role": "client",
+  "bookingId": 2,
+  "smsSubmissionsObserved": 1,
+  "smsAcceptedObserved": 1,
+  "webSessionRestoreVerified": true,
+  "webLogoutRevocationVerified": true,
+  "wechatBusinessVerified": true,
+  "otherOrderDeniedStatus": 403,
+  "mobileSignupEvidence": "user confirmation + same WeChat identity server readback",
+  "webUiEvidence": "user operation + local HTTPS proxy response metadata",
+  "mockUsedForTheseResults": false,
+  "harmonyOS": "USER_DEFERRED",
+  "publicWebPublished": false,
+  "wechatLogoutRevocationVerified": true,
+  "operatorDevToolsSessionCleared": true,
+  "webFinalState": "user logged out; revoked JWT rejected 401",
+  "evidenceUpdatedAt": "2026-11-02T15:10:08.911365+00:00",
+  "verificationScope": "one real controlled person; same phone and WeChat; owned synthetic booking, no commercial transaction"
+}

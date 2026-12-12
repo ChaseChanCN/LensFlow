@@ -7,16 +7,16 @@ No process-local idempotency or replacement selection/order domain.
 import hashlib
 import json
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
-from sqlalchemy import text, update
+from sqlalchemy import and_, text, update
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import (
     AppException,
     ConflictException,
-    ForbiddenException,
     NotFoundException,
+    UnauthorizedException,
     ValidationException,
 )
 from app.models.booking import Booking
@@ -27,6 +27,8 @@ from app.models.retouch import RetouchTask
 from app.models.selection import SelectionItem, SelectionSet, SelectionSubmission
 from app.models.user import User
 from app.services.order_state import OrderStateMachine, OrderStatus
+from app.services.studio_storefront import booking_project
+from app.services.tenancy import approved_company, authorize_business, bookable_photographer
 
 
 def utcnow():
@@ -37,9 +39,20 @@ def as_utc(value):
     return value.replace(tzinfo=timezone.utc) if value and value.tzinfo is None else value
 
 
-def lock_user(db: Session, user: User):
+def validate_booking_intent_date(value: date | None, now: datetime) -> None:
+    today = (as_utc(now).astimezone(timezone(timedelta(hours=8)))).date()
+    if value is not None and value < today:
+        raise ValidationException("请选择今天或之后的日期，也可以选待沟通")
+
+
+def lock_user(db: Session, user: User, *, active_only=False):
     # Works on SQLite too; raw SQL deliberately does not touch users.updated_at.
-    db.execute(text("UPDATE users SET id=id WHERE id=:uid"), {"uid": user.id})
+    query = "UPDATE users SET id=id WHERE id=:uid"
+    if active_only:
+        query += " AND is_active"
+    result = db.execute(text(query), {"uid": user.id})
+    if active_only and result.rowcount != 1:
+        raise UnauthorizedException("User is disabled")
 
 
 def order_access(db: Session, order_id: int, user: User, *, lock=False):
@@ -47,12 +60,7 @@ def order_access(db: Session, order_id: int, user: User, *, lock=False):
     order = (query.with_for_update() if lock else query).populate_existing().first()
     if not order:
         raise NotFoundException("Order")
-    if not (
-        (user.role == "client" and order.client_id == user.id)
-        or (user.role == "photographer" and order.photographer_id == user.id)
-        or user.role == "admin"
-    ):
-        raise ForbiddenException()
+    authorize_business(db, order, user, write=lock and user.role == "photographer")
     return order
 
 
@@ -61,30 +69,37 @@ def booking_access(db, booking_id, user, *, lock=False):
     booking = (query.with_for_update() if lock else query).populate_existing().first()
     if not booking:
         raise NotFoundException("Booking")
-    if not (
-        user.role == "admin"
-        or (user.role == "client" and booking.client_id == user.id)
-        or (
-            user.role == "photographer"
-            and (
-                booking.photographer_id == user.id
-                or (booking.photographer_id is None and booking.status == "pending")
-            )
-        )
-    ):
-        raise ForbiddenException()
+    authorize_business(db, booking, user, write=lock and user.role == "photographer")
     return booking
 
 
-def create_booking(db, user, request, key=None):
+def booking_order_match(booking):
+    """Match a production order to a booking by identity and ownership."""
+    return and_(
+        Order.booking_id == booking.id,
+        Order.client_id == booking.client_id,
+        Order.company_id.is_not_distinct_from(booking.company_id),
+    )
+
+
+def create_booking(db, user, request, key=None, *, preferred_time=None):
     if key is not None and not re.fullmatch(r"[A-Za-z0-9_.:-]{8,128}", key):
         raise ValidationException("Idempotency-Key must contain 8–128 ASCII safe characters")
-    if request.photographer_id is not None:
-        target = db.get(User, request.photographer_id)
-        if not target or target.role != "photographer" or not target.is_active:
-            raise ValidationException("Photographer is unavailable")
-    payload = hashlib.sha256(request.model_dump_json().encode()).hexdigest()
-    lock_user(db, user)
+    # Preserve the serialized request used by existing booking retry keys.
+    project_fields = {"shoot_project_id", "shoot_project_version"}
+    fingerprint = request.model_dump_json(exclude=project_fields)
+    if request.shoot_project_id is not None:
+        fingerprint += "\nshoot_project_id=" + request.shoot_project_id
+    if request.shoot_project_version is not None:
+        if request.shoot_project_id is None:
+            raise ValidationException("拍摄方案版本缺少对应的拍摄项目")
+        fingerprint += "\nshoot_project_version=" + request.shoot_project_version
+    if preferred_time is not None:
+        if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", preferred_time):
+            raise ValidationException("Invalid preferred time")
+        fingerprint += "\npreferred_time=" + preferred_time
+    payload = hashlib.sha256(fingerprint.encode()).hexdigest()
+    lock_user(db, user, active_only=True)
     now = utcnow()
     # Retention is bounded by 100 live retry keys/customer and bounded expiry cleanup.
     expired = (
@@ -104,12 +119,36 @@ def create_booking(db, user, request, key=None):
         if old:
             if old.payload_hash != payload:
                 raise ConflictException("Idempotency key belongs to a different request")
-            return db.get(Booking, old.booking_id)
+            from app.services.customer_service_orders import ensure_booking_service
+
+            booking = db.get(Booking, old.booking_id)
+            ensure_booking_service(db, booking, preferred_time)
+            db.commit()
+            return booking
         if db.query(BookingRequestKey).filter_by(user_id=user.id).count() >= 100:
             raise AppException("BOOKING_RETRY_LIMIT", "Too many active retry keys", status_code=429)
-    booking = Booking(client_id=user.id, status="pending", **request.model_dump())
+    # The original request stays readable after the date passes or the company is suspended.
+    validate_booking_intent_date(request.preferred_date, now)
+    approved_company(db, request.company_id, lock=True)
+    if request.photographer_id is not None:
+        bookable_photographer(db, request.company_id, request.photographer_id)
+    snapshot = None
+    if request.shoot_project_id is not None:
+        snapshot = booking_project(
+            db, request.company_id, request.shoot_project_id, request.shoot_type,
+            request.shoot_project_version,
+        )
+    booking = Booking(
+        client_id=user.id, status="pending",
+        shoot_project_category=snapshot.category if snapshot else None,
+        shoot_project_snapshot=snapshot.model_dump() if snapshot else None,
+        **request.model_dump(exclude={"shoot_project_version"}),
+    )
     db.add(booking)
     db.flush()
+    from app.services.customer_service_orders import ensure_booking_service
+
+    ensure_booking_service(db, booking, preferred_time)
     if key_hash:
         db.add(
             BookingRequestKey(

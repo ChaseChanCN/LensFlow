@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_LOCAL_STATIC_COMPOSE_AND_BINARY_VERSION_ONLY",
+  "composeBytes": 32676477,
+  "composeSHA256": "47737f4236e6d3ccea7291995203f8f018058783b4c3a9469119811a0b5db8c0",
+  "elfArchitecture": "x86_64",
+  "PT_INTERP": [],
+  "DT_NEEDED_count": 0,
+  "versions": {
+    "docker": "Docker version 29.9.2, build a82e528",
+    "dockerd": "Docker version 29.9.2, build 0367cbe",
+    "compose": "Docker Compose version v5.6.1"
+  },
+  "network": "none",
+  "nonRootUID": 10001,
+  "readOnlyRoot": true,
+  "daemonStarted": false,
+  "databaseUsed": false,
+  "remoteUsed": false,
+  "containerAutomaticallyRemoved": true,
+  "hostKernelCgroupOverlayCompatibility": "NOT_VERIFIED"
+}

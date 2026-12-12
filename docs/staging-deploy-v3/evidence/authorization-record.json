@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-10-30T12:06:31.834085+00:00",
+  "human_reference": "user reply to call_2cc0bc65109445349540d7689bda1a22",
+  "scope_document": "docs/staging-deploy-v3/00-preflight-scope.md",
+  "scope_document_sha256": "cf001d21deccc2bd4207259d3e2ca396321cab557c0d20744a1fa21bdbbf1353",
+  "readonly_preflight": "批准本轮只读预检",
+  "restricted_synthetic_login": "批准受限合成账号登录",
+  "remote_deployment": "NOT_APPROVED",
+  "ssh_connections_consumed": 0
+}

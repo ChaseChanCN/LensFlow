@@ -1,0 +1,106 @@
+{
+  "scope": "REAL_REACT_LOCAL_TEST_API",
+  "touchDevice": "NOT_VERIFIED - current documented browser input has no touch method; jsdom lifecycle only",
+  "checks": [
+    {
+      "check": "booking-resource-filter-detail-return",
+      "url": "http://127.0.0.1:5173/bookings?returnTo=%2Fdev%2Fdashboard-r3&status=pending",
+      "pendingPressed": "true",
+      "businessWrite": false
+    },
+    {
+      "check": "booking-back-to-candidate",
+      "url": "http://127.0.0.1:5173/dev/dashboard-r3"
+    },
+    {
+      "check": "order-resource-search-stage-detail-return",
+      "url": "http://127.0.0.1:5173/orders?returnTo=%2Fdev%2Fdashboard-r3&stage=active&q=2",
+      "search": "2",
+      "stagePressed": "true"
+    },
+    {
+      "check": "rendition-resource-real-empty-state",
+      "url": "http://127.0.0.1:5173/delivery-library?returnTo=%2Fdev%2Fdashboard-r3",
+      "empty": true
+    },
+    {
+      "check": "member-resource-current-capabilities",
+      "url": "http://127.0.0.1:5173/company/members?returnTo=%2Fdev%2Fdashboard-r3",
+      "adminPhotography": null,
+      "state": "TEAM MANAGEMENT\n\n成员与摄影师\n\n时隙摄影 · 审核员工身份后再激活。只有可预约摄影师会出现在客户预约目录中。\n\n← 返回工作台\n时隙管理员 #2\n已激活\n\n公司创始人 / 管理员 · 管理权限、摄影师身份与客户预约资格分别设置。\n\n✓\n兼任摄影师\n保存摄影师身份\n\n开启后保留公司管理员权限。关闭摄影师身份时会同时关闭客户预约资格。\n\n✓\n允许客户预约\n保存预约设置\n\n只有已开启摄影师身份并开放预约，才会出现在本公司的客户摄影师目录中。\n\n时隙摄影师 #3\n已激活\n成员 #3 角色\n员工（只读）\n摄影师\n✓\n允许客户预约\n保存成员设置\n停用成员"
+    },
+    {
+      "check": "activity-day-and-explanation",
+      "text": "CREATIVE RECORD\n工作轨迹\n我的活动\n本公司订单活动\n\n本人执行的订单事件 · 含本人历史订单\n\n最近90天\n近一年\n仅已读取订单时间线 · 上海时区\n1个有记录日期\n3条订单时间线事件\n2026-08-12 — 2026-11-09\n8月\n9月\n10月\n11月\n2026-08\n2026-11\n2026-11-09 · 3 次已读取订单活动\n订单状态变更 3 次\n已读取 1/1 个授权订单 · 最多最近 30 个 · 统计口径\n\n本人负责的当前公司及本人历史未关联公司订单，仅计本人执行事件。 空格只代表已读取范围没有事件。未计入草稿保存、照片编辑、分析完成、成品生成及成员审批。时间窗口按打开页面时的上海日期计算，跨午夜需刷新。\n\n少\n多"
+    },
+    {
+      "check": "light-glow-upper-left",
+      "active": "active",
+      "filter": "blur(6px)",
+      "gradient": "radial-gradient(circle at 19.3333px 19.5104px, rgba(165, 190, 218, 0.65) 0px, rgba(165, 190, 218, 0.45) 10px, rgba(0, 0, 0, 0) 20px)",
+      "x": "19.333332061767578px",
+      "y": "19.510406494140625px"
+    },
+    {
+      "check": "light-glow-center",
+      "active": "active",
+      "x": "171.33333206176758px",
+      "y": "64.51040649414062px"
+    },
+    {
+      "check": "light-glow-lower-right",
+      "active": "active",
+      "x": "323.3333320617676px",
+      "y": "114.51040649414062px"
+    },
+    {
+      "check": "light-glow-leave",
+      "active": null,
+      "x": "",
+      "y": ""
+    },
+    {
+      "check": "actual-timeline-503-visible",
+      "text": "CREATIVE RECORD\n工作轨迹\n我的活动\n本公司订单活动\n\n本人执行的订单事件 · 含本人历史订单\n\n最近90天\n近一年\n仅已读取订单时间线 · 上海时区\n活动记录读取失败。重试活动记录",
+      "rect": {
+        "height": 24,
+        "width": 1376,
+        "x": 32,
+        "y": 842
+      }
+    },
+    {
+      "check": "timeline-retry-recovered",
+      "text": "CREATIVE RECORD\n工作轨迹\n我的活动\n本公司订单活动\n\n本人执行的订单事件 · 含本人历史订单\n\n最近90天\n近一年\n仅已读取订单时间线 · 上海时区\n1个有记录日期\n3条订单时间线事件\n2026-08-12 — 2026-11-09\n8月\n9月\n10月\n11月\n2026-08\n2026-11\n悬停、点击日期或用方向键查看每日记录。\n已读取 1/1 个授权订单 · 最多最近 30 个 · 统计口径\n少\n多"
+    },
+    {
+      "check": "admin-390-light-dark-resources-and-activity",
+      "width": 390,
+      "documentWidth": 390
+    },
+    {
+      "check": "photographer-studio-resource",
+      "url": "http://127.0.0.1:5173/company/status?returnTo=%2Fdev%2Fdashboard-r3",
+      "text": "公司概况与状态\n\n当前企业和成员资格，以平台核验结果为准。\n\n企业访问已开通\n当前账户\n时隙摄影师\n关联企业\n时隙摄影\n企业状态\n已审核\n成员状态\n成员已激活\n公司身份\n摄影师 · 已开放客户预约\n进入企业工作台 →"
+    },
+    {
+      "check": "resource-browser-back-scroll",
+      "before": 368,
+      "after": 368,
+      "url": "http://127.0.0.1:5173/dev/dashboard-r3"
+    },
+    {
+      "check": "photographer-real-password-login-and-keyboard",
+      "url": "http://127.0.0.1:5173/dev/dashboard-r3",
+      "identity": "controlled_fixture; NOT PHONE_VERIFIED",
+      "documentWidth": 1440
+    },
+    {
+      "check": "final-admin-candidate",
+      "url": "http://127.0.0.1:5173/dev/dashboard-r3",
+      "width": 1440,
+      "documentWidth": 1440
+    }
+  ],
+  "consoleErrors": []
+}

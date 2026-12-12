@@ -1,0 +1,32 @@
+{
+  "id": "M2-R1-L3-01",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "target": "root@8.138.5.87:22",
+  "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "namespace": "lensflow_s1_de6826c95049bd23",
+  "newAdminEmail": "staging-admin@lensflow.icu",
+  "accountStrategyApprovedReference": "user_reply:call_bddc2d09ce36462b92583133e97e342e:0",
+  "deploymentWriteApproval": null,
+  "maxSSHConnections": 2,
+  "passwordPromptsPerConnection": 1,
+  "connectionSeconds": [
+    900,
+    1800
+  ],
+  "maximumWindowHours": 4,
+  "automaticRetry": false,
+  "bindings": {
+    "deploy/m2-r1/APPROVAL_REQUEST.md": "aa59b3a877c62b041283adfe34c508222a471a99d0b704702bef70c2b8916240",
+    "deploy/m2-r1/ADMIN_ACCESS_DECISION.md": "e506ab4ba57901dd99d6587083f93e7fe994a030a146251bf3510bf65775c032",
+    "deploy/m2-r1/provision_staging_admin.py": "587e4629f083e44c234961313e99804fdda3bba4e1efb2ab86e33e75cf38a6d8",
+    "backend/tests/test_m2_r1_admin_operator.py": "ce3d02f5efb888ed2a7aa300223f1f47652538208a2f87b7094dabaf00e72b5d",
+    "docs/handoff/m2-r1-evidence/admin-operator-tests-final.log": "61f8a6e6131b471b8dca47b9c12960176ba59cbe1d87494cc9301215ae7c0d29",
+    "docs/handoff/m2-r1-evidence/admin-operator-ruff.log": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "docs/handoff/m2-r1-evidence/remote-preflight-01/result.json": "2b661bdb9957ce39eeca510f530886413ef48ce51c17f4f7d2886264adce1432",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/release.json": "b9d36f58f565cc0fa0e4603c89f0bd61ce0814960d5610166409b8e1c34f2dcc",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/source-manifest.json": "5cf9770ec839de185f7edf608ef9b74eccdec4f5859eb74600e39e44e4f46688",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/compose.m2-r1.override.json": "e97d32c4add43efa2b0e551238c2c5a76a6a5d4cd5587b78742183701af27197",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/lensflow-m2-r1-release.tar": "9faa677bd14ee73dccfedf9a83945c5032a11027480c9f0e8145254d9d708523",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/m2-r1-L3-01-operations.tar": "5067ae96b66ddcdf6edf13630226987c3dd3b97b964c17130c2edefc4dcbb1d8"
+  }
+}

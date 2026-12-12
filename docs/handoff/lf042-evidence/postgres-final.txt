@@ -1,0 +1,73 @@
+Command: python scripts/test_postgres.py --require-postgres -- -k retouch_review -v -p no:cacheprovider
+Local test cluster, loopback only on 127.0.0.1:55043, SCRAM-authenticated
+The files belonging to this database system will be owned by user "Chase".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory C:/Users/Chase/Desktop/LensFlow/.agentwork/lf042-pg-final-7729be0299624583a622fa6e1b6036e6/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Asia/Shanghai
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    ^"C^:^\Program^ Files^\PostgreSQL^\18^\bin^\pg^_ctl^" -D ^"C^:^\Users^\Chase^\Desktop^\LensFlow^\^.agentwork^\lf042^-pg^-final^-7729be0299624583a622fa6e1b6036e6^\data^" -l logfile start
+
+Verified task-owned PostgreSQL 18.6, matching process, data directory, port and role
+Owned disposable PostgreSQL: postgresql://127.0.0.1:55043/lensflow_test_0c5b9cc01e86e6ff64b995e604a13d65
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend\tests\postgres
+configfile: pytest.ini
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 189 items / 173 deselected / 16 selected
+
+tests\postgres\test_retouch_review.py::test_confirm_transitions_real_state_exactly_once[False] PASSED [  6%]
+tests\postgres\test_retouch_review.py::test_confirm_transitions_real_state_exactly_once[True] PASSED [ 12%]
+tests\postgres\test_retouch_review.py::test_failed_review_commit_rolls_back_all_rows[confirm] PASSED [ 18%]
+tests\postgres\test_retouch_review.py::test_failed_review_commit_rolls_back_all_rows[feedback] PASSED [ 25%]
+tests\postgres\test_retouch_review.py::test_feedback_invalidates_grants_even_when_review_reopens PASSED [ 31%]
+tests\postgres\test_retouch_review.py::test_legacy_unversioned_confirmation_is_denied_without_mutation PASSED [ 37%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[False-WAITING_DELIVERY] PASSED [ 43%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[False-RETOUCHING] PASSED [ 50%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[True-WAITING_DELIVERY] PASSED [ 56%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[True-RETOUCHING] PASSED [ 62%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions0] PASSED [ 68%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions1] PASSED [ 75%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions2] PASSED [ 81%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions3] PASSED [ 87%]
+tests\postgres\test_retouch_review.py::test_publication_and_confirmation_share_order_lock[upload] PASSED [ 93%]
+tests\postgres\test_retouch_review.py::test_publication_and_confirmation_share_order_lock[confirm] PASSED [100%]
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+test_retouch_review.py: 32 warnings
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============== 16 passed, 173 deselected, 33 warnings in 27.00s ===============
+Verifying ownership before disposable database cleanup
+Pytest launcher exit: 0
+Disposable databases remaining: 0
+waiting for server to shut down.... done
+server stopped
+Owned postmaster stopped: True
+Owned cluster directory removed
+Exit: 0

@@ -1,0 +1,39 @@
+PASS tests/unit/private-media.test.ts
+PASS tests/unit/selection-controller.test.ts
+PASS tests/unit/m2-bookings.test.ts
+PASS tests/unit/unified-orders.test.ts
+PASS tests/unit/delivery-download.test.ts
+PASS tests/component/recovery-booking-context.test.ts
+PASS tests/component/customer-gallery-pages.test.ts
+PASS tests/unit/delivery-files.test.ts
+PASS tests/unit/retouch-review-page.test.ts
+PASS tests/component/roadshow-booking-directory.test.ts
+PASS tests/unit/customer-delivery.test.ts
+PASS tests/component/studio-usability.test.ts
+PASS tests/unit/retouch-review.test.ts
+FAIL tests/component/customer-delivery-pages.test.ts
+  ● M5原生页面与发布入口 › 显示名清洗，页面不传播storage_key或原始文件路径
+
+    TypeError: Cannot read properties of undefined (reading 'name')
+
+       8 |   it('权限失败结束加载且不生成交付目录',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.__visible=true;host.data.id=103;jest.spyOn(runtime,'verifyDeliveryOrder').mockResolvedValue(false);const open=jest.spyOn(runtime.deliveryList,'open');await host.onRefresh();expect(open).not.toHaveBeenCalled();expect(host.data.ready).toBe(true);expect(host.data.notice).toContain('不会生成');runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+       9 |   it('离开后迟到核实不能打开旧订单',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.__visible=true;host.data.id=103;let resolve!:(v:boolean)=>void;jest.spyOn(runtime,'verifyDeliveryOrder').mockReturnValue(new Promise<boolean>(r=>resolve=r));const open=jest.spyOn(runtime.deliveryList,'open'),pending=host.onRefresh();host.onHide();resolve(true);await pending;expect(open).not.toHaveBeenCalled();runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+    > 10 |   it('显示名清洗，页面不传播storage_key或原始文件路径',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.data.id=103;await runtime.deliveryList.open(103);host.renderDelivery();expect(host.data.rows[0].name).toContain('MOCK');expect(Object.keys(host.data.rows[0])).not.toContain('filename');expect(JSON.stringify(host.data.rows)).not.toMatch(/storage_key|wxfile|Authorization/);runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+         |                                                                                                                                                                                                                     ^
+      11 |   it('相册主动保存、未知结果二次确认与不伪造百分比',()=>{const ui=read('pages/customer-delivery/customer-delivery.wxml');for(const id of ['delivery-download','delivery-save','delivery-clear','delivery-repeat','delivery-more'])expect(ui).toContain(`id="${id}"`);expect(ui).toContain('校验完成前不报告百分比');expect(read('pages/customer-delivery/customer-delivery.ts')).toContain('先检查系统相册');});
+      12 |   it('正式下载与交付预览scope明确分离，不从Photo创建下载',()=>{const source=read('services/delivery-runtime.ts');expect(source).toContain("{kind:'delivery',media_id:file.id,variant:'download'}");expect(source).toContain("{kind:'delivery',media_id:id,variant:'preview',size:1024}");expect(source).not.toContain("kind:'photo'");});
+      13 |   it('没有下载回执、Range、公开URL或任意downloadFile回退',()=>{const source=read('services/delivery-download.ts')+read('services/delivery-runtime.ts');expect(source).not.toMatch(/downloadFile\(|Range:|download-all|record-download|token=|console\.|setStorage/);expect(source).toContain('PRIVATE_DELIVERY_TRANSPORT_BLOCKED');});
+
+      at Object.<anonymous> (tests/component/customer-delivery-pages.test.ts:10:213)
+
+PASS tests/component/recovery-task-pages.test.ts
+PASS tests/component/customer-orders-pages.test.ts
+PASS tests/component/gallery-ux-availability.test.ts
+PASS tests/unit/m2-navigation.test.ts
+
+Test Suites: 1 failed, 17 passed, 18 total
+Tests:       1 failed, 401 passed, 402 total
+Snapshots:   0 total
+Time:        7.109 s
+Ran all test suites within paths "tests/unit/unified-orders.test.ts", "tests/unit/m2-bookings.test.ts", "tests/unit/m2-navigation.test.ts", "tests/unit/retouch-review.test.ts", "tests/unit/selection-controller.test.ts", "tests/unit/private-media.test.ts", "tests/component/recovery-booking-context.test.ts", "tests/component/customer-orders-pages.test.ts", "tests/component/customer-gallery-pages.test.ts", "tests/component/roadshow-booking-directory.test.ts", "tests/component/recovery-task-pages.test.ts", "tests/component/gallery-ux-availability.test.ts", "tests/component/studio-usability.test.ts", "tests/unit/retouch-review-page.test.ts", "tests/unit/customer-delivery.test.ts", "tests/unit/delivery-download.test.ts", "tests/unit/delivery-files.test.ts", "tests/component/customer-delivery-pages.test.ts".
+Test results written to: ..\LensFlow\docs\handoff\wechat-usability-reevaluation-evidence\jest-js.json

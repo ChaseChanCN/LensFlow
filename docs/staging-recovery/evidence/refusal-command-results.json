@@ -1,0 +1,6 @@
+{
+  "resourceBudgetExit": 2,
+  "noGrantExit": 2,
+  "expectedExit": 2,
+  "status": "PASS_EXPECTED_REFUSALS"
+}

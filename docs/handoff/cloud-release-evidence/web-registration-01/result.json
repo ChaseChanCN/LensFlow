@@ -1,0 +1,131 @@
+{
+  "status": "WEB_REGISTRATION_PATCH_DEPLOYED",
+  "webPublished": true,
+  "apiChanged": false,
+  "databaseChanged": false,
+  "authConfigurationChanged": false,
+  "providerCalls": 0,
+  "automaticRollback": false,
+  "stage": {
+    "status": "WEB_STAGED_NOT_PUBLISHED",
+    "file_count": 28,
+    "archive_sha256": "cee673c8644f89a4044f0e7375eb447cbb29af28476e7d4ae9697b6d8436cfee",
+    "stage": "/opt/lensflow-staging-v3/releases/cloud-1324f7824fef-c995287d/web-stage-c995287d4326d66a"
+  },
+  "web": {
+    "status": "WEB_INDEX_PUBLISHED",
+    "new_index_sha256": "2582d99701c662f607c7881973842efbe5a3c32014e832cf9ece4d0829b791ba",
+    "old_index_backup": "/opt/lensflow-staging-v3/releases/cloud-1324f7824fef-c995287d/web-backup-c995287d4326d66a/index.html",
+    "created_assets": [
+      "assets/DashboardR3Preview-CNfkfZhz.js",
+      "assets/DeliveryLibraryPage-BrOQncmI.js",
+      "assets/LightTablePage-C-g8puzf.js",
+      "assets/PhotoEditorPage-YsyaAt89.js",
+      "assets/PhotoLibraryPage-DH6AZp0E.js",
+      "assets/index-Daw9WfBC.js",
+      "assets/photo-library-DhMZ4iri.js",
+      "assets/usePhotoResource-BN6enr6a.js"
+    ],
+    "reused_assets": [
+      "assets/DashboardR3Preview-BerWZYOU.css",
+      "assets/DeliveryLibraryPage-D2HlLbZ2.css",
+      "assets/Landing-BdoQLdpt.webp",
+      "assets/PhotoEditorPage-CkoyECe7.css",
+      "assets/PhotoLibraryPage-CXm4CQCF.css",
+      "assets/axios-74ahJ8q1.js",
+      "assets/black-CG1VsYrx.webp",
+      "assets/imageEdit-odahVHPm.css",
+      "assets/imageEdit-zJ86tHvq.js",
+      "assets/index-tirXUU3a.css",
+      "assets/index.es-BF9mwRXD.js",
+      "assets/index.es-DAyr8qBc.js",
+      "assets/index.es-r4uJOXD9.js",
+      "assets/jsx-runtime-D3jfb0Ew.js",
+      "assets/logo-nav-n9qAG3m8.webp",
+      "assets/photo-library-TdByyvMr.css",
+      "assets/useQueries-CbZ7kA63.js",
+      "assets/white-CN66cB5f.webp",
+      "favicon.svg"
+    ],
+    "replaced_root_files": [],
+    "root_replacement_observations": [],
+    "old_assets_deleted": false
+  },
+  "httpStatuses": [
+    {
+      "url": "http://127.0.0.1:47115/health",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:47115/ready",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:47115/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:47115/api/v1/auth/password",
+      "status": 401
+    },
+    {
+      "url": "https://lensflow.icu/health",
+      "status": 200
+    },
+    {
+      "url": "https://lensflow.icu/ready",
+      "status": 200
+    },
+    {
+      "url": "https://lensflow.icu/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "url": "https://lensflow.icu/api/v1/auth/password",
+      "status": 401
+    }
+  ],
+  "publicIndexSHA256": "2582d99701c662f607c7881973842efbe5a3c32014e832cf9ece4d0829b791ba",
+  "publicIndexMatchesRelease": true,
+  "publicSPARoutes": [
+    {
+      "path": "/",
+      "indexMatchesRelease": true
+    },
+    {
+      "path": "/login",
+      "indexMatchesRelease": true
+    },
+    {
+      "path": "/register",
+      "indexMatchesRelease": true
+    }
+  ],
+  "publicStaticAssets": [
+    {
+      "path": "assets/imageEdit-odahVHPm.css",
+      "bytes": 62488,
+      "sha256": "d2879be45017b60d4d53234bee815a51a019c9438a8a2bb6a490ef03761a288c",
+      "status": 200
+    },
+    {
+      "path": "assets/index-Daw9WfBC.js",
+      "bytes": 367910,
+      "sha256": "0dee46783d4a7c3998f05e8ff1dbb0d76ceb2a2d96a9d6aed6ef04aad67ae813",
+      "status": 200
+    },
+    {
+      "path": "assets/index-tirXUU3a.css",
+      "bytes": 69506,
+      "sha256": "e77fed3668951b717323d69ff66c063289e2a387171e53c554c7d1778779c4d0",
+      "status": 200
+    }
+  ],
+  "tlsVerified": true,
+  "originalServicesVerified": true,
+  "webSourceSHA256": "1324f7824fef1eb3b7f312fd6acd5c3c6e5f3985cdf450887d838edc51aa6617",
+  "apiImageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+  "connectionClosed": true,
+  "at": "2026-11-11T13:40:14.504578+00:00",
+  "planSHA256": "dd43495686f3bf02da7f61538609201fca8105aee9fd10bbca7d9aaae06dbc59"
+}

@@ -1,0 +1,4 @@
+OBSERVED viewer foreground retry: photo initially ready, app hide marks catalog stale, same-photo retry remains unavailable.
+OBSERVED selection off-page: gallery resume truncates 40 to 20; saved selection has zero inspectable photos but final-confirmation panel still opens.
+OBSERVED selection checking after account generation changes: busy state remains, with neither outcome notice nor login action.
+OBSERVED retouch confirmation with unsent draft: confirmation accepted and draft discarded, modal has no mention of unsent feedback.

@@ -1,0 +1,9 @@
+{
+  "host": "8.138.5.87",
+  "port": 22,
+  "credentialsSent": false,
+  "timeUTC": "2026-10-23T18:38:34.512040+00:00",
+  "status": "NOT_VERIFIED",
+  "errorType": "TimeoutError",
+  "seconds": 20.02
+}

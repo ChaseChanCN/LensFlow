@@ -25,6 +25,7 @@ from app.services.customer_workflow import (
 )
 from app.services.notification_service import send_notification
 from app.services.order_state import OrderStateMachine, OrderStatus
+from app.services.tenancy import require_photographer_capability
 
 router = APIRouter(tags=["selections"])
 
@@ -41,6 +42,7 @@ def create_selection_set(
     db: Session = Depends(get_db),
 ):
     order = order_access(db, order_id, current_user, lock=True)
+    require_photographer_capability(db, current_user, order.company_id)
 
     if order.status not in (
         OrderStatus.WAITING_REVIEW.value,

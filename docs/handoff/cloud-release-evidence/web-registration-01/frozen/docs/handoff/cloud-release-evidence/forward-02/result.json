@@ -1,0 +1,177 @@
+{
+  "status": "CLOUD_API_AND_WEB_DEPLOYED",
+  "sourceMigrated": true,
+  "sourcePromoted": true,
+  "migrationRepeated": false,
+  "administratorGrantRepeated": false,
+  "apiDeployed": true,
+  "webPublished": true,
+  "automaticRollback": false,
+  "stage": "PUBLIC_HTTP_AND_ORIGINAL_SERVICE_CHECK",
+  "beforeServices": {
+    "api": {
+      "id": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+      "state": "exited",
+      "running": false,
+      "health": "unhealthy",
+      "oom": false,
+      "restarts": 0,
+      "imageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583"
+    },
+    "proxy": {
+      "id": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+      "state": "running",
+      "running": true,
+      "health": "unhealthy",
+      "oom": false,
+      "restarts": 0,
+      "imageID": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df"
+    },
+    "db": {
+      "id": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507",
+      "state": "running",
+      "running": true,
+      "health": "healthy",
+      "oom": false,
+      "restarts": 0,
+      "imageID": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+    }
+  },
+  "api": {
+    "status": "CLOUD_API_SWITCH_VERIFIED",
+    "sourceMigrationPerformed": false,
+    "providerCalls": 0,
+    "automaticRollback": false,
+    "oldAPIResumed": false,
+    "apiContainerID": "71d24a2bd1af68c96678ab931060419e85d1d23a9a93de5b311dae6835bc6757",
+    "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+    "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+    "composeOverride": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/compose.cloud-auth-5d741b0580506080.json",
+    "composeOverrideSHA256": "d70ce4e818ec267be89d6b3af8dba9429633e4ebbf3fb89cd076ff0bbaab50d8",
+    "originalServicesVerified": true,
+    "dbAndProxyPreserved": true,
+    "httpStatuses": {
+      "/health": 200,
+      "/ready": 200,
+      "/api/v1/auth/me": 401
+    }
+  },
+  "web": {
+    "status": "WEB_INDEX_PUBLISHED",
+    "new_index_sha256": "53469ad974b6df677e72c6d32592d66592b641dd1e45f4209f23540ad3b6aa53",
+    "old_index_backup": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/web-backup-5d741b0580506080/index.html",
+    "created_assets": [
+      "assets/DashboardR3Preview-BerWZYOU.css",
+      "assets/DashboardR3Preview-Sdl0wRv5.js",
+      "assets/DeliveryLibraryPage-C0VubUNp.js",
+      "assets/Landing-BdoQLdpt.webp",
+      "assets/LightTablePage-ZrAMicyn.js",
+      "assets/PhotoEditorPage-CkoyECe7.css",
+      "assets/PhotoEditorPage-DKga28Js.js",
+      "assets/PhotoLibraryPage-DfkfnNiU.js",
+      "assets/axios-74ahJ8q1.js",
+      "assets/black-CG1VsYrx.webp",
+      "assets/imageEdit-odahVHPm.css",
+      "assets/imageEdit-zJ86tHvq.js",
+      "assets/index-DFO8T_o0.js",
+      "assets/index-tirXUU3a.css",
+      "assets/logo-nav-n9qAG3m8.webp",
+      "assets/photo-library-BGQKw_TZ.js",
+      "assets/usePhotoResource-D8xD3DYb.js",
+      "assets/useQueries-CbZ7kA63.js",
+      "assets/white-CN66cB5f.webp"
+    ],
+    "reused_assets": [
+      "assets/DeliveryLibraryPage-D2HlLbZ2.css",
+      "assets/PhotoLibraryPage-CXm4CQCF.css",
+      "assets/index.es-BF9mwRXD.js",
+      "assets/index.es-DAyr8qBc.js",
+      "assets/index.es-r4uJOXD9.js",
+      "assets/jsx-runtime-D3jfb0Ew.js",
+      "assets/photo-library-TdByyvMr.css",
+      "favicon.svg"
+    ],
+    "replaced_root_files": [],
+    "root_replacement_observations": [],
+    "old_assets_deleted": false
+  },
+  "httpStatuses": [
+    {
+      "url": "http://127.0.0.1:47115/health",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:47115/ready",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:47115/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:47115/api/v1/auth/password",
+      "status": 401
+    },
+    {
+      "url": "https://lensflow.icu/health",
+      "status": 200
+    },
+    {
+      "url": "https://lensflow.icu/ready",
+      "status": 200
+    },
+    {
+      "url": "https://lensflow.icu/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "url": "https://lensflow.icu/api/v1/auth/password",
+      "status": 401
+    }
+  ],
+  "publicIndexSHA256": "53469ad974b6df677e72c6d32592d66592b641dd1e45f4209f23540ad3b6aa53",
+  "publicIndexMatchesRelease": true,
+  "publicSPARoutes": [
+    {
+      "path": "/",
+      "indexMatchesRelease": true
+    },
+    {
+      "path": "/login",
+      "indexMatchesRelease": true
+    },
+    {
+      "path": "/register",
+      "indexMatchesRelease": true
+    }
+  ],
+  "publicStaticAssets": [
+    {
+      "path": "assets/imageEdit-odahVHPm.css",
+      "bytes": 62488,
+      "sha256": "d2879be45017b60d4d53234bee815a51a019c9438a8a2bb6a490ef03761a288c",
+      "status": 200
+    },
+    {
+      "path": "assets/index-DFO8T_o0.js",
+      "bytes": 367833,
+      "sha256": "cf67e9e93153920e5ec2413aadea190740cc5c3c003672de9f052c9158f49adf",
+      "status": 200
+    },
+    {
+      "path": "assets/index-tirXUU3a.css",
+      "bytes": 69506,
+      "sha256": "e77fed3668951b717323d69ff66c063289e2a387171e53c554c7d1778779c4d0",
+      "status": 200
+    }
+  ],
+  "tlsVerified": true,
+  "originalServicesVerified": true,
+  "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+  "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+  "webSourceSHA256": "8288ec270bb802bcdfa61a484950bc8fcef2fa738c8b9686483fb88745b5ea2f",
+  "authWindowExpiresAt": "2026-11-11T15:30:31.757190+00:00",
+  "connectionClosed": true,
+  "at": "2026-11-11T11:44:44.981922+00:00",
+  "planSHA256": "27f78bea117bd4dd842334a02224d7bd0fe85ba086afb779acce1e468b7d0f73"
+}

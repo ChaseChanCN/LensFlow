@@ -90,7 +90,7 @@ class CustomerDelivery(BaseModel):
 
 class MediaGrantRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    kind: Literal["photo", "delivery"]
+    kind: Literal["photo", "delivery", "retouch"]
     media_id: StrictInt = Field(gt=0, le=2**31 - 1)
     variant: Literal["thumbnail", "preview", "download"]
     size: Literal[128, 256, 512, 1024] | None = None

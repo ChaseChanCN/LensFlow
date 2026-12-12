@@ -1,0 +1,415 @@
+{
+  "scope": "REAL_REACT_5173_WITH_OWNED_LOCAL_TEST_API_8002",
+  "phoneVerification": "controlled_fixture; NOT PHONE_VERIFIED",
+  "checks": [
+    {
+      "check": "landing-responsive-light",
+      "art": {
+        "h": 612,
+        "w": 566.71875,
+        "x": 344,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "normal",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 345.10418701171875,
+        "w": 560.6354370117188,
+        "x": 983.3646240234376,
+        "y": 249.4479217529297
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 1920,
+      "fit": "contain",
+      "height": 1000,
+      "image": "white.webp",
+      "naturalWidth": 1217,
+      "regionsOverlap": false,
+      "theme": "light",
+      "width": 1920
+    },
+    {
+      "check": "landing-responsive-light",
+      "art": {
+        "h": 612,
+        "w": 566.71875,
+        "x": 104,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "normal",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 344.66668701171875,
+        "w": 560.6354370117188,
+        "x": 743.3646240234375,
+        "y": 249.6666717529297
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 1440,
+      "fit": "contain",
+      "height": 1000,
+      "image": "white.webp",
+      "naturalWidth": 1217,
+      "regionsOverlap": false,
+      "theme": "light",
+      "width": 1440
+    },
+    {
+      "check": "landing-responsive-light",
+      "art": {
+        "h": 612,
+        "w": 529.9166870117188,
+        "x": 64,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "normal",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 328.54168701171875,
+        "w": 522.2396240234375,
+        "x": 661.7604370117188,
+        "y": 257.72918701171875
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 1280,
+      "fit": "contain",
+      "height": 1000,
+      "image": "white.webp",
+      "naturalWidth": 1217,
+      "regionsOverlap": false,
+      "theme": "light",
+      "width": 1280
+    },
+    {
+      "check": "landing-responsive-light",
+      "art": {
+        "h": 612,
+        "w": 320.15625,
+        "x": 36,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "normal",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 393.3020935058594,
+        "w": 303.35418701171875,
+        "x": 396.6458435058594,
+        "y": 225.34375
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 768,
+      "fit": "contain",
+      "height": 1000,
+      "image": "white.webp",
+      "naturalWidth": 1217,
+      "regionsOverlap": false,
+      "theme": "light",
+      "width": 768
+    },
+    {
+      "check": "landing-responsive-light",
+      "art": {
+        "h": 304.19793701171875,
+        "w": 342,
+        "x": 24,
+        "y": 78
+      },
+      "artInsideHero": true,
+      "blend": "normal",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 393.3020935058594,
+        "w": 342,
+        "x": 24,
+        "y": 406.1979370117187
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 390,
+      "fit": "contain",
+      "height": 844,
+      "image": "white.webp",
+      "naturalWidth": 1217,
+      "regionsOverlap": false,
+      "theme": "light",
+      "width": 390
+    },
+    {
+      "check": "landing-responsive-light",
+      "art": {
+        "h": 292.75,
+        "w": 327.3333435058594,
+        "x": 24,
+        "y": 78
+      },
+      "artInsideHero": true,
+      "blend": "normal",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 393.3020935058594,
+        "w": 327.3333435058594,
+        "x": 24,
+        "y": 394.75
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 375,
+      "fit": "contain",
+      "height": 844,
+      "image": "white.webp",
+      "naturalWidth": 1217,
+      "regionsOverlap": false,
+      "theme": "light",
+      "width": 375
+    },
+    {
+      "check": "landing-responsive-dark",
+      "art": {
+        "h": 612,
+        "w": 566.71875,
+        "x": 344,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "screen",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 345.10418701171875,
+        "w": 560.6354370117188,
+        "x": 983.3646240234376,
+        "y": 249.4479217529297
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 1920,
+      "fit": "contain",
+      "height": 1000,
+      "image": "black.webp",
+      "naturalWidth": 1122,
+      "regionsOverlap": false,
+      "theme": "dark",
+      "width": 1920
+    },
+    {
+      "check": "landing-responsive-dark",
+      "art": {
+        "h": 612,
+        "w": 566.71875,
+        "x": 104,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "screen",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 344.66668701171875,
+        "w": 560.6354370117188,
+        "x": 743.3646240234375,
+        "y": 249.6666717529297
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 1440,
+      "fit": "contain",
+      "height": 1000,
+      "image": "black.webp",
+      "naturalWidth": 1122,
+      "regionsOverlap": false,
+      "theme": "dark",
+      "width": 1440
+    },
+    {
+      "check": "landing-responsive-dark",
+      "art": {
+        "h": 612,
+        "w": 529.9166870117188,
+        "x": 64,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "screen",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 328.54168701171875,
+        "w": 522.2396240234375,
+        "x": 661.7604370117188,
+        "y": 257.72918701171875
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 1280,
+      "fit": "contain",
+      "height": 1000,
+      "image": "black.webp",
+      "naturalWidth": 1122,
+      "regionsOverlap": false,
+      "theme": "dark",
+      "width": 1280
+    },
+    {
+      "check": "landing-responsive-dark",
+      "art": {
+        "h": 612,
+        "w": 320.15625,
+        "x": 36,
+        "y": 116
+      },
+      "artInsideHero": true,
+      "blend": "screen",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 393.3020935058594,
+        "w": 303.35418701171875,
+        "x": 396.6458435058594,
+        "y": 225.34375
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 768,
+      "fit": "contain",
+      "height": 1000,
+      "image": "black.webp",
+      "naturalWidth": 1122,
+      "regionsOverlap": false,
+      "theme": "dark",
+      "width": 768
+    },
+    {
+      "check": "landing-responsive-dark",
+      "art": {
+        "h": 304.19793701171875,
+        "w": 342,
+        "x": 24,
+        "y": 78
+      },
+      "artInsideHero": true,
+      "blend": "screen",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 393.3020935058594,
+        "w": 342,
+        "x": 24,
+        "y": 406.1979370117187
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 390,
+      "fit": "contain",
+      "height": 844,
+      "image": "black.webp",
+      "naturalWidth": 1122,
+      "regionsOverlap": false,
+      "theme": "dark",
+      "width": 390
+    },
+    {
+      "check": "landing-responsive-dark",
+      "art": {
+        "h": 292.75,
+        "w": 327.3333435058594,
+        "x": 24,
+        "y": 78
+      },
+      "artInsideHero": true,
+      "blend": "screen",
+      "brandWithinPage": true,
+      "complete": true,
+      "copy": {
+        "h": 393.3020935058594,
+        "w": 327.3333435058594,
+        "x": 24,
+        "y": 394.75
+      },
+      "ctaUnobscured": true,
+      "documentWidth": 375,
+      "fit": "contain",
+      "height": 844,
+      "image": "black.webp",
+      "naturalWidth": 1122,
+      "regionsOverlap": false,
+      "theme": "dark",
+      "width": 375
+    },
+    {
+      "check": "hero-cta-login",
+      "url": "http://127.0.0.1:5173/login"
+    },
+    {
+      "check": "public-register-nav",
+      "url": "http://127.0.0.1:5173/register"
+    },
+    {
+      "check": "hero-secondary-register",
+      "url": "http://127.0.0.1:5173/register"
+    },
+    {
+      "check": "public-login-nav",
+      "url": "http://127.0.0.1:5173/login"
+    },
+    {
+      "check": "company-admin-official-dashboard",
+      "url": "http://127.0.0.1:5173/dashboard",
+      "previewBanner": 0,
+      "editorHref": "/orders/2/photos/2/edit?from=order&returnTo=%2Forders%2F2%3FreturnTo%3D%252Fdashboard"
+    },
+    {
+      "check": "workbench-real-analysis-photo2",
+      "url": "http://127.0.0.1:5173/orders/2/photos/2/edit?from=order&returnTo=%2Forders%2F2%3FreturnTo%3D%252Fdashboard",
+      "analysis": "AI · 正常\n低风险\n清晰度\n1208.0\n亮度\n77.0\n高光比例\n2.6%\n暗部比例\n20.1%\n\n复核：未复核",
+      "savedDraft": "草稿已保存"
+    },
+    {
+      "check": "workbench-analysis-controls",
+      "analysisOpen": "",
+      "exposure": null,
+      "draft": "草稿已保存",
+      "operations": [
+        "native summary click fold",
+        "Enter expand",
+        "zoom 100→125",
+        "native viewport drag",
+        "fit restore"
+      ],
+      "businessWrite": false
+    },
+    {
+      "check": "official-editor-order-dashboard-return",
+      "url": "http://127.0.0.1:5173/dashboard",
+      "previewBanner": 0
+    },
+    {
+      "check": "photographer-official-dashboard",
+      "url": "http://127.0.0.1:5173/dashboard",
+      "previewBanner": 0,
+      "membersLinks": 0,
+      "editorHref": "/orders/1/photos/1/edit?from=order&returnTo=%2Forders%2F1%3FreturnTo%3D%252Fdashboard"
+    },
+    {
+      "check": "photographer-photo1-analysis",
+      "url": "http://127.0.0.1:5173/orders/1/photos/1/edit?from=order&returnTo=%2Forders%2F1%3FreturnTo%3D%252Fdashboard",
+      "analysis": "AI · 正常\n低风险\n清晰度\n1208.0\n亮度\n77.0\n高光比例\n2.6%\n暗部比例\n20.1%\n\n复核：未复核",
+      "stalePhoto2Panels": 0
+    },
+    {
+      "check": "platform-dashboard-isolation",
+      "url": "http://127.0.0.1:5173/platform/companies",
+      "company": "时隙摄影",
+      "editorLinks": 0
+    },
+    {
+      "check": "r2-local-fallback",
+      "url": "http://127.0.0.1:5173/dev/dashboard-r2",
+      "r3Root": 0
+    }
+  ],
+  "consoleErrors": [],
+  "cls": "No formal CLS score captured. Image and copy boxes reserved, theme rects compared, no visible shift in inspected state."
+}

@@ -1,0 +1,4 @@
+{
+  "exitCode": 0,
+  "command": "python -m pytest scripts/staging_recovery/tests scripts/staging_recovery/r2/tests scripts/staging_rollback/tests -q -p no:cacheprovider --confcutdir=scripts --junitxml=docs/staging-rollback/evidence/all-tools-release.xml"
+}

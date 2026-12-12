@@ -4,11 +4,12 @@ type FieldVariant = 'default' | 'grouped'
 interface FieldProps { label?: string; error?: string; variant?: FieldVariant }
 
 const VARIANTS = {
-  default: 'rounded-control border border-separator-opaque bg-surface-primary px-3.5 py-2.5',
+  default: 'border border-separator-opaque bg-surface-primary px-3.5 py-2.5',
   grouped: 'rounded-none border-0 bg-transparent p-0',
 }
-function fieldClass(variant: FieldVariant, error: string | undefined, className: string) {
-  return `w-full text-body-sm text-label transition-shadow duration-[var(--duration-fast)] placeholder:text-label-muted disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 ${VARIANTS[variant]} ${error ? 'border-error-label focus-visible:outline-error-label' : 'focus-visible:outline-action-primary-strong'} ${className}`
+function fieldClass(variant: FieldVariant, error: string | undefined, className: string, defaultGeometry = 'rounded-control') {
+  const geometry = variant === 'default' ? defaultGeometry : ''
+  return `w-full text-body-sm text-label transition-shadow duration-[var(--duration-fast)] placeholder:text-label-muted disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 ${VARIANTS[variant]} ${geometry} ${error ? 'border-error-label focus-visible:outline-error-label' : 'focus-visible:outline-action-primary-strong'} ${className}`
 }
 function useField(id: string | undefined, name: string | undefined, error: string | undefined, describedBy: string | undefined) {
   const generatedId = useId()
@@ -38,10 +39,11 @@ export function Input({ label, error, variant = 'default', className = '', id, '
 export interface SelectProps extends SelectHTMLAttributes<HTMLSelectElement>, FieldProps { children: ReactNode; ref?: Ref<HTMLSelectElement> }
 export function Select({ label, error, variant = 'default', className = '', id, children, 'aria-describedby': describedBy, 'aria-invalid': invalid, ...props }: SelectProps) {
   const field = useField(id, props.name, error, describedBy)
+  const listbox = props.multiple || (props.size ?? 1) > 1
   return (
     <div className="space-y-1.5">
       <FieldLabel label={label} inputId={field.inputId} />
-      <select {...props} id={field.inputId} aria-describedby={field.describedBy} aria-invalid={error ? true : invalid} className={fieldClass(variant, error, className)}>{children}</select>
+      <select {...props} id={field.inputId} aria-describedby={field.describedBy} aria-invalid={error ? true : invalid} className={fieldClass(variant, error, className, listbox ? 'rounded-control' : 'rounded-full min-h-11')}>{children}</select>
       <FieldError error={error} id={field.errorId} />
     </div>
   )

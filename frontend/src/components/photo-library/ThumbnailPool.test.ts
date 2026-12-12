@@ -52,3 +52,11 @@ it('never starts image requests for an unauthenticated resource scope',async()=>
   expect(loadThumbnail).not.toHaveBeenCalled();expect(create).not.toHaveBeenCalled()
   expect(pool.snapshot(1,256).status).toBe('error');release()
 })
+it('can replace a decoded-image failure without leaking the cached URL',async()=>{
+  const release=pool.subscribe(1,256,vi.fn());await tick()
+  pool.retry(1,256,true);await tick()
+  expect(loadThumbnail).toHaveBeenCalledTimes(2)
+  expect(revoke).toHaveBeenCalledTimes(1)
+  expect(pool.snapshot(1,256).status).toBe('ready')
+  release();expect(revoke).toHaveBeenCalledTimes(2)
+})

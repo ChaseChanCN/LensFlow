@@ -1,0 +1,983 @@
+{
+  "operation": "COMPLETE_VERIFIED_F3_API_WEB_RELEASE",
+  "ssh": {
+    "host": "8.138.5.87",
+    "port": 22,
+    "user": "root",
+    "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw"
+  },
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "issuedAt": "2026-11-11T11:43:43.238037+00:00",
+  "expiresAt": "2026-11-11T12:43:43.238037+00:00",
+  "clientTimeoutSeconds": 900,
+  "bindings": {
+    "deploy/cloud-release/remote_build.py": "0f511fe74c172a7bb054a7a2598176a54ab69ff19b42379af5047d98b4bc9593",
+    "deploy/cloud-release/pg_rehearsal.py": "b0d918238ae2de1ab39a224ccfce482663825f00a25809c8aa8bc9ba92cf937a",
+    "deploy/cloud-release/remote_pg.py": "3b718b37e45a65e12bb895a47917c9887f035bcb50187cbe92279eb9cf1eded8",
+    "deploy/cloud-release/phone_reconciliation.py": "9e2b30d179c30781cb1726e9bb18e214c88b49853126752e2c4ddcd58a783bad",
+    "deploy/cloud-release/live_migration.py": "13380cee0286a285cbcd83650b976646bd0e8307c5dbc7786181850be65a8970",
+    "deploy/cloud-release/api_switch.py": "5af57a01e73c49bc8e1d8c3475de63d5d204b9d2b724ad546c0c6dc44793c87e",
+    "deploy/cloud-release/web_publish.py": "5c5f7b820a7f09914e6a0e36d85c5d17305dd06430d5a8d35baf65fc4d9783a0",
+    "deploy/cloud-release/cutover_remote.py": "2c008a14bc0d7218921221974af00715cdf6125331b260e32dee55453b825bea",
+    "deploy/cloud-release/CUTOVER_SCOPE.md": "26faa3bd1515b1c32645116b60db61ab67d1ff0b052aec814fb2af54835bd286",
+    "scripts/cloud_release/cutover.py": "a0389e9a785bea579e5f3ee3beb7cac3fa83cee067aa4a3a50ec22bdfd028c3f",
+    "scripts/cloud_release/preflight.py": "ceed3136792010bb11dfa55379fe22625816186088b7863e4044e737683a7045",
+    "scripts/cloud_release/package_api.py": "5c4bc9fd578b08c5f3812800212d0d0922f6e9a2f83c88fa4186173941aeb111",
+    "scripts/cloud_release/package_web.py": "2a4fbeb02c3ae156394731f2b74879a1cc2f0db92421f135c8b7bfe89a281eba",
+    "docs/handoff/cloud-release-evidence/preflight-01/result.json": "da565eb539f9fa7d1f1cb9965e3493ebacddfca3fe8dc5c90aab0e42dff5e463",
+    "docs/handoff/cloud-release-evidence/build-02/plan.json": "f62bb96bed28fd7616a21788babfe115e449d8973369f018cac3ae0784abb314",
+    "docs/handoff/cloud-release-evidence/build-02/result.json": "64ed19716320fa3d3c10a8c3f1d7d4b513f6c9d16ec04d05c648a4b4deef5832",
+    "docs/handoff/cloud-release-evidence/pg-final-01/plan.json": "d8ad4c24a6d7df2434163e4943f33a97a2e24e59a470e638f261a155003dca87",
+    "docs/handoff/cloud-release-evidence/admin-copy-03/plan.json": "16c051d1e596bf7d8992d34713f6c6640ef260b3a76228b856a660576bf82904",
+    "docs/handoff/cloud-release-evidence/admin-copy-03/result.json": "ae2a6cba7dbd3e063334be546beb79ce6764708089f042a2810f615f6c211b92",
+    "docs/handoff/cloud-release-evidence/admin-copy-03/event-004.json": "9ca0e7b74aea8965045d782d1aad47b9b10a654f6c2f4e8464a0a2d5a0e9479a",
+    "docs/handoff/cloud-release-evidence/account-prep-01/plan.json": "ee5252673fdad6710ba93ed27c8e32e0aa90ff5c9d8e9f89b97c52016ef2eeda",
+    "docs/handoff/cloud-release-evidence/account-prep-01/result.json": "8967b19429bbd42febff2e762a750d4076e12680681ecb85157e920ce1d036ea",
+    "docs/handoff/cloud-release-evidence/account-prep-01/event-003.json": "315cb6b23330fcf09dfd779f0b89947200b5380f84ac6093d7fbda37a982efb8",
+    "docs/handoff/cloud-release-evidence/account-prep-01/event-004.json": "3824dbf787825c5ce2d37d18752116977a1d948c10848be25e60e4215e624729",
+    "artifacts/cloud-release/api/20261110T122542537984Z-664da74c643c/release.json": "2ddfcdd43c87a8b88dcde68f8aa94692b9df3b1ca936346e3cf01c0a1af2a0fc",
+    "artifacts/cloud-release/web/20261110T122218154338Z-8288ec270bb8/release.json": "8c8f0d640b27d1ac212212eea295454958ab9c5a859445368e1c8e8874b06f32",
+    "scripts/cloud_release/forward_cutover.py": "90b6f2a81d954044689e37030e5159fd7ed07a1f18447b989f03ff89440b8b7a",
+    "deploy/cloud-release/forward_remote.py": "d087981dd605699308f33fd28cdb623b007a6d5d647bc798370491298df564f9",
+    "deploy/cloud-release/FORWARD_SCOPE.md": "bc6edf2365a773f8b6cde92f398737185ba586643141b39acb377d265ebc2dbc",
+    "docs/handoff/cloud-release-evidence/cutover-04/plan.json": "30f6d87a8739cbc620c0ff52a60adf867ace6e361c61fa8c3c35d5954a29baff",
+    "docs/handoff/cloud-release-evidence/cutover-04/result.json": "34b4fed426bb27a0e03e8a19de04cc9d9747a0c59ee6e5a755d768eedf19644d"
+  },
+  "remote": {
+    "releaseDirectory": "cloud-0727129dfe1b-5d741b05",
+    "nonce": "5d741b0580506080",
+    "hostGuard": {
+      "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+      "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+      "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+      "releaseSHA256": "664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+      "contextSHA256": "9def00bc0c5c2c2efc19383f2df56e166844e1ca802c7f9e46eb22122912a469",
+      "contextBytes": 1013760,
+      "host": "iZ7xvc6kgcbss4vkj304raZ",
+      "engineID": "12711407-d20e-43a0-817e-81d4f2a255e7",
+      "containerIDs": {
+        "api": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+        "proxy": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+        "db": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507"
+      },
+      "imageIDs": {
+        "api": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+        "proxy": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+        "db": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+      },
+      "units": {
+        "nginx.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "mysqld.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "postfix.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited"
+        },
+        "dovecot.service": {
+          "MainPID": "899",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "ssh.service": {
+          "MainPID": "1550330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "docker.service": {
+          "MainPID": "20731",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "containerd.service": {
+          "MainPID": "20682",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "tcpListeners": [
+        "*:1053",
+        "*:13389",
+        "*:25565",
+        "*:27735",
+        "*:3000",
+        "*:3001",
+        "*:3306",
+        "*:7000",
+        "*:7500",
+        "*:8765",
+        "*:8787",
+        "0.0.0.0:110",
+        "0.0.0.0:143",
+        "0.0.0.0:22",
+        "0.0.0.0:25",
+        "0.0.0.0:443",
+        "0.0.0.0:465",
+        "0.0.0.0:587",
+        "0.0.0.0:714",
+        "0.0.0.0:80",
+        "0.0.0.0:888",
+        "0.0.0.0:993",
+        "0.0.0.0:995",
+        "127.0.0.1:11332",
+        "127.0.0.1:11333",
+        "127.0.0.1:11334",
+        "127.0.0.1:16443",
+        "127.0.0.1:33723",
+        "127.0.0.1:47115",
+        "127.0.0.1:7890",
+        "127.0.0.1:7891",
+        "127.0.0.53%lo:53",
+        "127.0.0.54:53",
+        "[::]:110",
+        "[::]:143",
+        "[::]:22",
+        "[::]:25",
+        "[::]:465",
+        "[::]:587",
+        "[::]:993",
+        "[::]:995"
+      ],
+      "directory": "cloud-0727129dfe1b-ca3208cd",
+      "inputsSHA256": "6b6cbd84c537848fc0739427740ae9ce820daf1be16bae6e912181341943a7bd"
+    },
+    "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+    "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+    "webSourceSHA256": "8288ec270bb802bcdfa61a484950bc8fcef2fa738c8b9686483fb88745b5ea2f",
+    "administratorID": 5,
+    "phoneSHA256s": [
+      "bf3cca3ec836ba055884013fd5d244fb47939a84ec8f8c1fee5b593d60da616e",
+      "d846a223639cf170b28941ec5140cfc3ad38722b71c2cc59e3bfdb475d9abf3b",
+      "aa49f2f0ad4ecd9b51edfdd387ec8c92ca87d8c5d98ca5dd5bc95e5a932d08d4"
+    ],
+    "authPilotID": "cloudrelease-5d741b0580506080",
+    "issuedAt": "2026-11-11T11:30:31.757190+00:00",
+    "expiresAt": "2026-11-11T15:30:31.757190+00:00",
+    "siteConfigSHA256": "d28ca7198a59ccbbc4844180ac191bcd7129b4fd39eccf7931ad4e15f66a5d6e",
+    "migration": {
+      "pg": {
+        "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+        "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+        "directory": "cloud-0727129dfe1b-5d741b05",
+        "hostGuard": {
+          "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+          "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+          "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+          "releaseSHA256": "664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+          "contextSHA256": "9def00bc0c5c2c2efc19383f2df56e166844e1ca802c7f9e46eb22122912a469",
+          "contextBytes": 1013760,
+          "host": "iZ7xvc6kgcbss4vkj304raZ",
+          "engineID": "12711407-d20e-43a0-817e-81d4f2a255e7",
+          "containerIDs": {
+            "api": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+            "proxy": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+            "db": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507"
+          },
+          "imageIDs": {
+            "api": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+            "proxy": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+            "db": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+          },
+          "units": {
+            "nginx.service": {
+              "MainPID": "0",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running"
+            },
+            "mysqld.service": {
+              "MainPID": "0",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running"
+            },
+            "postfix.service": {
+              "MainPID": "0",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "exited"
+            },
+            "dovecot.service": {
+              "MainPID": "899",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running"
+            },
+            "ssh.service": {
+              "MainPID": "1550330",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running"
+            },
+            "docker.service": {
+              "MainPID": "20731",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running"
+            },
+            "containerd.service": {
+              "MainPID": "20682",
+              "LoadState": "loaded",
+              "ActiveState": "active",
+              "SubState": "running"
+            }
+          },
+          "tcpListeners": [
+            "*:1053",
+            "*:13389",
+            "*:25565",
+            "*:27735",
+            "*:3000",
+            "*:3001",
+            "*:3306",
+            "*:7000",
+            "*:7500",
+            "*:8765",
+            "*:8787",
+            "0.0.0.0:110",
+            "0.0.0.0:143",
+            "0.0.0.0:22",
+            "0.0.0.0:25",
+            "0.0.0.0:443",
+            "0.0.0.0:465",
+            "0.0.0.0:587",
+            "0.0.0.0:714",
+            "0.0.0.0:80",
+            "0.0.0.0:888",
+            "0.0.0.0:993",
+            "0.0.0.0:995",
+            "127.0.0.1:11332",
+            "127.0.0.1:11333",
+            "127.0.0.1:11334",
+            "127.0.0.1:16443",
+            "127.0.0.1:33723",
+            "127.0.0.1:47115",
+            "127.0.0.1:7890",
+            "127.0.0.1:7891",
+            "127.0.0.53%lo:53",
+            "127.0.0.54:53",
+            "[::]:110",
+            "[::]:143",
+            "[::]:22",
+            "[::]:25",
+            "[::]:465",
+            "[::]:587",
+            "[::]:993",
+            "[::]:995"
+          ],
+          "directory": "cloud-0727129dfe1b-ca3208cd",
+          "inputsSHA256": "6b6cbd84c537848fc0739427740ae9ce820daf1be16bae6e912181341943a7bd"
+        },
+        "nonce": "5d741b0580506080",
+        "adminRole": "lensflow_s1_de6826c95049bd23_admin",
+        "isolatedNetwork": "lensflow_s1_de6826c95049bd23_isolated",
+        "isolatedNetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6",
+        "resourceOwner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+        "pgPlan": {
+          "source_database": "lensflow_s1_de6826c95049bd23_app",
+          "restore_database": "lf_cr_restore_5d741b0580506080",
+          "app_role": "lensflow_s1_de6826c95049bd23_app",
+          "owner_marker": "0349a4457bdf6be443cf65c193407ee8",
+          "image_id": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+          "source_sha256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+          "private_release_root": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05",
+          "backup_path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/private-backup/pg-5d741b0580506080/source.dump"
+        }
+      },
+      "proof": {
+        "schemaVersion": 1,
+        "userID": 5,
+        "phoneSHA256": "bf3cca3ec836ba055884013fd5d244fb47939a84ec8f8c1fee5b593d60da616e",
+        "oldSourceSHA256": "32e5191f538f06bff24a249acaaee7eea4675db9a0383962665c77898c4b5781",
+        "helperSHA256": "3e8a6b34e5a054b83b2f0badbaf253f71d9403edb821a59a3a2b92b9c56e35fc",
+        "pilotID": "roadshow-e125ff212e69a460",
+        "issuedAt": "2026-11-10T13:49:42.476333+00:00",
+        "expiresAt": "2026-11-10T14:09:42.476333+00:00",
+        "sentAt": "2026-11-10T13:51:32.657507+00:00",
+        "initializedAt": "2026-11-10T13:52:00.525980+00:00",
+        "completedAt": "2026-11-10T13:52:02.688770+00:00",
+        "preparationPlanSHA256": "ee5252673fdad6710ba93ed27c8e32e0aa90ff5c9d8e9f89b97c52016ef2eeda",
+        "resultSHA256": "8967b19429bbd42febff2e762a750d4076e12680681ecb85157e920ce1d036ea",
+        "sendReceiptSHA256": "315cb6b23330fcf09dfd779f0b89947200b5380f84ac6093d7fbda37a982efb8",
+        "initializeReceiptSHA256": "3824dbf787825c5ce2d37d18752116977a1d948c10848be25e60e4215e624729",
+        "proofSHA256": "b265d65ef6335b15c70b095087ebd72bac9aac96f9875ef7e8e2a67c3028457e"
+      },
+      "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+      "cloneGate": {
+        "resultRaw": "{\n  \"status\": \"OWNED_COPY_ADMIN_REQUEST_LAYER_VERIFIED\",\n  \"sourcePromoted\": false,\n  \"sourceMigrated\": false,\n  \"servicesReplaced\": false,\n  \"connectionClosed\": true,\n  \"calls\": {\n    \"status\": 3,\n    \"authenticate\": 1\n  },\n  \"at\": \"2026-11-11T08:31:03.583685+00:00\"\n}\n",
+        "eventRaw": "{\n  \"at\": \"2026-11-11T08:31:01.391416+00:00\",\n  \"operation\": \"authenticate\",\n  \"result\": {\n    \"ok\": true,\n    \"data\": {\n      \"database\": \"lf_cr_restore_f45bb9fcc767295f\",\n      \"source\": \"0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93\",\n      \"layer\": \"request_layer_owned_postgres_copy\",\n      \"deployed_server_verified\": false,\n      \"startup_policy_verified\": false,\n      \"phone_trusted\": true,\n      \"role\": \"admin\",\n      \"user_id\": 5,\n      \"me_user_id\": 5,\n      \"password_login_status\": 200,\n      \"me_status\": 200,\n      \"platform_companies_status\": 200,\n      \"company_members_status\": 403,\n      \"orders_list_status\": 200,\n      \"order_detail_status\": 403,\n      \"logout_status\": 200,\n      \"old_token_status\": 401,\n      \"relogin_status\": 200,\n      \"relogin_logout_status\": 200,\n      \"originalServicesVerified\": true,\n      \"temporaryEnvRemoved\": true\n    }\n  },\n  \"calls\": {\n    \"status\": 3,\n    \"authenticate\": 1\n  }\n}\n",
+        "resultSHA256": "ae2a6cba7dbd3e063334be546beb79ce6764708089f042a2810f615f6c211b92",
+        "eventSHA256": "9ca0e7b74aea8965045d782d1aad47b9b10a654f6c2f4e8464a0a2d5a0e9479a",
+        "database": "lf_cr_restore_f45bb9fcc767295f",
+        "comment": "lensflow-cloud-release:2ea93f405ebda1314fa6f96f5ce29e62",
+        "userID": 5,
+        "phoneSHA256": "bf3cca3ec836ba055884013fd5d244fb47939a84ec8f8c1fee5b593d60da616e",
+        "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93"
+      },
+      "phoneProofSource": "\"\"\"Recover evidence of a real f2 OTP without rewriting verification sources.\n\nThis operator is deliberately outside the product API/image source. Importing it\nperforms no I/O. The release driver must bind its SHA, the holder-preparation\nevidence and the exact restore/live DB in a fresh execution plan.\n\nf3 already marks historical PhoneIdentity rows ``trusted_migration`` and old\nSmsChallenge rows ``sms``. Those backfills alone are NOT real-phone evidence.\nThis module requires the independently sealed successful real-provider helper\nreceipt AND the one consumed challenge/password audit in the target DB. It\nrecords an evidence-only audit; it never changes either verification_method,\nverified_at, password, identity binding, role or business data.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nimport re\nfrom datetime import UTC, datetime, timedelta\nfrom typing import Any\n\nF3 = \"f3c4a7b9d10e\"\nLIVE_DATABASE = \"lensflow_s1_de6826c95049bd23_app\"\nACTION = \"operator.real_phone_proof_recovered\"\nSHA = re.compile(r\"[a-f0-9]{64}\")\nBCRYPT = re.compile(r\"\\$2[aby]\\$(?:0[4-9]|[12][0-9]|3[01])\\$[./A-Za-z0-9]{53}\")\n\n\ndef require(value: Any, code: str) -> None:\n    if not value:\n        raise RuntimeError(code)\n\n\ndef canonical(value: Any) -> bytes:\n    return json.dumps(value, sort_keys=True, ensure_ascii=True, separators=(\",\", \":\")).encode()\n\n\ndef sha(value: bytes) -> str:\n    return hashlib.sha256(value).hexdigest()\n\n\ndef exact_integer(value: Any, expected: int) -> bool:\n    return type(value) is int and value == expected\n\n\ndef utc(value: str) -> datetime:\n    require(isinstance(value, str), \"PROOF_TIMESTAMP_REQUIRED\")\n    try:\n        stamp = datetime.fromisoformat(value)\n    except ValueError:\n        raise RuntimeError(\"PROOF_TIMESTAMP_INVALID\") from None\n    require(stamp.tzinfo is not None and stamp.utcoffset() == timedelta(0), \"PROOF_UTC_REQUIRED\")\n    return stamp.astimezone(UTC)\n\n\ndef stamp(value: datetime | None) -> str | None:\n    if value is None:\n        return None\n    if value.tzinfo is None:\n        value = value.replace(tzinfo=UTC)\n    return value.astimezone(UTC).isoformat()\n\n\ndef build_proof(\n    plan_bytes: bytes,\n    result_bytes: bytes,\n    send_bytes: bytes,\n    initialize_bytes: bytes,\n    *,\n    expected_plan_sha256: str,\n) -> dict[str, Any]:\n    \"\"\"Seal nonsecret projections of independently retained preparation receipts.\n\n    This is a provenance envelope, not a cryptographic platform attestation.\n    The caller independently checks the frozen helper/SSH execution ledger.\n    Raw files remain retained; only their SHA and bounded metadata travel onward.\n    \"\"\"\n    require(SHA.fullmatch(expected_plan_sha256 or \"\") and sha(plan_bytes) == expected_plan_sha256,\n            \"PREPARATION_PLAN_SHA_MISMATCH\")\n    try:\n        plan, result, send, initialize = [json.loads(raw) for raw in\n                                          (plan_bytes, result_bytes, send_bytes, initialize_bytes)]\n    except (ValueError, TypeError):\n        raise RuntimeError(\"PREPARATION_EVIDENCE_INVALID\") from None\n    require(exact_integer(plan.get(\"schemaVersion\"), 1) and plan.get(\"operation\") == \"HOLDER_FIRST_PASSWORD_PREPARATION\"\n            and all(exact_integer(plan.get(k), 1) for k in (\"maxSMS\", \"maxSSHConnections\", \"maxAuthentications\"))\n            and plan.get(\"automaticRetry\") is False\n            and all(plan.get(k) is False for k in (\"rolePromotion\", \"sourceMigration\", \"serviceReplacement\")),\n            \"PREPARATION_BOUNDARY_INVALID\")\n    require(result.get(\"status\") == \"HOLDER_FIRST_PASSWORD_SAVED\" and result.get(\"connectionClosed\") is True\n            and result.get(\"initialized\") is True\n            and all(exact_integer(result.get(\"counts\", {}).get(k), 1) for k in (\"send\", \"initialize\"))\n            and all(result.get(k) is False for k in\n                    (\"rolePromotion\", \"sourceMigration\", \"serviceReplacement\", \"publicPasswordLoginVerified\")),\n            \"HOLDER_PREPARATION_NOT_SUCCESSFUL\")\n    require(send.get(\"operation\") == \"send\" and send.get(\"result\") == {\n        \"ok\": True, \"data\": {\"sent\": True, \"delivery\": \"provider_accepted\", \"maxSMS\": 1}\n    } and exact_integer(send.get(\"counts\", {}).get(\"send\"), 1)\n        and exact_integer(send.get(\"counts\", {}).get(\"initialize\"), 0)\n        and exact_integer(send.get(\"result\", {}).get(\"data\", {}).get(\"maxSMS\"), 1),\n        \"REAL_PROVIDER_SEND_RECEIPT_REQUIRED\")\n    require(initialize.get(\"operation\") == \"initialize\" and initialize.get(\"result\") == {\n        \"ok\": True, \"data\": {\"initialized\": True, \"role\": \"client\", \"promoted\": False,\n                              \"publicLoginVerified\": False}\n    } and all(exact_integer(initialize.get(\"counts\", {}).get(k), 1) for k in (\"send\", \"initialize\")),\n        \"HOLDER_INITIALIZATION_RECEIPT_REQUIRED\")\n    params = plan.get(\"remote\", {}).get(\"params\", {})\n    require(type(params.get(\"userID\")) is int and 0 < params[\"userID\"] <= 2**31 - 1\n            and SHA.fullmatch(params.get(\"phoneSHA256\", \"\"))\n            and SHA.fullmatch(params.get(\"oldSource\", \"\"))\n            and re.fullmatch(r\"roadshow-[a-f0-9]{16}\", params.get(\"pilotID\", \"\"))\n            and params.get(\"database\") == LIVE_DATABASE,\n            \"PREPARATION_SUBJECT_INVALID\")\n    start, end, sent_at, initialized_at, completed_at = [utc(value) for value in\n        (params[\"issuedAt\"], params[\"expiresAt\"], send[\"at\"], initialize[\"at\"], result[\"at\"])]\n    require(timedelta(0) < end - start <= timedelta(minutes=20)\n            and start <= sent_at < initialized_at < end\n            and initialized_at <= completed_at <= initialized_at + timedelta(seconds=30),\n            \"PREPARATION_TIME_SEQUENCE_INVALID\")\n    bindings = plan.get(\"bindings\", {})\n    helper_sha = bindings.get(\"deploy/cloud-release/account_prep_helper.py\", \"\")\n    require(SHA.fullmatch(helper_sha), \"FROZEN_HELPER_SHA_REQUIRED\")\n    proof = {\"schemaVersion\": 1, \"userID\": params[\"userID\"], \"phoneSHA256\": params[\"phoneSHA256\"],\n             \"oldSourceSHA256\": params[\"oldSource\"], \"helperSHA256\": helper_sha,\n             \"pilotID\": params[\"pilotID\"], \"issuedAt\": params[\"issuedAt\"], \"expiresAt\": params[\"expiresAt\"],\n             \"sentAt\": send[\"at\"], \"initializedAt\": initialize[\"at\"], \"completedAt\": result[\"at\"],\n             \"preparationPlanSHA256\": expected_plan_sha256, \"resultSHA256\": sha(result_bytes),\n             \"sendReceiptSHA256\": sha(send_bytes), \"initializeReceiptSHA256\": sha(initialize_bytes)}\n    return {**proof, \"proofSHA256\": sha(canonical(proof))}\n\n\ndef validate_proof(proof: dict[str, Any]) -> None:\n    fields = {\"schemaVersion\", \"userID\", \"phoneSHA256\", \"oldSourceSHA256\", \"helperSHA256\", \"pilotID\",\n              \"issuedAt\", \"expiresAt\", \"sentAt\", \"initializedAt\", \"completedAt\", \"preparationPlanSHA256\",\n              \"resultSHA256\", \"sendReceiptSHA256\", \"initializeReceiptSHA256\", \"proofSHA256\"}\n    require(isinstance(proof, dict) and set(proof) == fields and exact_integer(proof.get(\"schemaVersion\"), 1),\n            \"PROOF_ENVELOPE_INVALID\")\n    require(all(SHA.fullmatch(proof.get(k, \"\")) for k in fields if k.endswith(\"SHA256\")), \"PROOF_SHA_INVALID\")\n    require(proof[\"proofSHA256\"] == sha(canonical({k: v for k, v in proof.items() if k != \"proofSHA256\"})),\n            \"PROOF_ENVELOPE_SHA_MISMATCH\")\n    require(type(proof[\"userID\"]) is int and 0 < proof[\"userID\"] <= 2**31 - 1\n            and re.fullmatch(r\"roadshow-[a-f0-9]{16}\", proof[\"pilotID\"]), \"PROOF_SUBJECT_INVALID\")\n    start, end, sent, initialized, completed = [utc(proof[k]) for k in\n        (\"issuedAt\", \"expiresAt\", \"sentAt\", \"initializedAt\", \"completedAt\")]\n    require(timedelta(0) < end - start <= timedelta(minutes=20)\n            and start <= sent < initialized < end\n            and initialized <= completed <= initialized + timedelta(seconds=30), \"PROOF_TIME_INVALID\")\n\n\ndef validate_snapshot(snapshot: dict[str, Any], proof: dict[str, Any], *, expected_database: str) -> dict[str, Any]:\n    \"\"\"Pure gate. No plaintext phone/hash/OTP may be included in this snapshot.\"\"\"\n    validate_proof(proof)\n    require(expected_database == LIVE_DATABASE or re.fullmatch(r\"lf_cr_restore_[a-f0-9]{16}\", expected_database),\n            \"RECONCILIATION_DATABASE_NOT_ALLOWED\")\n    require(snapshot.get(\"database\") == expected_database and snapshot.get(\"revision\") == F3,\n            \"RECONCILIATION_TARGET_CHANGED\")\n    user, identity = snapshot.get(\"user\", {}), snapshot.get(\"identity\", {})\n    require(user.get(\"id\") == proof[\"userID\"] and user.get(\"role\") == \"client\"\n            and user.get(\"active\") is True and user.get(\"bcryptValid\") is True\n            and user.get(\"phoneSHA256\") == proof[\"phoneSHA256\"]\n            and exact_integer(snapshot.get(\"memberships\"), 0),\n            \"RECONCILIATION_ACCOUNT_CHANGED\")\n    require(identity.get(\"userID\") == proof[\"userID\"]\n            and identity.get(\"phoneSHA256\") == proof[\"phoneSHA256\"]\n            and identity.get(\"verificationMethod\") == \"trusted_migration\"\n            and identity.get(\"verifiedAt\") is not None,\n            \"RECONCILIATION_IDENTITY_CHANGED\")\n    challenges, audits = snapshot.get(\"challenges\"), snapshot.get(\"audits\")\n    require(isinstance(challenges, list) and len(challenges) == 1, \"EXACT_ONE_PREPARATION_CHALLENGE_REQUIRED\")\n    challenge = challenges[0]\n    require(re.fullmatch(r\"[a-f0-9]{32}\", challenge.get(\"id\", \"\"))\n            and challenge.get(\"phoneSHA256\") == proof[\"phoneSHA256\"]\n            and challenge.get(\"purpose\") == \"login\" and challenge.get(\"state\") == \"sent\"\n            and challenge.get(\"verificationMethod\") == \"sms\"\n            and type(challenge.get(\"attempts\")) is int and challenge[\"attempts\"] == 1,\n            \"REAL_CONSUMED_LOGIN_CHALLENGE_REQUIRED\")\n    start, end, sent_at, initialized_at = [utc(proof[k]) for k in\n                                          (\"issuedAt\", \"expiresAt\", \"sentAt\", \"initializedAt\")]\n    created, expires, consumed, verified = [utc(challenge[k]) for k in\n        (\"createdAt\", \"expiresAt\", \"consumedAt\")] + [utc(identity[\"verifiedAt\"])]\n    # Measured copy-time-diag-01: the ECS consumption timestamp is0.265202s\n    # ahead of the Windows completion receipt. Only cross-host receipt ordering\n    # gets a fixed1s allowance; DB-internal expiry/freshness/order remain strict.\n    clock_skew = timedelta(seconds=1)\n    require(verified <= created and start <= created <= sent_at + clock_skew\n            and sent_at - created <= timedelta(seconds=30)\n            and created <= consumed < min(end, expires)\n            and consumed - created <= timedelta(minutes=5)\n            and -clock_skew <= initialized_at - consumed <= timedelta(seconds=30),\n            \"PREPARATION_CHALLENGE_TIME_MISMATCH\")\n    require(isinstance(audits, list) and len(audits) == 1, \"EXACT_ONE_PASSWORD_AUDIT_REQUIRED\")\n    audit = audits[0]\n    require(type(audit.get(\"id\")) is int and audit[\"id\"] > 0 and audit.get(\"userID\") == proof[\"userID\"]\n            and audit.get(\"action\") == \"auth.password_initialized\" and audit.get(\"entityType\") == \"user\"\n            and audit.get(\"entityID\") == proof[\"userID\"] and audit.get(\"payloadIsNull\") is True,\n            \"PASSWORD_INITIALIZATION_AUDIT_MISMATCH\")\n    audited = utc(audit[\"createdAt\"])\n    require(start <= audited < end and abs((audited - consumed).total_seconds()) <= 10\n            and audited <= initialized_at + clock_skew, \"PASSWORD_AUDIT_TIME_MISMATCH\")\n    return {\"userID\": proof[\"userID\"], \"phoneProofRecovered\": True,\n            \"proofSHA256\": proof[\"proofSHA256\"], \"challengeSHA256\": sha(challenge[\"id\"].encode()),\n            \"passwordAuditID\": audit[\"id\"], \"verificationMethodUnchanged\": True,\n            \"roleUnchanged\": True, \"publicPasswordLoginVerified\": False}\n\n\ndef capture_snapshot(db: Any, proof: dict[str, Any]) -> dict[str, Any]:\n    \"\"\"Private target-process projection. Never return ORM objects or hashes.\"\"\"\n    from app.models.audit import AuditLog\n    from app.models.company import CompanyMembership\n    from app.models.sms_auth import PhoneIdentity, SmsChallenge\n    from app.models.user import User\n    from sqlalchemy import text\n\n    start = utc(proof[\"issuedAt\"]).replace(tzinfo=None)\n    end = utc(proof[\"expiresAt\"]).replace(tzinfo=None)\n    identity = db.query(PhoneIdentity).filter_by(user_id=proof[\"userID\"]).one_or_none()\n    user = db.get(User, proof[\"userID\"], populate_existing=True)\n    if identity is None or user is None:\n        raise RuntimeError(\"RECONCILIATION_IDENTITY_MISSING\")\n    phone_sha = sha(identity.phone.encode())\n    challenges = db.query(SmsChallenge).filter(SmsChallenge.phone == identity.phone,\n                   SmsChallenge.created_at >= start, SmsChallenge.created_at < end).all()\n    audits = db.query(AuditLog).filter(AuditLog.user_id == user.id,\n                 AuditLog.action == \"auth.password_initialized\", AuditLog.created_at >= start,\n                 AuditLog.created_at < end).all()\n    return {\"database\": db.execute(text(\"SELECT current_database()\")).scalar_one(),\n            \"revision\": db.execute(text(\"SELECT version_num FROM alembic_version\")).scalar_one(),\n            \"user\": {\"id\": user.id, \"role\": user.role, \"active\": user.is_active,\n                     \"bcryptValid\": bool(isinstance(user.password_hash, str) and BCRYPT.fullmatch(user.password_hash)),\n                     \"phoneSHA256\": sha((user.phone or \"\").encode())},\n            \"identity\": {\"userID\": identity.user_id, \"phoneSHA256\": phone_sha,\n                         \"verificationMethod\": identity.verification_method, \"verifiedAt\": stamp(identity.verified_at)},\n            \"memberships\": db.query(CompanyMembership).filter_by(user_id=user.id).count(),\n            \"challenges\": [{\"id\": c.id, \"phoneSHA256\": sha(c.phone.encode()), \"purpose\": c.purpose,\n                            \"state\": c.state, \"verificationMethod\": c.verification_method,\n                            \"attempts\": c.attempts, \"createdAt\": stamp(c.created_at),\n                            \"expiresAt\": stamp(c.expires_at), \"consumedAt\": stamp(c.consumed_at)} for c in challenges],\n            \"audits\": [{\"id\": a.id, \"userID\": a.user_id, \"action\": a.action,\n                        \"entityType\": a.entity_type, \"entityID\": a.entity_id,\n                        \"payloadIsNull\": a.payload is None, \"createdAt\": stamp(a.created_at)} for a in audits]}\n\n\ndef validate_and_record(db: Any, proof: dict[str, Any], *, expected_database: str,\n                        source_writes_quiesced: bool = False) -> dict[str, Any]:\n    \"\"\"Record evidence only, leaving commit/role promotion to the approved caller.\n\n    For the source DB, caller must have independently stopped the exact old API;\n    this flag is not itself proof of quiescence. Do not pass it from an HTTP body.\n    The caller can then call the SHA-verified existing create_admin.provision_admin\n    in the SAME transaction; its commit includes this audit. No alternative admin\n    creation or role assignment is implemented here. On any failure rollback.\n    \"\"\"\n    from app.models.audit import AuditLog\n    from app.models.sms_auth import SmsChallenge\n    from app.models.user import User\n    from sqlalchemy import text\n\n    validate_proof(proof)\n    require(db.bind.dialect.name == \"postgresql\", \"REAL_POSTGRES_REQUIRED\")\n    require(expected_database == LIVE_DATABASE or re.fullmatch(r\"lf_cr_restore_[a-f0-9]{16}\", expected_database),\n            \"RECONCILIATION_DATABASE_NOT_ALLOWED\")\n    require(expected_database != LIVE_DATABASE or source_writes_quiesced is True,\n            \"OLD_API_QUIESCENCE_REQUIRED\")\n    db.execute(text(\"SET LOCAL statement_timeout='5s'\"))\n    db.execute(text(\"SET LOCAL lock_timeout='3s'\"))\n    require(db.execute(text(\"SELECT current_database()\")).scalar_one() == expected_database,\n            \"RECONCILIATION_TARGET_CHANGED\")\n    require(db.execute(text(\"SELECT pg_try_advisory_xact_lock(hashtextextended('lensflow-cloud-phone-proof',0))\"))\n            .scalar_one() is True, \"PHONE_PROOF_OPERATOR_BUSY\")\n    before = capture_snapshot(db, proof)\n    decision = validate_snapshot(before, proof, expected_database=expected_database)\n    # Existing OTP flows lock challenge before User. Preserve that order even in\n    # an explicitly quiesced source/copy, then re-read every gate after locking.\n    db.query(SmsChallenge).filter_by(id=before[\"challenges\"][0][\"id\"]).with_for_update().one()\n    db.query(User).filter_by(id=proof[\"userID\"]).with_for_update().one()\n    db.expire_all()\n    after = capture_snapshot(db, proof)\n    require(before == after, \"PHONE_PROOF_CHANGED_DURING_LOCKING\")\n    decision = validate_snapshot(after, proof, expected_database=expected_database)\n    payload = canonical({\"proofSHA256\": proof[\"proofSHA256\"],\n                         \"preparationPlanSHA256\": proof[\"preparationPlanSHA256\"],\n                         \"resultSHA256\": proof[\"resultSHA256\"],\n                         \"challengeSHA256\": decision[\"challengeSHA256\"],\n                         \"passwordAuditID\": decision[\"passwordAuditID\"],\n                         \"source\": \"holder_real_aliyun_f2_password_initialization\"}).decode()\n    require(not db.query(AuditLog.id).filter_by(user_id=proof[\"userID\"], action=ACTION, payload=payload).first(),\n            \"PHONE_PROOF_ALREADY_RECORDED\")\n    db.add(AuditLog(user_id=proof[\"userID\"], action=ACTION, entity_type=\"user\",\n                    entity_id=proof[\"userID\"], payload=payload))\n    db.flush()\n    return decision\n",
+      "phoneProofSourceSHA256": "9e2b30d179c30781cb1726e9bb18e214c88b49853126752e2c4ddcd58a783bad",
+      "expiresAt": "2026-11-11T15:30:31.757190+00:00"
+    },
+    "apiSwitch": {
+      "releaseDirectory": "cloud-0727129dfe1b-5d741b05",
+      "nonce": "5d741b0580506080",
+      "administratorID": 5,
+      "composeLayers": [
+        {
+          "path": "/opt/lensflow-staging-v3/docker-compose.yml",
+          "sha256": "73811c036c930968cf7a0d3d8f3cb308eabf0e41103be6ab2c90f25ca9e5e05f"
+        },
+        {
+          "path": "/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02/compose.m2-r1.override.json",
+          "sha256": "e97d32c4add43efa2b0e551238c2c5a76a6a5d4cd5587b78742183701af27197"
+        },
+        {
+          "path": "/opt/lensflow-staging-v3/releases/m2-r2-933d83ab28e1-01/compose.private-pilot.json",
+          "sha256": "653e8c93a4d8558b17d25d7d8e9317e6320b7a8d9da227614078aec44855d935"
+        },
+        {
+          "path": "/opt/lensflow-staging-v3/releases/roadshow-589647a43224-01/compose.roadshow.private.json",
+          "sha256": "fb69e4e24aea98e7f231f2b41c19afcbe9674fc991f10e9f84f5e3178dba94e9"
+        },
+        {
+          "path": "/opt/lensflow-staging-v3/releases/roadshow-auth-window-01/compose.auth-window.json",
+          "sha256": "50e7e176e81299ee0e31c4f760356eaceb2a611a665cfbfca6e96e41d5e0d9c6"
+        },
+        {
+          "path": "/opt/lensflow-staging-v3/releases/roadshow-bookability-32e5191f538f-01/compose.api-patch.json",
+          "sha256": "8eafa0b7be40f60d6c332467e27a9514cd0dac4d2c527835cb9de7ae12177b04"
+        }
+      ],
+      "baseline": {
+        "api": {
+          "id": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+          "name": "/lensflow_s1_de6826c95049bd23-api-1",
+          "service": "api",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+          "imageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+          "state": "running",
+          "health": "healthy",
+          "oom": false,
+          "restarts": 0,
+          "user": "10001:10001",
+          "memory": 805306368,
+          "swap": 805306368,
+          "cpu": 1000000000,
+          "pids": 96,
+          "ports": {
+            "8000/tcp": null
+          },
+          "mounts": [
+            {
+              "Destination": "/srv/lensflow/media",
+              "Driver": "local",
+              "Mode": "z",
+              "Name": "lensflow_s1_de6826c95049bd23_media",
+              "Propagation": "",
+              "RW": true,
+              "Source": "/var/lib/docker/volumes/lensflow_s1_de6826c95049bd23_media/_data",
+              "Type": "volume"
+            },
+            {
+              "Destination": "/srv/lensflow/media.lensflow-cache",
+              "Driver": "local",
+              "Mode": "z",
+              "Name": "lensflow_s1_de6826c95049bd23_thumbnail_cache",
+              "Propagation": "",
+              "RW": true,
+              "Source": "/var/lib/docker/volumes/lensflow_s1_de6826c95049bd23_thumbnail_cache/_data",
+              "Type": "volume"
+            }
+          ],
+          "networks": {
+            "lensflow_s1_de6826c95049bd23_edge": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api",
+                "2178ad04a4f5"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "67f75b689f6eee5790999a42d6c3adbb3fe1199b97ed5bdf5c38ec1e8ce7fb79",
+              "Gateway": "172.25.0.1",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.25.0.3",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:19:00:03",
+              "NetworkID": "5c107981f3a5554bec6a9e362ad811d4e2e162c5cca9816462fc3154d76c2182"
+            },
+            "lensflow_s1_de6826c95049bd23_isolated": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api",
+                "2178ad04a4f5"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "7ed8e86042e590a07608e462a64535b8ee2399e9c964faa504e9a5396489d558",
+              "Gateway": "",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.24.0.3",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:18:00:03",
+              "NetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6"
+            }
+          },
+          "logging": {
+            "Config": {
+              "max-file": "3",
+              "max-size": "5m"
+            },
+            "Type": "json-file"
+          },
+          "composeFiles": "/opt/lensflow-staging-v3/docker-compose.yml,/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02/compose.m2-r1.override.json,/opt/lensflow-staging-v3/releases/m2-r2-933d83ab28e1-01/compose.private-pilot.json,/opt/lensflow-staging-v3/releases/roadshow-589647a43224-01/compose.roadshow.private.json,/opt/lensflow-staging-v3/releases/roadshow-auth-window-01/compose.auth-window.json,/opt/lensflow-staging-v3/releases/roadshow-bookability-32e5191f538f-01/compose.api-patch.json",
+          "revisionLabel": null,
+          "sourceLabel": null
+        },
+        "proxy": {
+          "id": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+          "name": "/lensflow_s1_de6826c95049bd23-proxy-1",
+          "service": "proxy",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+          "imageID": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+          "state": "running",
+          "health": "healthy",
+          "oom": false,
+          "restarts": 0,
+          "user": "10001:10001",
+          "memory": 67108864,
+          "swap": 67108864,
+          "cpu": 250000000,
+          "pids": 48,
+          "ports": {
+            "80/tcp": null,
+            "8080/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "47115"
+              }
+            ]
+          },
+          "mounts": [
+            {
+              "Destination": "/etc/nginx/nginx.conf",
+              "Mode": "ro",
+              "Propagation": "rprivate",
+              "RW": false,
+              "Source": "/opt/lensflow-staging-v3/config/nginx.conf",
+              "Type": "bind"
+            }
+          ],
+          "networks": {
+            "lensflow_s1_de6826c95049bd23_edge": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy",
+                "8ea3ebdae164"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "fe809646e3981e17675d9b06e7a85a96888cd66edfc4a560609c496f9dd78359",
+              "Gateway": "172.25.0.1",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.25.0.2",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:19:00:02",
+              "NetworkID": "5c107981f3a5554bec6a9e362ad811d4e2e162c5cca9816462fc3154d76c2182"
+            },
+            "lensflow_s1_de6826c95049bd23_isolated": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy",
+                "8ea3ebdae164"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "af67f2dcf8e9c1f9c29fca0b6804517aa56d8d0df7d3a839a5ff6c5f5339dd02",
+              "Gateway": "",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.24.0.4",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:18:00:04",
+              "NetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6"
+            }
+          },
+          "logging": {
+            "Config": {
+              "max-file": "3",
+              "max-size": "5m"
+            },
+            "Type": "json-file"
+          },
+          "composeFiles": "/opt/lensflow-staging-v3/docker-compose.yml",
+          "revisionLabel": null,
+          "sourceLabel": null
+        },
+        "db": {
+          "id": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507",
+          "name": "/lensflow_s1_de6826c95049bd23-db-1",
+          "service": "db",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+          "imageID": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+          "state": "running",
+          "health": "healthy",
+          "oom": false,
+          "restarts": 0,
+          "user": "70:70",
+          "memory": 536870912,
+          "swap": 536870912,
+          "cpu": 500000000,
+          "pids": 96,
+          "ports": {},
+          "mounts": [
+            {
+              "Destination": "/docker-entrypoint-initdb.d/10-s1.sh",
+              "Mode": "ro",
+              "Propagation": "rprivate",
+              "RW": false,
+              "Source": "/opt/lensflow-staging-v3/config/init-db.sh",
+              "Type": "bind"
+            },
+            {
+              "Destination": "/var/lib/postgresql/data",
+              "Driver": "local",
+              "Mode": "z",
+              "Name": "lensflow_s1_de6826c95049bd23_pgdata",
+              "Propagation": "",
+              "RW": true,
+              "Source": "/var/lib/docker/volumes/lensflow_s1_de6826c95049bd23_pgdata/_data",
+              "Type": "volume"
+            }
+          ],
+          "networks": {
+            "lensflow_s1_de6826c95049bd23_isolated": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-db-1",
+                "db"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-db-1",
+                "db",
+                "ee9a29a39194"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "785ab555e8409fc661babe77de95bacabd1e7e63e716392a695dbdc2bde86da4",
+              "Gateway": "",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.24.0.2",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:18:00:02",
+              "NetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6"
+            }
+          },
+          "logging": {
+            "Config": {
+              "max-file": "3",
+              "max-size": "5m"
+            },
+            "Type": "json-file"
+          },
+          "composeFiles": "/opt/lensflow-staging-v3/docker-compose.yml",
+          "revisionLabel": null,
+          "sourceLabel": null
+        }
+      },
+      "hostGuard": {
+        "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+        "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+        "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+        "releaseSHA256": "664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+        "contextSHA256": "9def00bc0c5c2c2efc19383f2df56e166844e1ca802c7f9e46eb22122912a469",
+        "contextBytes": 1013760,
+        "host": "iZ7xvc6kgcbss4vkj304raZ",
+        "engineID": "12711407-d20e-43a0-817e-81d4f2a255e7",
+        "containerIDs": {
+          "api": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+          "proxy": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+          "db": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507"
+        },
+        "imageIDs": {
+          "api": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+          "proxy": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+          "db": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+        },
+        "units": {
+          "nginx.service": {
+            "MainPID": "0",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "mysqld.service": {
+            "MainPID": "0",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "postfix.service": {
+            "MainPID": "0",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "exited"
+          },
+          "dovecot.service": {
+            "MainPID": "899",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "ssh.service": {
+            "MainPID": "1550330",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "docker.service": {
+            "MainPID": "20731",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running"
+          },
+          "containerd.service": {
+            "MainPID": "20682",
+            "LoadState": "loaded",
+            "ActiveState": "active",
+            "SubState": "running"
+          }
+        },
+        "tcpListeners": [
+          "*:1053",
+          "*:13389",
+          "*:25565",
+          "*:27735",
+          "*:3000",
+          "*:3001",
+          "*:3306",
+          "*:7000",
+          "*:7500",
+          "*:8765",
+          "*:8787",
+          "0.0.0.0:110",
+          "0.0.0.0:143",
+          "0.0.0.0:22",
+          "0.0.0.0:25",
+          "0.0.0.0:443",
+          "0.0.0.0:465",
+          "0.0.0.0:587",
+          "0.0.0.0:714",
+          "0.0.0.0:80",
+          "0.0.0.0:888",
+          "0.0.0.0:993",
+          "0.0.0.0:995",
+          "127.0.0.1:11332",
+          "127.0.0.1:11333",
+          "127.0.0.1:11334",
+          "127.0.0.1:16443",
+          "127.0.0.1:33723",
+          "127.0.0.1:47115",
+          "127.0.0.1:7890",
+          "127.0.0.1:7891",
+          "127.0.0.53%lo:53",
+          "127.0.0.54:53",
+          "[::]:110",
+          "[::]:143",
+          "[::]:22",
+          "[::]:25",
+          "[::]:465",
+          "[::]:587",
+          "[::]:993",
+          "[::]:995"
+        ],
+        "directory": "cloud-0727129dfe1b-ca3208cd",
+        "inputsSHA256": "6b6cbd84c537848fc0739427740ae9ce820daf1be16bae6e912181341943a7bd"
+      },
+      "adminAccessGate": {
+        "status": "OWNED_COPY_ADMIN_REQUEST_LAYER_VERIFIED",
+        "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+        "receiptSHA256": "ae2a6cba7dbd3e063334be546beb79ce6764708089f042a2810f615f6c211b92",
+        "database": "lf_cr_restore_f45bb9fcc767295f",
+        "comment": "lensflow-cloud-release:2ea93f405ebda1314fa6f96f5ce29e62"
+      }
+    },
+    "web": {
+      "release_directory": "cloud-0727129dfe1b-5d741b05",
+      "nonce": "5d741b0580506080",
+      "archive_sha256": "7c74f18f7f1a91b0fa439b54f87bde104c0057e8e7c08c33d50ced514f39d3c1",
+      "archive_bytes": 7966720,
+      "old_index_sha256": "aca962941876cf475883356ad27e9c7ab38056b86a4ec7a01f9174c74b189314",
+      "old_index_bytes": 964,
+      "entries": [
+        {
+          "path": "assets/DashboardR3Preview-BerWZYOU.css",
+          "sha256": "457e45f6c2efe05b4776461762306686f468937e1c78b65b066fd5f9122e8677",
+          "bytes": 10525
+        },
+        {
+          "path": "assets/DashboardR3Preview-Sdl0wRv5.js",
+          "sha256": "eed61a02bbb6ab1f675eb3fdd2540dbe85a58004bf91a6822f8d939aa363179a",
+          "bytes": 14492
+        },
+        {
+          "path": "assets/DeliveryLibraryPage-C0VubUNp.js",
+          "sha256": "10a9ddf92a15a7a4780ca8d471a3f4fba1244c6681f357a522475652701de8db",
+          "bytes": 10683
+        },
+        {
+          "path": "assets/DeliveryLibraryPage-D2HlLbZ2.css",
+          "sha256": "4418cf1b33e6229b116d8d26626ea1326686f761d9357dbb39d42b5d5003d1d2",
+          "bytes": 7224
+        },
+        {
+          "path": "assets/Landing-BdoQLdpt.webp",
+          "sha256": "c12fadb65f47a286dce8736f8b3b21a08ae8f854d64fa910c5c160fc58d1a850",
+          "bytes": 2308114
+        },
+        {
+          "path": "assets/LightTablePage-ZrAMicyn.js",
+          "sha256": "5771ca1b0d3de383ff044d16169f9a100e4e317971f96c7314c909550ff5aac9",
+          "bytes": 7852
+        },
+        {
+          "path": "assets/PhotoEditorPage-CkoyECe7.css",
+          "sha256": "5f62b01146d56ef03e314ab3ce5328386cce0e25138b520200a78d699de41f7b",
+          "bytes": 18875
+        },
+        {
+          "path": "assets/PhotoEditorPage-DKga28Js.js",
+          "sha256": "0fb476d74cc1d0587c78787101f2dcc81dccece8e624ef144e16f08d0f441154",
+          "bytes": 41639
+        },
+        {
+          "path": "assets/PhotoLibraryPage-CXm4CQCF.css",
+          "sha256": "c2daafe39b9049272c9f9b6572fcc666b90b152c328917b271553aadd2c2a544",
+          "bytes": 3024
+        },
+        {
+          "path": "assets/PhotoLibraryPage-DfkfnNiU.js",
+          "sha256": "3cee6a6db09543129fb4d8a98039bd90b94a21d20e444d6113ee5cf273974a3a",
+          "bytes": 95543
+        },
+        {
+          "path": "assets/axios-74ahJ8q1.js",
+          "sha256": "2e61dd3d6007b7e2058e651af0272e716cbc7e8a27cf23d89ed958e0ae10c011",
+          "bytes": 272
+        },
+        {
+          "path": "assets/black-CG1VsYrx.webp",
+          "sha256": "ad43ad700bc6d9d64b2d07fc16a8f7786137629666eabe099fac4cc5e84516d2",
+          "bytes": 2644048
+        },
+        {
+          "path": "assets/imageEdit-odahVHPm.css",
+          "sha256": "d2879be45017b60d4d53234bee815a51a019c9438a8a2bb6a490ef03761a288c",
+          "bytes": 62488
+        },
+        {
+          "path": "assets/imageEdit-zJ86tHvq.js",
+          "sha256": "aa9f49dc87790b7418bd7cb264d8a6c0bb5be9735cc6f51403c56781a0e5cfc5",
+          "bytes": 232363
+        },
+        {
+          "path": "assets/index-DFO8T_o0.js",
+          "sha256": "cf67e9e93153920e5ec2413aadea190740cc5c3c003672de9f052c9158f49adf",
+          "bytes": 367833
+        },
+        {
+          "path": "assets/index-tirXUU3a.css",
+          "sha256": "e77fed3668951b717323d69ff66c063289e2a387171e53c554c7d1778779c4d0",
+          "bytes": 69506
+        },
+        {
+          "path": "assets/index.es-BF9mwRXD.js",
+          "sha256": "8f1f8a19e030f1410ba466146d68dd8b36ada3500b806a8d05b1dd414d45a21d",
+          "bytes": 82698
+        },
+        {
+          "path": "assets/index.es-DAyr8qBc.js",
+          "sha256": "eee116f8fcc30857bbf16b4fd891d2b56d6b4d3860cab7bb86d0bc9cd16899ae",
+          "bytes": 87739
+        },
+        {
+          "path": "assets/index.es-r4uJOXD9.js",
+          "sha256": "3100b8054a5dd3572869bab2fae1ca2a5d945733a4329f7639ce8c0301556426",
+          "bytes": 25568
+        },
+        {
+          "path": "assets/jsx-runtime-D3jfb0Ew.js",
+          "sha256": "a2c68294426b0ded53fa2d6c97bb39c4a51f99e5e4b23e7953a2c69298e361f8",
+          "bytes": 8901
+        },
+        {
+          "path": "assets/logo-nav-n9qAG3m8.webp",
+          "sha256": "644a0cda502da18ab8cf70d0de3a3ec59352afc1a4c2176e304b7602bc1ba421",
+          "bytes": 43036
+        },
+        {
+          "path": "assets/photo-library-BGQKw_TZ.js",
+          "sha256": "9b531a59633dac2e4652c92a017b2c50498c5f18131ec37d91ca88b215828935",
+          "bytes": 4693
+        },
+        {
+          "path": "assets/photo-library-TdByyvMr.css",
+          "sha256": "b36aac39ecec2f67b73b4a90b31a770ea6636367f8d06cfb4399a73177ddda6d",
+          "bytes": 5068
+        },
+        {
+          "path": "assets/usePhotoResource-D8xD3DYb.js",
+          "sha256": "471fca09770e17aa4e772b8579fa856eccfc0ded879f24b36192f5d23536dd10",
+          "bytes": 1701
+        },
+        {
+          "path": "assets/useQueries-CbZ7kA63.js",
+          "sha256": "e1214e79554b6415d9d4d41b47dee95157bd68a8f98f177ee45dd931eeb9e98a",
+          "bytes": 3477
+        },
+        {
+          "path": "assets/white-CN66cB5f.webp",
+          "sha256": "8e5dd7112c74afb929ab1eeb0ba2a807d233ec88baec59def39f4e5bf652370d",
+          "bytes": 1775930
+        },
+        {
+          "path": "favicon.svg",
+          "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+          "bytes": 9522
+        },
+        {
+          "path": "index.html",
+          "sha256": "53469ad974b6df677e72c6d32592d66592b641dd1e45f4209f23540ad3b6aa53",
+          "bytes": 790
+        }
+      ],
+      "root_replace_paths": [
+        "favicon.svg"
+      ]
+    },
+    "webSmokeAssets": [
+      {
+        "path": "assets/imageEdit-odahVHPm.css",
+        "sha256": "d2879be45017b60d4d53234bee815a51a019c9438a8a2bb6a490ef03761a288c",
+        "bytes": 62488
+      },
+      {
+        "path": "assets/index-DFO8T_o0.js",
+        "sha256": "cf67e9e93153920e5ec2413aadea190740cc5c3c003672de9f052c9158f49adf",
+        "bytes": 367833
+      },
+      {
+        "path": "assets/index-tirXUU3a.css",
+        "sha256": "e77fed3668951b717323d69ff66c063289e2a387171e53c554c7d1778779c4d0",
+        "bytes": 69506
+      }
+    ],
+    "completedMigration": {
+      "status": "SOURCE_F3_ADMIN_PREPARED_OLD_API_QUIESCED",
+      "sourceMigrationAttempted": true,
+      "sourceF3": true,
+      "adminPrepared": true,
+      "oldApiQuiesced": true,
+      "servicesReplaced": false,
+      "providerCalls": 0,
+      "sourceDDLPrivilegesVerified": true,
+      "backup": {
+        "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/private-backup/pg-5d741b0580506080/source.dump",
+        "bytes": 155678,
+        "sha256": "a3fc244f67819382c4ee3cd0a322ca28d8463e745e9c424ef545b9615e399c25"
+      },
+      "restoreDatabase": "lf_cr_restore_5d741b0580506080",
+      "freshRestoreVerified": true,
+      "originalTableCount": 36,
+      "foreignKeysChecked": 30,
+      "administratorUserID": 5,
+      "cloneGateResultSHA256": "ae2a6cba7dbd3e063334be546beb79ce6764708089f042a2810f615f6c211b92",
+      "proofSHA256": "b265d65ef6335b15c70b095087ebd72bac9aac96f9875ef7e8e2a67c3028457e",
+      "stages": {
+        "sourceQuiesced": true,
+        "backup": {
+          "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/private-backup/pg-5d741b0580506080/source.dump",
+          "bytes": 155678,
+          "sha256": "a3fc244f67819382c4ee3cd0a322ca28d8463e745e9c424ef545b9615e399c25"
+        },
+        "restoreDatabaseCreated": "lf_cr_restore_5d741b0580506080",
+        "restoreCompleted": true,
+        "migration": {
+          "database": "lf_cr_restore_5d741b0580506080",
+          "role": "lensflow_s1_de6826c95049bd23_app",
+          "source_sha256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+          "image_id": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+          "before_revision": "f2b4c6d8e090",
+          "after_revision": "f3c4a7b9d10e",
+          "schema_ready": true
+        },
+        "constraintProbes": {
+          "database": "lf_cr_restore_5d741b0580506080",
+          "rolled_back": true,
+          "sqlstates": {
+            "non_photographer_bookable": "23514",
+            "staff_photographer": "23514",
+            "unknown_phone_source": "23514",
+            "duplicate_phone": "23505",
+            "duplicate_email": "23505",
+            "duplicate_email_user": "23505",
+            "email_challenge_invalid_state": "23514",
+            "email_challenge_attempts": "23514",
+            "negative_email_rate": "23514"
+          }
+        }
+      }
+    },
+    "forwardNonce": "d49f23e40a4bff44"
+  },
+  "programBytes": 236683,
+  "programSHA256": "e2ccf2eb7cd9c0eae3f79f87904a4d8bbf14d4fcb7c32b1ef6d3a3eb8577e54a"
+}

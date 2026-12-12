@@ -1,0 +1,16 @@
+{
+  "run": "e2e-first-01",
+  "stoppedOwnedPIDs": [
+    6304,
+    6376,
+    2848
+  ],
+  "cleanedOwnedDatabases": [
+    {
+      "database": "lensflow_s1_5d217c090fd0a932_app",
+      "oid": 190108
+    }
+  ],
+  "status": "RECOVERED_CLEANUP_ONLY",
+  "priorBusinessResult": "NOT_PROMOTED"
+}

@@ -1,0 +1,7 @@
+{
+  "templates": 33,
+  "wxmlBytes": 272898,
+  "wxssBytes": 81426,
+  "componentRegistrations": "passed",
+  "nativeCompiler": "passed"
+}

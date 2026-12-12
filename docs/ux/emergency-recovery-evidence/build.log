@@ -1,0 +1,33 @@
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 311 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 0.96 kB │ gzip:   0.42 kB
+dist/assets/PhotoLibraryPage-CXm4CQCF.css       3.02 kB │ gzip:   0.85 kB
+dist/assets/photo-library-TdByyvMr.css          5.06 kB │ gzip:   1.37 kB
+dist/assets/DeliveryLibraryPage-D2HlLbZ2.css    7.22 kB │ gzip:   1.39 kB
+dist/assets/PhotoEditorPage-CPWbCi2R.css       16.93 kB │ gzip:   3.37 kB
+dist/assets/imageEdit-c-idMp0p.css             51.01 kB │ gzip:   9.06 kB
+dist/assets/index-er-BstZj.css                 67.50 kB │ gzip:  12.24 kB
+dist/assets/download-C89phckA.js                0.44 kB │ gzip:   0.31 kB
+dist/assets/usePhotoCatalog-cBBcOGs0.js         0.44 kB │ gzip:   0.33 kB
+dist/assets/usePhotoResource-RN9XzBjK.js        1.66 kB │ gzip:   0.89 kB
+dist/assets/photo-library-C6xHl3JD.js           4.70 kB │ gzip:   2.28 kB
+dist/assets/ThumbnailPool-BxHHVncw.js           7.13 kB │ gzip:   2.83 kB
+dist/assets/jsx-runtime-D3jfb0Ew.js             8.90 kB │ gzip:   3.38 kB
+dist/assets/DeliveryLibraryPage-DqlV8XsD.js    10.72 kB │ gzip:   4.20 kB
+dist/assets/LightTablePage-BXQBn6aT.js         11.13 kB │ gzip:   5.10 kB
+dist/assets/index.es-r4uJOXD9.js               25.56 kB │ gzip:  10.52 kB
+dist/assets/PhotoEditorPage-CAiVfA8m.js        40.99 kB │ gzip:  14.05 kB
+dist/assets/index.es-BF9mwRXD.js               82.69 kB │ gzip:  12.68 kB
+dist/assets/index.es-DAyr8qBc.js               87.73 kB │ gzip:  29.71 kB
+dist/assets/PhotoLibraryPage-CkaDhUPh.js       95.63 kB │ gzip:  30.69 kB
+dist/assets/imageEdit-D6uSZ5c6.js             223.34 kB │ gzip:  75.70 kB
+dist/assets/index-Wd_FtE0f.js                 346.16 kB │ gzip: 104.42 kB
+
+✓ built in 699ms

@@ -1,0 +1,56 @@
+{
+  "status": "LOCAL_M2_IMPLEMENTED_AFFECTED_TESTS_VERIFIED_EXTERNAL_INTEGRATION_INCOMPLETE",
+  "backend": {
+    "initial_full": {
+      "passed": 802,
+      "failed": 7,
+      "skipped": 159
+    },
+    "final_affected": {
+      "passed": 25,
+      "failed": 0
+    },
+    "additional_template_test": {
+      "passed": 1,
+      "failed": 0
+    },
+    "ruff": "PASSED",
+    "final_full_rerun": false
+  },
+  "web": {
+    "tests_passed": 41,
+    "build": "PASSED",
+    "lint": "PASSED_WITH_4_EXISTING_WARNINGS",
+    "real_browser": "NOT_VERIFIED_TOOL_INITIALIZATION_FAILED"
+  },
+  "wechat": {
+    "tests_passed": 795,
+    "native_ui": "VERIFIED_DEVTOOLS_ONLY",
+    "real_client_http": "VERIFIED_LOOPBACK_WITH_PLATFORM_DOUBLE",
+    "real_platform_auth": "NOT_VERIFIED"
+  },
+  "harmony": {
+    "tests_passed": 294,
+    "m2_checks_passed": 11,
+    "api24_build": "PASSED_UNSIGNED",
+    "emulator": "NOT_VERIFIED_RESOURCE_ADMISSION",
+    "real_device": "NOT_VERIFIED",
+    "old_h5_static": {
+      "passed": 29,
+      "failed": 2
+    }
+  },
+  "public_https": "VERIFIED_READONLY_UNAUTHENTICATED_BOUNDARY_ONLY",
+  "real_sms": "NOT_VERIFIED",
+  "new_auth_on_ecs": "NOT_VERIFIED_NOT_DEPLOYED",
+  "real_pg_new_migration": "NOT_VERIFIED_OFFLINE_DDL_ONLY",
+  "remote_writes": false,
+  "cleanup": {
+    "temporaryControlRemoved": true,
+    "isolatedDatabaseAndMediaDirectoryRemoved": true,
+    "serverExited": true,
+    "remoteUsed": false,
+    "publicDebugCodeEndpoint": false,
+    "realSmsSent": false
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "ok": true,
+  "status": "VERIFIED_LOCAL_ANALYSIS",
+  "services": {
+    "api": {
+      "mem_limit": {
+        "before": "320m",
+        "candidate": "256m"
+      },
+      "cpus": {
+        "before": "NOT_EXPLICIT",
+        "candidate": 0.5
+      },
+      "pids_limit": {
+        "before": 96,
+        "candidate": 64
+      },
+      "healthcheck": {
+        "before": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"
+          ],
+          "interval": "10s",
+          "timeout": "5s",
+          "retries": 12
+        },
+        "candidate": {
+          "test": [
+            "CMD",
+            "python",
+            "-c",
+            "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"
+          ],
+          "interval": "30s",
+          "timeout": "5s",
+          "retries": 3,
+          "start_period": "30s"
+        }
+      },
+      "restart": {
+        "before": "NOT_EXPLICIT",
+        "candidate": "no"
+      }
+    },
+    "db": {
+      "mem_limit": {
+        "before": "160m",
+        "candidate": "160m"
+      },
+      "cpus": {
+        "before": "NOT_EXPLICIT",
+        "candidate": 0.5
+      },
+      "pids_limit": {
+        "before": 64,
+        "candidate": 64
+      },
+      "healthcheck": {
+        "before": {
+          "test": [
+            "CMD-SHELL",
+            "pg_isready -U \"$$POSTGRES_USER\" -d postgres"
+          ],
+          "interval": "5s",
+          "timeout": "3s",
+          "retries": 20
+        },
+        "candidate": {
+          "test": [
+            "CMD-SHELL",
+            "pg_isready -U \"$$POSTGRES_USER\" -d postgres"
+          ],
+          "interval": "30s",
+          "timeout": "3s",
+          "retries": 3,
+          "start_period": "30s"
+        }
+      },
+      "restart": {
+        "before": "NOT_EXPLICIT",
+        "candidate": "no"
+      }
+    },
+    "proxy": {
+      "mem_limit": {
+        "before": "32m",
+        "candidate": "32m"
+      },
+      "cpus": {
+        "before": "NOT_EXPLICIT",
+        "candidate": 0.25
+      },
+      "pids_limit": {
+        "before": 32,
+        "candidate": 32
+      },
+      "healthcheck": {
+        "before": {
+          "test": [
+            "CMD",
+            "wget",
+            "-q",
+            "-O",
+            "/dev/null",
+            "http://127.0.0.1:8080/health"
+          ],
+          "interval": "5s",
+          "timeout": "3s",
+          "retries": 12
+        },
+        "candidate": {
+          "test": [
+            "CMD",
+            "wget",
+            "-q",
+            "-O",
+            "/dev/null",
+            "http://127.0.0.1:8080/health"
+          ],
+          "interval": "30s",
+          "timeout": "3s",
+          "retries": 3,
+          "start_period": "30s"
+        }
+      },
+      "restart": {
+        "before": "NOT_EXPLICIT",
+        "candidate": "no"
+      }
+    }
+  },
+  "historicalContainerEnvelopeMiB": 512,
+  "additionalAuditContainerMiB": 256,
+  "historicalWithAuditEnvelopeMiB": 768,
+  "candidateContainerEnvelopeMiB": 448,
+  "memorySavingsMeasured": false,
+  "staticComposeEngineValidation": "NOT_VERIFIED",
+  "historicalApiWorkers": 2,
+  "candidateApiWorkers": 1,
+  "historicalAppPoolConnections": "2 workers * (2+1) = 6, excluding tools and PG admin",
+  "candidateAppPoolConnections": "1 worker * (1+0) = 1, excluding PG admin",
+  "tmpfsMiB": {
+    "api": 64,
+    "proxy": 16,
+    "chargedWithinContainerLimit": true
+  },
+  "pgSharedBuffersMiB": 32,
+  "pgSharedBuffersWithinContainerLimit": true,
+  "historicalPGWorkMem": "NOT_EXPLICIT; no runtime SHOW evidence",
+  "historicalDaemonCpuAndMemoryCgroup": "NOT_VERIFIED_OR_UNBOUNDED",
+  "diskMediaAndThumbnailQuota": "NOT_IMPLEMENTED",
+  "capacityDecision": "RESOURCE_BASELINE_REQUIRED",
+  "loadTestPolicy": "REMOTE_LOAD_TESTS_DISABLED",
+  "deployed": false
+}

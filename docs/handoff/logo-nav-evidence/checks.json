@@ -1,0 +1,49 @@
+{
+  "scope": "Local Web UI at 5173 with owned isolated test API 8002; not cloud or SMS identity verification",
+  "checkedAt": "2026-11-10T07:12:37.590Z",
+  "asset": {
+    "source": "desktop logo.png",
+    "naturalWidth": 192,
+    "naturalHeight": 192,
+    "filter": "none",
+    "objectFit": "contain"
+  },
+  "desktop": {
+    "logo": {
+      "filter": "none",
+      "height": 34,
+      "href": "/dashboard",
+      "loaded": true,
+      "width": 34,
+      "x": 90,
+      "y": 15
+    },
+    "navHeight": 64.66667175292969,
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  "mobile": {
+    "width": 390,
+    "documentWidth": 390,
+    "logoSize": 34,
+    "keyboardLogoReturn": "/dashboard"
+  },
+  "pages": [
+    "home-light",
+    "home-dark",
+    "login-light",
+    "login-dark",
+    "register-light",
+    "workspace-light",
+    "workspace-dark"
+  ],
+  "tests": {
+    "files": 4,
+    "passed": 38
+  },
+  "limitations": [
+    "Effects preview navigation checked in source only",
+    "No deployment performed for the logo change"
+  ]
+}

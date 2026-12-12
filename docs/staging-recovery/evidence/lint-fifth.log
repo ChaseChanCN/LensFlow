@@ -1,0 +1,10 @@
+E501 Line too long (103 > 100)
+   --> scripts\staging_recovery\tests\test_safety.py:544:101
+    |
+544 | @pytest.mark.parametrize("key", ["accessToken", "JWT_SECRET_KEY", "privateKey", "appSecret", "apiKey"])
+    |                                                                                                     ^^^
+545 | def test_sensitive_key_variants(key):
+546 |     assert "synthetic-sensitive" not in json.dumps(redact({key: "synthetic-sensitive"}))
+    |
+
+Found 2 errors (1 fixed, 1 remaining).

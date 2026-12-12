@@ -9,6 +9,7 @@ from sqlalchemy.orm import sessionmaker
 from app.core.database import engine, get_db
 from app.main import app
 from app.models.base import Base
+from tests.tenant_fixtures import workflow_company_id, activate_workflow_photographer
 
 TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -36,11 +37,21 @@ def client():
 
 
 def register_user(client, email, role="client", name="Test"):
-    resp = client.post(
-        "/api/v1/auth/register",
-        json={"email": email, "password": "password123", "name": name, "role": role},
-    )
-    return resp.json()["access_token"], resp.json()["user"]
+    # Existing business roles are provisioned by an isolated test operator.
+    # Public registration must never grant photographer/admin permissions.
+    if role in {"client", "photographer", "admin"}:
+        from app.core.security import create_access_token, hash_password
+        from app.models.user import User
+        from app.schemas.auth import UserResponse
+        with TestSessionLocal() as db:
+            user = User(email=email, password_hash=hash_password("password123"), name=name, role=role)
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+            if role == "photographer":
+                activate_workflow_photographer(db, user)
+            return create_access_token(str(user.id)), UserResponse.model_validate(user).model_dump()
+    raise ValueError("Unsupported isolated workflow fixture role")
 
 
 def auth_headers(token):
@@ -60,7 +71,7 @@ def setup_order_with_photos(client, n_photos=3):
 
     booking = client.post(
         "/api/v1/bookings",
-        json={"shoot_type": "wedding", "contact_info": "phone"},
+        json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
         headers=auth_headers(c_token),
     )
     client.patch(
@@ -394,19 +405,38 @@ class TestRetouchFeedback:
         ).json()
         task_id = tasks[0]["id"]
 
-        client.post(
-            f"/api/v1/retouch-tasks/{task_id}/versions",
-            files={"file": ("v1.jpg", make_jpeg_bytes(), "image/jpeg")},
+        for task in tasks:
+            uploaded = client.post(
+                f"/api/v1/retouch-tasks/{task['id']}/versions",
+                files={"file": ("v1.jpg", make_jpeg_bytes(), "image/jpeg")},
+                headers=auth_headers(p_token),
+            )
+            assert uploaded.status_code == 201
+        published = client.patch(
+            f"/api/v1/orders/{order_id}/status",
+            json={"target_status": "WAITING_CLIENT_CONFIRM", "action": "upload_preview"},
             headers=auth_headers(p_token),
         )
+        assert published.status_code == 200
+        review = client.get(
+            f"/api/v1/customer/orders/{order_id}/retouch-review", headers=auth_headers(c_token)
+        )
+        assert review.status_code == 200
+        expected = [
+            {"task_id": item["task_id"], "version_id": item["version_id"]}
+            for item in review.json()["versions"]
+        ]
 
         resp = client.post(
             f"/api/v1/retouch-tasks/{task_id}/feedback",
-            json={"content": "Please make it brighter"},
+            json={"content": "Please make it brighter", "expected_versions": expected},
             headers=auth_headers(c_token),
         )
         assert resp.status_code == 201
         assert resp.json()["content"] == "Please make it brighter"
+        assert resp.json()["version_id"] == next(
+            item["version_id"] for item in expected if item["task_id"] == task_id
+        )
 
     def test_client_confirms_retouch(self, client):
         p_token, c_token, order_id, photo_ids = setup_order_with_photos(client)
@@ -432,10 +462,9 @@ class TestRetouchFeedback:
                 headers=auth_headers(p_token),
             )
 
-        resp = client.post(
-            f"/api/v1/orders/{order_id}/confirm-retouch",
-            headers=auth_headers(c_token),
-        )
+        from tests.retouch_acceptance import publish_and_confirm
+
+        resp = publish_and_confirm(client, order_id, auth_headers(p_token), auth_headers(c_token))
         assert resp.status_code == 200
 
         order = client.get(

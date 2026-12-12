@@ -1,0 +1,156 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.7.0
+ISOLATED SQLite: C:/Users/Chase/AppData/Local/Temp/lensflow-pytest-bjgw82ro/test.sqlite; storage sandbox: C:\Users\Chase\AppData\Local\Temp\lensflow-pytest-bjgw82ro
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 971 items
+
+tests\postgres\test_concurrency.py ssssssssss                            [  1%]
+tests\postgres\test_customer_bridge.py sssssssssssssssssssssssssssssssss [  4%]
+sssssssss                                                                [  5%]
+tests\postgres\test_metadata_overlay.py ssssssssssssssssssssssssssssss   [  8%]
+tests\postgres\test_migrations.py sss                                    [  8%]
+tests\postgres\test_queries.py sssssssssssssssssssssssssssssssssssssssss [ 12%]
+ssssssssssssssssssssss                                                   [ 15%]
+tests\postgres\test_runtime.py ssssssssss                                [ 16%]
+tests\postgres\test_sandbox_guards.py ...............                    [ 17%]
+tests\test_analyzer.py ..............                                    [ 19%]
+tests\test_auth.py ...........                                           [ 20%]
+tests\test_catalog_filters.py .................                          [ 22%]
+tests\test_customer_bridge.py ...................................        [ 25%]
+tests\test_deliveries.py ............                                    [ 26%]
+tests\test_draft_migration.py ...                                        [ 27%]
+tests\test_geometry_contract.py .................                        [ 29%]
+tests\test_health.py ....                                                [ 29%]
+tests\test_image_export.py ..........................................    [ 33%]
+tests\test_image_geometry.py ............................                [ 36%]
+tests\test_image_preview.py .............                                [ 38%]
+tests\test_isolation.py ...                                              [ 38%]
+tests\test_metadata_compatibility.py .................................   [ 41%]
+tests\test_metadata_index.py ......................................      [ 45%]
+tests\test_metadata_index_edges.py ...............                       [ 47%]
+tests\test_metadata_issues.py ....................                       [ 49%]
+tests\test_metadata_overlay.py ..........................                [ 51%]
+tests\test_metadata_reliability.py ....................                  [ 53%]
+tests\test_notifications.py .....                                        [ 54%]
+tests\test_orders.py ...............                                     [ 56%]
+tests\test_photo_access.py ..                                            [ 56%]
+tests\test_photo_annotation.py .......................                   [ 58%]
+tests\test_photo_catalog.py ........                                     [ 59%]
+tests\test_photo_edit_draft.py ...................                       [ 61%]
+tests\test_photo_metadata.py ........................................... [ 65%]
+.......                                                                  [ 66%]
+tests\test_photo_renditions.py ....................                      [ 68%]
+tests\test_photos.py ...............                                     [ 70%]
+tests\test_registration_security.py ..........                           [ 71%]
+tests\test_rendition_migration.py ..                                     [ 71%]
+tests\test_rendition_thumbnails.py ...................                   [ 73%]
+tests\test_selections.py .................                               [ 75%]
+tests\test_sms_auth.py ....................                              [ 77%]
+tests\test_staging_security.py ..........................                [ 79%]
+tests\test_staging_synthetic_auth.py ................................... [ 83%]
+...................                                                      [ 85%]
+tests\test_staging_v2_http.py .                                          [ 85%]
+tests\test_state_machine.py ............................................ [ 90%]
+                                                                         [ 90%]
+tests\test_storage.py ........                                           [ 90%]
+tests\test_storage_security.py ........s                                 [ 91%]
+tests\test_unified_auth_m2.py .................                          [ 93%]
+tests\test_upload_pool_lifecycle.py .                                    [ 93%]
+tests\test_wechat_auth.py .............................................. [ 98%]
+................                                                         [100%]
+
+============================== warnings summary ===============================
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_draft_migration.py: 4 warnings
+tests/test_metadata_index.py: 4 warnings
+tests/test_metadata_overlay.py: 4 warnings
+tests/test_photo_annotation.py: 4 warnings
+tests/test_rendition_migration.py: 6 warnings
+tests/test_sms_auth.py: 5 warnings
+tests/test_unified_auth_m2.py: 4 warnings
+tests/test_wechat_auth.py: 6 warnings
+  C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+tests/test_unified_auth_m2.py::test_migration_preserves_old_users_and_refuses_to_restore_logged_out_tokens
+  C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\sqlalchemy\engine\default.py:1192: DeprecationWarning: The default datetime adapter is deprecated as of Python 3.12; see the sqlite3 documentation for suggested replacement recipes
+    cursor.execute(statement, parameters)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+SKIPPED [2] tests\postgres\test_concurrency.py:42: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_concurrency.py:60: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_concurrency.py:73: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [5] tests\postgres\test_concurrency.py:136: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_concurrency.py:189: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [3] tests\test_customer_bridge.py:200: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:153: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [9] tests\test_customer_bridge.py:490: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:510: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:432: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [7] tests\test_customer_bridge.py:363: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:76: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:390: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:101: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:331: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:301: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_customer_bridge.py:229: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [7] tests\test_customer_bridge.py:274: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_customer_bridge.py:49: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [4] tests\postgres\test_customer_bridge.py:119: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_customer_bridge.py:184: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_customer_bridge.py:211: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:165: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:130: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:425: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [9] tests\test_metadata_overlay.py:95: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [7] tests\test_metadata_overlay.py:118: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:485: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:264: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:50: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:463: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:330: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_overlay.py:398: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [4] tests\postgres\test_metadata_overlay.py:44: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_metadata_overlay.py:124: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_migrations.py:8: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_migrations.py:77: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_migrations.py:143: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [6] tests\test_catalog_filters.py:55: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_catalog_filters.py:63: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [8] tests\test_catalog_filters.py:40: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index.py:37: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [4] tests\test_metadata_index.py:210: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index.py:170: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index.py:347: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index.py:405: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [2] tests\test_metadata_index.py:83: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [9] tests\test_metadata_index.py:306: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index.py:99: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index.py:69: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index_edges.py:60: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index_edges.py:164: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [6] tests\test_metadata_index_edges.py:118: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_index_edges.py:50: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [9] tests\test_metadata_issues.py:140: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [5] tests\test_metadata_issues.py:77: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_issues.py:57: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_issues.py:90: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_metadata_issues.py:115: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_queries.py:59: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_runtime.py:13: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_runtime.py:33: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_runtime.py:75: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [2] tests\postgres\test_runtime.py:124: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_runtime.py:179: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [3] tests\postgres\test_runtime.py:221: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\postgres\test_runtime.py:259: PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config
+SKIPPED [1] tests\test_storage_security.py:47: OS does not permit test symlinks
+========= 812 passed, 159 skipped, 39 warnings in 1013.93s (0:16:53) ==========

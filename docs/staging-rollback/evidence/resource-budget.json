@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "status": "REMOTE_BASELINE_NOT_VERIFIED",
+  "resourceStatus": "RESOURCE_BASELINE_REQUIRED",
+  "safeConcurrency": null,
+  "remoteLoadTests": "REMOTE_STAGING_LOAD_TESTS_DISABLED",
+  "currentHostMeasurements": null,
+  "sharedDeploymentAllowed": false
+}

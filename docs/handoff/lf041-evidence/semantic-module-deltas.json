@@ -1,0 +1,473 @@
+[
+  {
+    "file": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": []
+  },
+  {
+    "file": "backend/app/api/v1/auth.py",
+    "canonicalOnlyDefinitions": [
+      "link_sms_login",
+      "register_business",
+      "request_sms_code",
+      "token_response"
+    ],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "register",
+        "canonicalLine": 49,
+        "candidateLine": 22
+      },
+      {
+        "name": "login",
+        "canonicalLine": 66,
+        "candidateLine": 46
+      },
+      {
+        "name": "logout",
+        "canonicalLine": 130,
+        "candidateLine": 61
+      }
+    ]
+  },
+  {
+    "file": "backend/app/api/v1/bookings.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "update_booking",
+        "canonicalLine": 58,
+        "candidateLine": 65
+      },
+      {
+        "name": "confirm_booking",
+        "canonicalLine": 98,
+        "candidateLine": 104
+      },
+      {
+        "name": "list_bookings",
+        "canonicalLine": 38,
+        "candidateLine": 37
+      }
+    ]
+  },
+  {
+    "file": "backend/app/api/v1/deliveries.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "get_delivery",
+        "canonicalLine": 103,
+        "candidateLine": 101
+      },
+      {
+        "name": "upload_delivery",
+        "canonicalLine": 38,
+        "candidateLine": 37
+      },
+      {
+        "name": "download_delivery",
+        "canonicalLine": 130,
+        "candidateLine": 130
+      }
+    ]
+  },
+  {
+    "file": "backend/app/api/v1/orders.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "list_orders",
+        "canonicalLine": 34,
+        "candidateLine": 33
+      },
+      {
+        "name": "update_order_status",
+        "canonicalLine": 54,
+        "candidateLine": 56
+      }
+    ]
+  },
+  {
+    "file": "backend/app/api/v1/photos.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "upload_photo",
+        "canonicalLine": 69,
+        "candidateLine": 69
+      },
+      {
+        "name": "delete_photo",
+        "canonicalLine": 144,
+        "candidateLine": 135
+      }
+    ]
+  },
+  {
+    "file": "backend/app/api/v1/retouch.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "upload_retouch_version",
+        "canonicalLine": 62,
+        "candidateLine": 60
+      },
+      {
+        "name": "confirm_all_retouch",
+        "canonicalLine": 307,
+        "candidateLine": 303
+      },
+      {
+        "name": "update_task_status",
+        "canonicalLine": 226,
+        "candidateLine": 224
+      }
+    ]
+  },
+  {
+    "file": "backend/app/api/v1/selections.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "create_selection_set",
+        "canonicalLine": 38,
+        "candidateLine": 37
+      }
+    ]
+  },
+  {
+    "file": "backend/app/api/v1/todos.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "update_todo",
+        "canonicalLine": 36,
+        "candidateLine": 30
+      },
+      {
+        "name": "list_todos",
+        "canonicalLine": 21,
+        "candidateLine": 17
+      }
+    ]
+  },
+  {
+    "file": "backend/app/core/config.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "Settings",
+        "canonicalLine": 11,
+        "candidateLine": 11
+      }
+    ]
+  },
+  {
+    "file": "backend/app/core/database.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": []
+  },
+  {
+    "file": "backend/app/core/logging.py",
+    "canonicalOnlyDefinitions": [
+      "StagingFormatter"
+    ],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "setup_logging",
+        "canonicalLine": 19,
+        "candidateLine": 9
+      }
+    ]
+  },
+  {
+    "file": "backend/app/core/security.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "create_access_token",
+        "canonicalLine": 27,
+        "candidateLine": 21
+      },
+      {
+        "name": "verify_password",
+        "canonicalLine": 18,
+        "candidateLine": 17
+      },
+      {
+        "name": "decode_access_token",
+        "canonicalLine": 42,
+        "candidateLine": 34
+      }
+    ]
+  },
+  {
+    "file": "backend/app/deps.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "get_current_user",
+        "canonicalLine": 21,
+        "candidateLine": 15
+      }
+    ]
+  },
+  {
+    "file": "backend/app/main.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "lifespan",
+        "canonicalLine": 47,
+        "candidateLine": 41
+      },
+      {
+        "name": "readiness",
+        "canonicalLine": 169,
+        "candidateLine": 133
+      }
+    ]
+  },
+  {
+    "file": "backend/app/models/__init__.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": []
+  },
+  {
+    "file": "backend/app/models/booking.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "Booking",
+        "canonicalLine": 12,
+        "candidateLine": 12
+      }
+    ]
+  },
+  {
+    "file": "backend/app/models/order.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "Order",
+        "canonicalLine": 29,
+        "candidateLine": 29
+      }
+    ]
+  },
+  {
+    "file": "backend/app/models/user.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "User",
+        "canonicalLine": 11,
+        "candidateLine": 11
+      }
+    ]
+  },
+  {
+    "file": "backend/app/schemas/auth.py",
+    "canonicalOnlyDefinitions": [
+      "AuthErrorResponse"
+    ],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "UserLoginRequest",
+        "canonicalLine": 18,
+        "candidateLine": 18
+      },
+      {
+        "name": "UserResponse",
+        "canonicalLine": 35,
+        "candidateLine": 23
+      },
+      {
+        "name": "UserRegisterRequest",
+        "canonicalLine": 9,
+        "candidateLine": 9
+      }
+    ]
+  },
+  {
+    "file": "backend/app/schemas/booking.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "BookingResponse",
+        "canonicalLine": 41,
+        "candidateLine": 40
+      },
+      {
+        "name": "BookingConfirmRequest",
+        "canonicalLine": 59,
+        "candidateLine": 57
+      },
+      {
+        "name": "BookingCreateRequest",
+        "canonicalLine": 17,
+        "candidateLine": 17
+      }
+    ]
+  },
+  {
+    "file": "backend/app/schemas/order.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "OrderResponse",
+        "canonicalLine": 10,
+        "candidateLine": 10
+      }
+    ]
+  },
+  {
+    "file": "backend/app/schemas/retouch.py",
+    "canonicalOnlyDefinitions": [
+      "RetouchConfirmationRequest",
+      "RetouchVersionRef"
+    ],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": []
+  },
+  {
+    "file": "backend/app/services/customer_media.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "issue_grant",
+        "canonicalLine": 155,
+        "candidateLine": 155
+      },
+      {
+        "name": "redeem_grant",
+        "canonicalLine": 181,
+        "candidateLine": 180
+      }
+    ]
+  },
+  {
+    "file": "backend/app/services/customer_workflow.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "order_access",
+        "canonicalLine": 46,
+        "candidateLine": 45
+      },
+      {
+        "name": "create_booking",
+        "canonicalLine": 64,
+        "candidateLine": 79
+      },
+      {
+        "name": "booking_access",
+        "canonicalLine": 55,
+        "candidateLine": 59
+      }
+    ]
+  },
+  {
+    "file": "backend/app/services/image_editor.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "edited_jpeg",
+        "canonicalLine": 150,
+        "candidateLine": 146
+      },
+      {
+        "name": "render_slot",
+        "canonicalLine": 93,
+        "candidateLine": 93
+      }
+    ]
+  },
+  {
+    "file": "backend/app/services/notification_service.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "send_notification",
+        "canonicalLine": 38,
+        "candidateLine": 37
+      }
+    ]
+  },
+  {
+    "file": "backend/app/services/photo_access.py",
+    "canonicalOnlyDefinitions": [
+      "photo_write_scope"
+    ],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "require_order_access",
+        "canonicalLine": 33,
+        "candidateLine": 11
+      }
+    ]
+  },
+  {
+    "file": "backend/app/services/photo_annotation.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "authorize_batch",
+        "canonicalLine": 29,
+        "candidateLine": 28
+      }
+    ]
+  },
+  {
+    "file": "backend/app/services/schema_readiness.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": []
+  },
+  {
+    "file": "backend/app/services/storage.py",
+    "canonicalOnlyDefinitions": [],
+    "candidateOnlyDefinitions": [],
+    "changedSharedDefinitions": [
+      {
+        "name": "LocalStorage",
+        "canonicalLine": 50,
+        "candidateLine": 43
+      },
+      {
+        "name": "Storage",
+        "canonicalLine": 17,
+        "candidateLine": 17
+      }
+    ]
+  }
+]

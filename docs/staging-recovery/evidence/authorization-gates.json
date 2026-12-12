@@ -1,0 +1,15 @@
+{
+  "actualRemoteGrants": [],
+  "currentPolicy": "REMOTE_FROZEN",
+  "levelsIndependent": true,
+  "remoteExecutionCapability": "ABSENT",
+  "levels": {
+    "1": "READ_ONLY_DIAGNOSTICS",
+    "2": "SCOPED_RECOVERY",
+    "3": "DEPLOYMENT"
+  },
+  "loadTests": "REMOTE_LOAD_TESTS_DISABLED",
+  "resourceBaseline": "REQUIRED",
+  "deployment": "DEPLOYMENT_NOT_AUTHORIZED",
+  "scope": "OFFLINE_POLICY; supplied grants in unit fixtures are not real authorization"
+}

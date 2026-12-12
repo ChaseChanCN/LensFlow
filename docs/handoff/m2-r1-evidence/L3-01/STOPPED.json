@@ -1,0 +1,14 @@
+{
+  "status": "STOPPED_AFTER_UPLOAD_FAILURE",
+  "connectionsUsed": 1,
+  "executionConnectionUsed": false,
+  "unusedExecutionBudgetNotReassigned": true,
+  "automaticRetry": false,
+  "remoteAPIStopped": false,
+  "remoteDatabaseMigrationRun": false,
+  "remoteAdminCreated": false,
+  "remoteImagesImported": false,
+  "newReleaseDirectoryCreated": true,
+  "archiveReceptionComplete": false,
+  "reason": "Piped upload stdin was inherited by a read-only child; fixed locally with DEVNULL and prewrite handshake; no further remote call authorized after stop."
+}

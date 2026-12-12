@@ -1,0 +1,15 @@
+{
+  "status": "HOLDER_FIRST_PASSWORD_SAVED",
+  "connectionClosed": true,
+  "counts": {
+    "status": 2,
+    "send": 1,
+    "initialize": 1
+  },
+  "initialized": true,
+  "rolePromotion": false,
+  "sourceMigration": false,
+  "serviceReplacement": false,
+  "publicPasswordLoginVerified": false,
+  "at": "2026-11-10T13:52:02.688770+00:00"
+}

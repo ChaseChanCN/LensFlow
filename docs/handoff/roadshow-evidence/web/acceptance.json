@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-03",
+  "status": "TEST_VERIFIED",
+  "build": {
+    "command": "npm run build",
+    "exitCode": 0,
+    "typescript": true,
+    "vite": true
+  },
+  "lint": {
+    "command": "npm run lint",
+    "exitCode": 0,
+    "existingWarnings": 4
+  },
+  "relatedTests": {
+    "files": 16,
+    "passed": 164,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 62.12
+  },
+  "fullTests": {
+    "files": 77,
+    "passed": 494,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 186.53
+  },
+  "realSmsCalls": 0,
+  "remoteWrites": false,
+  "browserStatus": "NOT_VERIFIED_BY_WEB_SUBTASK",
+  "stagingDeployment": "NOT_VERIFIED",
+  "firstFullRun": {
+    "passed": 453,
+    "failed": 33,
+    "note": "Older fixture/consumer expectations adapted to B product contract; retained failure log."
+  }
+}

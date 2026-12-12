@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "planSHA256": "6af22ef4850b6743ce9ecd503aa54069bc91ca5854be7aee3109d6713428c803",
+  "issuedAt": "2026-11-11T04:45:58.858017+00:00",
+  "expiresAt": "2026-11-11T05:05:58.858017+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "providerCalls": 0,
+  "sourceMigration": false,
+  "sourcePromotion": false,
+  "serviceReplacement": false,
+  "userReference": "Current Cloud Release PhaseB/administrator-access requirement; user rejected legacyadmin exception and completed realSMS firstpassword, latest user continue. Ownedrestore copyonly, no live promotion/migration/provider call."
+}

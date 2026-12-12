@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "operation": "PG_RESTORE_SCHEMA_ONLY",
+  "sshHost": "8.138.5.87",
+  "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "timeoutSeconds": 900,
+  "sourceDatabaseMigration": false,
+  "serviceReplacement": false,
+  "bindings": {
+    "deploy/cloud-release/remote_build.py": "0f511fe74c172a7bb054a7a2598176a54ab69ff19b42379af5047d98b4bc9593",
+    "deploy/cloud-release/pg_rehearsal.py": "b0d918238ae2de1ab39a224ccfce482663825f00a25809c8aa8bc9ba92cf937a",
+    "deploy/cloud-release/remote_pg.py": "3b718b37e45a65e12bb895a47917c9887f035bcb50187cbe92279eb9cf1eded8",
+    "deploy/cloud-release/PG_REHEARSAL_SCOPE.md": "cf3bd9d392d60c7100c0632635b003f9898da93269aa34cb73fb32b70556ec37",
+    "scripts/cloud_release/rehearse_pg.py": "f3f10e7cf5ef558a9723884c5fa9f487191a612bfb0c0ff1b125be892b4b8677",
+    "scripts/cloud_release/preflight.py": "ceed3136792010bb11dfa55379fe22625816186088b7863e4044e737683a7045"
+  },
+  "buildReceiptSHA256": "64ed19716320fa3d3c10a8c3f1d7d4b513f6c9d16ec04d05c648a4b4deef5832",
+  "buildPlanSHA256": "f62bb96bed28fd7616a21788babfe115e449d8973369f018cac3ae0784abb314",
+  "remote": {
+    "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+    "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+    "directory": "cloud-0727129dfe1b-ca3208cd",
+    "hostGuard": {
+      "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+      "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+      "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+      "releaseSHA256": "664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+      "contextSHA256": "9def00bc0c5c2c2efc19383f2df56e166844e1ca802c7f9e46eb22122912a469",
+      "contextBytes": 1013760,
+      "host": "iZ7xvc6kgcbss4vkj304raZ",
+      "engineID": "12711407-d20e-43a0-817e-81d4f2a255e7",
+      "containerIDs": {
+        "api": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+        "proxy": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+        "db": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507"
+      },
+      "imageIDs": {
+        "api": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+        "proxy": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+        "db": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+      },
+      "units": {
+        "nginx.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "mysqld.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "postfix.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited"
+        },
+        "dovecot.service": {
+          "MainPID": "899",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "ssh.service": {
+          "MainPID": "1550330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "docker.service": {
+          "MainPID": "20731",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "containerd.service": {
+          "MainPID": "20682",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "tcpListeners": [
+        "*:1053",
+        "*:13389",
+        "*:25565",
+        "*:27735",
+        "*:3000",
+        "*:3001",
+        "*:3306",
+        "*:7000",
+        "*:7500",
+        "*:8765",
+        "*:8787",
+        "0.0.0.0:110",
+        "0.0.0.0:143",
+        "0.0.0.0:22",
+        "0.0.0.0:25",
+        "0.0.0.0:443",
+        "0.0.0.0:465",
+        "0.0.0.0:587",
+        "0.0.0.0:714",
+        "0.0.0.0:80",
+        "0.0.0.0:888",
+        "0.0.0.0:993",
+        "0.0.0.0:995",
+        "127.0.0.1:11332",
+        "127.0.0.1:11333",
+        "127.0.0.1:11334",
+        "127.0.0.1:16443",
+        "127.0.0.1:33723",
+        "127.0.0.1:47115",
+        "127.0.0.1:7890",
+        "127.0.0.1:7891",
+        "127.0.0.53%lo:53",
+        "127.0.0.54:53",
+        "[::]:110",
+        "[::]:143",
+        "[::]:22",
+        "[::]:25",
+        "[::]:465",
+        "[::]:587",
+        "[::]:993",
+        "[::]:995"
+      ],
+      "directory": "cloud-0727129dfe1b-ca3208cd",
+      "inputsSHA256": "6b6cbd84c537848fc0739427740ae9ce820daf1be16bae6e912181341943a7bd"
+    },
+    "nonce": "e2f06bc5c930a77e",
+    "adminRole": "lensflow_s1_de6826c95049bd23_admin",
+    "isolatedNetwork": "lensflow_s1_de6826c95049bd23_isolated",
+    "isolatedNetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6",
+    "resourceOwner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+    "pgPlan": {
+      "source_database": "lensflow_s1_de6826c95049bd23_app",
+      "restore_database": "lf_cr_restore_e2f06bc5c930a77e",
+      "app_role": "lensflow_s1_de6826c95049bd23_app",
+      "owner_marker": "b61d772b8a6db88c2333fd807f222049",
+      "image_id": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+      "source_sha256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+      "private_release_root": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-ca3208cd",
+      "backup_path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-ca3208cd/private-backup/pg-e2f06bc5c930a77e/source.dump"
+    },
+    "resumeExistingCopy": true,
+    "expectedBackup": {
+      "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-ca3208cd/private-backup/pg-e2f06bc5c930a77e/source.dump",
+      "bytes": 155083,
+      "sha256": "da4ba0256a492b8f5b0368744ea3bb79825263372a5642acf6a4fc26825794b2"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "USER_CONFIRMED_REAL_PLATFORM_FLOW",
+  "observedAt": "2026-11-03T11:42:12.961380+00:00",
+  "companyId": 1,
+  "founderUserId": 6,
+  "customerUserId": 5,
+  "bookingId": null,
+  "bookingIdIndependentlyRead": false,
+  "wechatHandsetResult": "USER_CONFIRMED_BOOKING_SUCCEEDED",
+  "businessWebResult": "USER_CONFIRMED_BOOKING_VISIBLE",
+  "businessWorkspaceAccess": "USER_CONFIRMED",
+  "userConfirmation": "微信预约成功，企业端也可以看到",
+  "evidenceType": "USER_ATTESTATION_NOT_OPERATOR_HANDSET_CAPTURE",
+  "extraBookingCreatedByAgent": false,
+  "extraSMSOrWechatCallsByAgent": 0
+}

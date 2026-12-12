@@ -1,0 +1,34 @@
+{
+  "ok": true,
+  "status": "PROVISIONAL_ARCHITECTURE_RECOMMENDATION",
+  "nextAction": "LOCAL_STAGING_ONLY",
+  "architectureCommitted": false,
+  "options": {
+    "A": {
+      "name": "LOCAL_DEVELOPMENT_STAGING",
+      "fit": "PREFERRED_FOR_BUILD_AND_REGRESSION",
+      "runtimeValidated": false,
+      "publicDeviceHTTPS": "REQUIRES_SEPARATE_SOLUTION"
+    },
+    "B": {
+      "name": "DEDICATED_TEST_STAGING",
+      "fit": "PREFERRED_FOR_PERSISTENT_DEVICE_TESTING",
+      "available": false,
+      "cost": "NOT_QUOTED",
+      "purchaseAuthorized": false
+    },
+    "C": {
+      "name": "SHARED_LOW_RESOURCE_STAGING",
+      "fit": "NOT_DEFAULT",
+      "inputPrerequisitesForReview": false,
+      "deployAllowed": false
+    }
+  },
+  "buildOnSharedHostAllowed": false,
+  "remoteLoadTests": "REMOTE_STAGING_LOAD_TESTS_DISABLED",
+  "cloudCreationAllowed": false,
+  "dnsOrAcmeAllowed": false,
+  "deploymentAuthorized": false,
+  "currentRemoteSource": "UNKNOWN_AFTER_ROLLBACK",
+  "runtimeStartAuthorizedByThisResult": false
+}

@@ -1,0 +1,18 @@
+{
+  "status": "DRAFT_NOT_HOST_DISK_ADMISSION",
+  "observationsSource": "local Docker image inspect .Size; remote preflight-result.json",
+  "archiveBytes": 309030912,
+  "localDockerImageSizeBytes": {
+    "api": 661986031,
+    "postgres": 419074005,
+    "nginx": 92643363
+  },
+  "localDockerImageSizeSumBytes": 1173703399,
+  "filesystemPhysicalUsageMeasured": false,
+  "remoteRootAvailableBytesAtPreflight": 8037593088,
+  "physicalDiskBytesAtPreflight": 85899345920,
+  "rootFilesystemBytesAtPreflight": 41882943488,
+  "newDaemonStorageAndImportPeakNotMeasured": true,
+  "productionPartitionResizeAuthorized": false,
+  "remoteChangesPerformed": false
+}

@@ -1,0 +1,14 @@
+{
+  "approved": true,
+  "planSHA256": "ee5252673fdad6710ba93ed27c8e32e0aa90ff5c9d8e9f89b97c52016ef2eeda",
+  "scopeSHA256": "51781ce54a197e40a647075562a02d39d587bb7dd37ff67b837e561392f28dbf",
+  "issuedAt": "2026-11-10T13:49:42.476333+00:00",
+  "expiresAt": "2026-11-10T14:09:42.476333+00:00",
+  "humanReference": "Latest user accepted holder-operated existing158 account preparation, max1 realSMS, no promotion or cutover; original Cloud task authorizes necessary own-ECS operations.",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "maxSMS": 1,
+  "rolePromotion": false,
+  "sourceMigration": false,
+  "serviceReplacement": false
+}

@@ -1,0 +1,24 @@
+{
+  "status": "REAL_BOOKABILITY_PLATFORM_INTEGRATION_VERIFIED",
+  "observedAt": "2026-11-03T11:51:43.378403+00:00",
+  "companyId": 1,
+  "founderUserId": 6,
+  "settingSave": "USER_CONFIRMED_SUCCESS",
+  "businessDirectory": "USER_CONFIRMED_VISIBLE",
+  "wechatDirectory": "USER_CONFIRMED_VISIBLE_ON_PHONE",
+  "publicDirectoryReadback": {
+    "status": 200,
+    "photographerIds": [
+      6
+    ],
+    "founderPresent": true
+  },
+  "settingChangedBy": "USER_IN_COMPANY_MEMBERS_UI",
+  "extraBookingCreatedByAgent": false,
+  "providerCallsByAgent": 0,
+  "sshConnectionsInThisVerification": 0,
+  "serverResult": "bookability-patch-01/result.json",
+  "scopeSHA256": "a8a992e89c6da6e06824d29d9ed4af01aeb870146b026d261ac5566f172b80f3",
+  "operatorHandsetCapture": false,
+  "userConfirmation": "保存成功，B端和微信都能看到"
+}

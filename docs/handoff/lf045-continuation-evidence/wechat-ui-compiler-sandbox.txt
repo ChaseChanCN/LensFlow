@@ -1,0 +1,73 @@
+Command from isolated main-workspace copy: npm run verify:ui
+Inputs copied from current WeChat workspace. No account, DevTools, app runtime, provider or network request. npm and its cache run locally in offline mode.
+miniprogram-compiler 0.2.3 opportunistically calls chmod on wcc and wcsc. The compiler package and binaries are copied so even that action only reaches the isolated workspace.
+wcc.exe sha256: 7d40827bb0342ab89207f9c25c162bdcf98053a7ad02cab5df2f113ad8819df2
+wcsc.exe sha256: ba27d4f84a85a8df7a44ba5c86427721108ac291898db59e7b817314eb4bf0b3
+
+> lensflow-mini@0.1.0 verify:ui
+> node scripts/verify-wechat-ui.cjs
+
+C:\Users\Chase\Desktop\LensFlow\.agentwork\lf045-wechat-ui-43aab3e038b04d94970b4d92276f12c5\node_modules\miniprogram-compiler\src\wcc.js:113
+    throw wcc.error
+    ^
+
+Error: spawnSync C:\Users\Chase\Desktop\LensFlow\.agentwork\lf045-wechat-ui-43aab3e038b04d94970b4d92276f12c5\node_modules\miniprogram-compiler\bin\windows\wcc.exe UNKNOWN
+    at Object.spawnSync (node:internal/child_process:1160:20)
+    at spawnSync (node:child_process:928:24)
+    at wxmlToJS (C:\Users\Chase\Desktop\LensFlow\.agentwork\lf045-wechat-ui-43aab3e038b04d94970b4d92276f12c5\node_modules\miniprogram-compiler\src\wcc.js:105:15)
+    at wxmlToJs (C:\Users\Chase\Desktop\LensFlow\.agentwork\lf045-wechat-ui-43aab3e038b04d94970b4d92276f12c5\node_modules\miniprogram-compiler\src\index.js:23:27)
+    at Object.<anonymous> (C:\Users\Chase\Desktop\LensFlow\.agentwork\lf045-wechat-ui-43aab3e038b04d94970b4d92276f12c5\scripts\verify-wechat-ui.cjs:24:14)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'spawnSync C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\lf045-wechat-ui-43aab3e038b04d94970b4d92276f12c5\\node_modules\\miniprogram-compiler\\bin\\windows\\wcc.exe',
+  path: 'C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\lf045-wechat-ui-43aab3e038b04d94970b4d92276f12c5\\node_modules\\miniprogram-compiler\\bin\\windows\\wcc.exe',
+  spawnargs: [
+    '-d',
+    '-cc',
+    '32 components/lf-button/lf-button.wxml 0 components/lf-divider/lf-divider.wxml 0 components/lf-empty-state/lf-empty-state.wxml 1 lf-button components/lf-error-state/lf-error-state.wxml 1 lf-button components/lf-icon-button/lf-icon-button.wxml 0 components/lf-loading-state/lf-loading-state.wxml 0 components/lf-order-card/lf-order-card.wxml 3 lf-status-badge lf-divider lf-button components/lf-panel/lf-panel.wxml 0 components/lf-photo-card/lf-photo-card.wxml 0 components/lf-private-image/lf-private-image.wxml 0 components/lf-section-header/lf-section-header.wxml 0 components/lf-status-badge/lf-status-badge.wxml 0 components/lf-text-field/lf-text-field.wxml 0 pages/booking-detail/booking-detail.wxml 1 lf-button pages/booking/booking.wxml 1 lf-button pages/bookings/bookings.wxml 1 lf-button pages/customer-delivery/customer-delivery.wxml 2 lf-button lf-delivery-preview pages/customer-gallery/customer-gallery.wxml 2 lf-button lf-private-image pages/home/home.wxml 2 lf-button lf-divider pages/login/login.wxml 1 lf-button pages/order-detail/order-detail.wxml 4 lf-button lf-status-badge lf-loading-state lf-divider pages/orders/orders.wxml 5 lf-order-card lf-loading-state lf-empty-state lf-error-state lf-button pages/photo-viewer/photo-viewer.wxml 2 lf-button lf-private-image pages/profile/profile.wxml 6 lf-button lf-panel lf-section-header lf-divider lf-text-field lf-loading-state pages/retouch-review/retouch-review.wxml 3 lf-button lf-loading-state lf-private-image pages/selection-review/selection-review.wxml 2 lf-button lf-divider pages/service-order/service-order.wxml 3 lf-button lf-status-badge lf-loading-state pages/sms-code/sms-code.wxml 1 lf-button pages/sms-phone/sms-phone.wxml 1 lf-button pages/studio-detail/studio-detail.wxml 2 lf-button lf-loading-state pages/studios/studios.wxml 3 lf-button lf-loading-state lf-empty-state pages/wechat-confirm/wechat-confirm.wxml 1 lf-button',
+    'components/lf-button/lf-button.wxml',
+    'components/lf-delivery-preview/lf-delivery-preview.wxml',
+    'components/lf-divider/lf-divider.wxml',
+    'components/lf-empty-state/lf-empty-state.wxml',
+    'components/lf-error-state/lf-error-state.wxml',
+    'components/lf-icon-button/lf-icon-button.wxml',
+    'components/lf-loading-state/lf-loading-state.wxml',
+    'components/lf-order-card/lf-order-card.wxml',
+    'components/lf-panel/lf-panel.wxml',
+    'components/lf-photo-card/lf-photo-card.wxml',
+    'components/lf-private-image/lf-private-image.wxml',
+    'components/lf-section-header/lf-section-header.wxml',
+    'components/lf-status-badge/lf-status-badge.wxml',
+    'components/lf-text-field/lf-text-field.wxml',
+    'pages/booking-detail/booking-detail.wxml',
+    'pages/booking/booking.wxml',
+    'pages/bookings/bookings.wxml',
+    'pages/customer-delivery/customer-delivery.wxml',
+    'pages/customer-gallery/customer-gallery.wxml',
+    'pages/home/home.wxml',
+    'pages/login/login.wxml',
+    'pages/order-detail/order-detail.wxml',
+    'pages/orders/orders.wxml',
+    'pages/photo-viewer/photo-viewer.wxml',
+    'pages/profile/profile.wxml',
+    'pages/retouch-review/retouch-review.wxml',
+    'pages/selection-review/selection-review.wxml',
+    'pages/service-order/service-order.wxml',
+    'pages/sms-code/sms-code.wxml',
+    'pages/sms-phone/sms-phone.wxml',
+    'pages/studio-detail/studio-detail.wxml',
+    'pages/studios/studios.wxml',
+    'pages/wechat-confirm/wechat-confirm.wxml',
+    '-gn',
+    '$gwx'
+  ]
+}
+
+Node.js v24.20.0
+Isolated compiler copy removed.
+Exit: 1

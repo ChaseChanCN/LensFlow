@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 1,
+  "stdout": "{\"status\": \"FAILED\", \"errorType\": \"AssertionError\", \"message\": \"\", \"syntheticNamespace\": \"synthetic-79242ea32070a2c6\", \"fixtureUserIDs\": [4, 5, 6]}\n",
+  "stderr": ""
+}

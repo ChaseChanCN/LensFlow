@@ -1,3 +1,4 @@
+import { ORDER_STATUS_LABELS as STATUS_LABELS } from '@/utils/orderStatus'
 import { useState, useRef } from 'react'
 import { isAxiosError } from 'axios'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
@@ -13,15 +14,8 @@ import { Layout } from '@/components/Layout'
 import { extractErrorMessage } from '@/api/auth'
 import { saveBlob } from '@/utils/download'
 import { useAuthStore } from '@/stores/auth'
-import { LargeTitle, ListGroup, ListItem, Button, StatusBadge, EmptyState, LoadingState, ErrorState, Spinner } from '@/components/ui'
-
-const STATUS_MAP: Record<string, string> = {
-  PENDING_CONFIRM: 'pending', CONFIRMED: 'confirmed', WAITING_SHOOT: 'confirmed',
-  WAITING_UPLOAD: 'confirmed', ANALYZING: 'analyzing', WAITING_REVIEW: 'analyzing',
-  WAITING_SELECTION: 'confirmed', WAITING_RETOUCH: 'retouching', RETOUCHING: 'retouching',
-  WAITING_CLIENT_CONFIRM: 'retouching', WAITING_DELIVERY: 'confirmed',
-  DELIVERED: 'delivered', ARCHIVED: 'completed', CANCELLED: 'cancelled',
-}
+import { DeliveryRenditionPicker } from '@/components/delivery-library/DeliveryRenditionPicker'
+import { LargeTitle, ListGroup, ListItem, Button, EmptyState, LoadingState, ErrorState, Spinner } from '@/components/ui'
 
 export function DeliveryPage() {
   const { id } = useParams<{ id: string }>()
@@ -95,7 +89,7 @@ export function DeliveryPage() {
 
       {order && (
         <ListGroup header="订单状态">
-          <ListItem title="当前状态" trailing={<StatusBadge status={STATUS_MAP[order.status] || 'neutral'} />} isLast />
+          <ListItem title="当前状态" trailing={STATUS_LABELS[order.status] ?? order.status} isLast />
         </ListGroup>
       )}
 
@@ -113,7 +107,14 @@ export function DeliveryPage() {
       )}
 
       {isPhotographer && !isLoading && (!isError || deliveryMissing) && !delivery && order?.status === 'WAITING_DELIVERY' && (
-        <ListGroup header="上传成片">
+        <>
+        <DeliveryRenditionPicker key={orderId} orderId={orderId} onDelivered={() => {
+          void queryClient.invalidateQueries({ queryKey: ['delivery', id] })
+          void queryClient.invalidateQueries({ queryKey: ['order', id] })
+          void queryClient.invalidateQueries({ queryKey: ['orders'] })
+          void queryClient.invalidateQueries({ queryKey: ['rendition-orders'] })
+        }} />
+        <ListGroup header="或上传本地成片">
           <ListItem
             title="点击选择成片文件"
             disabled={uploadMutation.isPending}
@@ -125,6 +126,7 @@ export function DeliveryPage() {
             isLast
           />
         </ListGroup>
+        </>
       )}
       <input
         ref={fileInputRef}

@@ -1,0 +1,12 @@
+{
+  "canonical": {
+    "pathCount": 1123,
+    "file": "canonical-head-tree.txt",
+    "gitObjectHashes": "Git tree blob IDs, separate from current source SHA256"
+  },
+  "candidate": {
+    "pathCount": 1113,
+    "file": "candidate-head-tree.txt",
+    "gitObjectHashes": "Git tree blob IDs, separate from current source SHA256"
+  }
+}

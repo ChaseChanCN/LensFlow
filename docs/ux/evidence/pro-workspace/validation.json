@@ -1,0 +1,386 @@
+{
+  "date": "2026-11-06",
+  "status": "LOCAL_VALIDATED",
+  "changedFrontendFiles": [
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/utils/businessNavigation.test.ts",
+    "frontend/src/utils/businessNavigation.ts",
+    "frontend/src/components/business/CompanyChoiceFields.tsx",
+    "frontend/src/pages/business/CompanyStatusPage.tsx",
+    "frontend/src/pages/photographer/DashboardPage.test.tsx",
+    "frontend/src/pages/photographer/DashboardPage.tsx",
+    "frontend/src/pages/photographer/OrdersPage.test.tsx",
+    "frontend/src/pages/photographer/OrdersPage.tsx",
+    "frontend/src/pages/photographer/UploadPage.tsx"
+  ],
+  "newFrontendFiles": [
+    "frontend/src/components/workspace/pro-workspace.css",
+    "frontend/src/utils/orderList.ts",
+    "frontend/src/utils/orderList.test.ts",
+    "frontend/src/pages/business/CompanyStatusPage.test.tsx"
+  ],
+  "backendAndDeployUnchanged": true,
+  "missing": [],
+  "frontendTests": {
+    "files": 16,
+    "passed": 242,
+    "failed": 0
+  },
+  "screenshots": [
+    {
+      "name": "dashboard-1440-light",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "379bcce9753c7022062eee6295b00d43037a690661a62a1dd6a900163b9f025d"
+    },
+    {
+      "name": "dashboard-1440-dark",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "a89515e25ebbe12bc5b118b139f57379d185af652e19826810292e3408eeb8ee"
+    },
+    {
+      "name": "orders-1440-light",
+      "width": 1440,
+      "height": 1004,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "f5cf284def70103b1f9c3949f941312b4162e056eafd6a4fefda35e8293b0707"
+    },
+    {
+      "name": "orders-1440-dark",
+      "width": 1440,
+      "height": 1004,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "0c0835292fcb027d80df53699e79c73cffe858677ecf00ca480094f21df9c4de"
+    },
+    {
+      "name": "company-status-1440-light",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "f85f5fe11f94488892c782d6a4e7d6cf73c52e2a357587c6905ccf5dd64f2cec"
+    },
+    {
+      "name": "company-status-1440-dark",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "e13b029f8616342a1993bc8faaa1b61a0fa5172c5325db9b2e06243b0319f941"
+    },
+    {
+      "name": "dashboard-1280-light",
+      "width": 1280,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "3f686fb0fd235ebffc3c7ac1bca21b47ef21799ac37da6a6d823d31714648733"
+    },
+    {
+      "name": "dashboard-1280-dark",
+      "width": 1280,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "84cd3e5391a58a985f987dc32c5c0ea31eef85ca3b544a19185ba2f88a5f1c01"
+    },
+    {
+      "name": "orders-1280-light",
+      "width": 1280,
+      "height": 1004,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "62ffe098aaa07c8c462ad26b5d47b206960442828e93be675ce47b966898d457"
+    },
+    {
+      "name": "orders-1280-dark",
+      "width": 1280,
+      "height": 1004,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "b9a27357d4062bc79593096a18f2d4134023684b257f002d7f31de7459f92957"
+    },
+    {
+      "name": "company-status-1280-light",
+      "width": 1280,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "aeb73b2413cd8435f48c711f532ebb8b40a760774b993a131ffef60cd52e20d3"
+    },
+    {
+      "name": "company-status-1280-dark",
+      "width": 1280,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "d332a1c2d447c0ecd62e0436110d7d934e9d4c224294f181105a61d923cf6daa"
+    },
+    {
+      "name": "dashboard-390-light",
+      "width": 390,
+      "height": 1362,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "d3a7222cb01b2d700b93ec84191604c941d77f8343d99744506ed2cb127b27a5"
+    },
+    {
+      "name": "dashboard-390-dark",
+      "width": 390,
+      "height": 1362,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "6ad582f6f17d20959d59a70e30f86d1db8d36a452e523751283fe084330ff6f3"
+    },
+    {
+      "name": "orders-390-light",
+      "width": 390,
+      "height": 2282,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "44fe1b539485f84cffa44cb1e3c859faa8a28e2653d73c9bf3f2ecd31f954171"
+    },
+    {
+      "name": "orders-390-dark",
+      "width": 390,
+      "height": 2282,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "610f491a916863b70c0662241f747694aaf2749bfd53535d5ee6043abc330803"
+    },
+    {
+      "name": "company-status-390-light",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "42f4fc2c28af26a2ea3395a37c2de613efc6ae1989a7d5b905c194e60b341aca"
+    },
+    {
+      "name": "company-status-390-dark",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "caa851aa4f1414b09a65cf064498c87ddc13ccfb8918c086517d93d64d20bc3b"
+    },
+    {
+      "name": "company-unaffiliated-390-dark",
+      "width": 390,
+      "height": 1246,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "6b8daa1df720e160559cf97e17b37e35775137acc63680cb6710ca06f008bcc1"
+    },
+    {
+      "name": "company-create-390-dark",
+      "width": 390,
+      "height": 1379,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "3b5b458f6d971149b91e70546e9cfd6a173ffd20a8ff0b8e8dad24bd327d5347"
+    },
+    {
+      "name": "company-create-pending-390-dark",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "24d4888f5aab6ad71f3f745a7a4d05ccc4042bee272cedab2210f50b51fbda60"
+    },
+    {
+      "name": "company-join-pending-390-dark",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "8cccb5e23a0d562c30159c66339455923ce44b83233cf63e51c1a727dc0f1f2a"
+    },
+    {
+      "name": "company-rejected-390-dark",
+      "width": 390,
+      "height": 1324,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "99554c2a7ac673ff88638fc42dd5639e083e3a970ab6885e5d728379d8c04beb"
+    },
+    {
+      "name": "company-suspended-390-dark",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "355c9b36bdc69746814ecda440eb8b3434ff01331321fdd253fdd56513599324"
+    },
+    {
+      "name": "company-disabled-390-dark",
+      "width": 390,
+      "height": 1430,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "1ec61eec5508b5128e74b5add7238a6faeeac5336aa530b8418185888abfb1e0"
+    },
+    {
+      "name": "company-legacy-390-dark",
+      "width": 390,
+      "height": 1398,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "a91ea82555aee1d9b0f9a77532e05c3ae0999199d28b58f0bf269370f966de9e"
+    },
+    {
+      "name": "orders-single-1440-dark",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "10171a270623f4835b75564060f9c50968f47b1804ef0a62ada26047c91920f5"
+    },
+    {
+      "name": "orders-many-1440-dark",
+      "width": 1440,
+      "height": 1587,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "6d9434cfe4c996ea2a0a4920e7cdaa156276c0abebe42a834c1da5d5c20b87eb"
+    },
+    {
+      "name": "orders-empty-1440-dark",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "72510921f2da14caa3cfccfebaa18cf3840d3bf38b1494ed1030f4fa74118e5d"
+    },
+    {
+      "name": "orders-error-1440-dark",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "e242bdb058eb81d0cad89ac1f53eab209063bee617c844cd7b7b463d9a9487bb"
+    },
+    {
+      "name": "orders-loading-1440-dark",
+      "width": 1440,
+      "height": 960,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "5959552d5df9d1c8a3300b48c2ce4a842d154fd538364331439d9a298d68871a"
+    },
+    {
+      "name": "real-company-submitted-1280-dark",
+      "width": 1280,
+      "height": 960,
+      "mode": "ISOLATED_REAL_API_MOCK_SMS",
+      "sha256": "77944d3b0dcf7d680b840b14a321f50d8e148538bc627bbe3611d1649cce5263"
+    },
+    {
+      "name": "real-company-approved-1280-dark",
+      "width": 1280,
+      "height": 960,
+      "mode": "ISOLATED_REAL_API_MOCK_SMS",
+      "sha256": "728d91da5ef8419f5be55f14e843635bf3c339feda42d0145a527ac9ffff6dc5"
+    },
+    {
+      "name": "real-booking3-order2-1280-dark",
+      "width": 1280,
+      "height": 960,
+      "mode": "ISOLATED_REAL_API_MOCK_SMS",
+      "sha256": "93ad775bcbe85b01e5272c8b9e9a5e165820bd5129cb53299f18418affe8e2fc"
+    },
+    {
+      "name": "real-orders-search-1280-dark",
+      "width": 1280,
+      "height": 960,
+      "mode": "ISOLATED_REAL_API_MOCK_SMS",
+      "sha256": "087245e5a19fefa1ab14b712f323db63736334ffa8b38eb783dc7d8b9d46907d"
+    },
+    {
+      "name": "real-photographer-dashboard-1280-dark",
+      "width": 1280,
+      "height": 960,
+      "mode": "ISOLATED_REAL_API_MOCK_SMS",
+      "sha256": "4e8c9f42597c5ea517a8c3f17d0937bd04a48603ee8f95c60fcca321a6f3f270"
+    },
+    {
+      "name": "real-photographer-upload-1280-dark",
+      "width": 1280,
+      "height": 960,
+      "mode": "ISOLATED_REAL_API_MOCK_SMS",
+      "sha256": "56c6c8920a1a58543ad9c3aa82c38c526a382949b07c734109c15695b3c18b42"
+    },
+    {
+      "name": "real-staff-order-1280-dark",
+      "width": 1280,
+      "height": 960,
+      "mode": "ISOLATED_REAL_API_MOCK_SMS",
+      "sha256": "9ff14c0845f12376b6a392f6773889b851cc10c129af80e6797b81621b8a945d"
+    },
+    {
+      "name": "dashboard-photographer-390-light",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "fe2738ac69284510448cb96270ec18f6ca38e15595788beb4704c3e95e7972e6"
+    },
+    {
+      "name": "dashboard-staff-390-light",
+      "width": 390,
+      "height": 1110,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "e1cbe812f7235d80cbf0b0702b0964916238864e67dd492e842ea2a01f0f2d65"
+    },
+    {
+      "name": "upload-status-corrected-390-light",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "1f52a941bb36a53e280ecf7a1612f62cb39cb586a2370cf1f82c1a5dc61480e4"
+    },
+    {
+      "name": "company-unaffiliated-1280-light",
+      "width": 1280,
+      "height": 1018,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "9d4ca09423f2b8164066b6cf612bf493f19b0686029d371be0ed40d8fb77828d"
+    },
+    {
+      "name": "company-create-1280-light",
+      "width": 1280,
+      "height": 1152,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "a8966655e75c7fd6e153a3d925d80ca9930e8ea4cbc8672a21ec1af34174f0e3"
+    },
+    {
+      "name": "company-create-1280-light-top",
+      "width": 1280,
+      "height": 1152,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "8654b22a4814eeaee0396fb67c62f95f2c12d8bf19ebc3aa3ca1a4185f0ffe7a"
+    },
+    {
+      "name": "orders-single-390-light",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "b54f51de7225123523e6590b0f5a2ac9e55ba66a61636e8b05ae0bdbe1dc82f8"
+    },
+    {
+      "name": "orders-single-filter-return-390-light",
+      "width": 390,
+      "height": 900,
+      "mode": "SYNTHETIC_CONTRACT_API",
+      "sha256": "3fd243d5b029bcca23d28ae9eb3413aa3d5dd9aaeae903a778199dd451c4d1c8"
+    }
+  ],
+  "freshConsoleErrors": [],
+  "UIAutomation": "cua_repl IAB + documented Playwright locators and viewport capability",
+  "cloudDeployment": false,
+  "finalSourceSha256": {
+    "frontend/src/components/Layout.tsx": "fa3b861a0117c528393aa9df23db0542e8304a906ef8d37d454c5b9dd566b809",
+    "frontend/src/utils/businessNavigation.test.ts": "fa842530cbde406611a8fbce5ab0c0ab3e16ad2f1236de5d6d216fc0482e1c14",
+    "frontend/src/utils/businessNavigation.ts": "ff1637ea5b8fc0f5427bdf1256c9ce01a93c6a3de7a47aa7db704fd4e7fafc02",
+    "frontend/src/components/business/CompanyChoiceFields.tsx": "a34e245284866dd3656f398a6e8759405481c9169acb53c20b35778fabdd8e00",
+    "frontend/src/pages/business/CompanyStatusPage.tsx": "0e4bdd45c824c46e7cc648de7a059b1dc6e7bbc7a2540e14b8414f28c67d2135",
+    "frontend/src/pages/photographer/DashboardPage.test.tsx": "5db77b974d50de0d9b18766cfb3a7c76270cd4240ec576ce696dbbff506808d6",
+    "frontend/src/pages/photographer/DashboardPage.tsx": "9917782bc08b729fbc53097de9f58171b23b1e04c74fbed901d1be74ae271560",
+    "frontend/src/pages/photographer/OrdersPage.test.tsx": "7943c0bacbe3641c849271877bdbfb4bded061b5d9c2174fe022a03bea18ccc7",
+    "frontend/src/pages/photographer/OrdersPage.tsx": "0cf7de94a028ddf1938987915fff1be095db6c2873303b896173d1e35eb9927d",
+    "frontend/src/pages/photographer/UploadPage.tsx": "4b59fd7cfc916ba980b03036448bd752c839f24cdf8028bfb72b3a4f154065ae",
+    "frontend/src/components/workspace/pro-workspace.css": "fae72767480e816ab239a8cd0494a3b07f811e517df04e9349129a58fb1aa6d4",
+    "frontend/src/utils/orderList.ts": "871fb71d488b84f9746eb6ed538633572f3380fc975138eaddb7fb1dd3bd9c35",
+    "frontend/src/utils/orderList.test.ts": "40c82622e0076fc5a24b86e1c9a6e414878bad5568dd3d4405b98cdd2a2d910c",
+    "frontend/src/pages/business/CompanyStatusPage.test.tsx": "d9067e95869689e8ce8090cbaddb7ff9d8db91b83bae70a42c7c60a830a135b2"
+  },
+  "browserAttempts": {
+    "errorStateWaitTimedOutBeforeReadRetriesEnded": true,
+    "screenshotAttemptFailedOnceThenReloadedSuccessfully": true,
+    "finalArtifactsAllValidated": true
+  },
+  "specificFrozenFilesUnchanged": [
+    "frontend/src/api/business.ts",
+    "frontend/src/components/business/BookingConfirmation.tsx",
+    "frontend/src/components/business/BusinessRoute.tsx",
+    "frontend/src/components/photo-editor/PhotoWorkbench.tsx",
+    "frontend/src/components/photo-editor/DraftSession.ts",
+    "frontend/src/components/material/ParticlePortrait.tsx",
+    "frontend/src/pages/LandingPage.tsx"
+  ]
+}

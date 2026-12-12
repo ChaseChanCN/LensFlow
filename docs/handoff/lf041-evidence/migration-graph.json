@@ -1,0 +1,240 @@
+{
+  "canonical": {
+    "revisions": [
+      {
+        "revision": "5e0b2fd720d3",
+        "down_revision": null,
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+        "bytes": 16712,
+        "sha256": "21cceefc8ef5b6c3aa1cd62020e8f3eaf56763d4eadefb176382ed907ebbf735",
+        "astSHA256": "ac06de782e729e26ac742ae708b0788ab4886aee0da9b4da472f36dfb954fb72"
+      },
+      {
+        "revision": "a8c0e2f4b656",
+        "down_revision": "f7b9d1e3a545",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/a8c0e2f4b656_sms_auth.py",
+        "bytes": 3615,
+        "sha256": "03e61c5f60c20a92395a6981f772fe556e008e72721c371a5bfb5ac80531d8c2",
+        "astSHA256": "83b0555f551f779955dba84aab1e44f165bf149a6fc0cd4e6697c59e6260d3ed"
+      },
+      {
+        "revision": "b2d4a6c8e010",
+        "down_revision": "f3a1c2d4e5b6",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+        "bytes": 1579,
+        "sha256": "d0df012d5ef30f24b72a04b73d5af65d3c2b5b03478c93afb9af1d23725747cd",
+        "astSHA256": "c53ca4384b7c057eec06e8dd7eb5513243848d300c546be3af9f5f9d4e3c1469"
+      },
+      {
+        "revision": "c4e6a8b0d212",
+        "down_revision": "b2d4a6c8e010",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+        "bytes": 1798,
+        "sha256": "45cd0c93fa9459f3bb77d438cd22f51284fd9f065ca538ba4418d93701db986a",
+        "astSHA256": "4aa1c8642095c3c44775131034280da2ae65256d5a3829929575f2cfd806db13"
+      },
+      {
+        "revision": "c9d1e3f5a767",
+        "down_revision": "a8c0e2f4b656",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py",
+        "bytes": 3211,
+        "sha256": "9d40671b34ad06cd318300a86d6c72777c6fc62e68d60cb52cab7ca3df0bdc1a",
+        "astSHA256": "4b27a4361cb2eb9918c798bb92cbb47fbc7b3ce53ef267a657d8bd7a716446f4"
+      },
+      {
+        "revision": "d0f2a4b6c878",
+        "down_revision": "c9d1e3f5a767",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/d0f2a4b6c878_photo_renditions.py",
+        "bytes": 2821,
+        "sha256": "6bb7544ac1a60c17b4658d6fd85bacc0018983c67dae8650fd4d1d8a521a1808",
+        "astSHA256": "2aefc1a33896d4fe6432eddff2f53865294884a43282f20854500fa4959e010e"
+      },
+      {
+        "revision": "d5f7a9c1e323",
+        "down_revision": "c4e6a8b0d212",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+        "bytes": 3877,
+        "sha256": "2ce4dd948e42d92802cfaa62d7880d8580c9b5b19c8d22e99b9fb6c64ddcedbe",
+        "astSHA256": "d780f4e9e7edab6a734499f7483252710b1164653a24705bb4b8909adf88b6e3"
+      },
+      {
+        "revision": "e1a3b5c7d989",
+        "down_revision": "d0f2a4b6c878",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/e1a3b5c7d989_auth_token_revocations.py",
+        "bytes": 1137,
+        "sha256": "0577a0fb6d3b8b61e4515f295091a56e5660acbca7718ccd59507097f3cf8199",
+        "astSHA256": "5353b568333486a1f02771d0a3f0823f493c539646a57d9981e05b1951a8c2be"
+      },
+      {
+        "revision": "e6a8c0d2f434",
+        "down_revision": "d5f7a9c1e323",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+        "bytes": 4873,
+        "sha256": "256a5219638c1e261c7850866ee3ffffa37ea65e5da321503f0987a946f2d041",
+        "astSHA256": "4bc37080ea608b5c886a77d329e11c0e5490772e89d8fdd939e24301918a0cff"
+      },
+      {
+        "revision": "f2b4c6d8e090",
+        "down_revision": "e1a3b5c7d989",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/f2b4c6d8e090_company_tenants.py",
+        "bytes": 4677,
+        "sha256": "778877bdb5479e3797cb94b566637cd192c6b051353078d5d5567d1d6316af5c",
+        "astSHA256": "eb1c93d9e97e3e69c1f176e9e7028a799908d068405f19d105ca8d8664f34c2e"
+      },
+      {
+        "revision": "f3a1c2d4e5b6",
+        "down_revision": "5e0b2fd720d3",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+        "bytes": 921,
+        "sha256": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a",
+        "astSHA256": "c1c992fd066a3d5c301d9319faac69ee0d6b6c40b0e87881a2b676cc92ae6ecc"
+      },
+      {
+        "revision": "f3c4a7b9d10e",
+        "down_revision": "f2b4c6d8e090",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/f3c4a7b9d10e_identity_foundation.py",
+        "bytes": 5445,
+        "sha256": "588a434bb16deee5c608e10928c81a66ff776079c57a301b5bd5925bcf5cb81c",
+        "astSHA256": "c94436f477111ebbc965875d72dd00de4c6a6f79fba41cb39dcc7039999f682e"
+      },
+      {
+        "revision": "f7b9d1e3a545",
+        "down_revision": "e6a8c0d2f434",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+        "bytes": 2018,
+        "sha256": "baea27d105768adf1b2c40f1a68e4daad76a3e0235e51402e1cf7f5dc3ef1f55",
+        "astSHA256": "c8974b7fefca6f71a35cd79c3b087261b7a1b2c6db0826f5131680908d7a0125"
+      },
+      {
+        "revision": "g1d5e8b2c901",
+        "down_revision": "f3c4a7b9d10e",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+        "bytes": 6117,
+        "sha256": "9c95323816914bb41425c7faf52826641fb724cc31920b1c7f5507bd02ec32e9",
+        "astSHA256": "467b3e6bad6f6eff858533e56cf7ab5e4354214705341479f21e2d72d6a211cb"
+      }
+    ],
+    "heads": [
+      "g1d5e8b2c901"
+    ],
+    "missingParents": [],
+    "duplicateRevisions": []
+  },
+  "candidate": {
+    "revisions": [
+      {
+        "revision": "5e0b2fd720d3",
+        "down_revision": null,
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+        "bytes": 17027,
+        "sha256": "175947c949dd1697a804d57c73e0127a83e0c9590fcc5089298ed069efc236f0",
+        "astSHA256": "ac06de782e729e26ac742ae708b0788ab4886aee0da9b4da472f36dfb954fb72"
+      },
+      {
+        "revision": "b2d4a6c8e010",
+        "down_revision": "f3a1c2d4e5b6",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+        "bytes": 1617,
+        "sha256": "11c6fad43ae4bc190655dbc7db52521b32324d256d20223c410765b55f994265",
+        "astSHA256": "c53ca4384b7c057eec06e8dd7eb5513243848d300c546be3af9f5f9d4e3c1469"
+      },
+      {
+        "revision": "c4e6a8b0d212",
+        "down_revision": "b2d4a6c8e010",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+        "bytes": 1831,
+        "sha256": "ac721cebc206c669ad957c984d96079a64d8c77e0c7c08bd005ac4bcba573c88",
+        "astSHA256": "4aa1c8642095c3c44775131034280da2ae65256d5a3829929575f2cfd806db13"
+      },
+      {
+        "revision": "d5f7a9c1e323",
+        "down_revision": "c4e6a8b0d212",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+        "bytes": 3969,
+        "sha256": "a45709f7ab392283ad45be08578ebdbb3ab3a4dbda3958cdc45535f32a673436",
+        "astSHA256": "d780f4e9e7edab6a734499f7483252710b1164653a24705bb4b8909adf88b6e3"
+      },
+      {
+        "revision": "e6a8c0d2f434",
+        "down_revision": "d5f7a9c1e323",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+        "bytes": 4997,
+        "sha256": "1e6a55cc21388fadcfa306c935fec38cbf495190f77472ed9bf34f2a24cae239",
+        "astSHA256": "4bc37080ea608b5c886a77d329e11c0e5490772e89d8fdd939e24301918a0cff"
+      },
+      {
+        "revision": "f3a1c2d4e5b6",
+        "down_revision": "5e0b2fd720d3",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+        "bytes": 921,
+        "sha256": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a",
+        "astSHA256": "c1c992fd066a3d5c301d9319faac69ee0d6b6c40b0e87881a2b676cc92ae6ecc"
+      },
+      {
+        "revision": "f7b9d1e3a545",
+        "down_revision": "e6a8c0d2f434",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+        "bytes": 2074,
+        "sha256": "c3770e5f08eb0a6a134ebdc52b71f76a3475c243da0f6783dff78b2e51e1a584",
+        "astSHA256": "c8974b7fefca6f71a35cd79c3b087261b7a1b2c6db0826f5131680908d7a0125"
+      },
+      {
+        "revision": "g1d5e8b2c901",
+        "down_revision": "f7b9d1e3a545",
+        "branch_labels": null,
+        "depends_on": null,
+        "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+        "bytes": 6117,
+        "sha256": "95c67e671aa69fd722878076349fb0981643afdfb9476bf6e612e8c55e3b9081",
+        "astSHA256": "5dfe931bc4bf99fdd9b50656a123a7b22fd63f5cb43cd174316156d73176eb62"
+      }
+    ],
+    "heads": [
+      "g1d5e8b2c901"
+    ],
+    "missingParents": [],
+    "duplicateRevisions": []
+  }
+}

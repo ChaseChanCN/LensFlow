@@ -1,0 +1,424 @@
+[
+  {
+    "repository": "canonical",
+    "template": "C:\\Users\\Chase\\Desktop\\LensFlow\\backend\\.env.example",
+    "templateSHA256": "c7c4f69170a68d4a881a0ffa236fe99afd27a671e8385466290af6cab7ff4ba5",
+    "templateKeys": [
+      {
+        "line": 7,
+        "key": "APP_NAME"
+      },
+      {
+        "line": 8,
+        "key": "APP_ENV"
+      },
+      {
+        "line": 9,
+        "key": "APP_DEBUG"
+      },
+      {
+        "line": 10,
+        "key": "APP_HOST"
+      },
+      {
+        "line": 11,
+        "key": "APP_PORT"
+      },
+      {
+        "line": 15,
+        "key": "DB_TYPE"
+      },
+      {
+        "line": 17,
+        "key": "DB_SQLITE_PATH"
+      },
+      {
+        "line": 19,
+        "key": "DB_PG_HOST"
+      },
+      {
+        "line": 20,
+        "key": "DB_PG_PORT"
+      },
+      {
+        "line": 21,
+        "key": "DB_PG_USER"
+      },
+      {
+        "line": 22,
+        "key": "DB_PG_PASSWORD"
+      },
+      {
+        "line": 23,
+        "key": "DB_PG_NAME"
+      },
+      {
+        "line": 24,
+        "key": "DB_PG_DRIVER"
+      },
+      {
+        "line": 27,
+        "key": "JWT_SECRET_KEY"
+      },
+      {
+        "line": 28,
+        "key": "JWT_ALGORITHM"
+      },
+      {
+        "line": 29,
+        "key": "JWT_ACCESS_TOKEN_EXPIRE_MINUTES"
+      },
+      {
+        "line": 32,
+        "key": "AUTH_LEGACY_PASSWORD_ENABLED"
+      },
+      {
+        "line": 33,
+        "key": "SMS_ENABLED"
+      },
+      {
+        "line": 35,
+        "key": "SMS_PROVIDER"
+      },
+      {
+        "line": 36,
+        "key": "SMS_CODE_TTL_SECONDS"
+      },
+      {
+        "line": 37,
+        "key": "SMS_RESEND_SECONDS"
+      },
+      {
+        "line": 38,
+        "key": "SMS_MAX_ATTEMPTS"
+      },
+      {
+        "line": 39,
+        "key": "SMS_GLOBAL_MINUTE_LIMIT"
+      },
+      {
+        "line": 40,
+        "key": "SMS_ACCOUNT_HOUR_LIMIT"
+      },
+      {
+        "line": 41,
+        "key": "SMS_DEVICE_HOUR_LIMIT"
+      },
+      {
+        "line": 42,
+        "key": "SMS_DEVICE_DAY_LIMIT"
+      },
+      {
+        "line": 43,
+        "key": "SMS_ACCESS_KEY_ID"
+      },
+      {
+        "line": 44,
+        "key": "SMS_ACCESS_KEY_SECRET"
+      },
+      {
+        "line": 46,
+        "key": "SMS_SECURITY_TOKEN"
+      },
+      {
+        "line": 48,
+        "key": "SMS_CODE_PEPPER"
+      },
+      {
+        "line": 49,
+        "key": "SMS_SIGN_NAME"
+      },
+      {
+        "line": 50,
+        "key": "SMS_REGISTER_TEMPLATE_CODE"
+      },
+      {
+        "line": 51,
+        "key": "SMS_LOGIN_TEMPLATE_CODE"
+      },
+      {
+        "line": 52,
+        "key": "SMS_PHONE_HOUR_LIMIT"
+      },
+      {
+        "line": 53,
+        "key": "SMS_PHONE_DAY_LIMIT"
+      },
+      {
+        "line": 54,
+        "key": "SMS_IP_HOUR_LIMIT"
+      },
+      {
+        "line": 55,
+        "key": "SMS_GLOBAL_DAY_LIMIT"
+      },
+      {
+        "line": 58,
+        "key": "WECHAT_AUTH_ENABLED"
+      },
+      {
+        "line": 59,
+        "key": "WECHAT_APP_ID"
+      },
+      {
+        "line": 60,
+        "key": "WECHAT_APP_SECRET"
+      },
+      {
+        "line": 62,
+        "key": "WECHAT_AUTH_PEPPER"
+      },
+      {
+        "line": 63,
+        "key": "WECHAT_HTTP_TIMEOUT_SECONDS"
+      },
+      {
+        "line": 64,
+        "key": "WECHAT_GLOBAL_MINUTE_LIMIT"
+      },
+      {
+        "line": 65,
+        "key": "WECHAT_GLOBAL_DAY_LIMIT"
+      },
+      {
+        "line": 66,
+        "key": "WECHAT_IP_MINUTE_LIMIT"
+      },
+      {
+        "line": 67,
+        "key": "WECHAT_IP_HOUR_LIMIT"
+      },
+      {
+        "line": 68,
+        "key": "WECHAT_IDENTITY_HOUR_LIMIT"
+      },
+      {
+        "line": 73,
+        "key": "STAGING_AUTH_PILOT_ID"
+      },
+      {
+        "line": 74,
+        "key": "STAGING_AUTH_PILOT_STARTED_AT"
+      },
+      {
+        "line": 75,
+        "key": "STAGING_AUTH_PILOT_EXPIRES_AT"
+      },
+      {
+        "line": 76,
+        "key": "STAGING_AUTH_PILOT_PHONES"
+      },
+      {
+        "line": 80,
+        "key": "STAGING_AUTH_ROADSHOW_BUSINESS_PHONES"
+      },
+      {
+        "line": 82,
+        "key": "STAGING_AUTH_PILOT_OPENIDS"
+      },
+      {
+        "line": 83,
+        "key": "STAGING_AUTH_PILOT_SMS_LIMIT"
+      },
+      {
+        "line": 84,
+        "key": "STAGING_AUTH_PILOT_WECHAT_PHONE_LIMIT"
+      },
+      {
+        "line": 85,
+        "key": "STAGING_AUTH_PILOT_WECHAT_REQUEST_LIMIT"
+      },
+      {
+        "line": 88,
+        "key": "STORAGE_TYPE"
+      },
+      {
+        "line": 89,
+        "key": "STORAGE_LOCAL_PATH"
+      },
+      {
+        "line": 91,
+        "key": "IMAGE_MAX_BYTES"
+      },
+      {
+        "line": 92,
+        "key": "IMAGE_MAX_PIXELS"
+      },
+      {
+        "line": 93,
+        "key": "IMAGE_MAX_DIMENSION"
+      },
+      {
+        "line": 96,
+        "key": "NOTIFIER_CHANNEL"
+      },
+      {
+        "line": 97,
+        "key": "BARK_SERVER_URL"
+      },
+      {
+        "line": 98,
+        "key": "BARK_DEVICE_KEY"
+      },
+      {
+        "line": 99,
+        "key": "WECHAT_WORK_WEBHOOK_URL"
+      },
+      {
+        "line": 102,
+        "key": "CORS_ORIGINS"
+      },
+      {
+        "line": 105,
+        "key": "DB_POOL_SIZE"
+      },
+      {
+        "line": 106,
+        "key": "DB_MAX_OVERFLOW"
+      },
+      {
+        "line": 107,
+        "key": "DB_POOL_TIMEOUT_SECONDS"
+      },
+      {
+        "line": 108,
+        "key": "DB_CONNECT_TIMEOUT_SECONDS"
+      }
+    ],
+    "settingsSource": "backend/app/core/config.py",
+    "migrationURLSource": "backend/alembic/env.py uses settings.sync_database_url",
+    "realEnvValuesRead": false,
+    "databaseConnected": false
+  },
+  {
+    "repository": "candidate",
+    "template": "C:\\Users\\Chase\\Desktop\\LensFlow-Wechat\\backend\\.env.example",
+    "templateSHA256": "91bb8a527e67e377305c6e5939721080b90c8480fbe856ad60e1e69b9a04895a",
+    "templateKeys": [
+      {
+        "line": 7,
+        "key": "APP_NAME"
+      },
+      {
+        "line": 8,
+        "key": "APP_ENV"
+      },
+      {
+        "line": 9,
+        "key": "APP_DEBUG"
+      },
+      {
+        "line": 10,
+        "key": "APP_HOST"
+      },
+      {
+        "line": 11,
+        "key": "APP_PORT"
+      },
+      {
+        "line": 15,
+        "key": "DB_TYPE"
+      },
+      {
+        "line": 17,
+        "key": "DB_SQLITE_PATH"
+      },
+      {
+        "line": 19,
+        "key": "DB_PG_HOST"
+      },
+      {
+        "line": 20,
+        "key": "DB_PG_PORT"
+      },
+      {
+        "line": 21,
+        "key": "DB_PG_USER"
+      },
+      {
+        "line": 22,
+        "key": "DB_PG_PASSWORD"
+      },
+      {
+        "line": 23,
+        "key": "DB_PG_NAME"
+      },
+      {
+        "line": 24,
+        "key": "DB_PG_DRIVER"
+      },
+      {
+        "line": 27,
+        "key": "JWT_SECRET_KEY"
+      },
+      {
+        "line": 28,
+        "key": "JWT_ALGORITHM"
+      },
+      {
+        "line": 29,
+        "key": "JWT_ACCESS_TOKEN_EXPIRE_MINUTES"
+      },
+      {
+        "line": 32,
+        "key": "STORAGE_TYPE"
+      },
+      {
+        "line": 33,
+        "key": "STORAGE_LOCAL_PATH"
+      },
+      {
+        "line": 35,
+        "key": "IMAGE_MAX_BYTES"
+      },
+      {
+        "line": 36,
+        "key": "IMAGE_MAX_PIXELS"
+      },
+      {
+        "line": 37,
+        "key": "IMAGE_MAX_DIMENSION"
+      },
+      {
+        "line": 40,
+        "key": "NOTIFIER_CHANNEL"
+      },
+      {
+        "line": 41,
+        "key": "BARK_SERVER_URL"
+      },
+      {
+        "line": 42,
+        "key": "BARK_DEVICE_KEY"
+      },
+      {
+        "line": 43,
+        "key": "WECHAT_WORK_WEBHOOK_URL"
+      },
+      {
+        "line": 46,
+        "key": "CORS_ORIGINS"
+      },
+      {
+        "line": 49,
+        "key": "DB_POOL_SIZE"
+      },
+      {
+        "line": 50,
+        "key": "DB_MAX_OVERFLOW"
+      },
+      {
+        "line": 51,
+        "key": "DB_POOL_TIMEOUT_SECONDS"
+      },
+      {
+        "line": 52,
+        "key": "DB_CONNECT_TIMEOUT_SECONDS"
+      }
+    ],
+    "settingsSource": "backend/app/core/config.py",
+    "migrationURLSource": "backend/alembic/env.py uses settings.sync_database_url",
+    "realEnvValuesRead": false,
+    "databaseConnected": false
+  }
+]

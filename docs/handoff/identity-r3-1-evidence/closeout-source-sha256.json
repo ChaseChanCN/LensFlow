@@ -1,0 +1,491 @@
+{
+  "files": [
+    {
+      "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+      "length": 16712,
+      "last_write_utc": "2026-10-12T17:16:58.0000000Z",
+      "sha256": "21cceefc8ef5b6c3aa1cd62020e8f3eaf56763d4eadefb176382ed907ebbf735"
+    },
+    {
+      "path": "backend/alembic/versions/a8c0e2f4b656_sms_auth.py",
+      "length": 3615,
+      "last_write_utc": "2026-10-19T12:02:13.4748700Z",
+      "sha256": "03e61c5f60c20a92395a6981f772fe556e008e72721c371a5bfb5ac80531d8c2"
+    },
+    {
+      "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+      "length": 1579,
+      "last_write_utc": "2026-10-17T03:43:37.9257277Z",
+      "sha256": "d0df012d5ef30f24b72a04b73d5af65d3c2b5b03478c93afb9af1d23725747cd"
+    },
+    {
+      "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+      "length": 1798,
+      "last_write_utc": "2026-10-17T07:41:08.5346993Z",
+      "sha256": "45cd0c93fa9459f3bb77d438cd22f51284fd9f065ca538ba4418d93701db986a"
+    },
+    {
+      "path": "backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py",
+      "length": 3211,
+      "last_write_utc": "2026-10-21T12:40:00.1907161Z",
+      "sha256": "9d40671b34ad06cd318300a86d6c72777c6fc62e68d60cb52cab7ca3df0bdc1a"
+    },
+    {
+      "path": "backend/alembic/versions/d0f2a4b6c878_photo_renditions.py",
+      "length": 2821,
+      "last_write_utc": "2026-10-27T04:24:45.2108939Z",
+      "sha256": "6bb7544ac1a60c17b4658d6fd85bacc0018983c67dae8650fd4d1d8a521a1808"
+    },
+    {
+      "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+      "length": 3877,
+      "last_write_utc": "2026-10-17T14:42:19.6858679Z",
+      "sha256": "2ce4dd948e42d92802cfaa62d7880d8580c9b5b19c8d22e99b9fb6c64ddcedbe"
+    },
+    {
+      "path": "backend/alembic/versions/e1a3b5c7d989_auth_token_revocations.py",
+      "length": 1137,
+      "last_write_utc": "2026-11-02T02:07:53.6540902Z",
+      "sha256": "0577a0fb6d3b8b61e4515f295091a56e5660acbca7718ccd59507097f3cf8199"
+    },
+    {
+      "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+      "length": 4873,
+      "last_write_utc": "2026-10-18T10:40:16.3381732Z",
+      "sha256": "256a5219638c1e261c7850866ee3ffffa37ea65e5da321503f0987a946f2d041"
+    },
+    {
+      "path": "backend/alembic/versions/f2b4c6d8e090_company_tenants.py",
+      "length": 4677,
+      "last_write_utc": "2026-11-03T02:46:53.5899942Z",
+      "sha256": "778877bdb5479e3797cb94b566637cd192c6b051353078d5d5567d1d6316af5c"
+    },
+    {
+      "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+      "length": 921,
+      "last_write_utc": "2026-10-14T03:08:55.0998578Z",
+      "sha256": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a"
+    },
+    {
+      "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+      "length": 2018,
+      "last_write_utc": "2026-10-18T11:40:58.3559462Z",
+      "sha256": "baea27d105768adf1b2c40f1a68e4daad76a3e0235e51402e1cf7f5dc3ef1f55"
+    },
+    {
+      "path": "backend/app/api/v1/auth.py",
+      "length": 5033,
+      "last_write_utc": "2026-11-09T02:25:27.6784214Z",
+      "sha256": "edd98c9e6b8b3a049c856b738e55c75f11893a802f19de874ebdd6d6a556e377"
+    },
+    {
+      "path": "backend/app/api/v1/companies.py",
+      "length": 6571,
+      "last_write_utc": "2026-11-08T14:42:03.1550884Z",
+      "sha256": "a29b79b54785ab767c34d2f6199437f5b280fa3146da756a0474c9b2af6bf25a"
+    },
+    {
+      "path": "backend/app/api/v1/deliveries.py",
+      "length": 6491,
+      "last_write_utc": "2026-11-09T02:29:03.9953275Z",
+      "sha256": "219ce8c5066d258689c3d6be181d0a6001447084274302fb9cf4a9c75af8619e"
+    },
+    {
+      "path": "backend/app/api/v1/orders.py",
+      "length": 4382,
+      "last_write_utc": "2026-11-09T02:29:03.9953275Z",
+      "sha256": "044bf278f4907c7e755685b58eef9cc73849024b1c995f39ff9d53477c1d0a4c"
+    },
+    {
+      "path": "backend/app/api/v1/photo_renditions.py",
+      "length": 8430,
+      "last_write_utc": "2026-11-09T02:29:03.9953275Z",
+      "sha256": "bec26b1e8ccf54a0caba28c590f7479f7d667ab7afec821c15f5f1c6f464e04c"
+    },
+    {
+      "path": "backend/app/api/v1/retouch.py",
+      "length": 12176,
+      "last_write_utc": "2026-11-09T02:25:51.6682496Z",
+      "sha256": "5da9a60a601d629db83a0fb6417afd985f98d14ce9a42e2f2024cee4ee6de675"
+    },
+    {
+      "path": "backend/app/api/v1/selections.py",
+      "length": 6606,
+      "last_write_utc": "2026-11-09T02:25:51.6672506Z",
+      "sha256": "0139eafc6654fb2f6a257415e500a799a78d5bed76cc30772112341b2b3db80d"
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "length": 7148,
+      "last_write_utc": "2026-11-08T14:51:58.5497870Z",
+      "sha256": "15834c578b69a5f210b19db33826693f46ad3959408a569588776a35b6f4cb6e"
+    },
+    {
+      "path": "backend/app/deps.py",
+      "length": 2428,
+      "last_write_utc": "2026-11-09T04:53:50.7530045Z",
+      "sha256": "7e1e5d4eadef0e4ff27eb372949433232c63f4ac294081618ee3081f00df6d8f"
+    },
+    {
+      "path": "backend/app/models/__init__.py",
+      "length": 2414,
+      "last_write_utc": "2026-11-08T14:51:58.5507907Z",
+      "sha256": "93503d47e27af3d8863f678c80b8aafb5ada6d2d691d73eb91d73a29a9e7ef6b"
+    },
+    {
+      "path": "backend/app/models/company.py",
+      "length": 3409,
+      "last_write_utc": "2026-11-08T14:46:30.4150704Z",
+      "sha256": "b93798a93278c6f461f1f5d65a61b5324e7076af44444eed11dad55e7e382a8c"
+    },
+    {
+      "path": "backend/app/schemas/auth.py",
+      "length": 1564,
+      "last_write_utc": "2026-11-09T04:52:51.2784610Z",
+      "sha256": "d1dd5a3c3db189dfe0274c54da062cffce055247a4d6e70e804d1aed6f58b5db"
+    },
+    {
+      "path": "backend/app/schemas/sms_auth.py",
+      "length": 1935,
+      "last_write_utc": "2026-11-09T02:27:26.3725805Z",
+      "sha256": "e0b3a34fdeb52c2bba1f34c00d50a340188cddd859ee55b49680138ebdf3f4ff"
+    },
+    {
+      "path": "backend/app/services/aliyun_sms.py",
+      "length": 4832,
+      "last_write_utc": "2026-11-09T02:29:12.9849849Z",
+      "sha256": "715fdae28bc9af652f14cb7678b6a2ce3394ae287e179a56a4955c1b687c1f51"
+    },
+    {
+      "path": "backend/app/services/companies.py",
+      "length": 13733,
+      "last_write_utc": "2026-11-09T04:53:50.7700038Z",
+      "sha256": "3ddcfa3c825cb682c31c258bca0d22ece9006cb9011d956d380f14b3f74a4952"
+    },
+    {
+      "path": "backend/app/services/photo_access.py",
+      "length": 2085,
+      "last_write_utc": "2026-11-09T02:25:51.6652493Z",
+      "sha256": "52e608a6526a27f3d05675402d703c4a463a580bb6c193a423039a4c5951ac91"
+    },
+    {
+      "path": "backend/app/services/photo_annotation.py",
+      "length": 4795,
+      "last_write_utc": "2026-11-09T02:25:51.6662493Z",
+      "sha256": "fd1f19e0535f43888a58b32a8ddfd853760a74e0267d850be435ead97ea94033"
+    },
+    {
+      "path": "backend/app/services/photo_renditions.py",
+      "length": 10741,
+      "last_write_utc": "2026-11-09T02:25:51.6692496Z",
+      "sha256": "0101c5664e905a8722d1665951d309d7d1451f1591ba44b9297e157a01fa8c28"
+    },
+    {
+      "path": "backend/app/services/schema_readiness.py",
+      "length": 3297,
+      "last_write_utc": "2026-11-09T05:07:52.7302287Z",
+      "sha256": "a59f517fa1a12a3976178a2dad571bcffa9e698656ac8b503eb22343c40a2106"
+    },
+    {
+      "path": "backend/app/services/sms_auth.py",
+      "length": 13335,
+      "last_write_utc": "2026-11-09T05:07:52.7332288Z",
+      "sha256": "d765ebd6b7d81f685f38e295b290326364abc3f25023506be2dcdf470127b484"
+    },
+    {
+      "path": "backend/app/services/sms_provider.py",
+      "length": 2536,
+      "last_write_utc": "2026-11-09T02:29:12.9839850Z",
+      "sha256": "b48b9f7813eb3526b493936e40d0916ad8ffac25bcf1eb00242f0186b8899767"
+    },
+    {
+      "path": "backend/app/services/tenancy.py",
+      "length": 5004,
+      "last_write_utc": "2026-11-08T14:42:03.1534833Z",
+      "sha256": "f59ac57706a26e169dbe708320fda54be79b723b38194f3b6ad7a3d1f0745556"
+    },
+    {
+      "path": "backend/app/services/wechat_auth.py",
+      "length": 13749,
+      "last_write_utc": "2026-11-09T04:49:55.8911204Z",
+      "sha256": "2edac4bf918803a523b99df8e64a5a07a464102d5e40c4559c19aee59493955d"
+    },
+    {
+      "path": "backend/scripts/create_admin.py",
+      "length": 1900,
+      "last_write_utc": "2026-11-09T04:53:50.7530045Z",
+      "sha256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551"
+    },
+    {
+      "path": "backend/tests/test_auth.py",
+      "length": 9459,
+      "last_write_utc": "2026-11-09T09:16:05.0643239Z",
+      "sha256": "da1afdbe796b0b355f5a7b463e0be164ae601921739c5d824df97287540fec2a"
+    },
+    {
+      "path": "backend/tests/test_company_tenancy.py",
+      "length": 33789,
+      "last_write_utc": "2026-11-09T04:53:50.7820050Z",
+      "sha256": "8d75593643b381c7f236ee719c8029ef68c8be7f1278eefac2ed63dcd9e786b9"
+    },
+    {
+      "path": "backend/tests/test_deliveries.py",
+      "length": 14202,
+      "last_write_utc": "2026-11-09T05:01:37.1134305Z",
+      "sha256": "7a57b948d843c35a01c6060f10ce0f7c8d9e17f02f0a041ac3bf30c9d2236c93"
+    },
+    {
+      "path": "backend/tests/test_orders.py",
+      "length": 14572,
+      "last_write_utc": "2026-11-09T05:01:37.0722328Z",
+      "sha256": "a062b03efb694cb7f141405dc924dfd4c5efe01292cd172969b6882f6c444a17"
+    },
+    {
+      "path": "backend/tests/test_photos.py",
+      "length": 11942,
+      "last_write_utc": "2026-11-09T05:01:37.0797529Z",
+      "sha256": "61eb0171cc168beed999041ff1b813737ee1aec656a8ce3ced1db84285d80f45"
+    },
+    {
+      "path": "backend/tests/test_registration_security.py",
+      "length": 3356,
+      "last_write_utc": "2026-11-09T09:32:55.2657785Z",
+      "sha256": "6ebd00865a490dc6693e904948ff9e7898db18e8c0ee753dabf274aa1ff72088"
+    },
+    {
+      "path": "backend/tests/test_selections.py",
+      "length": 17258,
+      "last_write_utc": "2026-11-09T05:01:37.1356521Z",
+      "sha256": "766502d830bfe1f3ddc6a73bb78bcd03487480bcd69bd3c17f37894cd1041112"
+    },
+    {
+      "path": "backend/tests/test_sms_auth.py",
+      "length": 19837,
+      "last_write_utc": "2026-11-09T09:02:09.2998645Z",
+      "sha256": "76b7227795be3aad6cfb065f4f5382d3e6ff8178f2d4137dd66094d0066990cd"
+    },
+    {
+      "path": "frontend/src/api/auth.test.ts",
+      "length": 3114,
+      "last_write_utc": "2026-11-09T05:01:37.0682394Z",
+      "sha256": "35e2ae60090e1fd9184f47cecb71f7b1337d0b5bc40189591419ca5a37638def"
+    },
+    {
+      "path": "frontend/src/api/auth.ts",
+      "length": 3058,
+      "last_write_utc": "2026-11-09T04:49:02.6814669Z",
+      "sha256": "98b7b691eb4b49c04b776131a1c10fd4b511828c096e517f43adb3df5e699f67"
+    },
+    {
+      "path": "frontend/src/api/business.ts",
+      "length": 7627,
+      "last_write_utc": "2026-11-09T04:49:02.6824691Z",
+      "sha256": "20a65040e2cf10ac172df287a2444bf6501c3d09ea8ea3428f6a6b8e78b926bb"
+    },
+    {
+      "path": "frontend/src/api/businessAccess.test.ts",
+      "length": 6548,
+      "last_write_utc": "2026-11-09T02:29:37.0754832Z",
+      "sha256": "3b7e19735518d16c609b0e3e77612adc14f2367865ca763d7b081100fd61ebf6"
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "length": 7521,
+      "last_write_utc": "2026-11-09T02:25:50.0224367Z",
+      "sha256": "e9033a8d4aac4b0ca13c88dbba170e270665c59bab472983141facb420f7cfec"
+    },
+    {
+      "path": "frontend/src/components/business/BusinessRoute.test.tsx",
+      "length": 10384,
+      "last_write_utc": "2026-11-09T09:16:05.0658300Z",
+      "sha256": "62255b5c99d8fc24209b686a830736212776352ae539a471e5060e3bee90c034"
+    },
+    {
+      "path": "frontend/src/components/business/BusinessRoute.tsx",
+      "length": 4087,
+      "last_write_utc": "2026-11-09T04:49:02.6794669Z",
+      "sha256": "d77a335038c31dd32a48fec062fabad42857de780f32cd2de9eca53e34379856"
+    },
+    {
+      "path": "frontend/src/components/business/useBusinessSession.ts",
+      "length": 1989,
+      "last_write_utc": "2026-11-09T04:49:02.6824691Z",
+      "sha256": "165373497560ab04d2df51dd729a025a216259dcb1e74b5531a85ddfbfe88ac7"
+    },
+    {
+      "path": "frontend/src/components/effects/card-cursor-glow.css",
+      "length": 797,
+      "last_write_utc": "2026-10-16T14:53:28.0043440Z",
+      "sha256": "939516177cd33369e588055630fcefe44b40152218838ed861671ca55299eef4"
+    },
+    {
+      "path": "frontend/src/components/effects/useCardCursorGlow.test.tsx",
+      "length": 6133,
+      "last_write_utc": "2026-11-09T12:12:23.7453674Z",
+      "sha256": "f8c98cd3b2f663030c931fadc6f038cf831892e81c923cbda0acee12de0411d6"
+    },
+    {
+      "path": "frontend/src/components/effects/useCardCursorGlow.ts",
+      "length": 3284,
+      "last_write_utc": "2026-11-09T12:12:22.8343373Z",
+      "sha256": "15e731e29ae7d22391c5e3a65d82ace390fecab8425f225c7f2c262ea25389f1"
+    },
+    {
+      "path": "frontend/src/components/Layout.test.tsx",
+      "length": 7809,
+      "last_write_utc": "2026-11-09T02:29:37.0774818Z",
+      "sha256": "edb7d232e3bf22dd0632b642a82cfc36a4db2de11cfbbafc6d9a1a7e711694e6"
+    },
+    {
+      "path": "frontend/src/components/Layout.tsx",
+      "length": 9519,
+      "last_write_utc": "2026-11-09T02:26:06.1472221Z",
+      "sha256": "354ed45eda2fb9b09c05ef154d890a75e6535193d5605e2c676efb6f5c809122"
+    },
+    {
+      "path": "frontend/src/components/workspace/DashboardOrderTask.tsx",
+      "length": 3773,
+      "last_write_utc": "2026-11-09T02:26:52.8068121Z",
+      "sha256": "744f9b54450ca312461313dfb5d2f52515a8899ad5f36cbaa39802c2116df409"
+    },
+    {
+      "path": "frontend/src/components/workspace/OrderWorkItem.test.tsx",
+      "length": 6610,
+      "last_write_utc": "2026-11-09T02:29:07.6542877Z",
+      "sha256": "9120915d0aaedd677948351068f8eb183289acfb46a31e380323864e8e3409c2"
+    },
+    {
+      "path": "frontend/src/components/workspace/OrderWorkItem.tsx",
+      "length": 4747,
+      "last_write_utc": "2026-11-09T02:26:52.8062297Z",
+      "sha256": "8787ee9dc72383fd1033ce539630d51a6f2b4ae7b6ddd0b04b5e56d8ffd4e30f"
+    },
+    {
+      "path": "frontend/src/components/workspace/RecentRenditionSummary.tsx",
+      "length": 1966,
+      "last_write_utc": "2026-11-09T02:26:06.1482219Z",
+      "sha256": "5e8b4dc0d168050e9915d10852439a51e3aee3bd8b9211750f1e05faaba42a33"
+    },
+    {
+      "path": "frontend/src/components/workspace/useR3Project.ts",
+      "length": 2838,
+      "last_write_utc": "2026-11-08T15:04:07.3427639Z",
+      "sha256": "f68cfb2545673a309c74905c7a83173297651966feca31b06b5910c882c9c470"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkActivity.test.tsx",
+      "length": 6168,
+      "last_write_utc": "2026-11-07T13:08:26.8959636Z",
+      "sha256": "4e04263c46f02d8350d8089d6d6c8b6afcf3cd312077c439270492a4b27bd67e"
+    },
+    {
+      "path": "frontend/src/components/workspace/WorkActivity.tsx",
+      "length": 10814,
+      "last_write_utc": "2026-11-07T14:14:50.6594023Z",
+      "sha256": "39ae6b5332bf79d13149a74249fbf50d726e993a30f08c52a81c34a4470d0df3"
+    },
+    {
+      "path": "frontend/src/pages/auth/LoginPage.test.tsx",
+      "length": 6695,
+      "last_write_utc": "2026-11-08T15:08:00.5199534Z",
+      "sha256": "e32c5c12c7a2fb8bbfad5739e24ad0fcb86560c11728ee11381fae6500f55512"
+    },
+    {
+      "path": "frontend/src/pages/auth/LoginPage.tsx",
+      "length": 6809,
+      "last_write_utc": "2026-11-08T15:04:54.9115052Z",
+      "sha256": "3cc3fb26ffdde84f719b57dae91f1b8ea0f36281df4fe14010b3ac293dd95584"
+    },
+    {
+      "path": "frontend/src/pages/auth/RegisterPage.test.tsx",
+      "length": 4809,
+      "last_write_utc": "2026-11-09T02:29:07.6587980Z",
+      "sha256": "20b66850440c3ecb901b798089e33ca9af96068a845895f1ba00dd87f59d3bb2"
+    },
+    {
+      "path": "frontend/src/pages/auth/RegisterPage.tsx",
+      "length": 4638,
+      "last_write_utc": "2026-11-09T02:26:52.8056326Z",
+      "sha256": "f219c26d0daefa829e2b563bf267504f190f9edd7aff43b99a60f4ed6da010d7"
+    },
+    {
+      "path": "frontend/src/pages/business/CompanyManagement.test.tsx",
+      "length": 7424,
+      "last_write_utc": "2026-11-08T15:11:48.5876978Z",
+      "sha256": "f754d0d8008fbe86667cd0ea58b1ffd025efc8165992308c769b06235131f95f"
+    },
+    {
+      "path": "frontend/src/pages/business/CompanyMembersPage.tsx",
+      "length": 7633,
+      "last_write_utc": "2026-11-08T15:05:48.1102314Z",
+      "sha256": "891bc628726ffafb76e375af02d90e57df5e8bb3b4e41966b16da9f3a2a3d55e"
+    },
+    {
+      "path": "frontend/src/pages/business/CompanyStatusPage.tsx",
+      "length": 7563,
+      "last_write_utc": "2026-11-06T13:32:28.7570960Z",
+      "sha256": "0e4bdd45c824c46e7cc648de7a059b1dc6e7bbc7a2540e14b8414f28c67d2135"
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardPage.test.tsx",
+      "length": 22905,
+      "last_write_utc": "2026-11-09T02:29:07.6577994Z",
+      "sha256": "e06446d19f45515b4ea951a279d6056ff2ba6c25bf2eeb4e0219300a0e764ddd"
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardPage.tsx",
+      "length": 13794,
+      "last_write_utc": "2026-11-09T02:28:40.8058495Z",
+      "sha256": "c9ebea54d763d9043ccd5567c8325b9418378d60ae7f4affde48fa295c7f7bd1"
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardR3Preview.test.tsx",
+      "length": 17059,
+      "last_write_utc": "2026-11-09T04:56:42.8641704Z",
+      "sha256": "53ed290665e30db81ab537e1784041a8868d0f544fdaf1b8076f4672a42bc004"
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardR3Preview.tsx",
+      "length": 15077,
+      "last_write_utc": "2026-11-09T02:26:52.8128493Z",
+      "sha256": "0de97487315675ebd9d4b9a6c33ca2baa24a6d0a13da089641d82aa3b84e9643"
+    },
+    {
+      "path": "frontend/src/pages/photographer/DeliveryPage.tsx",
+      "length": 6902,
+      "last_write_utc": "2026-11-09T02:28:40.8068497Z",
+      "sha256": "782326516e12b20f9f6c6b0a1d8973af92c959b3c01a6c77bfda6caf9fc74e0a"
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrderDetailPage.tsx",
+      "length": 11165,
+      "last_write_utc": "2026-11-09T02:28:40.8088503Z",
+      "sha256": "279fe21609805dc2b315245f74eb29172d8e03eeee457c12a0fb83e31f214159"
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrderDetailWorkspace.test.tsx",
+      "length": 10164,
+      "last_write_utc": "2026-11-09T02:29:56.6587103Z",
+      "sha256": "4a92c5457be3516ef49a69c027d98c5e11b21d176562997dd6a7048454a481eb"
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrdersPage.test.tsx",
+      "length": 17130,
+      "last_write_utc": "2026-11-09T02:29:56.6577106Z",
+      "sha256": "37e2141bfc1070b01d01b738a13007d01c73ecf13ce7aeb22b073c369f71e08b"
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrdersPage.tsx",
+      "length": 13321,
+      "last_write_utc": "2026-11-09T02:26:52.8083267Z",
+      "sha256": "5f2687b362ade1add75a8987c93808de4d4ef49e7ac105703076c828b696ecd6"
+    },
+    {
+      "path": "frontend/src/utils/businessNavigation.ts",
+      "length": 7374,
+      "last_write_utc": "2026-11-09T02:25:50.0244367Z",
+      "sha256": "ce403047ac3fc630357cfcd870691d6bff58bad525e6db4ec46b573acd64483f"
+    }
+  ],
+  "scope": "Current targeted source freeze only; not whole-tree attribution and not retroactive proof of historical test hashes"
+}

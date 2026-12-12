@@ -1,0 +1,26 @@
+{
+  "scope": "real WeChat identity + ordinary client business API; no SMS, phone code, SQL or admin",
+  "startedAt": "2026-11-02T14:39:30.045Z",
+  "login": "success",
+  "user": {
+    "id": 5,
+    "role": "client"
+  },
+  "orders": {
+    "count": 0,
+    "nextAfter": null
+  },
+  "otherOrder": {
+    "id": 1,
+    "status": 403,
+    "denied": true
+  },
+  "bookingCreated": true,
+  "booking": {
+    "id": 2,
+    "clientId": 5,
+    "status": "pending",
+    "readbackVerified": true
+  },
+  "status": "REAL_WECHAT_CLIENT_BUSINESS_VERIFIED"
+}

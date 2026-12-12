@@ -54,7 +54,7 @@ it('rates only the focused panel, suppresses form shortcuts, and preserves conte
  fireEvent.focus(b);fireEvent.keyDown(b,{key:'5'});await waitFor(()=>expect(batchAnnotations).toHaveBeenCalledWith([{photoId:2,revision:0}],{rating:5}))
  await waitFor(()=>expect(screen.getByLabelText('B p2.jpg评分')).toHaveValue('5'))
  fireEvent.keyDown(screen.getByLabelText('B p2.jpg评分'),{key:'3'});expect(batchAnnotations).toHaveBeenCalledTimes(1)
- fireEvent.click(screen.getByRole('button',{name:'编辑这张照片（B）'}));expect(screen.getByTestId('location')).toHaveTextContent('from=library&library=rating_min%3D4&compare=1%2C2')
+ fireEvent.click(screen.getByRole('button',{name:'编辑照片 B'}));expect(screen.getByTestId('location')).toHaveTextContent('from=library&library=rating_min%3D4&compare=1%2C2')
 })
 it('rejects invalid comparison targets and surfaces authorized metadata failures without image leakage',async()=>{
  const view=show('/orders/1/light-table?a=1&b=1');expect(await screen.findByText(/灯箱需要当前订单/)).toBeInTheDocument();expect(loadPhotoPreview).not.toHaveBeenCalled();view.unmount();client.clear()

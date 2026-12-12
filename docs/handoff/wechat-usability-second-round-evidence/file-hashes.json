@@ -1,0 +1,287 @@
+[
+  {
+    "path": "miniprogram/pages/booking/booking.js",
+    "before": "bca5ebdabcff6811af1988be5fffd707a70e674a8345ec27a6cb9cae54698a9f",
+    "after": "1093414785085bc12a3811ea6376b621adfc4f084e86d60ed0b473537d4a9313"
+  },
+  {
+    "path": "miniprogram/pages/booking/booking.ts",
+    "before": "42ce8b5cbac30f41585f125d777895afecc2ec045e60d195cfc574fe7e1b8a72",
+    "after": "70601734da034a4cb6932c128cb21f1889193b2d3edcdddee22fa51dcc5729de"
+  },
+  {
+    "path": "miniprogram/pages/booking/booking.wxml",
+    "before": "c33d73e0eaa253ad7c6d312ea458c1ec1608a61c876a93aa05fddd42bf4b3dd1",
+    "after": "5a49e0aec731c2684e0e6c18a7c497d3dab4d1e3cbd88637564b710621f3e06d"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.js",
+    "before": "bf0752852cab7f4eba26ae323cd7a0eece0acbc99cffdba49090b4deaa6566cc",
+    "after": "2769c141b8b4594ae7aec1cd0529af6167a4e881e48d1ff1f1ddde8ac82e6b0a"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.json",
+    "before": "56bd4cb95b9cc031b506a278a099a4ba6e07d5240a58ea3e081a53eb3fbbf049",
+    "after": "a8182c909c70c28808f3cd36162747360420692cb60046f58bf5392066cdf0c2"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.ts",
+    "before": "e840defb64f8fbcc5288f9039d4f3efe9bfe67117773fa8863a4db435d8d4db9",
+    "after": "9841fce6ea93e332006d9d1cfc20be13581c366eaa6d2c891f75a7ebbc173c08"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.wxml",
+    "before": "0bb83d0491c350e9c033d9232ad2d6c761dd4a9c94cb9eb27c313ac439405111",
+    "after": "5b51d31e56983043bc4224ffbae25d333af0d5e260babe86d7434875e11bcf2e"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.wxss",
+    "before": "599fb53375e4f6381768bccdf1f9b49aa9717513ae8110afa9cfd38125adede6",
+    "after": "4f38c7d187bed3505752c2004e9e43c97a599d16aff780a5311c2eff755f3216"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.js",
+    "before": "de7774b466517d186cb6b728b51feb8429053cecfdfcc138d675254b5ea2cf2d",
+    "after": "bc220c8fcf174a0d56ca87e7027e25029259eafd6aa4ca310426b1658bcd3b0f"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.ts",
+    "before": "03509a24e33addd0870163d99b451dee57e0eaa0ddebd7c6739115c8976b1a1e",
+    "after": "585539f48665e5a6e039e9cb36ff5c792b556b64374e0a385748badcf978ef81"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.wxml",
+    "before": "a7f408966a9a05e6cbb9ab8a44538e207f8dfe4e0f4bc77dc33ce846fc3602a4",
+    "after": "4e61b725a39eb2c461286137ed5743662114fb064075d46b9bfcdd2da8fc2d32"
+  },
+  {
+    "path": "miniprogram/pages/home/home.js",
+    "before": "d40dda0f3e226b3d9724cb51bdced5eded2186e3a1468014fe30087ac41ba420",
+    "after": "848ce9d3885c9af387f2805652eae26cc797f0a4365243326f9a4ca106b76892"
+  },
+  {
+    "path": "miniprogram/pages/home/home.ts",
+    "before": "ffc69c88d519a3732d1bf04e591935e24ffb362c8e8c59fb69145f481a5ac183",
+    "after": "db16ce1e4788c2c1f09811dd0c7f21b6c85de21f8e7f3aba3b62d222da6feeec"
+  },
+  {
+    "path": "miniprogram/pages/home/home.wxml",
+    "before": "12b538bf98c4686b87cfc31f8621de9142d40dca974a26774b4919234e9783a4",
+    "after": "541ef9d543c737b03de25fb64797d71fa1d7985e5314626862be467e8b5e4be9"
+  },
+  {
+    "path": "miniprogram/pages/login/login.js",
+    "before": "bc7e90bc4b39a8aeae312aa8a8e88ba9fe3eff9e3b4387ceb9031d2523688af3",
+    "after": "c4811aa649432850d613683f18d67e92c87c63047a15bd8c92915f0f5c1ce555"
+  },
+  {
+    "path": "miniprogram/pages/login/login.ts",
+    "before": "02558fb6cd07bbeed2e0654cfd35a3588aa08f089c229c97f843db98f0d762ce",
+    "after": "5691243f45985d75513f742ef4e6275189740c0701020c7a6d5eca9f53203740"
+  },
+  {
+    "path": "miniprogram/pages/login/login.wxml",
+    "before": "2cfd25598400740173d201a7adf5c789050dde23350bc21018f59b5ffd3c9998",
+    "after": "57262e2b71b6478d6c039a06099ce0f0d70f4665e489b3cc58c85b89829f5213"
+  },
+  {
+    "path": "miniprogram/pages/login/login.wxss",
+    "before": "50279f684ceec88e3395461e93e8a63d11be7940c978f82149c8c30106613b30",
+    "after": "e4b844a282adcb8c7be5c40e0b66855c89eeba2bf9824dbd868b6fe51af9324c"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.js",
+    "before": "c7be737d6023e2ceffa47adf659f6da83233f9427e551e6b2a88acad98b20695",
+    "after": "34900cd320dcb7ec0861bcdb07a4d904a7bcf87379dbdc60a2e5abea33904a24"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.ts",
+    "before": "0427e907150829e1a1e3c954315772c7d7312ff7aca2d5e7f1c73d5cdc71d2e6",
+    "after": "9e45ad2d382385f35f1e2e262fe856a4ff7c6c1fb74e3ad7a23244a0d7265153"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.wxml",
+    "before": "105baef24abc197a1c12fe8fa662cc2e924b8c666fef76eeb120f96e6a7b9109",
+    "after": "f1713ce914d6bba3795e16b485647b53f45c4b4a0e5993a257645e2405200d3d"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.js",
+    "before": "8a3ced5aa97c4fe3e0315ab206a1642772dfb8eba37cb2ed2275828bd4dda8a7",
+    "after": "e68c09958764a6d227429cb3bb7aa6bb09e54d0c9d7014427136f0d7a06eac3a"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.ts",
+    "before": "3d994291fa60cf05c40161f6ba66d22e532d769fca059dcbdddcefee33e3400d",
+    "after": "62e93c2de8d3db4c9735aeeb08b771a018bd712955cf86345be67f35d80f565a"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.wxml",
+    "before": "3f1521faa48aa7568f93181396d07e6af19852dd0b3ad6fce12f7a2e23706338",
+    "after": "8a819a505af1fdee4bfffaec9e017611bb570b697bc17d0c9e62ea2b12c16e56"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.js",
+    "before": "2225849177f51996f5c0dfbaa8cecf76ac5fbe1023854c697eb087e6ed845a19",
+    "after": "539693165f5643a4451a583d3a7aa27b2139b34e1107dc51cd5724f0fe93f843"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.ts",
+    "before": "65b314c4edfdb954ae9d36f587bbc5fa1db83cb9ffb3d719c7ab14fa03cc9128",
+    "after": "c004d2080d015e9d891f6ff9f58c18a182e0aaaab2be56ab19e5adc17031f9bf"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.wxml",
+    "before": "eb1f9584f8983dabc60c952a82a67ce9385ff002c1a942e5bcbb0b290e971120",
+    "after": "ae782dbecf28605f9ebb08a65af893b8d13dad9ac3c69a04d51565c2391d4096"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.js",
+    "before": "69547d1b9ec7784699bf29923647c6675abedee612dff0efd84597b1c1b44ed1",
+    "after": "255c91a597a3192ba5aad009feacc6330005081c1ebebe53b72005e858cc4923"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.ts",
+    "before": "be1bbcdc637721b9a6bb0367ae2404b55378f73b76d58d6fbf2758ceb3d4621d",
+    "after": "4cd81e6a1508ff244964d9d92cc508ce35efa7267e4448f5a5bccb3948d72088"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.wxml",
+    "before": "c9615f67e7ac6a7d45610d7f323c14a4d4c53316fd3e6a7abaab31e768075ada",
+    "after": "5807361a117f297658c4d07fc80142729f2fa166a5a04caedfd005bf10cc29b6"
+  },
+  {
+    "path": "miniprogram/services/bookings.js",
+    "before": "ebaffb7826a8873a9a5031c27e98327b9312295204ad6ee34e8cb983d9013bde",
+    "after": "d70107ee5ba0c62b107ada6d5f090bacf5ae77f8d14ba13eb9c7f56c2466646b"
+  },
+  {
+    "path": "miniprogram/services/bookings.ts",
+    "before": "0d4c236a1f02886b5d1c827b63e19d91095b5678d12a08b1e2097d791b04ea56",
+    "after": "d52f17d5717f4e05c9506e0f8d5e207579dc91c766d116350929b2fb95a0d50b"
+  },
+  {
+    "path": "miniprogram/services/delivery-download.js",
+    "before": "6a5e092bd4afe043ca4d0db22cf81d2b08ffb3708c8cb1f736ee512276c12cf1",
+    "after": "42739a8495bd278408d05fd49b1cdded79ba0115894b1b07f4f25a7b58f07ca5"
+  },
+  {
+    "path": "miniprogram/services/delivery-download.ts",
+    "before": "e8b3f5246e98194949439322fed1315d79dc93288fd182edbf05de2238dee364",
+    "after": "8ee4ba950fc0f1c338c773d8ac7606073c4e26aa71f45c0f44e6419fa24f45b0"
+  },
+  {
+    "path": "miniprogram/services/delivery-runtime.js",
+    "before": "fad273f6b5fc772fb75f9da536ffe8ffcaa4e5946a0b070f66d5948d7c6caae9",
+    "after": "8c5bacbb6a632783538bb125b69ef892046af1531805c9b7a85295b545c4a86c"
+  },
+  {
+    "path": "miniprogram/services/delivery-runtime.ts",
+    "before": "8af543d49c6a0f03543388f53b96457830f14785d0fabfde09cafc2897f98e70",
+    "after": "8f44e548f2ea62302c3e48c93423e06d761d384bbd7cae8f260e0059a946f9d7"
+  },
+  {
+    "path": "miniprogram/services/gallery-controller.js",
+    "before": "42643b48dc35b4a3cc18c9b31099edcfd4ace8aef8c6564d94176729a71e1dfc",
+    "after": "4c97f9681704b1e802ddd5b8a33775e5f378c484b32ec61fcf1902b6a5c47738"
+  },
+  {
+    "path": "miniprogram/services/gallery-controller.ts",
+    "before": "836ce2eff40dd4b19be15cacc9922753479cdd85ba18db5481f8d0bcd5c0f25c",
+    "after": "c3336250bd2c054faaf4d8a503ed4c7d2ba771f2aaa9f7aaea071209a3762d5d"
+  },
+  {
+    "path": "miniprogram/services/gallery-runtime.js",
+    "before": "354140558a7ffd73c6ef325207b6603c46d3763ac770b847dcd6a0e10a6c219f",
+    "after": "14399adf51fe39b0ab4b0fae02b83281161ba96d13f0fd1b1459ceb59f77bff4"
+  },
+  {
+    "path": "miniprogram/services/gallery-runtime.ts",
+    "before": "4f3f38f8715085d3e1fa7c70414c523e377fd36f590d0e2d0c448af6177305a6",
+    "after": "e9f9eb037d501973a03f0ff0211a02df1861d8573c5e2e82318f490948ed9045"
+  },
+  {
+    "path": "miniprogram/services/selection-controller.js",
+    "before": "a7e65c58f51bb063cd2e34ec0bdf737137c364b058e2fe3b5da08ea879fc1c5b",
+    "after": "27142a26596c06973d45830fc5dcb19aae5634e64a1cbbb406b5cff8c9c27128"
+  },
+  {
+    "path": "miniprogram/services/selection-controller.ts",
+    "before": "3f440664524e6a899589ca2f1d7821778a40e0f94b6c87c14008e03964bc225a",
+    "after": "e1f853586040fdceb3b6584c9d493cdc3bc3c19e98f919962352b9f36e83a12d"
+  },
+  {
+    "path": "miniprogram/services/service-orders.js",
+    "before": "10542650fe52caf4b30918472b9e24df8936e82bab932350d8754a19ad247e98",
+    "after": "6401dc7cf755cf07fe0333968208ce3cde78869096be17fba6e554a98e6ae55b"
+  },
+  {
+    "path": "miniprogram/services/service-orders.ts",
+    "before": "a37cf618ba10f1a38e8e5e83a5a8a36568f00f2152b9ecaa6a5e38c34855f0b2",
+    "after": "27b505b5b03a16488a30824ae9b0d462cb2c3fee73e6ccc3d33235a390f27bc7"
+  },
+  {
+    "path": "scripts/native-m2-scene.cjs",
+    "before": "a4264d0290b44344ca0d9a8a48d42e2459ffc263063f2ac32f331510f09d3c28",
+    "after": "0357226be678f2a9c7da28044a792175ebba8ee15ea24842bf06627f968a570e"
+  },
+  {
+    "path": "scripts/native-m6-layout.cjs",
+    "before": "792c07ae6a7762e32b920f68173e31084f387cefe48bb3161698dcd16ce9edcb",
+    "after": "f42db8f49734ac5a2cfe636fbc7c8f91a64de01c17c2fa510a1db72adc847c1f"
+  },
+  {
+    "path": "scripts/regress-m2.cjs",
+    "before": "eeb17a3edff5bad1c40abfc81c5f9673ae518ca951dd5709c25b1ef1cc5c7f71",
+    "after": "6539cf181d85b94c0001fa29d06b06c5635fd0701fd0b9b5b70d52bebc7a7a86"
+  },
+  {
+    "path": "tests/component/customer-delivery-pages.test.ts",
+    "before": "24c99e5e85eb8eeaad5e6bbd5ec5055f55205e38a079a66ed5390052bcc07665",
+    "after": "2962eccec61f66e291b8d6682d7c9304315ab882d335ffd272a11779dd89a347"
+  },
+  {
+    "path": "tests/component/customer-gallery-pages.test.ts",
+    "before": "9a5caf1cb2c21368bf7887465fe5399c3c18190e4bb18fe21d112918110f939f",
+    "after": "4015b5f6340cbef16cf57f86af53e887d4f7daad87a6da6f9adaf11917bd64d1"
+  },
+  {
+    "path": "tests/component/interaction-pages.test.ts",
+    "before": "00d1008c1353d56c53081a159fd352e60df9e78b4e30d8ca3dc4f539423aabe0",
+    "after": "be6958511a1d2517ff9416c97220533ffdfdfbada0ec3a726911090cb8e7454e"
+  },
+  {
+    "path": "tests/component/roadshow-booking-directory.test.ts",
+    "before": "81d542538f701d6637927be212f6399865e2858889e15348ebc0a552061df49f",
+    "after": "ad3693db62c68bebd7f1f8adb760e2f60ccc5c76a1b11c569cf2901918ffcde7"
+  },
+  {
+    "path": "tests/component/wechat-auth-pages.test.ts",
+    "before": "72233ffbdfd7903342bacc12f0d684630f9ab03c1218ab19b5682f6312371eb1",
+    "after": "464b943fce7eec4206bb5543d0910f678ff71950b62647d6705c8feab1f032b4"
+  },
+  {
+    "path": "tests/unit/customer-gallery.test.ts",
+    "before": "15b51d32ecb5d740fe016184791423288c4ae7ab51180aed22ed9e72f6411bed",
+    "after": "8672e3bd2224cdbc244f84e685af2bf77986aba4b06f3981793bd57df0854b49"
+  },
+  {
+    "path": "tests/unit/delivery-download.test.ts",
+    "before": "3e5aef6c7e94416ce66a66bafab75eb55d090180d9ff46fc43549d9b98f5db5c",
+    "after": "2e9b102155df91a7691df55b1dc47131d89162cc726cee2ce644166743881e65"
+  },
+  {
+    "path": "tests/unit/m2-bookings.test.ts",
+    "before": "09142bfad137b631a11a6720773856f1975c4904fda3b63bea690ed36a6f396d",
+    "after": "f338632078afa75cdc305f12f22315a804405091b9ba3523f1685976aa14d9af"
+  },
+  {
+    "path": "tests/unit/retouch-review-page.test.ts",
+    "before": "83f4f17b1b5dfb14f4627c4af576774801a1be6f51b9c44014d0d191099d3232",
+    "after": "e54bf7c363284e12cc589cd7c8abec3eb1dd197ec0b8fc281c94179b44fc46bf"
+  },
+  {
+    "path": "tests/unit/unified-orders.test.ts",
+    "before": "52748fc473a55597e4787844c5ebe5171f7b0c111f62e712b51e1298a30983f8",
+    "after": "209277eee52704b53dfbdd91fd2ab4bb0e363eccef1723bded0198fe638bce46"
+  }
+]

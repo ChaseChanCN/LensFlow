@@ -1,0 +1,22 @@
+[
+  {
+    "root": "C:\\Users\\Chase\\Desktop\\LensFlow-Wechat",
+    "head": "b878566ca5a6b103200ab8d0201cc389c25fc010",
+    "branch": "dev/wechat",
+    "commonDir": "C:/Users/Chase/Desktop/LensFlow/.git",
+    "headUnchanged": true,
+    "branchUnchanged": true,
+    "gitStatusUnchanged": true,
+    "changed": []
+  },
+  {
+    "root": "C:\\Users\\Chase\\Desktop\\LensFlow-HarmonyOS",
+    "head": "UNAVAILABLE",
+    "branch": "codex/h0-h1",
+    "commonDir": ".git",
+    "headUnchanged": true,
+    "branchUnchanged": true,
+    "gitStatusUnchanged": true,
+    "changed": []
+  }
+]

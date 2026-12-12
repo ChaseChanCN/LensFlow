@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED_LOCAL_TOOL_TESTS",
+  "newR2Tests": {
+    "passed": 107,
+    "failed": 0,
+    "skipped": 0
+  },
+  "S1RRegression": {
+    "passed": 131,
+    "skipped": 1
+  },
+  "combined": {
+    "passed": 238,
+    "skipped": 1,
+    "failed": 0,
+    "errors": 0,
+    "exitCode": 0
+  },
+  "legacyOperator": {
+    "passed": 18,
+    "exitCode": 0
+  },
+  "lintExitCode": 0,
+  "formatExitCode": 0,
+  "syntaxFiles": 23,
+  "r2SyntaxFiles": 9,
+  "skipReason": "Windows actual symlink creation permission; simulated link rejection passes",
+  "networkAndProcessesBlockedInNewTests": true,
+  "remoteTestsRun": false,
+  "backendFullSuiteRerun": false,
+  "log": "all-tool-tests-release.log",
+  "xml": "all-tool-tests-release.xml",
+  "initialLintFailureRetained": "lint-final.log"
+}

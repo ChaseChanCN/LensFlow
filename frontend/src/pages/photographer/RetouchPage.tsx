@@ -1,21 +1,23 @@
 import { useState, useRef } from 'react'
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useQuery, useMutation, useQueryClient, useIsMutating } from '@tanstack/react-query'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
+import { orderReturn, businessReturnLabel } from '@/utils/businessNavigation'
+import { getOrder, updateOrderStatus } from '@/api/orders'
+import { hasOrderPhotoWriteAccess } from '@/api/business'
+import { useBusinessSession } from '@/components/business/useBusinessSession'
+import { useAuthStore } from '@/stores/auth'
 import {
   listRetouchTasks,
   uploadRetouchVersion,
   listRetouchVersions,
-  createFeedback,
   listFeedback,
-  confirmAllRetouch,
   type RetouchTask,
   type RetouchVersion,
   type RetouchFeedback,
 } from '@/api/retouch'
 import { Layout } from '@/components/Layout'
 import { extractErrorMessage } from '@/api/auth'
-import { useAuthStore } from '@/stores/auth'
-import { LargeTitle, ListGroup, ListItem, Button, Textarea, StatusBadge, EmptyState, LoadingState, ErrorState, Spinner } from '@/components/ui'
+import { LargeTitle, ListGroup, ListItem, Button, StatusBadge, EmptyState, LoadingState, ErrorState, Spinner } from '@/components/ui'
 
 const TASK_STATUS_MAP: Record<string, string> = {
   pending: 'pending', in_progress: 'analyzing', preview_uploaded: 'confirmed',
@@ -25,23 +27,40 @@ const TASK_STATUS_MAP: Record<string, string> = {
 export function RetouchPage() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const queryClient = useQueryClient()
-  const [error, setError] = useState('')
-  const user = useAuthStore((s) => s.user)
-  const isPhotographer = user?.role === 'photographer'
+  const [search] = useSearchParams()
   const orderId = Number(id)
+  const userId = useAuthStore(state => state.user?.id)
+  const business = useBusinessSession()
+  const client = useQueryClient()
+  const uploads = useIsMutating({ mutationKey: ['retouch-upload', orderId] })
+  const order = useQuery({
+    queryKey: ['order', id, userId],
+    queryFn: () => getOrder(orderId),
+    enabled: Number.isSafeInteger(orderId) && orderId > 0 && business.isSuccess,
+  })
 
-  const { data: tasks, isLoading, isError, refetch } = useQuery({
+  const { data: tasks, isLoading, isError, isFetching, refetch } = useQuery({
     queryKey: ['retouch-tasks', id],
     queryFn: () => listRetouchTasks(orderId),
     enabled: !!id,
   })
-
-  const confirmMutation = useMutation({
-    mutationFn: () => confirmAllRetouch(orderId),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['retouch-tasks', id] }),
-    onError: (err) => setError(extractErrorMessage(err)),
+  const publish = useMutation({
+    mutationFn: () => updateOrderStatus(orderId, 'WAITING_CLIENT_CONFIRM', 'upload_preview'),
+    onSuccess: (value) => {
+      if (value.id === orderId) client.setQueryData(['order', id, userId], value)
+      void client.invalidateQueries({ queryKey: ['order', id] })
+      void client.invalidateQueries({ queryKey: ['order-timeline', id] })
+      void client.invalidateQueries({ queryKey: ['orders'] })
+    },
+    onError: () => {
+      void client.invalidateQueries({ queryKey: ['order', id] })
+      void refetch()
+    },
   })
+  const canPublish = !business.isError && !order.isError && order.data?.id === orderId
+    && order.data.status === 'RETOUCHING' && hasOrderPhotoWriteAccess(business.data, order.data)
+  const allPreviewsReady = !!tasks?.length && tasks.every(task =>
+    task.order_id === orderId && ['preview_uploaded', 'confirmed'].includes(task.status))
 
   if (isLoading) {
     return <Layout><LoadingState label="正在加载修图任务" /></Layout>
@@ -53,29 +72,24 @@ export function RetouchPage() {
         title="修图协作"
         subtitle={`订单 #${orderId}`}
         action={
-          <Button type="button" variant="plain" onClick={() => navigate(-1)}>← 返回</Button>
+          <Button type="button" variant="plain" onClick={() => navigate(orderReturn(search.get('returnTo'), orderId))}>← {businessReturnLabel(orderReturn(search.get('returnTo'), orderId))}</Button>
         }
       />
-
-      {error && (
-        <div role="alert" className="mx-4 mb-2 rounded-card bg-error-bg px-4 py-3 text-body-sm text-error-label">
-          {error}
-        </div>
-      )}
 
       {isError ? <ErrorState title="修图任务加载失败" onRetry={() => { void refetch() }} /> : tasks && tasks.length > 0 ? (
         <>
           {tasks.map((task) => (
-            <RetouchTaskSection key={task.id} task={task} isPhotographer={isPhotographer} />
+            <RetouchTaskSection key={task.id} task={task} publishing={publish.isPending} />
           ))}
 
-          {!isPhotographer && (
-            <div className="px-4 pt-4">
-              <Button effect="beam" type="button" size="lg" fullWidth onClick={() => { setError(''); confirmMutation.mutate() }} loading={confirmMutation.isPending}>
-                确认全部修图
-              </Button>
-            </div>
-          )}
+          {canPublish && <div className="space-y-2 px-4 py-3">
+            {!allPreviewsReady && <p className="text-label-muted">请先为每个修图任务上传可供审阅的预览。</p>}
+            {publish.isError && <p role="alert">{extractErrorMessage(publish.error)}</p>}
+            <Button loading={publish.isPending} disabled={!allPreviewsReady || isFetching || uploads > 0 || publish.isPending}
+              onClick={() => publish.mutate()}>提交客户审阅</Button>
+          </div>}
+          {order.data?.id === orderId && order.data.status === 'WAITING_CLIENT_CONFIRM' &&
+            <p role="status" className="px-4 py-3 text-label-muted">预览已提交，等待客户审阅。</p>}
         </>
       ) : (
         <ListGroup>
@@ -86,8 +100,7 @@ export function RetouchPage() {
   )
 }
 
-function RetouchTaskSection({ task, isPhotographer }: { task: RetouchTask; isPhotographer: boolean }) {
-  const [feedbackText, setFeedbackText] = useState('')
+function RetouchTaskSection({ task, publishing }: { task: RetouchTask; publishing: boolean }) {
   const [error, setError] = useState('')
   const fileInputRef = useRef<HTMLInputElement>(null)
   const queryClient = useQueryClient()
@@ -103,19 +116,12 @@ function RetouchTaskSection({ task, isPhotographer }: { task: RetouchTask; isPho
   })
 
   const uploadMutation = useMutation({
+    mutationKey: ['retouch-upload', task.order_id],
     mutationFn: (file: File) => uploadRetouchVersion(task.id, file),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['retouch-versions', task.id] })
       queryClient.invalidateQueries({ queryKey: ['retouch-tasks'] })
-    },
-    onError: (err) => setError(extractErrorMessage(err)),
-  })
-
-  const feedbackMutation = useMutation({
-    mutationFn: (content: string) => createFeedback(task.id, content),
-    onSuccess: () => {
-      setFeedbackText('')
-      queryClient.invalidateQueries({ queryKey: ['retouch-feedback', task.id] })
+      queryClient.invalidateQueries({ queryKey: ['order', String(task.order_id)] })
     },
     onError: (err) => setError(extractErrorMessage(err)),
   })
@@ -132,11 +138,11 @@ function RetouchTaskSection({ task, isPhotographer }: { task: RetouchTask; isPho
         </div>
       )}
 
-      {isPhotographer && (
+      <>
         <ListGroup header="上传预览">
           <ListItem
             title="点击选择预览图"
-            disabled={uploadMutation.isPending}
+            disabled={uploadMutation.isPending || publishing}
             aria-busy={uploadMutation.isPending}
             trailing={uploadMutation.isPending ? <Spinner decorative size="sm" /> : undefined}
             subtitle="支持 JPEG/PNG"
@@ -145,12 +151,12 @@ function RetouchTaskSection({ task, isPhotographer }: { task: RetouchTask; isPho
             isLast
           />
         </ListGroup>
-      )}
+      </>
       <input
         ref={fileInputRef}
         type="file"
         aria-label={`选择任务 #${task.id} 预览图`}
-        disabled={uploadMutation.isPending}
+        disabled={uploadMutation.isPending || publishing}
         accept="image/jpeg,.jpg,.jpeg,image/png,.png"
         onChange={(e) => {
           const file = e.target.files?.[0]
@@ -192,31 +198,7 @@ function RetouchTaskSection({ task, isPhotographer }: { task: RetouchTask; isPho
         </ListGroup>
       )}
 
-      {!isPhotographer && (
-        <>
-          <div className="px-4 pt-4">
-            <Textarea
-              label="反馈意见"
-              aria-label={`任务 #${task.id} 反馈意见`}
-              value={feedbackText}
-              onChange={(e) => setFeedbackText(e.target.value)}
-              placeholder="输入反馈意见..."
-              rows={2}
-            />
-          </div>
-          <div className="px-4 pt-3">
-            <Button
-              variant="tinted"
-              type="button"
-              onClick={() => { if (feedbackText.trim()) { setError(''); feedbackMutation.mutate(feedbackText) } }}
-              disabled={!feedbackText.trim()}
-              loading={feedbackMutation.isPending}
-            >
-              提交反馈
-            </Button>
-          </div>
-        </>
-      )}
+
     </>
   )
 }

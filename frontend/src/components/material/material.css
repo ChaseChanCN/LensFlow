@@ -104,30 +104,26 @@
 .lf-material .material-summary-symbol { color:var(--mat-accent);font-size:38px;line-height:1; }
 .lf-material .material-analysis-summary-body p { color:var(--mat-body);font-size:13px;line-height:1.8;margin-top:10px; }
 .lf-material .material-summary-count { margin-left:auto;font-family:var(--font-mono);font-size:36px;font-weight:300;color:var(--mat-accent); }
-.lf-material .material-analysis-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:0 16px;min-height:396px; }
+.lf-material .material-analysis-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:16px;padding:0 16px; }
 .lf-material .material-analysis-placeholder { min-height:396px;border:1px solid var(--mat-border);border-radius:16px;background:var(--mat-panel);display:flex;align-items:center;justify-content:center; }
 .lf-material .material-summary-placeholder { min-height:114px;border:1px solid var(--mat-border);border-radius:18px;background:var(--mat-panel);padding:28px;display:flex;flex-direction:column;justify-content:center;gap:15px; }
 .lf-material .material-summary-placeholder>span { width:42%;height:8px;background:var(--mat-skeleton);border-radius:4px; }.lf-material .material-summary-placeholder>span:last-child { width:68%; }
 .lf-material .material-analysis-grid[data-photo-count="1"] { grid-template-columns:1fr; }
 .lf-material .material-analysis-grid[data-photo-count="0"] { grid-template-columns:1fr; }
-.lf-material .material-analysis-grid[data-photo-count="1"] .material-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
-.lf-material .material-analysis-photo { min-width:0;overflow:hidden;border:1px solid var(--mat-border);border-radius:16px;background:var(--mat-panel); }
-.lf-material .material-analysis-photo-heading { padding:26px 24px;border-bottom:1px solid var(--mat-line);position:relative; }
-.lf-material .material-analysis-photo-heading h2 { margin:12px 0 0;font-size:18px;font-weight:500;letter-spacing:-.2px;overflow-wrap:anywhere; }
-.lf-material .material-analysis-photo-tag { position:absolute;top:23px;right:24px;border:1px solid var(--mat-tag-border);border-radius:24px;padding:4px 9px;color:var(--mat-accent);font-size:10px; }
-.lf-material .material-metrics { display:grid;grid-template-columns:1fr 1fr;padding:5px 8px; }
-.lf-material .material-metrics>.ml-4 { display:none; }
-.lf-material .material-metrics>div.flex { flex-direction:column;align-items:flex-start;gap:11px;padding:20px 16px;border-bottom:1px solid var(--mat-line); }
-.lf-material .material-metrics>div.flex>div { width:100%;max-width:100%;text-align:left; }
-.lf-material .material-metrics>div.flex>div:first-child span { color:var(--mat-muted);font-size:11px; }
-.lf-material .material-metrics>div.flex>div:last-child { font-family:var(--font-numeric);font-size:22px;font-weight:400;color:var(--mat-metric);line-height:1.3; }
-.lf-material .material-metrics>div.flex:nth-last-child(1) { border-bottom:0; }
-.lf-material .material-review-actions { border-top:1px solid var(--mat-line);padding:18px 24px;gap:10px; }
-.lf-material .material-review-actions>button { min-height:38px;border-radius:999px;font-size:12px; }
+.lf-material .material-analysis-photo { min-width:0;border-radius:16px;background:var(--mat-panel);padding:16px; }
+.material-analysis-photo-heading { display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px; }
+.material-analysis-photo-heading h2 { margin:0;font-size:16px;font-weight:600;overflow-wrap:anywhere; }
+.material-analysis-photo-heading p,.material-analysis-photo dt { margin-top:4px;color:var(--mat-muted);font-size:12px; }
+.material-metrics,.material-analysis-findings { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0 0; }
+.material-metrics > div { padding:8px;border-radius:8px;background:var(--mat-control); }
+.material-metrics dd { margin-top:4px;font-size:18px;font-variant-numeric:tabular-nums; }
+.material-analysis-findings { grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)); }
+.material-analysis-findings dd { margin-top:4px;font-size:13px;overflow-wrap:anywhere; }
+.lf-material .material-review-actions { flex-wrap:wrap;border-top:1px solid var(--mat-line);padding:8px 0 0;margin-top:16px;gap:8px; }
+.lf-material .material-review-actions>button { min-height:44px;font-size:12px; }
 .lf-material .material-login { max-width:1360px;min-height:100vh;margin:0 auto;display:flex;flex-direction:column;padding:0 64px; }
 .lf-material .material-login-top { display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:92px;border-bottom:1px solid var(--mat-line); }
 .lf-material .material-login-wordmark { display:flex;align-items:center;gap:12px;font-size:20px;font-weight:650;letter-spacing:-.7px; }
-.lf-material .material-login-wordmark>span:first-child { font-size:29px;font-weight:400; }
 .lf-material .material-login-edition { font-family:var(--font-mono);font-size:9px;letter-spacing:1.2px;font-weight:400;color:var(--mat-muted);margin-left:12px; }
 .lf-material .material-login-body { display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:100px;align-items:center;flex:1;padding:70px 0; }
 .lf-material .material-login-story h2 { font-size:clamp(38px,4vw,60px);font-weight:500;line-height:1.4;letter-spacing:-2px;margin:0; }
@@ -158,4 +154,4 @@
 @media(max-width:720px) { .lf-material .material-login { padding:0 24px; }.lf-material .material-login-top { min-height:78px; }.lf-material .material-login-top>.material-overline { display:none; }.lf-material .material-login-body { grid-template-columns:1fr;gap:30px;padding:36px 0 42px; }.lf-material .material-login-story h2 { font-size:35px;line-height:1.35;letter-spacing:-1.4px; }.lf-material .material-login-story .material-eyeline { margin-bottom:17px; }.lf-material .material-story-description { font-size:12px;margin-top:18px; }.lf-material .material-light-study,.lf-material .material-story-footnote { display:none; }.lf-material .material-login-panel { padding:30px 25px; }.lf-material .material-login-panel h1 { font-size:29px; }.lf-material .material-login-footer { flex-wrap:wrap;gap:10px;font-size:8px; }.lf-material .material-login-edition { font-size:7px;margin-left:5px; }.lf-material .material-page-heading { padding-top:32px;padding-bottom:26px; }.lf-material .material-page-heading h1 { font-size:35px;letter-spacing:-1.2px; }.lf-material .material-page-index { display:none; }.lf-material .material-stat-grid { gap:10px; }.lf-material .material-stat-grid button.material-stat-card { padding:18px 14px; }.lf-material .material-stat-label { font-size:11px; }.lf-material .material-stat-grid strong { font-size:42px;margin:18px 0; }.lf-material .material-stat-grid .material-overline { font-size:7px;letter-spacing:.2px; }.lf-material .material-analysis-grid { grid-template-columns:1fr; }.lf-material .material-analysis-summary-body { padding:22px 20px;gap:15px; }.lf-material .material-summary-count { font-size:27px; }.lf-material .material-summary-symbol { font-size:29px; }.lf-material .material-analysis-summary-body .material-overline { font-size:8px; }.lf-material .material-layout>nav>div { min-height:74px;padding:0 24px; } }
 @media(max-width:480px) { .lf-material .material-layout>nav>div { padding:0 20px; }.lf-material .material-layout>nav>div>a { font-size:17px;gap:7px; }.lf-material .material-logo-symbol { font-size:23px; }.lf-material .material-layout>nav>div>div a,.lf-material .material-layout>nav button { padding:8px 11px;font-size:12px; }.lf-material .material-layout>main { padding:0 4px; }.lf-material .material-stat-grid { grid-template-columns:1fr;gap:12px; }.lf-material .material-stat-grid button.material-stat-card { display:grid;grid-template-columns:1fr auto;align-items:center;padding:18px 22px; }.lf-material .material-stat-label { font-size:13px; }.lf-material .material-stat-label>span { display:none; }.lf-material .material-stat-grid strong { grid-column:2;grid-row:1/3;font-size:40px;margin:0 0 0 20px; }.lf-material .material-stat-grid .material-overline { grid-column:1;font-size:8px;margin-top:10px; }.lf-material .effects-shortcuts { padding:24px; }.lf-material .effects-liquid { margin-right:auto; }.lf-material .material-analysis-summary-body { align-items:flex-start; }.lf-material .material-summary-count { display:none; }.lf-material .material-analysis-summary-body p { font-size:12px; }.lf-material .material-workspace-footer { font-size:9px;gap:12px;flex-wrap:wrap; } }
 @media(prefers-reduced-motion:reduce) { .lf-material .material-stat-grid button.material-stat-card { transition:none; } }
-@media(max-width:720px) { .lf-material .material-analysis-grid[data-photo-count="1"] .material-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .material-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }

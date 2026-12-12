@@ -1,0 +1,39 @@
+{
+  "status": "AUTH_WINDOW_RENEWED",
+  "events": [
+    {
+      "event": "READY_FOR_RENEWAL_APPROVAL"
+    },
+    {
+      "event": "AUTH_WINDOW_RENEWED",
+      "status": "AUTH_WINDOW_RENEWED",
+      "pilotId": "roadshow-35ba45d1b87ff3b6",
+      "expiresAt": "2026-11-03T14:58:53+00:00",
+      "apiContainerID": "c0d94cfda7de02a2c8dd54fbf4abdff35a55111c5d38c5cf23e43d3899edd8a9",
+      "imageID": "sha256:8bf8182188ae89b314f957678610ae27a2a897c6625af82a98a032493d83882f",
+      "sourceSHA256": "589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+      "limits": {
+        "sms": 2,
+        "wechat-request": 20,
+        "wechat-phone": 0
+      },
+      "beforeUsed": {
+        "sms": 0,
+        "wechat-request": 0,
+        "wechat-phone": 0
+      },
+      "afterUsed": {
+        "sms": 0,
+        "wechat-request": 0,
+        "wechat-phone": 0
+      },
+      "quotaReset": false,
+      "migrationExecuted": false,
+      "providerCallsByOperator": 0,
+      "originalServicesUnchanged": true
+    }
+  ],
+  "automaticRetry": false,
+  "sshExitCode": 0,
+  "connectionClosed": true
+}

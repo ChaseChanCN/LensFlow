@@ -1,0 +1,13 @@
+{
+  "approved": false,
+  "planSHA256": "a1095cea2e4e05dffb0e409d3f9744459f1f59c0527377693445b1a593a23a6d",
+  "issuedAt": "2026-11-11T04:50:54.015128+00:00",
+  "expiresAt": "2026-11-11T05:10:54.015128+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "providerCalls": 0,
+  "sourceMigration": false,
+  "sourcePromotion": false,
+  "serviceReplacement": false,
+  "userReference": "CURRENT_CLOUD_TASK_RECOVERY_AND_ADMIN_ACCESS_REQUIRED"
+}

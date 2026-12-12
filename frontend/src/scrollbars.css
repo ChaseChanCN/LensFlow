@@ -1,0 +1,11 @@
+/* A single policy for pages, nested regions and portals. Native overflow,
+   scrolling, keyboard input and focus scrolling remain unchanged. */
+:where(html, body, body *) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+:where(html, body, body *)::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

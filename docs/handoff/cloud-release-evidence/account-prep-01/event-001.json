@@ -1,0 +1,22 @@
+{
+  "at": "2026-11-10T13:50:37.335811+00:00",
+  "operation": "status",
+  "result": {
+    "ok": true,
+    "data": {
+      "ready": true,
+      "maskedPhone": "+86158****2836",
+      "canInitialize": true,
+      "initialized": false,
+      "role": "client",
+      "smsAttempted": false,
+      "maxSMS": 1,
+      "expiresAt": "2026-11-10T14:09:42.476333+00:00"
+    }
+  },
+  "counts": {
+    "status": 1,
+    "send": 0,
+    "initialize": 0
+  }
+}

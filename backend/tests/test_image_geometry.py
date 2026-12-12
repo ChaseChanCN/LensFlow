@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 from PIL import Image, ImageOps
 
-from app.schemas.image_edit import EditParametersV2, GeometryParameters
+from app.schemas.image_edit import EditParametersV2, GeometryParameters, GeometryParametersV3
 from app.services.image_editor import apply_edits, decode_jpeg, encode_jpeg
 from app.services.image_geometry import geometry_image
 from tests.media_fixtures import SAMPLE
@@ -45,6 +45,59 @@ def test_v2_default_equals_v1_and_preview_metadata(client, jpeg_case):
     )
     with Image.open(BytesIO(preview.content)) as image:
         assert max(image.size) == 128
+
+
+def test_v3_straighten_is_bounded_and_applies_before_crop(client, jpeg_case):
+    _, _, _, photo, storage, headers = jpeg_case
+    url = f"/api/v1/photos/{photo.id}"
+    path = Path(storage.get_path(photo.storage_key))
+    source_bytes = path.read_bytes()
+    geometry = {"rotation_quadrants": 1, "straighten_degrees": 7.4}
+    default = client.post(
+        url + "/export",
+        headers=headers,
+        json={
+            "edit": {"schema_version": 3, "geometry": {"rotation_quadrants": 1}, "advanced": {}},
+        },
+    )
+    edited = client.post(
+        url + "/export",
+        headers=headers,
+        json={
+            "edit": {"schema_version": 3, "geometry": geometry, "advanced": {}},
+        },
+    )
+    assert edited.status_code == default.status_code == 200
+    assert edited.content != default.content
+    with Image.open(BytesIO(edited.content)) as rendered:
+        assert rendered.size == (606, 517)
+    crop = {"x": 0.1, "y": 0.2, "width": 0.6, "height": 0.5}
+    cropped = client.post(
+        url + "/preview?max_side=1024",
+        headers=headers,
+        json={
+            "edit": {"schema_version": 3, "geometry": {**geometry, "crop": crop}, "advanced": {}},
+        },
+    )
+    assert cropped.status_code == 200
+    with Image.open(BytesIO(cropped.content)) as rendered:
+        assert rendered.size == (365, 259)
+    assert path.read_bytes() == source_bytes
+    for version, degrees in ((2, 7.4), (3, 45.1)):
+        edit = {"schema_version": version, "geometry": {"straighten_degrees": degrees}}
+        if version == 3:
+            edit["advanced"] = {}
+        assert client.post(url + "/export", headers=headers, json={"edit": edit}).status_code == 422
+
+
+def test_straighten_keeps_all_corners_covered():
+    for width, height in ((7, 5), (5, 7), (110, 12), (1, 51), (51, 1)):
+        with Image.new("RGB", (width, height), (170, 170, 170)) as image:
+            for angle in (-45, -0.1, 0.1, 45):
+                geometry = GeometryParametersV3(straighten_degrees=angle)
+                with geometry_image(image, geometry) as result:
+                    assert result.size == (width, height)
+                    assert np.asarray(result).min() >= 169
 
 
 @pytest.mark.parametrize("max_side", [None, 1024, 127, 31])

@@ -1,0 +1,16 @@
+{
+  "userReportedRollback": true,
+  "liveVerification": false,
+  "remoteAuthorizationProven": false,
+  "ok": false,
+  "status": "ROLLBACK_SCOPE_NOT_VERIFIED",
+  "factSource": "User S1-RB statement: rollback to before Codex Staging deployment",
+  "rollbackType": null,
+  "snapshotId": null,
+  "snapshotCreatedAt": null,
+  "rollbackExecutedAt": null,
+  "includedDisks": null,
+  "excludedDisks": null,
+  "postRollbackInstanceIdentity": null,
+  "dataPreservation": "NOT_VERIFIED"
+}

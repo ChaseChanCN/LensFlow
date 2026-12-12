@@ -1,0 +1,16 @@
+{
+  "status": "CUTOVER_PRIVATE_RELEASE_CREATED",
+  "apiDeployed": false,
+  "webPublished": false,
+  "sourceMigrated": false,
+  "sourcePromoted": false,
+  "automaticRollback": false,
+  "siteIndexAdmission": {
+    "ownerUID": 0,
+    "ownerGID": 0,
+    "mode": "0o644",
+    "bytes": 964,
+    "sha256": "aca962941876cf475883356ad27e9c7ab38056b86a4ec7a01f9174c74b189314"
+  },
+  "releaseDirectory": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05"
+}

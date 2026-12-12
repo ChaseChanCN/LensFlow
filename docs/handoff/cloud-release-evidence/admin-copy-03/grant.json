@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "planSHA256": "16c051d1e596bf7d8992d34713f6c6640ef260b3a76228b856a660576bf82904",
+  "issuedAt": "2026-11-11T08:28:42.697722+00:00",
+  "expiresAt": "2026-11-11T09:28:42.697722+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "providerCalls": 0,
+  "sourceMigration": false,
+  "sourcePromotion": false,
+  "serviceReplacement": false,
+  "userReference": "Latest user explicitly says missed previous check and requests reopen. Previous02 closed with authenticate0. New singleSSH/60min, read-only reuse of preparedcopy, no role/password/SMS/source changes."
+}

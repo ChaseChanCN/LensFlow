@@ -1,0 +1,10 @@
+{
+  "status": "CUTOVER_PRIVATE_RELEASE_CREATED",
+  "webPublished": false,
+  "apiChanged": false,
+  "databaseChanged": false,
+  "authConfigurationChanged": false,
+  "providerCalls": 0,
+  "automaticRollback": false,
+  "releaseDirectory": "/opt/lensflow-staging-v3/releases/cloud-1324f7824fef-c995287d"
+}

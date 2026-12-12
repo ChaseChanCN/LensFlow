@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "{\"status\": \"STAGED_SOURCE_ONLY\", \"from\": \"b0ecf1ae52c65adf7759e6a30436920a99983a1942935a0584e1e48c91a97556\", \"to\": \"6a8b1be53da49168c181b4aa6f066b302ad0781a9be5ef189ec69cb720e0f188\", \"databaseAndSecretsUnchanged\": true, \"migration\": \"explicit migrate-check still required\"}\n{\"status\": \"VERIFIED_SOURCE\", \"namespace\": \"lensflow_s1_7559cb5ce249331c\", \"binding\": \"127.0.0.1\", \"dbPublished\": false, \"externalChannels\": \"disabled\", \"publicHTTPS\": \"BLOCKED\", \"sourceSHA\": \"6a8b1be53da49168c181b4aa6f066b302ad0781a9be5ef189ec69cb720e0f188\"}\n",
+  "stderr": ""
+}

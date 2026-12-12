@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-19T22:15:05.526317+08:00",
+  "frozenSourcesChecked": {
+    "canonical": 569,
+    "candidate": 493
+  },
+  "sourceDrift": [],
+  "apiRows": 127,
+  "fileDecisionRows": 153,
+  "riskCounts": {
+    "P0 BLOCKER": 4,
+    "P1 HIGH": 6,
+    "P2 MEDIUM": 2
+  },
+  "brokenReportLinks": [],
+  "status": "PASS",
+  "scope": "Only new LF-041 docs/evidence written after formal task; old product changes retained, not silently reverted",
+  "sourceSetChanges": {
+    "canonical": {
+      "added": [],
+      "removed": []
+    },
+    "candidate": {
+      "added": [],
+      "removed": []
+    }
+  }
+}

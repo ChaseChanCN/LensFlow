@@ -1,0 +1,116 @@
+INFO:     Uvicorn running on http://127.0.0.1:62650 (Press CTRL+C to quit)
+INFO:     Started parent process [11388]
+{"process_id": 18320, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 18320, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 11500, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 11500, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 18320, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+{"process_id": 11500, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+{"process_id": 11500, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 18320, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 18320, "event": "service_log", "logger": "uvicorn.error", "level": "ERROR"}
+Process SpawnProcess-1:
+Traceback (most recent call last):
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\uvicorn\supervisors\multiprocess.py", line 77, in target
+    self.server.run(sockets)
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\uvicorn\server.py", line 86, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\uvicorn\server.py", line 90, in serve
+    await self._serve(sockets)
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\uvicorn\server.py", line 105, in _serve
+    await self.startup(sockets=sockets)
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\uvicorn\server.py", line 154, in startup
+    server = await loop.create_server(create_protocol, sock=sock, ssl=config.ssl, backlog=config.backlog)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 1609, in create_server
+    server._start_serving()
+  File "C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 316, in _start_serving
+    sock.listen(self._backlog)
+OSError: [WinError 10022] An invalid argument was supplied
+{"process_id": 11500, "request_id": "c10a15a5d15ea147234bfe042972048b", "endpoint": "/ready", "status": 200, "duration_ms": 125.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "195134c69f470bb499f61ff88e4ee8cb", "endpoint": "/auth/me", "status": 200, "duration_ms": 32.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "a36d4d02cb3984e653a00467e96386e3", "endpoint": "/auth/me", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "b9fd1ac43b092c4897febf8150e6407d", "endpoint": "/auth/me", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "7789c8476eb4e2298140955f1aaff0c3", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "779ce1b8cd818add83bfcb2b1f00a788", "endpoint": "/ready", "status": 200, "duration_ms": 32.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "8723824f6e76584dca52dd059185b7f6", "endpoint": "unmatched", "status": 404, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "58165cd0996db9f88054b03e36783769", "endpoint": "unmatched", "status": 404, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "3fa1194bc27d6850861ee4b40f1e571f", "endpoint": "/bookings", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "2b20f73df7bad83c069431c6f6bfce10", "endpoint": "/bookings", "status": 201, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "20ceb7b720c5567aba373fd0ba92adcb", "endpoint": "/bookings", "status": 409, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "9581936a28e3c98eae6b083a87dc9641", "endpoint": "/bookings/{booking_id}/confirm", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "e35ef3b06e822ea09bf4568ab7250598", "endpoint": "/customer/orders", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "b56936b71a03f0f2c1f5bedbe138a6c7", "endpoint": "/customer/orders/{order_id}", "status": 403, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "2ad016caefec2b08f70a1a616f4d762a", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "f2f980e678d05c87acdb76b98da8deae", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "075013eff1c610f2bc6967657bf85594", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "8ece3b7523df0245b0ac9f21e40001d3", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 63.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "c3dee64d38b3f24124023822cea80f7d", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "db7a98f8641f507d47d9e50accd391fd", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "daaffceb8da0edd420e2fff7c9318cff", "endpoint": "/orders/{order_id}/selection-set", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "75b75ce274ad68002743aab3a2447463", "endpoint": "/customer/orders/{order_id}/photos", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "52b6bc5fde8b42b217d70e9607eb9d79", "endpoint": "/customer/media-grants", "status": 404, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "eb3fa223fc1e85c0d19e159e8bce9bf0", "endpoint": "/customer/media-grants", "status": 403, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "63e1d30f46759dbd844c8a04a8413c4c", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "47ff051a0875edb873a408e0ae387685", "endpoint": "/customer/media", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "527dc939243b5d5f968096b72ed03580", "endpoint": "/customer/media", "status": 422, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "947b8e4e3992719475e038a886aa521d", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "89c5a109cee7fc0a14e98e96e75b38b4", "endpoint": "/customer/media", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "2f681435753792a387659a2cc5bf1f3d", "endpoint": "/customer/media", "status": 422, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "3ad720eddf2ca0d68e1972a3fcefe4e3", "endpoint": "/customer/media", "status": 401, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "37bfeae0ecf979f0422eb3ceee81bc26", "endpoint": "/customer/media", "status": 401, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "823360bcf6369502968d211f0fed3a62", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "89af27117ea605ed9534d47aa48a1728", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "d93d6ea05b3f49931862b79c1a6a15b9", "endpoint": "/customer/orders/{order_id}/selection", "status": 409, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "8727693abac31f9842fa632fd5a2da10", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "ac673bc4da4d63aeee117465d40f9ece", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "9cf98f427e2aa57f2269e6e751537dd7", "endpoint": "/customer/orders/{order_id}/selection/submit", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "b1af38fdb2bb80986b7a5a67dd0114b7", "endpoint": "/customer/orders/{order_id}/selection/submit", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "8c86cad8fd97121f36d8320c742d63b0", "endpoint": "/customer/orders/{order_id}", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "9e1064b5ce9ca314d5ac71a7d7379838", "endpoint": "/orders/{order_id}/retouch-tasks", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "a192e923858cd8c14cd7d4fec9dc116b", "endpoint": "/retouch-tasks/{task_id}/versions", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "1fadf927b98765bdf3001cebf425bc25", "endpoint": "/retouch-tasks/{task_id}/versions", "status": 201, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "ee6db3ca400512d8a7d5786ece020287", "endpoint": "/retouch-tasks/{task_id}/status", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "7094cc1478c31a6419410d00411c3cb9", "endpoint": "/retouch-tasks/{task_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "a9fce0f72ddcfbd8fb02ba4b154f6f08", "endpoint": "/orders/{order_id}/confirm-retouch", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "a2ddb9ebcf91c64584223110ac07cd5a", "endpoint": "/orders/{order_id}/delivery", "status": 201, "duration_ms": 125.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "4d45d7f46c0e621becb25f7759b31075", "endpoint": "/customer/orders/{order_id}/deliveries", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "514de140e0497b1357686ee58ffcc7a1", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "797ed9cd013f85ec7a16e97dbf863b7b", "endpoint": "/customer/media", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "042be6002a6f652bf33ef62bc59ffefe", "endpoint": "/customer/media-grants", "status": 403, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "5359a176855b8b1ec42a3cbcbf5e60a8", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "df80c72cf8e37d72e038f80f380a9b48", "endpoint": "/customer/orders/{order_id}", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "c366af5b452585da0135596f798d97d7", "endpoint": "/customer/media", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "617d9d9543bc447ce1b05e694b8fa71b", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "7b16d6d9a2cea8f558683d488262d165", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "8e1c6315a16a2291905f2dc5186dd2b0", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "032beaebdd26758d17a2ca869f37455f", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "424e5fbcbedf73421dfdda69838e79b5", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "cbbfc42a774aeecbd5c1c15c96444945", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "e6408e90b440fc0eb4c5b946655f5733", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "4720e1a90fec1e440fcfc091704fbcfc", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "aa2605e5e6cda32c7b8c2554e49e690e", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "49023f3ff0bd32cf40ebfc2992e69fea", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "e3679866161379fc2b8f0910f3df98b6", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "1219ce2ef9814b7064386f960d09eddb", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "de91b7e9da380778d87bda7abfca20cc", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "916ed1d8428dc0df5e82bfcb479f365f", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "af4ae6bb12af1317d45ccf0435acef95", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "0a0e04435c0e1f9e0d5b99b3a6570f6a", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 11500, "request_id": "7e03dc1522e4d12e1d63110d408e5728", "endpoint": "/auth/me", "status": 401, "duration_ms": 0.0, "version": "0.1.0"}

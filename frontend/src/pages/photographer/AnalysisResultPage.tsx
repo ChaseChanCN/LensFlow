@@ -1,7 +1,11 @@
 import { useAuthStore } from '@/stores/auth'
 import { useState } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
+import { orderReturn, businessReturnLabel, withBusinessReturn } from '@/utils/businessNavigation'
+import { getOrder, updateOrderStatus } from '@/api/orders'
+import { hasOrderPhotoWriteAccess } from '@/api/business'
+import { useBusinessSession } from '@/components/business/useBusinessSession'
 import {
   listPhotos,
   getAnalysis,
@@ -10,8 +14,8 @@ import {
 } from '@/api/photos'
 import { Layout } from '@/components/Layout'
 import { extractErrorMessage } from '@/api/auth'
-import { LargeTitle, ListGroup, ListItem, Button, Badge, EmptyState, LoadingState, ErrorState } from '@/components/ui'
-import { AnalysisActivity, BeamSurface } from '@/components/effects/EffectSurfaces'
+import { LargeTitle, ListGroup, Button, Badge, EmptyState, LoadingState, ErrorState } from '@/components/ui'
+import { AnalysisActivity } from '@/components/effects/EffectSurfaces'
 
 const SUGGESTION_LABELS: Record<string, string> = {
   no_issue: '正常', need_review: '需复核', suggest_exclude: '建议剔除',
@@ -20,18 +24,29 @@ const SUGGESTION_LABELS: Record<string, string> = {
 const RISK_TONE: Record<string, 'neutral' | 'warning' | 'error'> = {
   low: 'neutral', medium: 'warning', high: 'error',
 }
+const RISK_LABELS: Record<string, string> = { low: '低风险', medium: '中风险', high: '高风险' }
 
 const DECISION_LABELS: Record<string, string> = {
   pending: '待定', keep: '保留', exclude: '剔除',
 }
 
 export function AnalysisResultPage() {
-  const isPhotographer=useAuthStore(state=>state.user?.role==='photographer')
+  const user = useAuthStore(state => state.user)
+  const isPhotographer = user?.role === 'photographer'
+  const business = useBusinessSession()
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const [search] = useSearchParams()
   const queryClient = useQueryClient()
   const [error, setError] = useState('')
   const orderId = Number(id)
+  const order = useQuery({
+    queryKey: ['order', id, user?.id],
+    queryFn: () => getOrder(orderId),
+    enabled: isPhotographer && Number.isSafeInteger(orderId) && orderId > 0,
+  })
+  const canAdvance = !business.isError && !order.isError && order.data?.id === orderId
+    && hasOrderPhotoWriteAccess(business.data, order.data)
 
   const { data: photos, isLoading, isError, refetch } = useQuery({
     queryKey: ['photos', id],
@@ -48,20 +63,34 @@ export function AnalysisResultPage() {
     },
     onError: (err) => setError(extractErrorMessage(err)),
   })
+  const startReview = useMutation({
+    mutationFn: () => updateOrderStatus(orderId, 'WAITING_REVIEW', 'review_analysis'),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ['order', id] })
+      void queryClient.invalidateQueries({ queryKey: ['order-timeline', id] })
+      void queryClient.invalidateQueries({ queryKey: ['orders'] })
+    },
+    onError: err => setError(extractErrorMessage(err)),
+  })
+  const returnTo = orderReturn(search.get('returnTo'), orderId)
 
   return (
     <Layout title="LensFlow" appearance="material">
-      <div className="material-page-heading"><p className="material-eyeline">A CLOSER LOOK / INTELLIGENCE</p>
       <LargeTitle
         title="AI 分析结果"
-        subtitle={`订单 #${orderId}`}
+        subtitle={`订单 #${orderId}${photos?.length ? ' · ' + photos.length + ' 张照片' : ''}`}
         action={
-          <Button type="button" variant="plain" onClick={() => navigate(`/orders/${orderId}/upload`)}>← 返回</Button>
+          <Button type="button" variant="plain" onClick={() => navigate(returnTo)}>← {businessReturnLabel(returnTo)}</Button>
         }
       />
-      </div>
 
-      {isPhotographer && <div className="mx-4 mb-4"><Button variant="plain" onClick={() => navigate(`/orders/${id}/library`)}>照片图库</Button></div>}
+      {isPhotographer && <div className="mx-4 mb-4 flex flex-wrap gap-2">
+        <Button variant="plain" onClick={() => navigate(`/orders/${id}/library`)}>照片图库</Button>
+        {canAdvance && order.data?.status === 'ANALYZING' && !!photos?.length &&
+          <Button loading={startReview.isPending} disabled={startReview.isPending} onClick={() => { setError(''); startReview.mutate() }}>进入人工复核</Button>}
+        {canAdvance && order.data?.status === 'WAITING_REVIEW' &&
+          <Button onClick={() => navigate(`/orders/${id}/selection`)}>准备选片集</Button>}
+      </div>}
 
       {error && (
         <div role="alert" className="mx-4 mb-2 rounded-card bg-error-bg px-4 py-3 text-body-sm text-error-label">
@@ -69,14 +98,13 @@ export function AnalysisResultPage() {
         </div>
       )}
 
-      {isLoading ? <div className="material-analysis-summary material-summary-placeholder" aria-hidden="true"><span /><span /></div> : !isError && photos && photos.length > 0 && <div className="material-analysis-summary"><BeamSurface><div className="material-analysis-summary-body"><span className="material-summary-symbol" aria-hidden="true">✳</span><div><span className="material-overline">INTELLIGENCE / OVERVIEW</span><p>已加载 {photos.length} 张照片，分析建议与人工复核结果见下方。</p></div><span className="material-summary-count" aria-hidden="true">{String(photos.length).padStart(2,'0')}</span></div></BeamSurface></div>}
-
       <div className="material-analysis-grid" data-photo-count={photos?.length ?? 0} aria-busy={isLoading}>
       {isLoading ? <div className="material-analysis-placeholder"><AnalysisActivity label="正在加载分析照片" /></div> : isError ? <ErrorState title="照片加载失败" onRetry={() => { void refetch() }} /> : photos && photos.length > 0 ? (
         photos.map((photo: Photo, index: number) => (
           <AnalysisSection
             key={photo.id}
             photo={photo}
+            returnTo={returnTo}
             showActivity={index === 0}
             onReview={(analysisId, decision) => {
               setError('')
@@ -98,12 +126,14 @@ export function AnalysisResultPage() {
 
 function AnalysisSection({
   photo,
+  returnTo,
   onReview,
   isPending,
   pendingDecision,
   showActivity,
 }: {
   photo: Photo
+  returnTo: string
   onReview: (analysisId: number, decision: 'exclude' | 'keep' | 'pending') => void
   isPending: boolean
   pendingDecision?: { analysisId: number; decision: 'exclude' | 'keep' | 'pending' }
@@ -125,20 +155,26 @@ function AnalysisSection({
   if (isError) return <ListGroup header={`#${photo.id} ${photo.filename}`}><ErrorState title="分析结果加载失败" onRetry={() => { void refetch() }} /></ListGroup>
   if (!analysis) return <ListGroup header={`#${photo.id} ${photo.filename}`}><EmptyState title="暂无分析结果" /></ListGroup>
 
+  const metrics = [
+    ['清晰度', analysis.sharpness_score?.toFixed(1)],
+    ['亮度', analysis.brightness_mean?.toFixed(1)],
+    ['高光比例', percentage(analysis.highlight_ratio)],
+    ['暗部比例', percentage(analysis.shadow_ratio)],
+  ]
   return (
     <section className="material-analysis-photo" aria-label={`照片 ${photo.filename}`}>
-      <div className="px-4 pt-3"><Button variant="plain" size="sm"
-        onClick={() => navigate(`/orders/${photo.order_id}/photos/${photo.id}/edit`)}>基础修图</Button></div>
-      <header className="material-analysis-photo-heading"><span className="material-overline">FRAME / {String(photo.id).padStart(3,'0')}</span><h2>{`#${photo.id} ${photo.filename}`}</h2><span className="material-analysis-photo-tag">图像分析</span></header>
-      <div className="material-metrics">
-        <ListItem title="清晰度" trailing={analysis.sharpness_score?.toFixed(1) ?? '-'} />
-        <ListItem title="亮度" trailing={analysis.brightness_mean?.toFixed(1) ?? '-'} />
-        <ListItem title="高光比例" trailing={`${((analysis.highlight_ratio ?? 0) * 100).toFixed(1)}%`} />
-        <ListItem title="暗部比例" trailing={`${((analysis.shadow_ratio ?? 0) * 100).toFixed(1)}%`} />
-        <ListItem title="AI 建议" trailing={SUGGESTION_LABELS[analysis.suggestion] || analysis.suggestion} />
-        <ListItem title="风险等级" trailing={<Badge tone={RISK_TONE[analysis.risk_level] || 'neutral'}>{analysis.risk_level}</Badge>} />
-        <ListItem title="复核状态" trailing={analysis.reviewed ? DECISION_LABELS[analysis.final_decision] || analysis.final_decision : '未复核'} isLast />
-      </div>
+      <header className="material-analysis-photo-heading">
+        <div><h2>{photo.filename}</h2><p>照片 #{photo.id}</p></div>
+        <Button variant="plain" size="sm" onClick={() => navigate(withBusinessReturn(`/orders/${photo.order_id}/photos/${photo.id}/edit?from=analysis`, returnTo))}>进入修图</Button>
+      </header>
+      <dl className="material-metrics">
+        {metrics.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? '—'}</dd></div>)}
+      </dl>
+      <dl className="material-analysis-findings">
+        <div><dt>AI 建议</dt><dd>{SUGGESTION_LABELS[analysis.suggestion] || analysis.suggestion || '—'}</dd></div>
+        <div><dt>风险等级</dt><dd><Badge tone={RISK_TONE[analysis.risk_level] || 'neutral'}>{RISK_LABELS[analysis.risk_level] || analysis.risk_level || '—'}</Badge></dd></div>
+        <div><dt>复核状态</dt><dd>{analysis.reviewed ? DECISION_LABELS[analysis.final_decision] || analysis.final_decision : '未复核'}</dd></div>
+      </dl>
 
       <div className="material-review-actions flex gap-2 px-4 pt-3 pb-2">
         <Button type="button" variant="tinted" size="sm" onClick={() => onReview(analysis.id, 'keep')} disabled={isPending} loading={pendingDecision?.analysisId === analysis.id && pendingDecision.decision === 'keep'}>
@@ -153,4 +189,8 @@ function AnalysisSection({
       </div>
     </section>
   )
+}
+
+function percentage(ratio: number | null | undefined) {
+  return ratio == null ? undefined : `${(ratio * 100).toFixed(1)}%`
 }

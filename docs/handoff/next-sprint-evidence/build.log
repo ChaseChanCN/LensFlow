@@ -1,0 +1,37 @@
+
+> frontend@0.0.0 build
+> tsc -b && vite build
+
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 330 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.79 kB │ gzip:   0.38 kB
+dist/assets/white-CN66cB5f.webp               1,775.93 kB
+dist/assets/Landing-BdoQLdpt.webp             2,308.11 kB
+dist/assets/black-CG1VsYrx.webp               2,644.04 kB
+dist/assets/PhotoLibraryPage-CXm4CQCF.css         3.02 kB │ gzip:   0.85 kB
+dist/assets/photo-library-TdByyvMr.css            5.06 kB │ gzip:   1.37 kB
+dist/assets/DeliveryLibraryPage-D2HlLbZ2.css      7.22 kB │ gzip:   1.39 kB
+dist/assets/DashboardR3Preview-BerWZYOU.css      10.52 kB │ gzip:   2.06 kB
+dist/assets/PhotoEditorPage-CkoyECe7.css         18.87 kB │ gzip:   3.61 kB
+dist/assets/imageEdit-LKKV3f_j.css               62.41 kB │ gzip:  10.87 kB
+dist/assets/index-tirXUU3a.css                   69.50 kB │ gzip:  12.88 kB
+dist/assets/axios-QJK6y2gk.js                     0.27 kB │ gzip:   0.21 kB
+dist/assets/usePhotoResource-DY-Jpe6_.js          1.70 kB │ gzip:   0.91 kB
+dist/assets/useQueries-DHS0kqmd.js                3.47 kB │ gzip:   1.49 kB
+dist/assets/photo-library-BpjQMN0P.js             4.69 kB │ gzip:   2.27 kB
+dist/assets/LightTablePage-CpUI1NHt.js            7.85 kB │ gzip:   3.82 kB
+dist/assets/jsx-runtime-D3jfb0Ew.js               8.90 kB │ gzip:   3.38 kB
+dist/assets/DeliveryLibraryPage-CLoJL3B6.js      10.67 kB │ gzip:   4.18 kB
+dist/assets/DashboardR3Preview-BH5QA384.js       14.49 kB │ gzip:   5.01 kB
+dist/assets/index.es-r4uJOXD9.js                 25.56 kB │ gzip:  10.52 kB
+dist/assets/PhotoEditorPage-B3Uk5SoS.js          41.63 kB │ gzip:  14.21 kB
+dist/assets/index.es-BF9mwRXD.js                 82.69 kB │ gzip:  12.68 kB
+dist/assets/index.es-DAyr8qBc.js                 87.73 kB │ gzip:  29.71 kB
+dist/assets/PhotoLibraryPage-3yUh6C5x.js         95.54 kB │ gzip:  30.66 kB
+dist/assets/imageEdit-nj0__JOy.js               232.18 kB │ gzip:  78.12 kB
+dist/assets/index-DnoXftMi.js                   362.83 kB │ gzip: 109.50 kB
+
+✓ built in 1.24s

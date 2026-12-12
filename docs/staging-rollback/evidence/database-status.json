@@ -1,0 +1,16 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_AUTHORIZATION_REQUIRED",
+  "source": null,
+  "collectedAt": null,
+  "liveVerification": false,
+  "actualDatabaseIdentity": null,
+  "WAL": "NOT_VERIFIED",
+  "dataConsistency": "NOT_VERIFIED",
+  "actualDataLoss": "NOT_VERIFIED",
+  "backupPresent": null,
+  "queriesExecuted": 0,
+  "restoreAllowed": false,
+  "migrationAllowed": false,
+  "historicalOIDReusedAsProof": false
+}

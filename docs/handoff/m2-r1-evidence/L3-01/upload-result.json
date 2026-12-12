@@ -1,0 +1,21 @@
+{
+  "sshExitCode": 2,
+  "connectionClosed": true,
+  "events": [
+    {
+      "event": "ALL_PREWRITE_GATES_PASSED",
+      "availableMemoryBytes": 14012096512,
+      "availableDiskBytes": 46521180160
+    },
+    {
+      "event": "UPLOAD_STOPPED",
+      "errorCode": "ValueError",
+      "releaseDirectoryCreated": true,
+      "automaticRetry": false
+    }
+  ],
+  "sendErrors": [
+    "BrokenPipeError"
+  ],
+  "automaticRetry": false
+}

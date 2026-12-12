@@ -60,8 +60,10 @@ export async function deletePhoto(
 
 export async function getAnalysis(
   photoId: number,
+  signal?: AbortSignal,
 ): Promise<AnalysisResult> {
-  const resp = await client.get(`/api/v1/photos/${photoId}/analysis`)
+  const resp = signal ? await client.get(`/api/v1/photos/${photoId}/analysis`, { signal })
+    : await client.get(`/api/v1/photos/${photoId}/analysis`)
   return resp.data
 }
 

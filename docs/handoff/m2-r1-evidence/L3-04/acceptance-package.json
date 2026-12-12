@@ -1,0 +1,34 @@
+{
+  "status": "POST_DEPLOY_ACCEPTANCE_PACKAGE_VERIFIED",
+  "path": "artifacts/m2-r1/20261102-032802-454afae5932b/m2-r1-L3-04-acceptance.tar",
+  "sha256": "4630d6abe2b313e69032ebca01a83162815de6e53b2d7876c642c8c23f8abfd8",
+  "bytes": 20480,
+  "members": [
+    {
+      "path": "deployment-summary.json",
+      "bytes": 2202,
+      "sha256": "7cd95f782412c8c115f313ad8a5cf6c44bcf69da7513a5df08ca61fa51807f5e"
+    },
+    {
+      "path": "execute-connection-start.json",
+      "bytes": 308,
+      "sha256": "447ec78640be4732b1e12486003997f1e81ef2fa48272ce439bdb0217f540bfa"
+    },
+    {
+      "path": "execute-result.json",
+      "bytes": 2366,
+      "sha256": "7422ce6ecb951ba1170ae7ddc0ea27f5b1480d596d81b3040fe43a4a31e7619f"
+    },
+    {
+      "path": "image-release.json",
+      "bytes": 4094,
+      "sha256": "b9d36f58f565cc0fa0e4603c89f0bd61ce0814960d5610166409b8e1c34f2dcc"
+    },
+    {
+      "path": "readiness-status.json",
+      "bytes": 422,
+      "sha256": "dbe2d0da2e6668c0cdc4af9f6f34ae3a60264d665ec2368151d62e17200ee6a5"
+    }
+  ],
+  "containsCredentialsOrPrivatePGBackup": false
+}

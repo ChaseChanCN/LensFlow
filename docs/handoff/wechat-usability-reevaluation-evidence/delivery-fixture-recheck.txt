@@ -1,0 +1,17 @@
+PASS tests/component/customer-delivery-pages.test.ts
+  M5原生页面与发布入口
+    √ 显示名清洗，页面不传播storage_key或原始文件路径 (129 ms)
+    ○ skipped 注册交付页并保留三个原生Tab
+    ○ skipped 预览使用原生aspectFit，禁止长按菜单与远端src
+    ○ skipped 权限失败结束加载且不生成交付目录
+    ○ skipped 离开后迟到核实不能打开旧订单
+    ○ skipped 相册主动保存、未知结果二次确认与不伪造百分比
+    ○ skipped 正式下载与交付预览scope明确分离，不从Photo创建下载
+    ○ skipped 没有下载回执、Range、公开URL或任意downloadFile回退
+    ○ skipped 入口受新鲜状态与能力控制，不能把WAITING_RETOUCH当交付
+
+Test Suites: 1 passed, 1 total
+Tests:       8 skipped, 1 passed, 9 total
+Snapshots:   0 total
+Time:        2.007 s
+Ran all test suites within paths "tests/component/customer-delivery-pages.test.ts".

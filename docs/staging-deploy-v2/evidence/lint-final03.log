@@ -1,0 +1,11 @@
+S102 Use of `exec` detected
+   --> scripts\staging_deploy_v2\tests\test_safety.py:250:5
+    |
+249 |     monkeypatch.setattr(subprocess, "run", fake_client)
+250 |     exec(compile(MYSQL, "<synthetic-mysql-no-network>", "exec"), {})
+    |     ^^^^
+251 |     output = capsys.readouterr().out
+252 |     assert seen == [True] and "synthetic-original-secret" not in output
+    |
+
+Found 1 error.

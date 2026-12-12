@@ -1,0 +1,14 @@
+{
+  "status": "LOCAL_OPERATOR_TEST_VERIFIED_REMOTE_NOT_EXECUTED",
+  "pytestCommand": "python -m pytest scripts/cloud_release/tests/test_wechat_window.py scripts/cloud_release/tests/test_wechat_window_remote.py -q -p no:cacheprovider",
+  "pytestResult": {
+    "passed": 81,
+    "failed": 0,
+    "durationSeconds": 0.25
+  },
+  "ruffCommand": "python -m ruff check scripts/cloud_release/wechat_window.py deploy/cloud-release/wechat_window_remote.py scripts/cloud_release/tests/test_wechat_window.py scripts/cloud_release/tests/test_wechat_window_remote.py",
+  "ruffResult": "All checks passed!",
+  "sshConnectionsByValidation": 0,
+  "providerCallsByValidation": 0,
+  "planSHA256": "f136eb8787d48754df70c3b9a53ba45d4f112cba7bac10c8a90571b28145a5e6"
+}

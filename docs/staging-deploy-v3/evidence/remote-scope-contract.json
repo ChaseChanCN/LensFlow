@@ -1,0 +1,12 @@
+{
+  "status": "VERIFIED_NATIVE_RUNTIME_REAL_ARTIFACT_SCOPE_CONTRACT_ONLY",
+  "programBytes": 87371,
+  "programSHA256": "4e9d64286f17c01456bbc1d7eee1e6c5c5e8183d77bacbe764a9fe2201de9785",
+  "operatorTarBytes": 153600,
+  "operatorMembers": 12,
+  "sourceSHA256": "0e7ea60ad62cfa66a8c0651120833d2fd185cc648a99690c2e224d3d386d80e6",
+  "runtimeAcceptedSeconds": 1800,
+  "sshConnections": 0,
+  "remoteCommandsExecuted": false,
+  "grantCreated": false
+}

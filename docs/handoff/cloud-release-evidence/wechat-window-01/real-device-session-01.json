@@ -1,0 +1,19 @@
+{
+  "recordedAt": "2026-11-13T03:55:37.149581+00:00",
+  "status": "REAL_DEVICE_SESSION_LIFECYCLE_USER_CONFIRMED",
+  "method": "USER_CONFIRMED_REAL_WECHAT_ON_PHONE",
+  "questionReference": "call_e442923e22634a2c9e6fc283e321a040",
+  "userConfirmation": "重开正常，退出后需登录，微信恢复后原业务正常",
+  "closeAndReopen": "USER_CONFIRMED_NORMAL",
+  "normalLogout": "USER_CONFIRMED",
+  "personalBusinessAfterLogout": "USER_CONFIRMED_LOGIN_REQUIRED",
+  "identityOnlyRelogin": "USER_CONFIRMED_SAME_BUSINESS",
+  "additionalPhoneAuthorizationRequested": false,
+  "jwtCaptured": false,
+  "sameOldToken401Replay": "NOT_VERIFIED",
+  "exactRuntimeUserID": "NOT_INDEPENDENTLY_CAPTURED",
+  "crossAccountOrBAdminHTTPNegatives": "NOT_VERIFIED",
+  "newSSHConnections": 0,
+  "newBusinessWritesByAgent": 0,
+  "miniProgramPublished": false
+}

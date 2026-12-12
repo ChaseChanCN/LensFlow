@@ -1,0 +1,7 @@
+{
+  "status": "NOT_VERIFIED",
+  "providerCalls": 0,
+  "realPhoneAuthorization": false,
+  "reason": "Error",
+  "transport": "ECONNREFUSED"
+}

@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 1,
+  "stdout": "",
+  "stderr": " Container lensflow_s1_7559cb5ce249331c-db-1  Running\n Container lensflow_s1_7559cb5ce249331c-api-1  Creating\n api IPv4 forwarding is disabled. Networking will not work. \n Container lensflow_s1_7559cb5ce249331c-api-1  Created\n Container lensflow_s1_7559cb5ce249331c-proxy-1  Creating\n proxy IPv4 forwarding is disabled. Networking will not work. \n Container lensflow_s1_7559cb5ce249331c-proxy-1  Created\n Container lensflow_s1_7559cb5ce249331c-db-1  Waiting\n Container lensflow_s1_7559cb5ce249331c-db-1  Healthy\n Container lensflow_s1_7559cb5ce249331c-api-1  Starting\n Container lensflow_s1_7559cb5ce249331c-api-1  Started\n Container lensflow_s1_7559cb5ce249331c-api-1  Waiting\n Container lensflow_s1_7559cb5ce249331c-api-1  Healthy\n Container lensflow_s1_7559cb5ce249331c-proxy-1  Starting\n Container lensflow_s1_7559cb5ce249331c-proxy-1  Started\n Container lensflow_s1_7559cb5ce249331c-api-1  Waiting\n Container lensflow_s1_7559cb5ce249331c-proxy-1  Waiting\n Container lensflow_s1_7559cb5ce249331c-db-1  Waiting\n Container lensflow_s1_7559cb5ce249331c-db-1  Healthy\n Container lensflow_s1_7559cb5ce249331c-api-1  Healthy\ncontainer lensflow_s1_7559cb5ce249331c-proxy-1 exited (1)\n\n"
+}

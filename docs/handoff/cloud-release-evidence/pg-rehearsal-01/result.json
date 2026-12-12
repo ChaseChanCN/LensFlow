@@ -1,0 +1,23 @@
+{
+  "status": "NOT_VERIFIED",
+  "sourceMigrated": false,
+  "servicesReplaced": false,
+  "releaseReady": false,
+  "reason": "RESTORED_SCHEMA_DIFFERS_INDEXES",
+  "originalServicesVerified": true,
+  "stages": {
+    "sourceQuiesced": true,
+    "backup": {
+      "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-ca3208cd/private-backup/pg-e2f06bc5c930a77e/source.dump",
+      "bytes": 155083,
+      "sha256": "da4ba0256a492b8f5b0368744ea3bb79825263372a5642acf6a4fc26825794b2"
+    },
+    "originalAPIResumed": true,
+    "restoreDatabaseCreated": "lf_cr_restore_e2f06bc5c930a77e",
+    "restoreCompleted": true
+  },
+  "seconds": 46.0,
+  "connectionClosed": true,
+  "completedAt": "2026-11-10T13:03:27.782724+00:00",
+  "planSHA256": "5faaa1043a87d0bc5ec3883d2f64720f79b558ee5bc84dff2eaa1fc65749fcc9"
+}

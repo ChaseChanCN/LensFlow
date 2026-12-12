@@ -1,0 +1,65 @@
+{
+  "recorded_at": "2026-11-02T02:57:30.818911+00:00",
+  "commit_performed": false,
+  "push_performed": false,
+  "remote_writes": false,
+  "full_suite_final_green_claim": false,
+  "files": {
+    "backend/app/api/private_auth.py": "172e83ce8e6f2c0cfcde69a6c307a4ff8492367f29b99da3652a5e65a68798b2",
+    "backend/app/api/v1/auth.py": "826478a531405e2fb0a63db91ed9d956bb616d1c04aa1bc9515a9183a038c64d",
+    "backend/app/api/v1/wechat_auth.py": "5a1ca717fb8d639fd1934f01fce5c9d5d87331f0585212e23fbaa4f53ed9e543",
+    "backend/app/core/config.py": "0f36f18c60eeddcabfcf4c59dc1ba6ae5b0ad5602ef71bafd3763e27b6aa5ddb",
+    "backend/app/core/security.py": "51e8362876e933aa5d71edf71b545b122b9ec1a27ddae6fdee608ce2a7a78b95",
+    "backend/app/deps.py": "9851f636873b3a492deb6a51c43a4708952ac1906d684d6128b6c26e611c4b3e",
+    "backend/app/models/auth_session.py": "84f679d951a516a5cad420ff6e5779333659e3070e3e94bfe4c440812c17c23b",
+    "backend/app/models/__init__.py": "3442e7c28932c203068e84d0df69a0727c33d05f925a93ae69b633153cf9d82b",
+    "backend/app/schemas/auth.py": "f2f7d0f9596e6f5765260533cde3d0588012d2a52626927648d77f8af193ea9a",
+    "backend/app/schemas/sms_auth.py": "f9c1c3552cc9adc58b34693a19b43e6b38bac93ff12d3cc8a6bba22b0c352d81",
+    "backend/app/schemas/wechat_auth.py": "8318382adfb5ae2dd5de9c0bf1a067936a2e4a90ed8d73bfe19e97bd354a370e",
+    "backend/app/services/aliyun_sms.py": "aae64e1c4392ec3fe841f233f940c91161c29fe9b01afd74270ad88e883c307f",
+    "backend/app/services/sms_provider.py": "52a29b73fb4729d2c1b95967829e9078019af2e70fa5db422f50faf7f6e1a81c",
+    "backend/app/services/sms_auth.py": "55beb68edaea5c2c8b8e4246262782526242089081f85be49728f48e56098a22",
+    "backend/app/services/wechat_auth.py": "915c97baeb8a228dd7a6ec08732d2ebd8cbd13d384bc9d282de4a0c2ed4ef15f",
+    "backend/app/services/auth_session.py": "04cd369848e7aac8af266f4bd368b137d5212176cd541b547686b2a393ed94c3",
+    "backend/app/services/schema_readiness.py": "ded85f5a4e828ea8bf2a3f30857ac5e2b50da33093cb36d97cd418147382b20c",
+    "backend/alembic/versions/e1a3b5c7d989_auth_token_revocations.py": "0577a0fb6d3b8b61e4515f295091a56e5660acbca7718ccd59507097f3cf8199",
+    "backend/scripts/grant_photographer.py": "7a1500a8d30f9e7861be5e2d044050448a1d2018306a393ea37f140ecf72b161",
+    "backend/scripts/m2_integration_server.py": "101583b7d3fdcae0189e73c43bd79a17084a4f135296bed89f5f85d3d7638597",
+    "backend/tests/test_unified_auth_m2.py": "1d871da1eb59c3cf7c2829342ba22cdf69c502d3afb2b9c52ea8739e4b606c69",
+    "backend/tests/test_staging_synthetic_auth.py": "c2a1744871cc8ea2df2982da24e46d03326a4b98d6701c518b97e0b7ebdac4aa",
+    "frontend/src/api/auth.ts": "6d3a3150b08edcc561dc067f87e6cd068e2ffcc9681065d89d2b4b64b3a151e7",
+    "frontend/src/api/client.ts": "251ac02d9e915fcbff3fa607d7126691444c251cc4f9f33075bd7b986fc27f47",
+    "frontend/src/stores/auth.ts": "f98cca6d4193e8cfef6bdc3a53fc6bd2fd688c8d89e605dab87e71cadfa10c9b",
+    "frontend/src/components/ProtectedRoute.tsx": "4a9106364779bdc07738ec30d723ea64127a1cba76fee5ac7b406584f4732239",
+    "frontend/src/components/AuthQueryBoundary.tsx": "5ba68742311ce8a68c3ac8c40d26b858cb57d8b9c3c245d2b6ef574fb68cff56",
+    "frontend/src/pages/auth/LoginPage.tsx": "6d088a8c1533575b7bd7be55dd9eba9709172d60ec2cad3e48cbd70c08316785",
+    "frontend/src/pages/auth/RegisterPage.tsx": "44e02d9c961205d0404f1bbd9d3670bfb087a14d419bfadfc23126a0231a95f8",
+    "frontend/src/pages/auth/SmsFields.tsx": "28019f4a050c7d6c98ddc6cb056b165f851c651b10dd89aaf14eb85c1bb499a3",
+    "frontend/src/pages/auth/smsState.ts": "3279dded8a0e7ea47af41144577dff720ad0f80df02da62f05f2dcbaa3719659",
+    "frontend/src/pages/auth/useAuthRequest.ts": "7451faffd578ccd271d59acf8732f7de47dcc2def4145ccec66cf250a5c08442",
+    "frontend/src/components/Layout.tsx": "5fbd88b6feb770182a90b2f7cb44afd3b75a666db59627497e2efa594b4cf1ff",
+    "frontend/src/App.tsx": "9c4a72216989ebac3dab4cf654bb4c287c43e1d0d7c59a99c6bd2cf223f6195e",
+    "frontend/src/types/index.ts": "1fa9cbf20ceebfddc51db2de5431a9617db3d39f2df9297bd682e73505e38d05"
+  },
+  "repositories": [
+    {
+      "path": "C:\\Users\\Chase\\Desktop\\LensFlow",
+      "branch": "design-system",
+      "head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+      "common_dir": ".git"
+    },
+    {
+      "path": "C:\\Users\\Chase\\Desktop\\LensFlow-Wechat",
+      "branch": "dev/wechat",
+      "head": "b878566ca5a6b103200ab8d0201cc389c25fc010",
+      "common_dir": "C:/Users/Chase/Desktop/LensFlow/.git"
+    },
+    {
+      "path": "C:\\Users\\Chase\\Desktop\\LensFlow-HarmonyOS",
+      "branch": "codex/h0-h1",
+      "head": "UNBORN",
+      "common_dir": ".git"
+    }
+  ],
+  "note": "Final formatting/import ordering only after affected tests; AST compile and complete targeted Ruff passed. No semantic source change after template validation test."
+}

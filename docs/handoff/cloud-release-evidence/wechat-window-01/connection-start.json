@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-13T03:30:37.466231+00:00",
+  "planSHA256": "f136eb8787d48754df70c3b9a53ba45d4f112cba7bac10c8a90571b28145a5e6",
+  "grantSHA256": "67dfb85170d55ec7454ebad5f3a94c810448aa3ed9f996b6556748ef2d7e3948",
+  "programSHA256": "246339e6d7f5fe48df2c1142038812a6cd1fc0f7b29f6ed9bbf8bd43eea9bb63",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "timeoutSeconds": 900
+}

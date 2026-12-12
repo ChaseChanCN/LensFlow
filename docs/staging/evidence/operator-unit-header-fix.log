@@ -1,0 +1,22 @@
+test_actual_compose_mounts_and_isolation (test_operator_guards.Guards.test_actual_compose_mounts_and_isolation) ... ok
+test_caller_production_environment_refused (test_operator_guards.Guards.test_caller_production_environment_refused) ... ok
+test_changed_owner_marker_refused (test_operator_guards.Guards.test_changed_owner_marker_refused) ... ok
+test_compose_override_refused (test_operator_guards.Guards.test_compose_override_refused) ... ok
+test_context_drift_refused (test_operator_guards.Guards.test_context_drift_refused) ... ok
+test_development_database_refused (test_operator_guards.Guards.test_development_database_refused) ... ok
+test_foreign_build_context_refused (test_operator_guards.Guards.test_foreign_build_context_refused) ... ok
+test_foreign_docker_resource_label_refused (test_operator_guards.Guards.test_foreign_docker_resource_label_refused) ... ok
+test_privileged_port_refused (test_operator_guards.Guards.test_privileged_port_refused) ... ok
+test_production_namespace_rejected (test_operator_guards.Guards.test_production_namespace_rejected) ... ok
+test_readonly_nginx_has_no_implicit_writable_temp_paths (test_operator_guards.Guards.test_readonly_nginx_has_no_implicit_writable_temp_paths) ... ok
+test_safe_generated_runtime_and_no_secret_output (test_operator_guards.Guards.test_safe_generated_runtime_and_no_secret_output) ... ok
+test_shared_secrets_refused (test_operator_guards.Guards.test_shared_secrets_refused) ... ok
+test_source_drift_refused (test_operator_guards.Guards.test_source_drift_refused) ... ok
+test_source_refresh_keeps_credentials_and_old_context (test_operator_guards.Guards.test_source_refresh_keeps_credentials_and_old_context) ... ok
+test_weak_secret_refused (test_operator_guards.Guards.test_weak_secret_refused) ... ok
+test_wrong_database_role_refused (test_operator_guards.Guards.test_wrong_database_role_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.999s
+
+OK

@@ -1,0 +1,179 @@
+{
+  "import.json": {
+    "path": "C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\live-data-20261119\\import.json",
+    "sha256": "ed0f2207e45a49cd2b51082e20b064cac2e6e69192ec183630cc0b198685461e",
+    "scope": "PRE_LF041 development artifacts, not tests executed during this audit",
+    "contents": {
+      "candidateSource": "4c2298512b1e2067ae48c600489f054011d2e89b7f9697affc516c90d92d1e7e",
+      "archiveSHA256": "5179d7334541fc2658ce6f5b8f605a9cb6b7e359db6ca9cc1d4b0e84cd506266",
+      "files": [
+        {
+          "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+          "before": null,
+          "imported": "9c95323816914bb41425c7faf52826641fb724cc31920b1c7f5507bd02ec32e9"
+        },
+        {
+          "path": "backend/app/api/v1/customer.py",
+          "before": "4ad42c86523e2268f958e150fe98060d275a864aa6d88e7f5e2664e5edb26fda",
+          "imported": "61ae3b26208b5f15bbd957ef8f359c625fed758202acab2ed4d2401bc1193b8d"
+        },
+        {
+          "path": "backend/app/api/v1/customer_retouch.py",
+          "before": null,
+          "imported": "416f03b7461abd06e54bc53f1324456009ebff7314e2f9287c943dc809258a21"
+        },
+        {
+          "path": "backend/app/api/v1/customer_services.py",
+          "before": null,
+          "imported": "8cbde24d8241ff7fbd090f5a2dd4c443f63c6ed7f246f2400fa8d9020c528220"
+        },
+        {
+          "path": "backend/app/api/v1/customer_sms_auth.py",
+          "before": null,
+          "imported": "2cd71407f4f70bdd49899e4ce85f5becb85bd75b14aa18fba43dfc31a41aa23e"
+        },
+        {
+          "path": "backend/app/api/v1/retouch.py",
+          "before": "5da9a60a601d629db83a0fb6417afd985f98d14ce9a42e2f2024cee4ee6de675",
+          "imported": "3d186ecf8b968d8f117aff23a3753e5d6d9b8969197047e3fedf6f3af6927680"
+        },
+        {
+          "path": "backend/app/main.py",
+          "before": "4cb373ab1445cbde235d12d234e843ffa97b09e4b37aa83882f0aa88b2a5a2e7",
+          "imported": "32ab3d63f88daf7767c05a49c37387c407a79133452ab1a6c4a58bcabf2d282b"
+        },
+        {
+          "path": "backend/app/models/__init__.py",
+          "before": "93503d47e27af3d8863f678c80b8aafb5ada6d2d691d73eb91d73a29a9e7ef6b",
+          "imported": "5180a4f3cba7c51900293ffc05abbee93289d2e1d9b5cac5ff0ec909d4781f7c"
+        },
+        {
+          "path": "backend/app/models/customer_service.py",
+          "before": null,
+          "imported": "d03d59bf1943d9c7edbb6ad188a4ffeb941630dc886f397c9ef2adf911f2c1af"
+        },
+        {
+          "path": "backend/app/schemas/customer.py",
+          "before": "d3e768819c9c89cbdaec052c25848056f9d4df2459016912462b25025ff5fd65",
+          "imported": "59de27db0d13fbdff2d12dab7e5941e4cb56a9a15a39e663c043d2b7c9ac67c4"
+        },
+        {
+          "path": "backend/app/services/customer_media.py",
+          "before": "1fac99753726e28038527ff2fb20b34a81c0ebf7d232ed2f6c627dc1c426fcb9",
+          "imported": "ae5920d5cc1aa7807eca90335c717fa8c27d7f26390bb0d46987fb15b840c10a"
+        },
+        {
+          "path": "backend/app/services/customer_principal.py",
+          "before": "92179c88ccfa1536344d4bb8067a2f7da3472fa123b8463b8464493103946c06",
+          "imported": "3c399099aa284d5cc13be29b737e443c90f39781bd47243c8cb6d7221ef8603f"
+        },
+        {
+          "path": "backend/app/services/customer_service_orders.py",
+          "before": null,
+          "imported": "3abf852cbd509c8107b646de1a53ea6212f54b079c7dbfb401a9d0aacde133cb"
+        },
+        {
+          "path": "backend/app/services/customer_workflow.py",
+          "before": "26be4f77ca04b3c65c94a0b1449109f2682815e5bb3d2ba0959c316761b174fa",
+          "imported": "ccd7920a1e85a3564905a5d145fba25fb30443f9aadd191b9f384d71ff264f8c"
+        },
+        {
+          "path": "backend/app/services/schema_readiness.py",
+          "before": "a59f517fa1a12a3976178a2dad571bcffa9e698656ac8b503eb22343c40a2106",
+          "imported": "6e54f672f6f086d938eaf94549ce1b24834823366dd9f1006cf30be4d5a96fe1"
+        }
+      ],
+      "remoteWrites": 0,
+      "databaseConnections": 0
+    }
+  },
+  "client-changes.json": {
+    "path": "C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\live-data-20261119\\client-changes.json",
+    "sha256": "8dfdcbea395e5e2b235b9d5f1457f003b437c80bd6d677702df3067ef1b1676d",
+    "scope": "PRE_LF041 development artifacts, not tests executed during this audit",
+    "contents": [
+      {
+        "path": "miniprogram/config/env.ts",
+        "before": "58ffd21d4cf13c3f6a85fb0ebdf1ded5dd9b1a2a883cb9851089f26069d6be3e",
+        "after": "3c7d7dc11753fb37631ae775d14bb1182bfc3032a0a08677f7d7fc35c312dd70"
+      },
+      {
+        "path": "miniprogram/services/order-runtime.ts",
+        "before": "846ee150fc34cbe59398a2a5c711ecfc109b4d028337b6062d4a5449eab7a4d8",
+        "after": "30dc8c0b7c769da3cbff1ff6c9b5440957208597cc3fe9444f463a6ed3cccd00"
+      },
+      {
+        "path": "miniprogram/services/gallery-runtime.ts",
+        "before": "32caad9fbca1d09800723b16be567f1ef8e463aaea992466cf128bf2d1ad1956",
+        "after": "c37e9f4aa8c029377cc977a569acce364d966109252dd505142acf7956ce22e9"
+      },
+      {
+        "path": "miniprogram/services/delivery-runtime.ts",
+        "before": "5c02c37ab508e14d6e9e0511a461b9a3968123871d3c8b8543d6054d3198c9f3",
+        "after": "8af543d49c6a0f03543388f53b96457830f14785d0fabfde09cafc2897f98e70"
+      },
+      {
+        "path": "miniprogram/pages/booking/booking.ts",
+        "before": "18ebaa75d33a9c91e17b32ea0049ff18e65884b5c35089fe844af09ce4005012",
+        "after": "217ad63dfd8330e141e867487c92ebce247e0c3138a0930efd9f156748a644a7"
+      },
+      {
+        "path": "miniprogram/pages/bookings/bookings.ts",
+        "before": "2777809103e32fcd1dce0f18b8745fb76b1563300a062ac6709eaf4205844e75",
+        "after": "ff06cc46ad4b180ba13b08b6d5ebb0bc4c1df95f18a3e2e176c283ca4b707959"
+      },
+      {
+        "path": "miniprogram/pages/booking-detail/booking-detail.ts",
+        "before": "689129190131cf777fa721a0362152364d1a19aa50900c6792f400a2fab0283f",
+        "after": "fe53ec5105d0a761e031059a8e496e6a35e9c2f395e8fe4a03036e7855b12a71"
+      }
+    ]
+  },
+  "client-tests.json": {
+    "path": "C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\live-data-20261119\\client-tests.json",
+    "sha256": "3e19b2d56cffae27708e1de7dfea9e412085e25934d7c7a98da7edbea61a425d",
+    "scope": "PRE_LF041 development artifacts, not tests executed during this audit",
+    "summary": {
+      "numTotalTests": 67,
+      "numPassedTests": 67,
+      "numFailedTests": 0,
+      "numTotalTestSuites": 4,
+      "success": true,
+      "wasInterrupted": false
+    }
+  },
+  "backend-regression.xml": {
+    "path": "C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\live-data-20261119\\backend-regression.xml",
+    "sha256": "fd8b0463ec8dee17f5b1c84cda605fdcc3a87296f8583cf1ee83644bc6b0c5cc",
+    "scope": "PRE_LF041 development artifacts, not tests executed during this audit",
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "183",
+        "time": "14918.873",
+        "timestamp": "2026-11-19T17:49:31.747263+08:00",
+        "hostname": "Chase-Surface"
+      }
+    ]
+  },
+  "wechat-http.xml": {
+    "path": "C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\live-data-20261119\\wechat-http.xml",
+    "sha256": "7d7105f4d8a6661f76e10f5208c26d1e13d2089fc13f37d8257339a7b991cae0",
+    "scope": "PRE_LF041 development artifacts, not tests executed during this audit",
+    "suites": [
+      {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "5.701",
+        "timestamp": "2026-11-19T21:56:46.525012+08:00",
+        "hostname": "Chase-Surface"
+      }
+    ]
+  }
+}

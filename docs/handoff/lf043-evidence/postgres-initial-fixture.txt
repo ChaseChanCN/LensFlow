@@ -1,0 +1,13 @@
+Command: python scripts/test_postgres.py --require-postgres -- -k unified_orders -v -p no:cacheprovider
+First test harness attempt used per-test downgrade after deleting only synthetic service identities.
+E           RuntimeError: Company data exists; restore a verified backup instead of destructive downgrade
+========= 1 passed, 189 deselected, 22 warnings, 19 errors in 11.31s ==========
+Verifying ownership before disposable database cleanup
+Pytest launcher exit: 1
+Disposable databases remaining: 0
+waiting for server to shut down.... done
+server stopped
+Owned postmaster stopped: True
+Owned cluster directory removed
+Exit: 1
+Test fixture was changed to run upgrade once and reset synthetic rows only within the verified disposable database.

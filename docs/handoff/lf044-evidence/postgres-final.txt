@@ -1,0 +1,90 @@
+Command: python scripts/test_postgres.py --require-postgres -- -k customer_sms_login -v -p no:cacheprovider
+Local test cluster, loopback only on 127.0.0.1:55045, SCRAM-authenticated
+The files belonging to this database system will be owned by user "Chase".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory C:/Users/Chase/Desktop/LensFlow/.agentwork/lf044-pg-final-caa140ae8de641d59772330a0a22e786/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Asia/Shanghai
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    ^"C^:^\Program^ Files^\PostgreSQL^\18^\bin^\pg^_ctl^" -D ^"C^:^\Users^\Chase^\Desktop^\LensFlow^\^.agentwork^\lf044^-pg^-final^-caa140ae8de641d59772330a0a22e786^\data^" -l logfile start
+
+Verified task-owned PostgreSQL 18.6, matching process, data directory, port and role
+Owned disposable PostgreSQL: postgresql://127.0.0.1:55045/lensflow_test_b9a02b07ac1701692b2652d58390e5aa
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend\tests\postgres
+configfile: pytest.ini
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 243 items / 210 deselected / 33 selected
+
+tests\postgres\test_customer_sms_login.py::test_canonical_policy_precedes_expiry[sms_disabled-SMS_NOT_CONFIGURED] PASSED [  3%]
+tests\postgres\test_customer_sms_login.py::test_canonical_policy_precedes_expiry[pilot_closed-AUTH_PILOT_CLOSED] PASSED [  6%]
+tests\postgres\test_customer_sms_login.py::test_canonical_policy_precedes_expiry[source_mismatch-AUTH_UNAVAILABLE] PASSED [  9%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_creates_scoped_client_and_reuses_uid PASSED [ 12%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_rejects_both_unbound_legacy_phone_forms[+8613800000044] PASSED [ 15%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_rejects_both_unbound_legacy_phone_forms[13800000044] PASSED [ 18%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[False] PASSED [ 21%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[1] PASSED [ 24%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[1.0] PASSED [ 27%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[true] PASSED [ 30%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[None] PASSED [ 33%]
+tests\postgres\test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[failed] PASSED [ 36%]
+tests\postgres\test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[sending] PASSED [ 39%]
+tests\postgres\test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[synthetic] PASSED [ 42%]
+tests\postgres\test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[used] PASSED [ 45%]
+tests\postgres\test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[exhausted] PASSED [ 48%]
+tests\postgres\test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[purpose] PASSED [ 51%]
+tests\postgres\test_customer_sms_login.py::test_only_customer_route_reports_eligible_expiry[sent] PASSED [ 54%]
+tests\postgres\test_customer_sms_login.py::test_only_customer_route_reports_eligible_expiry[unknown] PASSED [ 57%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_counts_wrong_attempts_and_preserves_cooldown[False] PASSED [ 60%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_counts_wrong_attempts_and_preserves_cooldown[True] PASSED [ 63%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_public_mode_rejects_wrong_source_and_ignores_old_daily_limit PASSED [ 66%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_admin_requires_independent_projection_and_sms_opt_in[approved] PASSED [ 69%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_admin_requires_independent_projection_and_sms_opt_in[missing_sms_opt_in] PASSED [ 72%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_admin_requires_independent_projection_and_sms_opt_in[wrong_sms_id] PASSED [ 75%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_admin_requires_independent_projection_and_sms_opt_in[missing_projection_opt_in] PASSED [ 78%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_admin_requires_independent_projection_and_sms_opt_in[wrong_projection_source] PASSED [ 81%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_admin_requires_independent_projection_and_sms_opt_in[missing_wechat_identity] PASSED [ 84%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_preserves_ineligible_existing_accounts[photographer-True-sms] PASSED [ 87%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_preserves_ineligible_existing_accounts[client-False-sms] PASSED [ 90%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_preserves_ineligible_existing_accounts[client-True-controlled_fixture] PASSED [ 93%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_concurrent_same_challenge_only_consumes_once PASSED [ 96%]
+tests\postgres\test_customer_sms_login.py::test_customer_sms_concurrent_distinct_challenges_share_one_phone_identity PASSED [100%]
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+test_customer_sms_login.py::test_canonical_policy_precedes_expiry[sms_disabled-SMS_NOT_CONFIGURED]
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============== 33 passed, 210 deselected, 2 warnings in 53.12s ===============
+Verifying ownership before disposable database cleanup
+Pytest launcher exit: 0
+Disposable databases remaining: 0
+waiting for server to shut down.... done
+server stopped
+Owned postmaster stopped: True
+Owned cluster directory removed
+Exit: 0

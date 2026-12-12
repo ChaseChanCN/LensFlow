@@ -1,0 +1,19 @@
+{
+  "status": "VERIFIED_LINUX_COMPOSE_RESOLVED_CONFIG_ONLY",
+  "services": [
+    "api",
+    "db",
+    "migrate",
+    "proxy"
+  ],
+  "databaseType": "postgresql",
+  "proxyHostIP": "127.0.0.1",
+  "proxyPort": "47115",
+  "privateMountTargets": [
+    "/docker-entrypoint-initdb.d/10-s1.sh",
+    "/etc/nginx/nginx.conf"
+  ],
+  "secretsPersisted": false,
+  "dockerSocketMounted": false,
+  "servicesStarted": false
+}

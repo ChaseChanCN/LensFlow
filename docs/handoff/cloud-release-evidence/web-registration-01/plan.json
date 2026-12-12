@@ -1,0 +1,323 @@
+{
+  "operation": "STATIC_WEB_REGISTRATION_RESPONSE_COMPATIBILITY",
+  "ssh": {
+    "host": "8.138.5.87",
+    "port": 22,
+    "user": "root",
+    "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw"
+  },
+  "issuedAt": "2026-11-11T13:38:35.622480+00:00",
+  "expiresAt": "2026-11-11T14:38:35.622480+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "artifact": "artifacts/cloud-release/web/20261111T133748933367Z-1324f7824fef",
+  "bindings": {
+    "deploy/cloud-release/remote_build.py": "0f511fe74c172a7bb054a7a2598176a54ab69ff19b42379af5047d98b4bc9593",
+    "deploy/cloud-release/web_publish.py": "5c5f7b820a7f09914e6a0e36d85c5d17305dd06430d5a8d35baf65fc4d9783a0",
+    "deploy/cloud-release/cutover_remote.py": "2c008a14bc0d7218921221974af00715cdf6125331b260e32dee55453b825bea",
+    "deploy/cloud-release/web_patch_remote.py": "0f6c464534928d4d5ceb4bd6f256ca6a07c1064292178e0aa511ff93653d2b81",
+    "deploy/cloud-release/WEB_REGISTRATION_PATCH_SCOPE.md": "3906d19ada6edcc9349884de6f4cc95a6cc8034e757518e5cef80833df30c4fa",
+    "scripts/cloud_release/web_patch.py": "6c4d4f5f6086b89734ba69cc76991bac77f937bf33c30d604a4d94a97314d80f",
+    "scripts/cloud_release/preflight.py": "ceed3136792010bb11dfa55379fe22625816186088b7863e4044e737683a7045",
+    "scripts/cloud_release/package_web.py": "2a4fbeb02c3ae156394731f2b74879a1cc2f0db92421f135c8b7bfe89a281eba",
+    "docs/handoff/cloud-release-evidence/forward-02/plan.json": "27f78bea117bd4dd842334a02224d7bd0fe85ba086afb779acce1e468b7d0f73",
+    "docs/handoff/cloud-release-evidence/forward-02/result.json": "4f92f4c2b1c1dcee52f138e51415c182d51919f7723319b148e18320f8e15f5c",
+    "artifacts/cloud-release/web/20261111T133748933367Z-1324f7824fef/release.json": "18241333850145e46060a5b752cd6be63b950aa2fa91fd0ae343dbaeafe5297f"
+  },
+  "remote": {
+    "releaseDirectory": "cloud-1324f7824fef-c995287d",
+    "nonce": "c995287d4326d66a",
+    "expiresAt": "2026-11-11T14:38:35.622480+00:00",
+    "hostGuard": {
+      "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+      "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+      "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+      "releaseSHA256": "664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+      "contextSHA256": "9def00bc0c5c2c2efc19383f2df56e166844e1ca802c7f9e46eb22122912a469",
+      "contextBytes": 1013760,
+      "host": "iZ7xvc6kgcbss4vkj304raZ",
+      "engineID": "12711407-d20e-43a0-817e-81d4f2a255e7",
+      "containerIDs": {
+        "api": "71d24a2bd1af68c96678ab931060419e85d1d23a9a93de5b311dae6835bc6757",
+        "proxy": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+        "db": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507"
+      },
+      "imageIDs": {
+        "api": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+        "proxy": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+        "db": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+      },
+      "units": {
+        "nginx.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "mysqld.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "postfix.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited"
+        },
+        "dovecot.service": {
+          "MainPID": "899",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "ssh.service": {
+          "MainPID": "1550330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "docker.service": {
+          "MainPID": "20731",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "containerd.service": {
+          "MainPID": "20682",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "tcpListeners": [
+        "*:1053",
+        "*:13389",
+        "*:25565",
+        "*:27735",
+        "*:3000",
+        "*:3001",
+        "*:3306",
+        "*:7000",
+        "*:7500",
+        "*:8765",
+        "*:8787",
+        "0.0.0.0:110",
+        "0.0.0.0:143",
+        "0.0.0.0:22",
+        "0.0.0.0:25",
+        "0.0.0.0:443",
+        "0.0.0.0:465",
+        "0.0.0.0:587",
+        "0.0.0.0:714",
+        "0.0.0.0:80",
+        "0.0.0.0:888",
+        "0.0.0.0:993",
+        "0.0.0.0:995",
+        "127.0.0.1:11332",
+        "127.0.0.1:11333",
+        "127.0.0.1:11334",
+        "127.0.0.1:16443",
+        "127.0.0.1:33723",
+        "127.0.0.1:47115",
+        "127.0.0.1:7890",
+        "127.0.0.1:7891",
+        "127.0.0.53%lo:53",
+        "127.0.0.54:53",
+        "[::]:110",
+        "[::]:143",
+        "[::]:22",
+        "[::]:25",
+        "[::]:465",
+        "[::]:587",
+        "[::]:993",
+        "[::]:995"
+      ],
+      "directory": "cloud-0727129dfe1b-ca3208cd",
+      "inputsSHA256": "6b6cbd84c537848fc0739427740ae9ce820daf1be16bae6e912181341943a7bd"
+    },
+    "siteConfigSHA256": "d28ca7198a59ccbbc4844180ac191bcd7129b4fd39eccf7931ad4e15f66a5d6e",
+    "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+    "webSourceSHA256": "1324f7824fef1eb3b7f312fd6acd5c3c6e5f3985cdf450887d838edc51aa6617",
+    "webSmokeAssets": [
+      {
+        "path": "assets/imageEdit-odahVHPm.css",
+        "sha256": "d2879be45017b60d4d53234bee815a51a019c9438a8a2bb6a490ef03761a288c",
+        "bytes": 62488
+      },
+      {
+        "path": "assets/index-Daw9WfBC.js",
+        "sha256": "0dee46783d4a7c3998f05e8ff1dbb0d76ceb2a2d96a9d6aed6ef04aad67ae813",
+        "bytes": 367910
+      },
+      {
+        "path": "assets/index-tirXUU3a.css",
+        "sha256": "e77fed3668951b717323d69ff66c063289e2a387171e53c554c7d1778779c4d0",
+        "bytes": 69506
+      }
+    ],
+    "web": {
+      "release_directory": "cloud-1324f7824fef-c995287d",
+      "nonce": "c995287d4326d66a",
+      "archive_sha256": "cee673c8644f89a4044f0e7375eb447cbb29af28476e7d4ae9697b6d8436cfee",
+      "archive_bytes": 7966720,
+      "old_index_sha256": "53469ad974b6df677e72c6d32592d66592b641dd1e45f4209f23540ad3b6aa53",
+      "old_index_bytes": 790,
+      "entries": [
+        {
+          "path": "assets/DashboardR3Preview-BerWZYOU.css",
+          "sha256": "457e45f6c2efe05b4776461762306686f468937e1c78b65b066fd5f9122e8677",
+          "bytes": 10525
+        },
+        {
+          "path": "assets/DashboardR3Preview-CNfkfZhz.js",
+          "sha256": "14d2c90a66b760cfc41262721f4fd4fd06e67ea5fa9baab3ddf5b2598f1ee92c",
+          "bytes": 14492
+        },
+        {
+          "path": "assets/DeliveryLibraryPage-BrOQncmI.js",
+          "sha256": "9530e75a980e579ec2e2ccab65190a912a626d2a5d454dc6a5d79eeb545402b0",
+          "bytes": 10683
+        },
+        {
+          "path": "assets/DeliveryLibraryPage-D2HlLbZ2.css",
+          "sha256": "4418cf1b33e6229b116d8d26626ea1326686f761d9357dbb39d42b5d5003d1d2",
+          "bytes": 7224
+        },
+        {
+          "path": "assets/Landing-BdoQLdpt.webp",
+          "sha256": "c12fadb65f47a286dce8736f8b3b21a08ae8f854d64fa910c5c160fc58d1a850",
+          "bytes": 2308114
+        },
+        {
+          "path": "assets/LightTablePage-C-g8puzf.js",
+          "sha256": "090456c5beccb467e14218297d900e91784702df64cd3743809b9c64b80b74a2",
+          "bytes": 7852
+        },
+        {
+          "path": "assets/PhotoEditorPage-CkoyECe7.css",
+          "sha256": "5f62b01146d56ef03e314ab3ce5328386cce0e25138b520200a78d699de41f7b",
+          "bytes": 18875
+        },
+        {
+          "path": "assets/PhotoEditorPage-YsyaAt89.js",
+          "sha256": "2dc1b196a15f9ace404b7950e60116f1f6b5bab4f85d934e45206560e856b56d",
+          "bytes": 41639
+        },
+        {
+          "path": "assets/PhotoLibraryPage-CXm4CQCF.css",
+          "sha256": "c2daafe39b9049272c9f9b6572fcc666b90b152c328917b271553aadd2c2a544",
+          "bytes": 3024
+        },
+        {
+          "path": "assets/PhotoLibraryPage-DH6AZp0E.js",
+          "sha256": "2531f7821afc870c773079d7e1f70e646fa1c4469c08d4749fd05a48e193eaaa",
+          "bytes": 95543
+        },
+        {
+          "path": "assets/axios-74ahJ8q1.js",
+          "sha256": "2e61dd3d6007b7e2058e651af0272e716cbc7e8a27cf23d89ed958e0ae10c011",
+          "bytes": 272
+        },
+        {
+          "path": "assets/black-CG1VsYrx.webp",
+          "sha256": "ad43ad700bc6d9d64b2d07fc16a8f7786137629666eabe099fac4cc5e84516d2",
+          "bytes": 2644048
+        },
+        {
+          "path": "assets/imageEdit-odahVHPm.css",
+          "sha256": "d2879be45017b60d4d53234bee815a51a019c9438a8a2bb6a490ef03761a288c",
+          "bytes": 62488
+        },
+        {
+          "path": "assets/imageEdit-zJ86tHvq.js",
+          "sha256": "aa9f49dc87790b7418bd7cb264d8a6c0bb5be9735cc6f51403c56781a0e5cfc5",
+          "bytes": 232363
+        },
+        {
+          "path": "assets/index-Daw9WfBC.js",
+          "sha256": "0dee46783d4a7c3998f05e8ff1dbb0d76ceb2a2d96a9d6aed6ef04aad67ae813",
+          "bytes": 367910
+        },
+        {
+          "path": "assets/index-tirXUU3a.css",
+          "sha256": "e77fed3668951b717323d69ff66c063289e2a387171e53c554c7d1778779c4d0",
+          "bytes": 69506
+        },
+        {
+          "path": "assets/index.es-BF9mwRXD.js",
+          "sha256": "8f1f8a19e030f1410ba466146d68dd8b36ada3500b806a8d05b1dd414d45a21d",
+          "bytes": 82698
+        },
+        {
+          "path": "assets/index.es-DAyr8qBc.js",
+          "sha256": "eee116f8fcc30857bbf16b4fd891d2b56d6b4d3860cab7bb86d0bc9cd16899ae",
+          "bytes": 87739
+        },
+        {
+          "path": "assets/index.es-r4uJOXD9.js",
+          "sha256": "3100b8054a5dd3572869bab2fae1ca2a5d945733a4329f7639ce8c0301556426",
+          "bytes": 25568
+        },
+        {
+          "path": "assets/jsx-runtime-D3jfb0Ew.js",
+          "sha256": "a2c68294426b0ded53fa2d6c97bb39c4a51f99e5e4b23e7953a2c69298e361f8",
+          "bytes": 8901
+        },
+        {
+          "path": "assets/logo-nav-n9qAG3m8.webp",
+          "sha256": "644a0cda502da18ab8cf70d0de3a3ec59352afc1a4c2176e304b7602bc1ba421",
+          "bytes": 43036
+        },
+        {
+          "path": "assets/photo-library-DhMZ4iri.js",
+          "sha256": "728fb761022636bad527a50614d797e76834730fe71f011fd1748515177edb0a",
+          "bytes": 4693
+        },
+        {
+          "path": "assets/photo-library-TdByyvMr.css",
+          "sha256": "b36aac39ecec2f67b73b4a90b31a770ea6636367f8d06cfb4399a73177ddda6d",
+          "bytes": 5068
+        },
+        {
+          "path": "assets/usePhotoResource-BN6enr6a.js",
+          "sha256": "208178f3212748d879dbcfc39507ec2b349f3d008be1c8be6759a168653c8c32",
+          "bytes": 1701
+        },
+        {
+          "path": "assets/useQueries-CbZ7kA63.js",
+          "sha256": "e1214e79554b6415d9d4d41b47dee95157bd68a8f98f177ee45dd931eeb9e98a",
+          "bytes": 3477
+        },
+        {
+          "path": "assets/white-CN66cB5f.webp",
+          "sha256": "8e5dd7112c74afb929ab1eeb0ba2a807d233ec88baec59def39f4e5bf652370d",
+          "bytes": 1775930
+        },
+        {
+          "path": "favicon.svg",
+          "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66",
+          "bytes": 9522
+        },
+        {
+          "path": "index.html",
+          "sha256": "2582d99701c662f607c7881973842efbe5a3c32014e832cf9ece4d0829b791ba",
+          "bytes": 790
+        }
+      ],
+      "root_replace_paths": []
+    }
+  },
+  "programs": {
+    "initialize": {
+      "bytes": 57487,
+      "sha256": "33ae8d76215b0c93de8240f39b5fdffc881e1014095b70cc0cbc4a47ab3ae730"
+    },
+    "apply": {
+      "bytes": 57482,
+      "sha256": "de9982a0482b3b43232133f150701c13cf1083ef03adb29bd190fcf18e42e151"
+    }
+  }
+}

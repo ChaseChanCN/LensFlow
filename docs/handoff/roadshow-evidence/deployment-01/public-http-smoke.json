@@ -1,0 +1,27 @@
+{
+  "remoteSSHUsed": false,
+  "realProviderCalls": 0,
+  "requests": [
+    {
+      "path": "/health",
+      "status": 200,
+      "tlsVerified": true
+    },
+    {
+      "path": "/ready",
+      "status": 200,
+      "tlsVerified": true
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "tlsVerified": true
+    },
+    {
+      "path": "/api/v1/companies",
+      "status": 200,
+      "tlsVerified": true,
+      "approvedCompanyCount": 0
+    }
+  ]
+}

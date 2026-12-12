@@ -1,0 +1,1937 @@
+[
+  {
+    "cell": null,
+    "code": "C401",
+    "end_location": {
+      "column": 47,
+      "row": 13
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\deploy\\staging\\verify_wheels.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{",
+          "end_location": {
+            "column": 12,
+            "row": 13
+          },
+          "location": {
+            "column": 8,
+            "row": 13
+          }
+        },
+        {
+          "content": "}",
+          "end_location": {
+            "column": 47,
+            "row": 13
+          },
+          "location": {
+            "column": 46,
+            "row": 13
+          }
+        }
+      ],
+      "message": "Rewrite as a set comprehension"
+    },
+    "location": {
+      "column": 8,
+      "row": 13
+    },
+    "message": "Unnecessary generator (rewrite as a set comprehension)",
+    "name": "unnecessary-generator-set",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-generator-set"
+  },
+  {
+    "cell": null,
+    "code": "C401",
+    "end_location": {
+      "column": 2,
+      "row": 15
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\deploy\\staging\\verify_wheels.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{",
+          "end_location": {
+            "column": 55,
+            "row": 13
+          },
+          "location": {
+            "column": 51,
+            "row": 13
+          }
+        },
+        {
+          "content": "}",
+          "end_location": {
+            "column": 2,
+            "row": 15
+          },
+          "location": {
+            "column": 1,
+            "row": 15
+          }
+        }
+      ],
+      "message": "Rewrite as a set comprehension"
+    },
+    "location": {
+      "column": 51,
+      "row": 13
+    },
+    "message": "Unnecessary generator (rewrite as a set comprehension)",
+    "name": "unnecessary-generator-set",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-generator-set"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 10,
+      "row": 6
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\backup.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 7
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        }
+      ],
+      "message": "Remove unused import: `os`"
+    },
+    "location": {
+      "column": 8,
+      "row": 6
+    },
+    "message": "`os` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 33,
+      "row": 12
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\backup.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from staging import CONFIG, Refused, preflight, resource_guard",
+          "end_location": {
+            "column": 69,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 12
+          }
+        }
+      ],
+      "message": "Remove unused import: `staging.ROOT`"
+    },
+    "location": {
+      "column": 29,
+      "row": 12
+    },
+    "message": "`staging.ROOT` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 27,
+      "row": 42
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\backup.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 13,
+            "row": 57
+          },
+          "location": {
+            "column": 13,
+            "row": 57
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 13,
+      "row": 42
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 42,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 31,
+      "row": 87
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\backup.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 17,
+            "row": 99
+          },
+          "location": {
+            "column": 17,
+            "row": 99
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 17,
+      "row": 87
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 87,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "UP022",
+    "end_location": {
+      "column": 14,
+      "row": 166
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\backup.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "capture_output=True",
+          "end_location": {
+            "column": 39,
+            "row": 164
+          },
+          "location": {
+            "column": 17,
+            "row": 164
+          }
+        },
+        {
+          "content": "",
+          "end_location": {
+            "column": 39,
+            "row": 165
+          },
+          "location": {
+            "column": 39,
+            "row": 164
+          }
+        }
+      ],
+      "message": "Replace with `capture_output` keyword argument"
+    },
+    "location": {
+      "column": 17,
+      "row": 149
+    },
+    "message": "Prefer `capture_output` over sending `stdout` and `stderr` to `PIPE`",
+    "name": "replace-stdout-stderr",
+    "noqa_row": 149,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-stdout-stderr"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 31,
+      "row": 149
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\backup.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 17,
+            "row": 163
+          },
+          "location": {
+            "column": 17,
+            "row": 163
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 17,
+      "row": 149
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 149,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 25,
+      "row": 9
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\baseline.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import argparse\nimport json\nimport os\nimport shutil\nimport subprocess\nimport sys\nfrom pathlib import Path\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 11
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 28,
+      "row": 56
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\baseline.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 14,
+            "row": 57
+          },
+          "location": {
+            "column": 14,
+            "row": 57
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 14,
+      "row": 56
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 56,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 46,
+      "row": 13
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\container_migrate.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from alembic import command\nfrom alembic.config import Config\nfrom alembic.script import ScriptDirectory\nfrom app.core.config import settings\nfrom app.core.staging import validate_staging\nfrom sqlalchemy import create_engine, inspect, text\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 15
+          },
+          "location": {
+            "column": 1,
+            "row": 8
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 8
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 8,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 30,
+      "row": 17
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\container_workflow.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import httpx\nfrom app.core.config import settings\nfrom app.core.database import SessionLocal\nfrom app.core.security import create_access_token, hash_password\nfrom app.core.staging import validate_staging\nfrom app.models.user import User\nfrom sqlalchemy import text\nfrom workflow import workflow\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 19
+          },
+          "location": {
+            "column": 1,
+            "row": 10
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 10
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 10,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 22,
+      "row": 10
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\diagnostics.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import argparse\nimport io\nimport json\nimport socket\nimport threading\nimport time\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\n\nfrom PIL import Image\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 13
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 14,
+      "row": 6
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\diagnostics.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 7
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        }
+      ],
+      "message": "Remove unused import: `socket`"
+    },
+    "location": {
+      "column": 8,
+      "row": 6
+    },
+    "message": "`socket` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 29,
+      "row": 102
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\diagnostics.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    import hashlib\n    from pathlib import Path\n\n    import httpx\n",
+          "end_location": {
+            "column": 1,
+            "row": 103
+          },
+          "location": {
+            "column": 1,
+            "row": 100
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 100
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 100,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 12,
+      "row": 4
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_backup_check.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Remove unused import: `json`"
+    },
+    "location": {
+      "column": 8,
+      "row": 4
+    },
+    "message": "`json` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 25,
+      "row": 8
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_backup_check.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 9
+          },
+          "location": {
+            "column": 1,
+            "row": 8
+          }
+        }
+      ],
+      "message": "Remove unused import: `pathlib.Path`"
+    },
+    "location": {
+      "column": 21,
+      "row": 8
+    },
+    "message": "`pathlib.Path` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 8,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "UP022",
+    "end_location": {
+      "column": 85,
+      "row": 34
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_backup_check.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "capture_output=True",
+          "end_location": {
+            "column": 60,
+            "row": 34
+          },
+          "location": {
+            "column": 38,
+            "row": 34
+          }
+        },
+        {
+          "content": "",
+          "end_location": {
+            "column": 84,
+            "row": 34
+          },
+          "location": {
+            "column": 60,
+            "row": 34
+          }
+        }
+      ],
+      "message": "Replace with `capture_output` keyword argument"
+    },
+    "location": {
+      "column": 9,
+      "row": 34
+    },
+    "message": "Prefer `capture_output` over sending `stdout` and `stderr` to `PIPE`",
+    "name": "replace-stdout-stderr",
+    "noqa_row": 34,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-stdout-stderr"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 23,
+      "row": 34
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_backup_check.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 29,
+            "row": 34
+          },
+          "location": {
+            "column": 29,
+            "row": 34
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 9,
+      "row": 34
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 34,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "UP022",
+    "end_location": {
+      "column": 10,
+      "row": 91
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_backup_check.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "capture_output=True",
+          "end_location": {
+            "column": 53,
+            "row": 90
+          },
+          "location": {
+            "column": 31,
+            "row": 90
+          }
+        },
+        {
+          "content": "",
+          "end_location": {
+            "column": 77,
+            "row": 90
+          },
+          "location": {
+            "column": 53,
+            "row": 90
+          }
+        }
+      ],
+      "message": "Replace with `capture_output` keyword argument"
+    },
+    "location": {
+      "column": 13,
+      "row": 89
+    },
+    "message": "Prefer `capture_output` over sending `stdout` and `stderr` to `PIPE`",
+    "name": "replace-stdout-stderr",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/replace-stdout-stderr"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 27,
+      "row": 89
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_backup_check.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 22,
+            "row": 90
+          },
+          "location": {
+            "column": 22,
+            "row": 90
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 13,
+      "row": 89
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 35,
+      "row": 58
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_postgres.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 41,
+            "row": 58
+          },
+          "location": {
+            "column": 41,
+            "row": 58
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 21,
+      "row": 58
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 58,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 31,
+      "row": 101
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\local_postgres.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 17,
+            "row": 113
+          },
+          "location": {
+            "column": 17,
+            "row": 113
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 17,
+      "row": 101
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 101,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 50,
+      "row": 7
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\lock_dependencies.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import importlib.metadata as metadata\nimport sys\nfrom pathlib import Path\n\nfrom packaging.markers import default_environment\nfrom packaging.requirements import Requirement\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 9
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 3
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "PLR0402",
+    "end_location": {
+      "column": 38,
+      "row": 3
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\lock_dependencies.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from importlib import metadata",
+          "end_location": {
+            "column": 38,
+            "row": 3
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Replace with `from importlib import metadata`"
+    },
+    "location": {
+      "column": 8,
+      "row": 3
+    },
+    "message": "Use `from importlib import metadata` in lieu of alias",
+    "name": "manual-from-import",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/manual-from-import"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 68,
+      "row": 11
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\pg_s1_workers.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "        import httpx\n        from app.core.config import settings\n        from app.main import app\n        from app.services import wechat_api\n        from fastapi.testclient import TestClient\n        from tests.test_wechat_auth import APPID, PHONE, FakeWechat\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 9,
+      "row": 6
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 25,
+      "row": 63
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\pg_s1_workers.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 63
+    },
+    "message": "Do not catch blind exception: `BaseException`",
+    "name": "blind-except",
+    "noqa_row": 63,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 15,
+      "row": 4
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_e2e.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 5
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Remove unused import: `hashlib`"
+    },
+    "location": {
+      "column": 8,
+      "row": 4
+    },
+    "message": "`hashlib` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 14,
+      "row": 9
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_e2e.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 10
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Remove unused import: `signal`"
+    },
+    "location": {
+      "column": 8,
+      "row": 9
+    },
+    "message": "`signal` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 17,
+      "row": 41
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_e2e.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    import httpx\n    from sqlalchemy import create_engine, text\n    from sqlalchemy.engine import URL\n    from sqlalchemy.pool import NullPool\n",
+          "end_location": {
+            "column": 1,
+            "row": 42
+          },
+          "location": {
+            "column": 1,
+            "row": 38
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 38
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 38,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 41,
+      "row": 132
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_e2e.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "        from alembic import command\n        from alembic.config import Config\n        from app.core.config import settings\n        from app.core.database import SessionLocal, engine\n        from app.core.security import create_access_token, hash_password\n        from app.core.staging import validate_staging\n        from app.models.user import User\n",
+          "end_location": {
+            "column": 1,
+            "row": 133
+          },
+          "location": {
+            "column": 1,
+            "row": 126
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 9,
+      "row": 126
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 126,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "BLE001",
+    "end_location": {
+      "column": 25,
+      "row": 307
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_e2e.py",
+    "fix": null,
+    "location": {
+      "column": 12,
+      "row": 307
+    },
+    "message": "Do not catch blind exception: `BaseException`",
+    "name": "blind-except",
+    "noqa_row": 307,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blind-except"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 15,
+      "row": 6
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 7
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        }
+      ],
+      "message": "Remove unused import: `secrets`"
+    },
+    "location": {
+      "column": 8,
+      "row": 6
+    },
+    "message": "`secrets` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 37,
+      "row": 40
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from postgres_sandbox import ACK\n    from sqlalchemy.engine import URL\n",
+          "end_location": {
+            "column": 1,
+            "row": 41
+          },
+          "location": {
+            "column": 1,
+            "row": 39
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 39
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 39,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 27,
+      "row": 97
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\run_postgres.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 33,
+            "row": 97
+          },
+          "location": {
+            "column": 33,
+            "row": 97
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 13,
+      "row": 97
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 97,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 28,
+      "row": 254
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\staging.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 14,
+            "row": 255
+          },
+          "location": {
+            "column": 14,
+            "row": 255
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 14,
+      "row": 254
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 254,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  },
+  {
+    "cell": null,
+    "code": "RUF059",
+    "end_location": {
+      "column": 11,
+      "row": 286
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\staging.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "_folder",
+          "end_location": {
+            "column": 11,
+            "row": 286
+          },
+          "location": {
+            "column": 5,
+            "row": 286
+          }
+        }
+      ],
+      "message": "Prefix it with an underscore or any other dummy variable pattern"
+    },
+    "location": {
+      "column": 5,
+      "row": 286
+    },
+    "message": "Unpacked variable `folder` is never used",
+    "name": "unused-unpacked-variable",
+    "noqa_row": 286,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-unpacked-variable"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 10,
+      "row": 3
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\conftest.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 4
+          },
+          "location": {
+            "column": 1,
+            "row": 3
+          }
+        }
+      ],
+      "message": "Remove unused import: `os`"
+    },
+    "location": {
+      "column": 8,
+      "row": 3
+    },
+    "message": "`os` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 3,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 32,
+      "row": 40
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\conftest.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "        import app.core.database as database\n        import app.main as main\n        from app.core.config import settings\n        from app.core.database import SessionLocal\n        from app.core.database import engine as initial\n        from sqlalchemy import create_engine\n",
+          "end_location": {
+            "column": 1,
+            "row": 41
+          },
+          "location": {
+            "column": 1,
+            "row": 36
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 9,
+      "row": 36
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 36,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "PLR0402",
+    "end_location": {
+      "column": 45,
+      "row": 39
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\conftest.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from app.core import database",
+          "end_location": {
+            "column": 45,
+            "row": 39
+          },
+          "location": {
+            "column": 9,
+            "row": 39
+          }
+        }
+      ],
+      "message": "Replace with `from app.core import database`"
+    },
+    "location": {
+      "column": 16,
+      "row": 39
+    },
+    "message": "Use `from app.core import database` in lieu of alias",
+    "name": "manual-from-import",
+    "noqa_row": 39,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/manual-from-import"
+  },
+  {
+    "cell": null,
+    "code": "PLR0402",
+    "end_location": {
+      "column": 32,
+      "row": 40
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\conftest.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from app import main",
+          "end_location": {
+            "column": 32,
+            "row": 40
+          },
+          "location": {
+            "column": 9,
+            "row": 40
+          }
+        }
+      ],
+      "message": "Replace with `from app import main`"
+    },
+    "location": {
+      "column": 16,
+      "row": 40
+    },
+    "message": "Use `from app import main` in lieu of alias",
+    "name": "manual-from-import",
+    "noqa_row": 40,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/manual-from-import"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 36,
+      "row": 74
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\conftest.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "        from alembic import command\n        from alembic.config import Config\n",
+          "end_location": {
+            "column": 1,
+            "row": 75
+          },
+          "location": {
+            "column": 1,
+            "row": 73
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 9,
+      "row": 73
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 73,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 29,
+      "row": 92
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\conftest.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from app.main import app\n    from fastapi.testclient import TestClient\n",
+          "end_location": {
+            "column": 1,
+            "row": 93
+          },
+          "location": {
+            "column": 1,
+            "row": 91
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 91
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 91,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 34,
+      "row": 9
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_s1_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import io\nimport multiprocessing\nimport secrets\n\nimport pytest\nfrom pg_s1_workers import compete\nfrom sqlalchemy import inspect, text\nfrom sqlalchemy.exc import IntegrityError\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 1,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 47,
+      "row": 39
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_s1_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from alembic import command\n    from app.core.database import SessionLocal\n    from app.models.wechat_auth import WechatIdentity\n    from app.services.customer_workflow import utcnow\n",
+          "end_location": {
+            "column": 1,
+            "row": 40
+          },
+          "location": {
+            "column": 1,
+            "row": 36
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 36
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 36,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 54,
+      "row": 108
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_s1_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from app.core.database import SessionLocal\n    from app.models.sms_auth import PhoneIdentity\n    from app.models.user import User\n    from app.models.wechat_auth import WechatIdentity\n    from tests.test_wechat_auth import exchange\n",
+          "end_location": {
+            "column": 1,
+            "row": 109
+          },
+          "location": {
+            "column": 1,
+            "row": 104
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 104
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 104,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "C408",
+    "end_location": {
+      "column": 10,
+      "row": 126
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_s1_postgres.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "{\n            \"proof_token\": x.json()[\"proof_token\"],\n            \"name\": \"SYNTHETIC_CUSTOMER\",\n            \"accept_terms\": True,\n            \"consent_version\": \"client-account-v1\",\n        }",
+          "end_location": {
+            "column": 10,
+            "row": 126
+          },
+          "location": {
+            "column": 9,
+            "row": 121
+          }
+        }
+      ],
+      "message": "Rewrite as a literal"
+    },
+    "location": {
+      "column": 9,
+      "row": 121
+    },
+    "message": "Unnecessary `dict()` call (rewrite as a literal)",
+    "name": "unnecessary-collection-call",
+    "noqa_row": 121,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-collection-call"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 35,
+      "row": 147
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_s1_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from datetime import timedelta\n\n    from app.core.database import SessionLocal\n    from app.models.sms_auth import PhoneIdentity\n    from app.models.user import User\n    from app.models.wechat_auth import WechatCodeUse, WechatIdentity\n    from app.services.customer_workflow import utcnow\n",
+          "end_location": {
+            "column": 1,
+            "row": 148
+          },
+          "location": {
+            "column": 1,
+            "row": 142
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 142
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 142,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 50,
+      "row": 238
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_s1_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from app.core.database import SessionLocal\n    from app.core.security import create_access_token, hash_password\n    from app.models.booking import Booking\n    from app.models.order import Order\n    from app.models.photo import Photo\n    from app.models.selection import SelectionItem, SelectionSet\n    from app.models.user import User\n    from app.services.customer_workflow import utcnow\n    from app.services.storage import LocalStorage\n    from PIL import Image\n",
+          "end_location": {
+            "column": 1,
+            "row": 239
+          },
+          "location": {
+            "column": 1,
+            "row": 229
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 229
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 229,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 45,
+      "row": 389
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_s1_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "    from app.core.database import SessionLocal\n    from app.models.delivery import Delivery\n    from app.models.order import Order\n",
+          "end_location": {
+            "column": 1,
+            "row": 390
+          },
+          "location": {
+            "column": 1,
+            "row": 387
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 5,
+      "row": 387
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 387,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 2,
+      "row": 19
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\tests\\test_wechat_postgres.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from tests.test_wechat_auth import (\n    test_bound_wechat_cannot_automatically_switch_phone,\n    test_concurrent_first_registration_never_creates_duplicate_user,\n    test_disabled_role_or_disputed_account_never_gets_bridge_token,\n    test_existing_sms_identity_requires_independent_link_proof,\n    test_explicit_legacy_link_keeps_user_id_and_resources,\n    test_legacy_unverified_contact_is_never_matched_or_merged,\n    test_limits_are_persistent_and_ignore_forged_forwarded_ip,\n    test_new_client_confirmation_bound_login_and_me,\n    test_no_credentials_in_logs_validation_or_repr,\n    test_recycled_phone_or_different_wechat_cannot_take_over,\n    test_same_codes_concurrent_have_one_platform_consumer,\n    test_transport_unknown_is_durable_and_not_retried,\n    test_two_accounts_cannot_be_merged_by_phone_link,\n    wx,\n)\n",
+          "end_location": {
+            "column": 1,
+            "row": 20
+          },
+          "location": {
+            "column": 1,
+            "row": 4
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 4
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 4,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 54,
+      "row": 123
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\unit_tests\\test_operator_guards.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 122
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 122,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 54,
+      "row": 128
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\unit_tests\\test_operator_guards.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 127
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 127,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "SIM117",
+    "end_location": {
+      "column": 54,
+      "row": 143
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\unit_tests\\test_operator_guards.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 142
+    },
+    "message": "Use a single `with` statement with multiple contexts instead of nested `with` statements",
+    "name": "multiple-with-statements",
+    "noqa_row": 142,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multiple-with-statements"
+  },
+  {
+    "cell": null,
+    "code": "F841",
+    "end_location": {
+      "column": 10,
+      "row": 174
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\workflow.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 13,
+            "row": 174
+          },
+          "location": {
+            "column": 5,
+            "row": 174
+          }
+        }
+      ],
+      "message": "Remove assignment to unused variable `first`"
+    },
+    "location": {
+      "column": 5,
+      "row": 174
+    },
+    "message": "Local variable `first` is assigned to but never used",
+    "name": "unused-variable",
+    "noqa_row": 174,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-variable"
+  },
+  {
+    "cell": null,
+    "code": "PLW1510",
+    "end_location": {
+      "column": 23,
+      "row": 34
+    },
+    "filename": "C:\\Users\\Chase\\Desktop\\LensFlow\\scripts\\staging\\workspace.py",
+    "fix": {
+      "applicability": "displayonly",
+      "edits": [
+        {
+          "content": "check=False, ",
+          "end_location": {
+            "column": 57,
+            "row": 34
+          },
+          "location": {
+            "column": 57,
+            "row": 34
+          }
+        }
+      ],
+      "message": "Add explicit `check=False`"
+    },
+    "location": {
+      "column": 9,
+      "row": 34
+    },
+    "message": "`subprocess.run` without explicit `check` argument",
+    "name": "subprocess-run-without-check",
+    "noqa_row": 34,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/subprocess-run-without-check"
+  }
+]

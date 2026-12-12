@@ -1,0 +1,6 @@
+{
+  "operation": "container_state",
+  "host": "8.138.5.87",
+  "mode": "READ_ONLY_DIAGNOSTICS",
+  "resource": "lensflow_s1_7559cb5ce249331c-pg16-audit-01"
+}

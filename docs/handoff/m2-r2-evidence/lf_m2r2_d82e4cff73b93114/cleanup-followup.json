@@ -1,0 +1,7 @@
+{
+  "status": "OWNED_FAILED_TEST_RESOURCES_REMOVED",
+  "container": true,
+  "volume": true,
+  "network": true,
+  "originalFailurePreserved": true
+}

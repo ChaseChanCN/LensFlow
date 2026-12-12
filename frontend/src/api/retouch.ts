@@ -55,9 +55,11 @@ export async function listRetouchVersions(
 export async function createFeedback(
   taskId: number,
   content: string,
+  expectedVersions: RetouchVersionRef[],
 ): Promise<RetouchFeedback> {
   const resp = await client.post(`/api/v1/retouch-tasks/${taskId}/feedback`, {
     content,
+    expected_versions: expectedVersions,
   })
   return resp.data
 }
@@ -69,7 +71,17 @@ export async function listFeedback(
   return resp.data
 }
 
-export async function confirmAllRetouch(orderId: number): Promise<RetouchTask> {
-  const resp = await client.post(`/api/v1/orders/${orderId}/confirm-retouch`)
+export interface RetouchVersionRef {
+  task_id: number
+  version_id: number
+}
+
+export async function confirmAllRetouch(
+  orderId: number,
+  expectedVersions: RetouchVersionRef[],
+): Promise<RetouchTask> {
+  const resp = await client.post(`/api/v1/orders/${orderId}/confirm-retouch`, {
+    expected_versions: expectedVersions,
+  })
   return resp.data
 }

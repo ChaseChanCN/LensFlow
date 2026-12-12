@@ -15,6 +15,13 @@ from app.core.exceptions import AppException, ValidationException
 
 
 class Storage(ABC):
+    def save_reserved(self, storage_key: str, content: bytes, content_type: str = "") -> None:
+        """Write a pre-journaled server key, without overwriting existing objects.
+
+        Optional capability: providers must implement exclusive/conditional writes.
+        Existing providers and their upload API remain compatible and fail closed.
+        """
+        raise AppException("STORAGE_UNAVAILABLE", "Reserved private writes unavailable", status_code=503)
     @contextmanager
     def open_read(self, storage_key: str):
         """Backends must explicitly support authenticated binary reads."""
@@ -77,6 +84,13 @@ class LocalStorage(Storage):
         if target == root or not target.is_relative_to(root):
             raise ValidationException("Invalid storage key")
         return str(target)
+
+    def save_reserved(self, storage_key: str, content: bytes, content_type: str = "") -> None:
+        # The DB already journals this key. A crash/partial write remains recoverable.
+        with open(self.get_path(storage_key), "xb") as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
 
     @contextmanager
     def open_read(self, storage_key: str):

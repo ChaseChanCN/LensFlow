@@ -1,0 +1,7 @@
+{
+  "merged_regression": "290 passed,1 skipped in24.55s before final transfer/cleanup ownership corrections",
+  "final_focused": "110 passed in6.79s after corrections",
+  "ruff": "passed",
+  "realPostgresOrProviderUsedByTests": false,
+  "transportCommandBudgetVerifiedWithActualArtifacts": true
+}

@@ -1,0 +1,26 @@
+Command: python scripts/test_postgres.py --require-postgres -- -k lf045 -vv -p no:cacheprovider -s
+Owned disposable PostgreSQL: postgresql://127.0.0.1:55047/lensflow_test_f8b3d720f6b8060641771cf11ecbeb8e
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend\tests\postgres
+configfile: pytest.ini
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 243 items / 242 deselected / 1 selected
+
+tests\postgres\test_lf045_migration_rehearsal.py::test_lf045_synthetic_f3_restore_and_g1_reconciliation LF045 synthetic evidence {"backfill_ms": 110, "f3_nonempty_tables": 15, "f3_sequences_compared": 27, "f3_tables_compared": 39, "f3_to_g1_ms": 2875, "lock_timeout_sqlstate": "55P03", "native_dump_bytes": 162893, "native_dump_sha256": "ea87bb70e21f187380877049d7133f664a445217e1d885cff31ccddd57758b09", "server_version": "16.15", "uuid_anchors_migrated": 6, "uuid_anchors_reconciled": 8}
+PASSED
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+test_lf045_migration_rehearsal.py::test_lf045_synthetic_f3_restore_and_g1_reconciliation
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============== 1 passed, 242 deselected, 2 warnings in 24.29s ================
+Verifying ownership before disposable database cleanup
+Pytest launcher exit: 0

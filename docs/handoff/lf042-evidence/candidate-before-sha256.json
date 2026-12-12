@@ -1,0 +1,2467 @@
+[
+  {
+    "path": "backend/alembic/env.py",
+    "lf041": "a4e476d0d309ee27276a32c83b1b0fa5847ff1ba62d643dd505a79fe114b203a",
+    "before": "a4e476d0d309ee27276a32c83b1b0fa5847ff1ba62d643dd505a79fe114b203a"
+  },
+  {
+    "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+    "lf041": "175947c949dd1697a804d57c73e0127a83e0c9590fcc5089298ed069efc236f0",
+    "before": "175947c949dd1697a804d57c73e0127a83e0c9590fcc5089298ed069efc236f0"
+  },
+  {
+    "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+    "lf041": "11c6fad43ae4bc190655dbc7db52521b32324d256d20223c410765b55f994265",
+    "before": "11c6fad43ae4bc190655dbc7db52521b32324d256d20223c410765b55f994265"
+  },
+  {
+    "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+    "lf041": "ac721cebc206c669ad957c984d96079a64d8c77e0c7c08bd005ac4bcba573c88",
+    "before": "ac721cebc206c669ad957c984d96079a64d8c77e0c7c08bd005ac4bcba573c88"
+  },
+  {
+    "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+    "lf041": "a45709f7ab392283ad45be08578ebdbb3ab3a4dbda3958cdc45535f32a673436",
+    "before": "a45709f7ab392283ad45be08578ebdbb3ab3a4dbda3958cdc45535f32a673436"
+  },
+  {
+    "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+    "lf041": "1e6a55cc21388fadcfa306c935fec38cbf495190f77472ed9bf34f2a24cae239",
+    "before": "1e6a55cc21388fadcfa306c935fec38cbf495190f77472ed9bf34f2a24cae239"
+  },
+  {
+    "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+    "lf041": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a",
+    "before": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a"
+  },
+  {
+    "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+    "lf041": "c3770e5f08eb0a6a134ebdc52b71f76a3475c243da0f6783dff78b2e51e1a584",
+    "before": "c3770e5f08eb0a6a134ebdc52b71f76a3475c243da0f6783dff78b2e51e1a584"
+  },
+  {
+    "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+    "lf041": "95c67e671aa69fd722878076349fb0981643afdfb9476bf6e612e8c55e3b9081",
+    "before": "95c67e671aa69fd722878076349fb0981643afdfb9476bf6e612e8c55e3b9081"
+  },
+  {
+    "path": "backend/alembic.ini",
+    "lf041": "87778b8255838602a17c066f61964a5aa74cda6a05d77cd5d7fd25a02b4af2f5",
+    "before": "87778b8255838602a17c066f61964a5aa74cda6a05d77cd5d7fd25a02b4af2f5"
+  },
+  {
+    "path": "backend/app/__init__.py",
+    "lf041": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/app/api/__init__.py",
+    "lf041": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/app/api/v1/__init__.py",
+    "lf041": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/app/api/v1/auth.py",
+    "lf041": "a028099699d646de8bd8a8125fc507586ed417220d09d083ec39891c6acd702a",
+    "before": "a028099699d646de8bd8a8125fc507586ed417220d09d083ec39891c6acd702a"
+  },
+  {
+    "path": "backend/app/api/v1/bookings.py",
+    "lf041": "0c1a40eef2ba7c6ea948be10ac4290984bf62ef8f2379832d2c49cd2fe255223",
+    "before": "0c1a40eef2ba7c6ea948be10ac4290984bf62ef8f2379832d2c49cd2fe255223"
+  },
+  {
+    "path": "backend/app/api/v1/customer.py",
+    "lf041": "c66b06c162457ba503002ccdd551ddfa1d9352729c57472147ab2909de6942ca",
+    "before": "c66b06c162457ba503002ccdd551ddfa1d9352729c57472147ab2909de6942ca"
+  },
+  {
+    "path": "backend/app/api/v1/customer_retouch.py",
+    "lf041": "416f03b7461abd06e54bc53f1324456009ebff7314e2f9287c943dc809258a21",
+    "before": "416f03b7461abd06e54bc53f1324456009ebff7314e2f9287c943dc809258a21"
+  },
+  {
+    "path": "backend/app/api/v1/customer_services.py",
+    "lf041": "8cbde24d8241ff7fbd090f5a2dd4c443f63c6ed7f246f2400fa8d9020c528220",
+    "before": "8cbde24d8241ff7fbd090f5a2dd4c443f63c6ed7f246f2400fa8d9020c528220"
+  },
+  {
+    "path": "backend/app/api/v1/customer_sms_auth.py",
+    "lf041": "2cd71407f4f70bdd49899e4ce85f5becb85bd75b14aa18fba43dfc31a41aa23e",
+    "before": "2cd71407f4f70bdd49899e4ce85f5becb85bd75b14aa18fba43dfc31a41aa23e"
+  },
+  {
+    "path": "backend/app/api/v1/deliveries.py",
+    "lf041": "cf73f3b428f5240fa1466b78809a28242c2a59f4c09b4fd3ef91e35c1321ac7d",
+    "before": "cf73f3b428f5240fa1466b78809a28242c2a59f4c09b4fd3ef91e35c1321ac7d"
+  },
+  {
+    "path": "backend/app/api/v1/image_edit.py",
+    "lf041": "19fdec5808bbf195342fb35e989a984d2d11a812357f922dc1fa2621c62f5622",
+    "before": "19fdec5808bbf195342fb35e989a984d2d11a812357f922dc1fa2621c62f5622"
+  },
+  {
+    "path": "backend/app/api/v1/metadata_index.py",
+    "lf041": "d1cf2d872d513fff67e87a525834d34ba60db59b5c3b892291cc24220ad69710",
+    "before": "d1cf2d872d513fff67e87a525834d34ba60db59b5c3b892291cc24220ad69710"
+  },
+  {
+    "path": "backend/app/api/v1/metadata_overlay.py",
+    "lf041": "705a1971ad505107b084c56ab7521340723f7615c49c6e886cd96c306190c5cb",
+    "before": "705a1971ad505107b084c56ab7521340723f7615c49c6e886cd96c306190c5cb"
+  },
+  {
+    "path": "backend/app/api/v1/orders.py",
+    "lf041": "157fd9b7775e50c096b81a55a5474ef97ccdeb07a846b6c312e1ab59a1663d9a",
+    "before": "157fd9b7775e50c096b81a55a5474ef97ccdeb07a846b6c312e1ab59a1663d9a"
+  },
+  {
+    "path": "backend/app/api/v1/photo_annotation.py",
+    "lf041": "121ac76c455eadddf9c0c0b4e31c4ee05e6301ade92f1f8bab17c844f8fce988",
+    "before": "121ac76c455eadddf9c0c0b4e31c4ee05e6301ade92f1f8bab17c844f8fce988"
+  },
+  {
+    "path": "backend/app/api/v1/photo_catalog.py",
+    "lf041": "e93036a9152e39122b1f4f5c169ca6b8e7ed8f4ef7e60b2b803195967b57c073",
+    "before": "e93036a9152e39122b1f4f5c169ca6b8e7ed8f4ef7e60b2b803195967b57c073"
+  },
+  {
+    "path": "backend/app/api/v1/photo_edit_draft.py",
+    "lf041": "5a13300a2b88b57d89bd16322a68507ab9c495b645680bafa1a73792282b4bec",
+    "before": "5a13300a2b88b57d89bd16322a68507ab9c495b645680bafa1a73792282b4bec"
+  },
+  {
+    "path": "backend/app/api/v1/photo_metadata.py",
+    "lf041": "58afcb8157312b0d547feb4ad1e60235b56715a8b2e35f5e998daa7d1e148e87",
+    "before": "58afcb8157312b0d547feb4ad1e60235b56715a8b2e35f5e998daa7d1e148e87"
+  },
+  {
+    "path": "backend/app/api/v1/photos.py",
+    "lf041": "06791bd08a395bb9606d8220d5b879d64224d74ee6ef8f6137a6001c487dbac3",
+    "before": "06791bd08a395bb9606d8220d5b879d64224d74ee6ef8f6137a6001c487dbac3"
+  },
+  {
+    "path": "backend/app/api/v1/retouch.py",
+    "lf041": "69d6c69e5b007a0c229a7e0f00ccdaaf32085792f362e1381a44242c1e15d1c4",
+    "before": "69d6c69e5b007a0c229a7e0f00ccdaaf32085792f362e1381a44242c1e15d1c4"
+  },
+  {
+    "path": "backend/app/api/v1/selections.py",
+    "lf041": "309c0aeb2587858883d514004d3dde33396b1edd551ca53df13438874a731258",
+    "before": "309c0aeb2587858883d514004d3dde33396b1edd551ca53df13438874a731258"
+  },
+  {
+    "path": "backend/app/api/v1/todos.py",
+    "lf041": "f1e5a628637a8b78447d2affb4c8675e837d1856522ab7e55382ec17d69c62e5",
+    "before": "f1e5a628637a8b78447d2affb4c8675e837d1856522ab7e55382ec17d69c62e5"
+  },
+  {
+    "path": "backend/app/core/__init__.py",
+    "lf041": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/app/core/config.py",
+    "lf041": "e7bd23e85408cf1408a3c8a2c9421de234c96a6eb8bbb22e1e94b17a1acdd096",
+    "before": "e7bd23e85408cf1408a3c8a2c9421de234c96a6eb8bbb22e1e94b17a1acdd096"
+  },
+  {
+    "path": "backend/app/core/database.py",
+    "lf041": "f7a99aa672e6b9539666431dd6e57594fa8074466f0489c3e8a862e7a94dadf9",
+    "before": "f7a99aa672e6b9539666431dd6e57594fa8074466f0489c3e8a862e7a94dadf9"
+  },
+  {
+    "path": "backend/app/core/exceptions.py",
+    "lf041": "9fe55e69725621058c4709985cc6b9bd8b81c1f936403ff4e61cb3949a7cc793",
+    "before": "9fe55e69725621058c4709985cc6b9bd8b81c1f936403ff4e61cb3949a7cc793"
+  },
+  {
+    "path": "backend/app/core/logging.py",
+    "lf041": "33f454546b0df7cdbdfafcae4e9a8cb85d34970582345172a63a25578666ae97",
+    "before": "33f454546b0df7cdbdfafcae4e9a8cb85d34970582345172a63a25578666ae97"
+  },
+  {
+    "path": "backend/app/core/security.py",
+    "lf041": "a438c2ff3f4d7014ff525ce447d5f58ed944e34918ae5e2c3e78ea3b2ae7db74",
+    "before": "a438c2ff3f4d7014ff525ce447d5f58ed944e34918ae5e2c3e78ea3b2ae7db74"
+  },
+  {
+    "path": "backend/app/deps.py",
+    "lf041": "2da61ac52ee2142d441ddd9e7298f7954b2f1a1f815817b80df6412ee31ba54c",
+    "before": "2da61ac52ee2142d441ddd9e7298f7954b2f1a1f815817b80df6412ee31ba54c"
+  },
+  {
+    "path": "backend/app/main.py",
+    "lf041": "469a9d1e69100df143edfdfcaf7bb6463c203734637014669519066ad2dd5176",
+    "before": "469a9d1e69100df143edfdfcaf7bb6463c203734637014669519066ad2dd5176"
+  },
+  {
+    "path": "backend/app/models/__init__.py",
+    "lf041": "5f1b488c758325633064979fa0fc3551573284d8d007a8355bff891973664e1a",
+    "before": "5f1b488c758325633064979fa0fc3551573284d8d007a8355bff891973664e1a"
+  },
+  {
+    "path": "backend/app/models/analysis.py",
+    "lf041": "cd8b50cb0097ee20b030980917bea1a1c19b769bcaeb1ca12a900a2d9ac018f0",
+    "before": "cd8b50cb0097ee20b030980917bea1a1c19b769bcaeb1ca12a900a2d9ac018f0"
+  },
+  {
+    "path": "backend/app/models/audit.py",
+    "lf041": "522a4e3e09427adffa3d8bb855f33bd6d144c3cec42e7bf2d7af6bb803098ba4",
+    "before": "522a4e3e09427adffa3d8bb855f33bd6d144c3cec42e7bf2d7af6bb803098ba4"
+  },
+  {
+    "path": "backend/app/models/base.py",
+    "lf041": "0755e9200fa19a9d7f2d04790fc2dfda613516bb6c4d4d50251f5b0a0326d5f2",
+    "before": "0755e9200fa19a9d7f2d04790fc2dfda613516bb6c4d4d50251f5b0a0326d5f2"
+  },
+  {
+    "path": "backend/app/models/booking.py",
+    "lf041": "8d00002b61e3b1c90c8014e5c1ffaad595117e0854ebbefc400406570defd466",
+    "before": "8d00002b61e3b1c90c8014e5c1ffaad595117e0854ebbefc400406570defd466"
+  },
+  {
+    "path": "backend/app/models/customer_bridge.py",
+    "lf041": "ef0fb1c82525f08ecd757f03d876e0b22878b6c6086b91207990d2ad045fd9b0",
+    "before": "ef0fb1c82525f08ecd757f03d876e0b22878b6c6086b91207990d2ad045fd9b0"
+  },
+  {
+    "path": "backend/app/models/customer_service.py",
+    "lf041": "d03d59bf1943d9c7edbb6ad188a4ffeb941630dc886f397c9ef2adf911f2c1af",
+    "before": "d03d59bf1943d9c7edbb6ad188a4ffeb941630dc886f397c9ef2adf911f2c1af"
+  },
+  {
+    "path": "backend/app/models/delivery.py",
+    "lf041": "4e937fa5701be720f66e64b577c8e8fde962573a18a5efb647b6ce14591d19c4",
+    "before": "4e937fa5701be720f66e64b577c8e8fde962573a18a5efb647b6ce14591d19c4"
+  },
+  {
+    "path": "backend/app/models/notification.py",
+    "lf041": "86bc35f964ae97dc2fb3319b98465ffd64c37342f1655558e5ed641131ea1b35",
+    "before": "86bc35f964ae97dc2fb3319b98465ffd64c37342f1655558e5ed641131ea1b35"
+  },
+  {
+    "path": "backend/app/models/order.py",
+    "lf041": "da35440c4536e2f2218d5cc8522876a740b3e6a7ffa2402201300ffd25d1b998",
+    "before": "da35440c4536e2f2218d5cc8522876a740b3e6a7ffa2402201300ffd25d1b998"
+  },
+  {
+    "path": "backend/app/models/photo.py",
+    "lf041": "e464569a7e432d8a6fd39615ea3b9550ee7d1723c723ee165053221e15634ef8",
+    "before": "e464569a7e432d8a6fd39615ea3b9550ee7d1723c723ee165053221e15634ef8"
+  },
+  {
+    "path": "backend/app/models/photo_asset_annotation.py",
+    "lf041": "de9383004812e7c93f93068c284cc045810a1535ce64fa0ec0c08b9013ea6f1c",
+    "before": "de9383004812e7c93f93068c284cc045810a1535ce64fa0ec0c08b9013ea6f1c"
+  },
+  {
+    "path": "backend/app/models/photo_edit_draft.py",
+    "lf041": "0376ed40b477eaec551bfd63aa3149e1bc0c79374ee53e9d7fe9b2dfac3ad03d",
+    "before": "0376ed40b477eaec551bfd63aa3149e1bc0c79374ee53e9d7fe9b2dfac3ad03d"
+  },
+  {
+    "path": "backend/app/models/photo_metadata_index.py",
+    "lf041": "a4edf3b33c0fd93275e4b220b3555f4d3ae826bc1b04801c533a7eed6f1f5747",
+    "before": "a4edf3b33c0fd93275e4b220b3555f4d3ae826bc1b04801c533a7eed6f1f5747"
+  },
+  {
+    "path": "backend/app/models/photo_metadata_overlay.py",
+    "lf041": "c6912b453171de7bf6f92d3efe127c59da41fdf07ff03b5909ad03880a4db29a",
+    "before": "c6912b453171de7bf6f92d3efe127c59da41fdf07ff03b5909ad03880a4db29a"
+  },
+  {
+    "path": "backend/app/models/retouch.py",
+    "lf041": "fd6122a284cb239e8900b085863f83cd3dd9d2eb0daf08851f988e3f5f5f598c",
+    "before": "fd6122a284cb239e8900b085863f83cd3dd9d2eb0daf08851f988e3f5f5f598c"
+  },
+  {
+    "path": "backend/app/models/selection.py",
+    "lf041": "d6991d8743004c2339cc8c561940c09a8e099f7da6d3adc22fee5c5d199c6d1b",
+    "before": "d6991d8743004c2339cc8c561940c09a8e099f7da6d3adc22fee5c5d199c6d1b"
+  },
+  {
+    "path": "backend/app/models/todo.py",
+    "lf041": "04623b93d4524910c297050ecbcf1109bf393170b1263838ead34af64af4813f",
+    "before": "04623b93d4524910c297050ecbcf1109bf393170b1263838ead34af64af4813f"
+  },
+  {
+    "path": "backend/app/models/user.py",
+    "lf041": "48e719e91b74685c51e7d3e62f6e93e70aea42a8e887f8b519d9ba64fb2fc5dd",
+    "before": "48e719e91b74685c51e7d3e62f6e93e70aea42a8e887f8b519d9ba64fb2fc5dd"
+  },
+  {
+    "path": "backend/app/schemas/__init__.py",
+    "lf041": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/app/schemas/analysis.py",
+    "lf041": "37a80bd7da4fc706c5f60a36c296e1b998b156d003686d1eaa4695a284bc5cbe",
+    "before": "37a80bd7da4fc706c5f60a36c296e1b998b156d003686d1eaa4695a284bc5cbe"
+  },
+  {
+    "path": "backend/app/schemas/auth.py",
+    "lf041": "2cc0a33a5b0abbabc5a7bb1913cb22b29400cf591ea353bd4e6dc53e55414d7d",
+    "before": "2cc0a33a5b0abbabc5a7bb1913cb22b29400cf591ea353bd4e6dc53e55414d7d"
+  },
+  {
+    "path": "backend/app/schemas/booking.py",
+    "lf041": "e155e873daed0c56090f6a4cd5317354a884e3ff87bd2f7c83fe9c970d4df45d",
+    "before": "e155e873daed0c56090f6a4cd5317354a884e3ff87bd2f7c83fe9c970d4df45d"
+  },
+  {
+    "path": "backend/app/schemas/catalog_filters.py",
+    "lf041": "8cff65cfd6ef739cbf1f64aaa83272234b15de60dd6428f12a63dee0b58425bc",
+    "before": "8cff65cfd6ef739cbf1f64aaa83272234b15de60dd6428f12a63dee0b58425bc"
+  },
+  {
+    "path": "backend/app/schemas/customer.py",
+    "lf041": "f805ef0db7e5c17d05ced49c12d9c612c270c2c56f87b38a9e2a2392b7d81175",
+    "before": "f805ef0db7e5c17d05ced49c12d9c612c270c2c56f87b38a9e2a2392b7d81175"
+  },
+  {
+    "path": "backend/app/schemas/delivery.py",
+    "lf041": "bcf9783755d2ab06fed90e9f01cc0f306562f533220799672247588bd19c97d1",
+    "before": "bcf9783755d2ab06fed90e9f01cc0f306562f533220799672247588bd19c97d1"
+  },
+  {
+    "path": "backend/app/schemas/image_edit.py",
+    "lf041": "f5dda6fc2a1dd8b8b46a9dc8b298bbac0f1205d338c7faeeb7832ce593d3deda",
+    "before": "f5dda6fc2a1dd8b8b46a9dc8b298bbac0f1205d338c7faeeb7832ce593d3deda"
+  },
+  {
+    "path": "backend/app/schemas/metadata_filters.py",
+    "lf041": "0cd23a70f2f534f410fc71f90f1bf97c9b6099ee52839d357fa001b621b0fa9f",
+    "before": "0cd23a70f2f534f410fc71f90f1bf97c9b6099ee52839d357fa001b621b0fa9f"
+  },
+  {
+    "path": "backend/app/schemas/metadata_index.py",
+    "lf041": "412f05c7c3bcc45ff243ba1940250cb1b57e8be735b0795e70df8e17884eba8d",
+    "before": "412f05c7c3bcc45ff243ba1940250cb1b57e8be735b0795e70df8e17884eba8d"
+  },
+  {
+    "path": "backend/app/schemas/metadata_overlay.py",
+    "lf041": "50adc66052f19ea024cbbb54c3b306825bf9f8b58b773b34fb8673a979b90653",
+    "before": "50adc66052f19ea024cbbb54c3b306825bf9f8b58b773b34fb8673a979b90653"
+  },
+  {
+    "path": "backend/app/schemas/order.py",
+    "lf041": "c6b83be19df4ea1962ec9479de3ea5929268272fb69464f00fcfe7a3509546f9",
+    "before": "c6b83be19df4ea1962ec9479de3ea5929268272fb69464f00fcfe7a3509546f9"
+  },
+  {
+    "path": "backend/app/schemas/photo.py",
+    "lf041": "c6a4e4fdfda71f73d84fcf7782b8a26033e0ee5beff7a838fed3a850b2f43edc",
+    "before": "c6a4e4fdfda71f73d84fcf7782b8a26033e0ee5beff7a838fed3a850b2f43edc"
+  },
+  {
+    "path": "backend/app/schemas/photo_annotation.py",
+    "lf041": "5ce9612988175f1016f04d839b09b47d7e04768f94801ffbe1e67b247709eb17",
+    "before": "5ce9612988175f1016f04d839b09b47d7e04768f94801ffbe1e67b247709eb17"
+  },
+  {
+    "path": "backend/app/schemas/photo_catalog.py",
+    "lf041": "9c6f56f87e49ba84a2eee25d2e5f13a3e97bedd2dada40a089056644749e0272",
+    "before": "9c6f56f87e49ba84a2eee25d2e5f13a3e97bedd2dada40a089056644749e0272"
+  },
+  {
+    "path": "backend/app/schemas/photo_edit_draft.py",
+    "lf041": "57a1253dbcab8ba31e048e341a29339ffca958c913aaddb7e8f36792b4fccd84",
+    "before": "57a1253dbcab8ba31e048e341a29339ffca958c913aaddb7e8f36792b4fccd84"
+  },
+  {
+    "path": "backend/app/schemas/photo_metadata.py",
+    "lf041": "5d3872c6348b70c43efa578c09a4bfd4939afc04b26f71a02439ea067fc78999",
+    "before": "5d3872c6348b70c43efa578c09a4bfd4939afc04b26f71a02439ea067fc78999"
+  },
+  {
+    "path": "backend/app/schemas/retouch.py",
+    "lf041": "d85a701a86d9eff0af218f29fe5cb29ba70e91ad47c9f69fb5a582aa51840dbe",
+    "before": "d85a701a86d9eff0af218f29fe5cb29ba70e91ad47c9f69fb5a582aa51840dbe"
+  },
+  {
+    "path": "backend/app/schemas/selection.py",
+    "lf041": "fdd98cf6ea800266d87406f7bb66e1a2272d0f4c68e7109c984243d5d7d3b63c",
+    "before": "fdd98cf6ea800266d87406f7bb66e1a2272d0f4c68e7109c984243d5d7d3b63c"
+  },
+  {
+    "path": "backend/app/schemas/todo.py",
+    "lf041": "7a746828474fb39bd3a3007f239b16cce0de995979efd91b598629bfafde2e6e",
+    "before": "7a746828474fb39bd3a3007f239b16cce0de995979efd91b598629bfafde2e6e"
+  },
+  {
+    "path": "backend/app/services/__init__.py",
+    "lf041": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/app/services/customer_media.py",
+    "lf041": "880ffdfaa44bba239ce2decf16138142a4ee39fe9ce2e07fa0a0aa9a28f72885",
+    "before": "880ffdfaa44bba239ce2decf16138142a4ee39fe9ce2e07fa0a0aa9a28f72885"
+  },
+  {
+    "path": "backend/app/services/customer_principal.py",
+    "lf041": "3c399099aa284d5cc13be29b737e443c90f39781bd47243c8cb6d7221ef8603f",
+    "before": "3c399099aa284d5cc13be29b737e443c90f39781bd47243c8cb6d7221ef8603f"
+  },
+  {
+    "path": "backend/app/services/customer_service_orders.py",
+    "lf041": "3abf852cbd509c8107b646de1a53ea6212f54b079c7dbfb401a9d0aacde133cb",
+    "before": "3abf852cbd509c8107b646de1a53ea6212f54b079c7dbfb401a9d0aacde133cb"
+  },
+  {
+    "path": "backend/app/services/customer_workflow.py",
+    "lf041": "d9c8b081d4de5fd64662b47bac381ecddba15efb684fef13ef5deb8b53070da6",
+    "before": "d9c8b081d4de5fd64662b47bac381ecddba15efb684fef13ef5deb8b53070da6"
+  },
+  {
+    "path": "backend/app/services/image_analyzer.py",
+    "lf041": "3539ef9237d2fd5b72e5f967fb4a23565e3cce5d7127b959367ed0c04011a0e5",
+    "before": "3539ef9237d2fd5b72e5f967fb4a23565e3cce5d7127b959367ed0c04011a0e5"
+  },
+  {
+    "path": "backend/app/services/image_editor.py",
+    "lf041": "d716ed208c1fb2862782f6e521fc0c4ba2bcfbe6e9011ae607eed3bd3fb7151f",
+    "before": "d716ed208c1fb2862782f6e521fc0c4ba2bcfbe6e9011ae607eed3bd3fb7151f"
+  },
+  {
+    "path": "backend/app/services/image_geometry.py",
+    "lf041": "185f29fbf728f03470dc5ad4c85d970ae73f188ade0a6dc15706591a56b7bd38",
+    "before": "185f29fbf728f03470dc5ad4c85d970ae73f188ade0a6dc15706591a56b7bd38"
+  },
+  {
+    "path": "backend/app/services/keyword_search.py",
+    "lf041": "893fe1b280fe88335e1aa90cc9d1427507165e035f9c23600f01c7ab543c830a",
+    "before": "893fe1b280fe88335e1aa90cc9d1427507165e035f9c23600f01c7ab543c830a"
+  },
+  {
+    "path": "backend/app/services/metadata_embedded.py",
+    "lf041": "87ffef0c5828276c68b16b7e064ec993fd2cb17b6ba031b4df1b19661b08bd91",
+    "before": "87ffef0c5828276c68b16b7e064ec993fd2cb17b6ba031b4df1b19661b08bd91"
+  },
+  {
+    "path": "backend/app/services/metadata_index.py",
+    "lf041": "b0b38b1d10a54c2d5e25a4f3e0b6b9aac938068716e4eec5f904d05465ab89ae",
+    "before": "b0b38b1d10a54c2d5e25a4f3e0b6b9aac938068716e4eec5f904d05465ab89ae"
+  },
+  {
+    "path": "backend/app/services/metadata_issues.py",
+    "lf041": "510e8745fcba5b25c2c332ae0d3cb01ba202e25ed392c24b0ef563b7095108db",
+    "before": "510e8745fcba5b25c2c332ae0d3cb01ba202e25ed392c24b0ef563b7095108db"
+  },
+  {
+    "path": "backend/app/services/metadata_overlay.py",
+    "lf041": "d329ea9345c81eb1ac8012882208af231f74b567d1543c4cfa96d36082598681",
+    "before": "d329ea9345c81eb1ac8012882208af231f74b567d1543c4cfa96d36082598681"
+  },
+  {
+    "path": "backend/app/services/metadata_search.py",
+    "lf041": "0f8269fad57f51c0eae4a2eaa8b4d0c909fdb6dba034b23191d8831974ccb1e5",
+    "before": "0f8269fad57f51c0eae4a2eaa8b4d0c909fdb6dba034b23191d8831974ccb1e5"
+  },
+  {
+    "path": "backend/app/services/metadata_segments.py",
+    "lf041": "d7c002242684696c183dbaa19d5e90663309d48c3832abff252a287b450f5aca",
+    "before": "d7c002242684696c183dbaa19d5e90663309d48c3832abff252a287b450f5aca"
+  },
+  {
+    "path": "backend/app/services/metadata_sidecar.py",
+    "lf041": "68a6996a9a3a305e512bd811a85f55d5f343d409c0edab797f11b26ae807ac52",
+    "before": "68a6996a9a3a305e512bd811a85f55d5f343d409c0edab797f11b26ae807ac52"
+  },
+  {
+    "path": "backend/app/services/notification_service.py",
+    "lf041": "1c08da012c58cea095fce69471068d11581c68d03cd606c0f65698dfe4915b12",
+    "before": "1c08da012c58cea095fce69471068d11581c68d03cd606c0f65698dfe4915b12"
+  },
+  {
+    "path": "backend/app/services/notifier.py",
+    "lf041": "3ff691731a803cbf3e6a0a05917d30ccb742e291f7743db111cad46a7420f605",
+    "before": "3ff691731a803cbf3e6a0a05917d30ccb742e291f7743db111cad46a7420f605"
+  },
+  {
+    "path": "backend/app/services/order_state.py",
+    "lf041": "889707e065485e5e9c08d2b6aed111f006f5be3f932b4cd178b495bbf2574d2d",
+    "before": "889707e065485e5e9c08d2b6aed111f006f5be3f932b4cd178b495bbf2574d2d"
+  },
+  {
+    "path": "backend/app/services/photo_access.py",
+    "lf041": "1919dd74f51041d4e7340f8c52027d4923e4077eb15f81eba855628a49ba1ddf",
+    "before": "1919dd74f51041d4e7340f8c52027d4923e4077eb15f81eba855628a49ba1ddf"
+  },
+  {
+    "path": "backend/app/services/photo_annotation.py",
+    "lf041": "9ce5fedf355f3872c6dec69cebffd3e6979b2d9596cea829d567654eb6ba05f8",
+    "before": "9ce5fedf355f3872c6dec69cebffd3e6979b2d9596cea829d567654eb6ba05f8"
+  },
+  {
+    "path": "backend/app/services/photo_catalog.py",
+    "lf041": "6d3e71477617eb4ad22552d9c286e8f9533fbd1187c2e24acee867843c6ed968",
+    "before": "6d3e71477617eb4ad22552d9c286e8f9533fbd1187c2e24acee867843c6ed968"
+  },
+  {
+    "path": "backend/app/services/photo_edit_draft.py",
+    "lf041": "484715bc56e7b0765758ddc901dd73f3b119ad44bbd611f318bddc86e7b56aa7",
+    "before": "484715bc56e7b0765758ddc901dd73f3b119ad44bbd611f318bddc86e7b56aa7"
+  },
+  {
+    "path": "backend/app/services/photo_metadata.py",
+    "lf041": "00b5ed8b89e29ed1f6e4ecb9654e95ba297e3a5f933bbc1e5f1edda6bf589f9f",
+    "before": "00b5ed8b89e29ed1f6e4ecb9654e95ba297e3a5f933bbc1e5f1edda6bf589f9f"
+  },
+  {
+    "path": "backend/app/services/schema_readiness.py",
+    "lf041": "f94ee6ba414c076e946951b0fc8fe304887f91b918a7704a08a61e90abff84f3",
+    "before": "f94ee6ba414c076e946951b0fc8fe304887f91b918a7704a08a61e90abff84f3"
+  },
+  {
+    "path": "backend/app/services/storage.py",
+    "lf041": "e268108a419d2f315b2e708e438df0154645d2cdcf3a7d161bf2a7a13bd075b1",
+    "before": "e268108a419d2f315b2e708e438df0154645d2cdcf3a7d161bf2a7a13bd075b1"
+  },
+  {
+    "path": "backend/app/services/thumbnails.py",
+    "lf041": "dec1a926443b9d108d20c0d1ae7e951442eb5b5a6ff92faf4648747ae7f8c277",
+    "before": "dec1a926443b9d108d20c0d1ae7e951442eb5b5a6ff92faf4648747ae7f8c277"
+  },
+  {
+    "path": "backend/app/types.py",
+    "lf041": "62d2282c8e8be5916d7dd9178d4c66b7b76f693d3574b01cf4b2828973b6fa13",
+    "before": "62d2282c8e8be5916d7dd9178d4c66b7b76f693d3574b01cf4b2828973b6fa13"
+  },
+  {
+    "path": "backend/Dockerfile",
+    "lf041": "2fb163566f9decaf35abc461d09abfa6e69e70808cbc5d9ca9ab34734344e6ba",
+    "before": "2fb163566f9decaf35abc461d09abfa6e69e70808cbc5d9ca9ab34734344e6ba"
+  },
+  {
+    "path": "backend/pyproject.toml",
+    "lf041": "d996d6465f009451e1fe21e179fb3fc7cbc1e2f0748f7ba9d71c9e91fd263a36",
+    "before": "d996d6465f009451e1fe21e179fb3fc7cbc1e2f0748f7ba9d71c9e91fd263a36"
+  },
+  {
+    "path": "backend/scripts/ai_accuracy.py",
+    "lf041": "77a8bfc28a962f489135c1056be655d6a6d540ccb47cf64e14b4732b92306496",
+    "before": "77a8bfc28a962f489135c1056be655d6a6d540ccb47cf64e14b4732b92306496"
+  },
+  {
+    "path": "backend/scripts/benchmark_postgres.py",
+    "lf041": "fe56f44b7d1df58e3f5bedac04ffc7f4c0511e21f17b0bd1da09ea1c2d6040a8",
+    "before": "fe56f44b7d1df58e3f5bedac04ffc7f4c0511e21f17b0bd1da09ea1c2d6040a8"
+  },
+  {
+    "path": "backend/scripts/check_design_system_flow.py",
+    "lf041": "237171cf575485b29d7552c7b6e36d4c7802dfebc3aa00bee85391cf468fe6fb",
+    "before": "237171cf575485b29d7552c7b6e36d4c7802dfebc3aa00bee85391cf468fe6fb"
+  },
+  {
+    "path": "backend/scripts/create_admin.py",
+    "lf041": "cee0d8ad017419600a16efbc9bc6d531c0f10a4be39c10f80db1dbb035845580",
+    "before": "cee0d8ad017419600a16efbc9bc6d531c0f10a4be39c10f80db1dbb035845580"
+  },
+  {
+    "path": "backend/scripts/postgres_sandbox.py",
+    "lf041": "51c08bd171692f34c1bf1aa778605263c5b65d7ff91e67d792839b3f0939a34c",
+    "before": "51c08bd171692f34c1bf1aa778605263c5b65d7ff91e67d792839b3f0939a34c"
+  },
+  {
+    "path": "backend/scripts/run_design_system_acceptance.py",
+    "lf041": "feb302a176453687df5d159a06669ca5d526d9bb0c5565450b72ba24e94dadb7",
+    "before": "feb302a176453687df5d159a06669ca5d526d9bb0c5565450b72ba24e94dadb7"
+  },
+  {
+    "path": "backend/scripts/seed_demo.py",
+    "lf041": "de09b9b4fd7adaee3a4136b67a5ca9068259533d948bd7586ad397cd5f94ac3d",
+    "before": "de09b9b4fd7adaee3a4136b67a5ca9068259533d948bd7586ad397cd5f94ac3d"
+  },
+  {
+    "path": "backend/scripts/test_postgres.py",
+    "lf041": "f5c8c9272d41f6725a7f3f9a589a699514e33ffb44e1c990fb13db8f635e5837",
+    "before": "f5c8c9272d41f6725a7f3f9a589a699514e33ffb44e1c990fb13db8f635e5837"
+  },
+  {
+    "path": "backend/scripts/verify_customer_bridge_http.py",
+    "lf041": "a701fa4ace6caabd66a4bf9a76e3596d070766fd6721b84dcbc57cbd661d030b",
+    "before": "a701fa4ace6caabd66a4bf9a76e3596d070766fd6721b84dcbc57cbd661d030b"
+  },
+  {
+    "path": "backend/scripts/verify_metadata_overlay.py",
+    "lf041": "927dd4b77f1e5e261325f42ac55cc9b5ca526f68e2dc3f2daa8f89e254a958b1",
+    "before": "927dd4b77f1e5e261325f42ac55cc9b5ca526f68e2dc3f2daa8f89e254a958b1"
+  },
+  {
+    "path": "backend/scripts/verify_postgres_http.py",
+    "lf041": "aa07bf3fd7b3e2e40a42547c52bfe920a9fc2bfb95551f1d6c76f2c2037e71aa",
+    "before": "aa07bf3fd7b3e2e40a42547c52bfe920a9fc2bfb95551f1d6c76f2c2037e71aa"
+  },
+  {
+    "path": "backend/tests/__init__.py",
+    "lf041": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "backend/tests/conftest.py",
+    "lf041": "39982609551029c00f2d5517cde665207eea52d2afae0a337306533606970e8d",
+    "before": "39982609551029c00f2d5517cde665207eea52d2afae0a337306533606970e8d"
+  },
+  {
+    "path": "backend/tests/fixtures/metadata-manifest.json",
+    "lf041": "53354faab414cb7dd638a3a668b2a000551e0db13a37436ec6d97456b51e1571",
+    "before": "53354faab414cb7dd638a3a668b2a000551e0db13a37436ec6d97456b51e1571"
+  },
+  {
+    "path": "backend/tests/media_fixtures.py",
+    "lf041": "401d76d45edb69dc5f1122d75dce6fb56f39a1e857f66b8c41a19a9c882096a6",
+    "before": "401d76d45edb69dc5f1122d75dce6fb56f39a1e857f66b8c41a19a9c882096a6"
+  },
+  {
+    "path": "backend/tests/metadata_samples.py",
+    "lf041": "b59530738af3ec8581b74f456fb8f488cbb08cffe0e70686a814ee4568137541",
+    "before": "b59530738af3ec8581b74f456fb8f488cbb08cffe0e70686a814ee4568137541"
+  },
+  {
+    "path": "backend/tests/postgres/__init__.py",
+    "lf041": "29174bb7060845bc0209d969af4fdc2a2eb76874d13c3429f9693fe996a9f798",
+    "before": "29174bb7060845bc0209d969af4fdc2a2eb76874d13c3429f9693fe996a9f798"
+  },
+  {
+    "path": "backend/tests/postgres/c4_workers.py",
+    "lf041": "b1183536ca8422b0ae0fbfc9bd962727d8da57006a655363947c339533782f90",
+    "before": "b1183536ca8422b0ae0fbfc9bd962727d8da57006a655363947c339533782f90"
+  },
+  {
+    "path": "backend/tests/postgres/conftest.py",
+    "lf041": "b52e55f60c4e5dfd9b4ad118e8657494dff0718a02f04a880b0b1191a5e059bb",
+    "before": "b52e55f60c4e5dfd9b4ad118e8657494dff0718a02f04a880b0b1191a5e059bb"
+  },
+  {
+    "path": "backend/tests/postgres/pg_workers.py",
+    "lf041": "f7dedee34b1c47582bf72cee6fb5aafb8a66342896c397df9d01cfe1ad0521b8",
+    "before": "f7dedee34b1c47582bf72cee6fb5aafb8a66342896c397df9d01cfe1ad0521b8"
+  },
+  {
+    "path": "backend/tests/postgres/pytest.ini",
+    "lf041": "707ef348413340abcea15828b4337fb16039d8003b67a7c66804786e688971fb",
+    "before": "707ef348413340abcea15828b4337fb16039d8003b67a7c66804786e688971fb"
+  },
+  {
+    "path": "backend/tests/postgres/test_concurrency.py",
+    "lf041": "25a036782fe47ab8fe9d0eed545564856c527b8fe8d44222b0eb67176e973dd7",
+    "before": "25a036782fe47ab8fe9d0eed545564856c527b8fe8d44222b0eb67176e973dd7"
+  },
+  {
+    "path": "backend/tests/postgres/test_customer_bridge.py",
+    "lf041": "f457221b21498c3f98e656fd72f00c53b84f17757390da65a31e10815864c64b",
+    "before": "f457221b21498c3f98e656fd72f00c53b84f17757390da65a31e10815864c64b"
+  },
+  {
+    "path": "backend/tests/postgres/test_customer_sms_login.py",
+    "lf041": "7ec5512962886174fe427fd6aecfb42f9e68d94a7f29c25639a0681fe4d0c83e",
+    "before": "7ec5512962886174fe427fd6aecfb42f9e68d94a7f29c25639a0681fe4d0c83e"
+  },
+  {
+    "path": "backend/tests/postgres/test_metadata_overlay.py",
+    "lf041": "76922f48d87fa9a975537aaece452adfc953bc37caa25262379a44c963e08c6c",
+    "before": "76922f48d87fa9a975537aaece452adfc953bc37caa25262379a44c963e08c6c"
+  },
+  {
+    "path": "backend/tests/postgres/test_migrations.py",
+    "lf041": "b6d50aab35fd28da66904abc1c375101b7dca247639ca04daa39b1212f932bd0",
+    "before": "b6d50aab35fd28da66904abc1c375101b7dca247639ca04daa39b1212f932bd0"
+  },
+  {
+    "path": "backend/tests/postgres/test_queries.py",
+    "lf041": "8e2b59ee2281dd0d2a5ee1e82b9c4665b53e587da791d98eba6b08c429dd500e",
+    "before": "8e2b59ee2281dd0d2a5ee1e82b9c4665b53e587da791d98eba6b08c429dd500e"
+  },
+  {
+    "path": "backend/tests/postgres/test_retouch_cloud_scope.py",
+    "lf041": "d7ac38884d47a1e53f418cdf8ce5b3a6d593def56e9e35b3d3d7fe34aa6837d4",
+    "before": "d7ac38884d47a1e53f418cdf8ce5b3a6d593def56e9e35b3d3d7fe34aa6837d4"
+  },
+  {
+    "path": "backend/tests/postgres/test_retouch_review.py",
+    "lf041": "1cd91c0648664abbe158ea29a0664f1641cd7ce6235cdcf5171f7bf9019da87c",
+    "before": "1cd91c0648664abbe158ea29a0664f1641cd7ce6235cdcf5171f7bf9019da87c"
+  },
+  {
+    "path": "backend/tests/postgres/test_runtime.py",
+    "lf041": "db700134aafcc83016093fc7fb559d6e85556422b7a419d5dba9ab55b69a94b2",
+    "before": "db700134aafcc83016093fc7fb559d6e85556422b7a419d5dba9ab55b69a94b2"
+  },
+  {
+    "path": "backend/tests/postgres/test_sandbox_guards.py",
+    "lf041": "f019d3b3b431e24810f64b1a8a197a74601806282a5addcae340f89315330486",
+    "before": "f019d3b3b431e24810f64b1a8a197a74601806282a5addcae340f89315330486"
+  },
+  {
+    "path": "backend/tests/postgres/test_unified_orders.py",
+    "lf041": "8c37b59d2370d2932b8980682fe4505ce7ccf236058af7fc56cfd046bd0e4c92",
+    "before": "8c37b59d2370d2932b8980682fe4505ce7ccf236058af7fc56cfd046bd0e4c92"
+  },
+  {
+    "path": "backend/tests/test_analyzer.py",
+    "lf041": "2ba19bff2b72aaed9a31ca4933b069242bb18c91b35dd39098f64349d22364a4",
+    "before": "2ba19bff2b72aaed9a31ca4933b069242bb18c91b35dd39098f64349d22364a4"
+  },
+  {
+    "path": "backend/tests/test_auth.py",
+    "lf041": "eda8e73f294b57597ac277a6aa5f57842cc718e88f1a3f42da02393d34bf0d73",
+    "before": "eda8e73f294b57597ac277a6aa5f57842cc718e88f1a3f42da02393d34bf0d73"
+  },
+  {
+    "path": "backend/tests/test_catalog_filters.py",
+    "lf041": "4fe414e31feabfe894f7d8a6b56142886e7c88e0e14a60329b22ec19da1ff9ab",
+    "before": "4fe414e31feabfe894f7d8a6b56142886e7c88e0e14a60329b22ec19da1ff9ab"
+  },
+  {
+    "path": "backend/tests/test_customer_bridge.py",
+    "lf041": "ce730a5e9bda6c30158d420b100d22702ea16b1aba72e61d09b42a3eae677e5d",
+    "before": "ce730a5e9bda6c30158d420b100d22702ea16b1aba72e61d09b42a3eae677e5d"
+  },
+  {
+    "path": "backend/tests/test_customer_retouch_review.py",
+    "lf041": "89a07341e4b25a0fb2c6d8b29922947a3a23ecd6d0a646f7715ff329ef4923ed",
+    "before": "89a07341e4b25a0fb2c6d8b29922947a3a23ecd6d0a646f7715ff329ef4923ed"
+  },
+  {
+    "path": "backend/tests/test_deliveries.py",
+    "lf041": "2d14a97f9465810d823fe306e0421be298e09b1e2f7544ca3b047b83eee608c8",
+    "before": "2d14a97f9465810d823fe306e0421be298e09b1e2f7544ca3b047b83eee608c8"
+  },
+  {
+    "path": "backend/tests/test_draft_migration.py",
+    "lf041": "931005a961ad5b1853abb17999d0d0f364385eecff26746cc8e0de5a4a2845a7",
+    "before": "931005a961ad5b1853abb17999d0d0f364385eecff26746cc8e0de5a4a2845a7"
+  },
+  {
+    "path": "backend/tests/test_geometry_contract.py",
+    "lf041": "9b2d608cec1769eca97091f8dd27fa170c31cbf75333ac41282ab66672f9b706",
+    "before": "9b2d608cec1769eca97091f8dd27fa170c31cbf75333ac41282ab66672f9b706"
+  },
+  {
+    "path": "backend/tests/test_health.py",
+    "lf041": "b68c6f2a280c131360e2f9d3188fc1ab1f5dbec18ce5e4fae2986873bea03d0b",
+    "before": "b68c6f2a280c131360e2f9d3188fc1ab1f5dbec18ce5e4fae2986873bea03d0b"
+  },
+  {
+    "path": "backend/tests/test_image_export.py",
+    "lf041": "fb170b080505616c54fade20952756a53ac2f782c8a47c8d7e611b7da009e456",
+    "before": "fb170b080505616c54fade20952756a53ac2f782c8a47c8d7e611b7da009e456"
+  },
+  {
+    "path": "backend/tests/test_image_geometry.py",
+    "lf041": "d1a4caea17e55ed741fec2456731111ed869030df9730f80364edb3202c63dfe",
+    "before": "d1a4caea17e55ed741fec2456731111ed869030df9730f80364edb3202c63dfe"
+  },
+  {
+    "path": "backend/tests/test_image_preview.py",
+    "lf041": "51bfbb5152f3c3e7717852473d5709728cb219056315b7980dcfcc8d451730a6",
+    "before": "51bfbb5152f3c3e7717852473d5709728cb219056315b7980dcfcc8d451730a6"
+  },
+  {
+    "path": "backend/tests/test_isolation.py",
+    "lf041": "c19b930528b4a18c08e37c513c5bbbf500ce35eeab4babff31e682685e420ee6",
+    "before": "c19b930528b4a18c08e37c513c5bbbf500ce35eeab4babff31e682685e420ee6"
+  },
+  {
+    "path": "backend/tests/test_metadata_compatibility.py",
+    "lf041": "ff195387054c02ee0596f0a94e07d062eaca54971a00dc97788a6a5f1bf0eaf0",
+    "before": "ff195387054c02ee0596f0a94e07d062eaca54971a00dc97788a6a5f1bf0eaf0"
+  },
+  {
+    "path": "backend/tests/test_metadata_index.py",
+    "lf041": "7a6a1ab02ee77c8069acfff414c13915155addbb01d48b68b237a49b8009e82b",
+    "before": "7a6a1ab02ee77c8069acfff414c13915155addbb01d48b68b237a49b8009e82b"
+  },
+  {
+    "path": "backend/tests/test_metadata_index_edges.py",
+    "lf041": "4918a29e140a5253f4fca7eb307a28ce31404d51dec0b3d7efb73af8a8e3df0a",
+    "before": "4918a29e140a5253f4fca7eb307a28ce31404d51dec0b3d7efb73af8a8e3df0a"
+  },
+  {
+    "path": "backend/tests/test_metadata_issues.py",
+    "lf041": "729d934d4d93e5c9b1ce60821971e87322839842809384b8b0c50a339a1e47ee",
+    "before": "729d934d4d93e5c9b1ce60821971e87322839842809384b8b0c50a339a1e47ee"
+  },
+  {
+    "path": "backend/tests/test_metadata_overlay.py",
+    "lf041": "5ec1ac8786aedd537f76c54e91fdb9000b8561023f597efba07c23d9ea3b6350",
+    "before": "5ec1ac8786aedd537f76c54e91fdb9000b8561023f597efba07c23d9ea3b6350"
+  },
+  {
+    "path": "backend/tests/test_metadata_reliability.py",
+    "lf041": "938d97d1b1ef3bd87b854c68f968d5c5d0a18731ea5104cd23dbf204be35abf4",
+    "before": "938d97d1b1ef3bd87b854c68f968d5c5d0a18731ea5104cd23dbf204be35abf4"
+  },
+  {
+    "path": "backend/tests/test_notifications.py",
+    "lf041": "2eeb63c8a23b3e062c89b677110fb7ed8826f6c81fecfb774eca3b8c1c39b900",
+    "before": "2eeb63c8a23b3e062c89b677110fb7ed8826f6c81fecfb774eca3b8c1c39b900"
+  },
+  {
+    "path": "backend/tests/test_orders.py",
+    "lf041": "a8a932a8806266b25bb334978dc3fe58c5a39a2dbd6c50bd814f66b93800a059",
+    "before": "a8a932a8806266b25bb334978dc3fe58c5a39a2dbd6c50bd814f66b93800a059"
+  },
+  {
+    "path": "backend/tests/test_photo_access.py",
+    "lf041": "75fd8afecae1c28a40d83ff90139d0b299d5b54593c656ed6c3621688df80c09",
+    "before": "75fd8afecae1c28a40d83ff90139d0b299d5b54593c656ed6c3621688df80c09"
+  },
+  {
+    "path": "backend/tests/test_photo_annotation.py",
+    "lf041": "79a5f6e8a56e89f953d36fc01db034127587e89b684d6d35ec0b7d3afb817501",
+    "before": "79a5f6e8a56e89f953d36fc01db034127587e89b684d6d35ec0b7d3afb817501"
+  },
+  {
+    "path": "backend/tests/test_photo_catalog.py",
+    "lf041": "8cf9eb229860373703b7d37c2bd11c0d4228aab0704d44d87c273c2290ac60ee",
+    "before": "8cf9eb229860373703b7d37c2bd11c0d4228aab0704d44d87c273c2290ac60ee"
+  },
+  {
+    "path": "backend/tests/test_photo_edit_draft.py",
+    "lf041": "6c4bc0716b8527ebd2d4e478203d35a388734e05408eb894c633eb198d35d0e4",
+    "before": "6c4bc0716b8527ebd2d4e478203d35a388734e05408eb894c633eb198d35d0e4"
+  },
+  {
+    "path": "backend/tests/test_photo_metadata.py",
+    "lf041": "4fe840f39f91b256cd5ba41f865649fb199f20fdfaa33346e38e87e34eea8426",
+    "before": "4fe840f39f91b256cd5ba41f865649fb199f20fdfaa33346e38e87e34eea8426"
+  },
+  {
+    "path": "backend/tests/test_photos.py",
+    "lf041": "8177a7813c4cfb9ac9a550d537c938af40d30e331a0ec30bfa25bd3c23cbd39c",
+    "before": "8177a7813c4cfb9ac9a550d537c938af40d30e331a0ec30bfa25bd3c23cbd39c"
+  },
+  {
+    "path": "backend/tests/test_registration_security.py",
+    "lf041": "e90828561243a198c0a64b787b3c89e307ad6ac2c4992b923321fa00986beb9d",
+    "before": "e90828561243a198c0a64b787b3c89e307ad6ac2c4992b923321fa00986beb9d"
+  },
+  {
+    "path": "backend/tests/test_selections.py",
+    "lf041": "c744ce164dcf23921d08c45169f1239baf98a4d4d9cc570bec7b313ebb4f0d4b",
+    "before": "c744ce164dcf23921d08c45169f1239baf98a4d4d9cc570bec7b313ebb4f0d4b"
+  },
+  {
+    "path": "backend/tests/test_state_machine.py",
+    "lf041": "c43527c0b034b1e03e8fffcd54bc5d610ddc279ada221d873af2932faedb533c",
+    "before": "c43527c0b034b1e03e8fffcd54bc5d610ddc279ada221d873af2932faedb533c"
+  },
+  {
+    "path": "backend/tests/test_storage.py",
+    "lf041": "a06ce56eb066e49940c9cf28235cce638fc58befd2ab4db543effa77e4aa1998",
+    "before": "a06ce56eb066e49940c9cf28235cce638fc58befd2ab4db543effa77e4aa1998"
+  },
+  {
+    "path": "backend/tests/test_storage_security.py",
+    "lf041": "7e057fd8efe27122297d2f95d722f2607e9c1d88ddb40dfdba6ebbbac025521c",
+    "before": "7e057fd8efe27122297d2f95d722f2607e9c1d88ddb40dfdba6ebbbac025521c"
+  },
+  {
+    "path": "backend/tests/test_unified_flow.py",
+    "lf041": "365eb03c47c4886c5c47a69129285344d77b709289d4b35a9e48e56f0c8e0a16",
+    "before": "365eb03c47c4886c5c47a69129285344d77b709289d4b35a9e48e56f0c8e0a16"
+  },
+  {
+    "path": "backend/tests/test_unified_orders.py",
+    "lf041": "a21a7e2a0045d8e93a6a373156f29702615ea6f80b490c45d29be54d3cbea00f",
+    "before": "a21a7e2a0045d8e93a6a373156f29702615ea6f80b490c45d29be54d3cbea00f"
+  },
+  {
+    "path": "frontend/package.json",
+    "lf041": "7fa06659b07f683b8225f640ec49d8e2023e18911a9271b7ca17d93e02e45f19",
+    "before": "7fa06659b07f683b8225f640ec49d8e2023e18911a9271b7ca17d93e02e45f19"
+  },
+  {
+    "path": "miniprogram/app.js",
+    "lf041": "c19504e2a72df540b985c8d6ad554db0524c1be94c623dd974b6f42053fec657",
+    "before": "c19504e2a72df540b985c8d6ad554db0524c1be94c623dd974b6f42053fec657"
+  },
+  {
+    "path": "miniprogram/app.json",
+    "lf041": "874b9125e731e8b09b6c1dd4031ea5cc16f77c099a05081f3f0f5ba64fa8a86e",
+    "before": "874b9125e731e8b09b6c1dd4031ea5cc16f77c099a05081f3f0f5ba64fa8a86e"
+  },
+  {
+    "path": "miniprogram/app.ts",
+    "lf041": "770acc4979444d7b52b6d51b99927642b2c4122f60486c8e12debecc2d2ef9b4",
+    "before": "770acc4979444d7b52b6d51b99927642b2c4122f60486c8e12debecc2d2ef9b4"
+  },
+  {
+    "path": "miniprogram/app.wxss",
+    "lf041": "95f824fc62e31d8c3ec9379299a66d6b8d878f7a2feff99066c8b523e63f690e",
+    "before": "95f824fc62e31d8c3ec9379299a66d6b8d878f7a2feff99066c8b523e63f690e"
+  },
+  {
+    "path": "miniprogram/components/lf-button/lf-button.js",
+    "lf041": "b0ac7b1a5ff8900dba0a858aeb63b61e67934d5cae651711ec9a82d12f1f6c1e",
+    "before": "b0ac7b1a5ff8900dba0a858aeb63b61e67934d5cae651711ec9a82d12f1f6c1e"
+  },
+  {
+    "path": "miniprogram/components/lf-button/lf-button.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-button/lf-button.ts",
+    "lf041": "1b15cab9bcd34a624d2c2ddf7ec3aef7a58331627196de9fdda03fa3fd9f2a23",
+    "before": "1b15cab9bcd34a624d2c2ddf7ec3aef7a58331627196de9fdda03fa3fd9f2a23"
+  },
+  {
+    "path": "miniprogram/components/lf-button/lf-button.wxml",
+    "lf041": "ad1a410cda1bdbed532b48624dd78b2ff716670abf04394e8129b7c842009743",
+    "before": "ad1a410cda1bdbed532b48624dd78b2ff716670abf04394e8129b7c842009743"
+  },
+  {
+    "path": "miniprogram/components/lf-button/lf-button.wxss",
+    "lf041": "9eb3169331184152be873689fd9cf58a3a4406b19729c67bdb829f44332c2c53",
+    "before": "9eb3169331184152be873689fd9cf58a3a4406b19729c67bdb829f44332c2c53"
+  },
+  {
+    "path": "miniprogram/components/lf-delivery-preview/lf-delivery-preview.js",
+    "lf041": "d121efa48edde9e08f7dd6b4aa35bd88f00d47a56f1d1fcf17389119d8b13b61",
+    "before": "d121efa48edde9e08f7dd6b4aa35bd88f00d47a56f1d1fcf17389119d8b13b61"
+  },
+  {
+    "path": "miniprogram/components/lf-delivery-preview/lf-delivery-preview.json",
+    "lf041": "6bcc2e9e536384851fcfbdd823aee8ae4331243636adc4a656a64a44d9cf9318",
+    "before": "6bcc2e9e536384851fcfbdd823aee8ae4331243636adc4a656a64a44d9cf9318"
+  },
+  {
+    "path": "miniprogram/components/lf-delivery-preview/lf-delivery-preview.ts",
+    "lf041": "9c38e00e31b6d9f77d98ed95a9e3e7f8d00941771ef9bd98e477cd0106ba8e97",
+    "before": "9c38e00e31b6d9f77d98ed95a9e3e7f8d00941771ef9bd98e477cd0106ba8e97"
+  },
+  {
+    "path": "miniprogram/components/lf-delivery-preview/lf-delivery-preview.wxml",
+    "lf041": "d74ffcd4db2a654fb10fb731aec6a8dfe765b9ef09a29ef7a0150e2d24e3d32d",
+    "before": "d74ffcd4db2a654fb10fb731aec6a8dfe765b9ef09a29ef7a0150e2d24e3d32d"
+  },
+  {
+    "path": "miniprogram/components/lf-delivery-preview/lf-delivery-preview.wxss",
+    "lf041": "8390aff0aba3c859632578bfb1a94c19a7f6616081a975208b933ffa9f5edecb",
+    "before": "8390aff0aba3c859632578bfb1a94c19a7f6616081a975208b933ffa9f5edecb"
+  },
+  {
+    "path": "miniprogram/components/lf-divider/lf-divider.js",
+    "lf041": "ea7b092c1338e4381480e8caf614c2bd350f1143f96d536b6b2be3a46e0eb355",
+    "before": "ea7b092c1338e4381480e8caf614c2bd350f1143f96d536b6b2be3a46e0eb355"
+  },
+  {
+    "path": "miniprogram/components/lf-divider/lf-divider.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-divider/lf-divider.ts",
+    "lf041": "eaf848cab67822056c8f8f6bae9a5d54bf986cdf26b33f7f1c1702f7a39027bc",
+    "before": "eaf848cab67822056c8f8f6bae9a5d54bf986cdf26b33f7f1c1702f7a39027bc"
+  },
+  {
+    "path": "miniprogram/components/lf-divider/lf-divider.wxml",
+    "lf041": "3c04cc5d14f98445f2969ae323d00e83575289e8151f498e32f94c68348d105d",
+    "before": "3c04cc5d14f98445f2969ae323d00e83575289e8151f498e32f94c68348d105d"
+  },
+  {
+    "path": "miniprogram/components/lf-divider/lf-divider.wxss",
+    "lf041": "10d64789ba4e2cdc157eceaab333c1618631e51f46110dc2d43d59161ddaeb8b",
+    "before": "10d64789ba4e2cdc157eceaab333c1618631e51f46110dc2d43d59161ddaeb8b"
+  },
+  {
+    "path": "miniprogram/components/lf-empty-state/lf-empty-state.js",
+    "lf041": "ea3cc16a90798834f9d2d8d9621889a65583a32ba63b7ac3ec1799b7a8df1559",
+    "before": "ea3cc16a90798834f9d2d8d9621889a65583a32ba63b7ac3ec1799b7a8df1559"
+  },
+  {
+    "path": "miniprogram/components/lf-empty-state/lf-empty-state.json",
+    "lf041": "470a44e193147ed4d9cd858361abb9d78972f003a17670671f65602b350e058d",
+    "before": "470a44e193147ed4d9cd858361abb9d78972f003a17670671f65602b350e058d"
+  },
+  {
+    "path": "miniprogram/components/lf-empty-state/lf-empty-state.ts",
+    "lf041": "176f0b87f6f248161ffb73c01ab633bacc1513b426443d0fe18b4c69eafc893c",
+    "before": "176f0b87f6f248161ffb73c01ab633bacc1513b426443d0fe18b4c69eafc893c"
+  },
+  {
+    "path": "miniprogram/components/lf-empty-state/lf-empty-state.wxml",
+    "lf041": "0dd373cfe0d30ef26fda10c5c7594b3b9205a7f2472d2f4458bb55f714a7a662",
+    "before": "0dd373cfe0d30ef26fda10c5c7594b3b9205a7f2472d2f4458bb55f714a7a662"
+  },
+  {
+    "path": "miniprogram/components/lf-empty-state/lf-empty-state.wxss",
+    "lf041": "8ecc78c480f5caaa8cd91d8b819b6de3d2afbbcd9d57fb6f472257cfb02db9c6",
+    "before": "8ecc78c480f5caaa8cd91d8b819b6de3d2afbbcd9d57fb6f472257cfb02db9c6"
+  },
+  {
+    "path": "miniprogram/components/lf-error-state/lf-error-state.js",
+    "lf041": "793430f50c983787aed0e9319f17a5de6c1cfd770af90af9184b3031ad15d851",
+    "before": "793430f50c983787aed0e9319f17a5de6c1cfd770af90af9184b3031ad15d851"
+  },
+  {
+    "path": "miniprogram/components/lf-error-state/lf-error-state.json",
+    "lf041": "5cab3201eb91976ae1b481c29e9bfca54b9907caeb0ff6718457ba40c62a7d48",
+    "before": "5cab3201eb91976ae1b481c29e9bfca54b9907caeb0ff6718457ba40c62a7d48"
+  },
+  {
+    "path": "miniprogram/components/lf-error-state/lf-error-state.ts",
+    "lf041": "3267f0fa933f2816b9041f3b445b2fc22ad3c9aa9977a281e6dfc546510aaed9",
+    "before": "3267f0fa933f2816b9041f3b445b2fc22ad3c9aa9977a281e6dfc546510aaed9"
+  },
+  {
+    "path": "miniprogram/components/lf-error-state/lf-error-state.wxml",
+    "lf041": "8d6689e0abb2df8f4cb7dadac452b9e490dab86c68dc4a6c6871846af74cb112",
+    "before": "8d6689e0abb2df8f4cb7dadac452b9e490dab86c68dc4a6c6871846af74cb112"
+  },
+  {
+    "path": "miniprogram/components/lf-error-state/lf-error-state.wxss",
+    "lf041": "1c49b0a1081eedca9e0981c9aba71f15573087d675c20796acb4980443741262",
+    "before": "1c49b0a1081eedca9e0981c9aba71f15573087d675c20796acb4980443741262"
+  },
+  {
+    "path": "miniprogram/components/lf-icon-button/lf-icon-button.js",
+    "lf041": "0609a8586cdc4207c0989113df95d39b78d8f03265597da54199fbaef06e9323",
+    "before": "0609a8586cdc4207c0989113df95d39b78d8f03265597da54199fbaef06e9323"
+  },
+  {
+    "path": "miniprogram/components/lf-icon-button/lf-icon-button.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-icon-button/lf-icon-button.ts",
+    "lf041": "415b130bab71bb28feb5d4f477b2757205fb707ec81b2da5e94527fb38e3ec31",
+    "before": "415b130bab71bb28feb5d4f477b2757205fb707ec81b2da5e94527fb38e3ec31"
+  },
+  {
+    "path": "miniprogram/components/lf-icon-button/lf-icon-button.wxml",
+    "lf041": "5378d2b5cbe2719307096cf93b50a595ab0b5da6764a0e7ab634cca4bdc99c2b",
+    "before": "5378d2b5cbe2719307096cf93b50a595ab0b5da6764a0e7ab634cca4bdc99c2b"
+  },
+  {
+    "path": "miniprogram/components/lf-icon-button/lf-icon-button.wxss",
+    "lf041": "c59f84f1ab5081a8a24e7845caa1ebac838b3572e917fda18d915cc0c3f78d64",
+    "before": "c59f84f1ab5081a8a24e7845caa1ebac838b3572e917fda18d915cc0c3f78d64"
+  },
+  {
+    "path": "miniprogram/components/lf-loading-state/lf-loading-state.js",
+    "lf041": "29c3bfc148418108e07199ba553221d63c0d8e940df934f0abb5b913d16f147d",
+    "before": "29c3bfc148418108e07199ba553221d63c0d8e940df934f0abb5b913d16f147d"
+  },
+  {
+    "path": "miniprogram/components/lf-loading-state/lf-loading-state.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-loading-state/lf-loading-state.ts",
+    "lf041": "4bd111e295b7a8f684b6559aea284cb5cd3ef212adca39f2cc461a186caeff37",
+    "before": "4bd111e295b7a8f684b6559aea284cb5cd3ef212adca39f2cc461a186caeff37"
+  },
+  {
+    "path": "miniprogram/components/lf-loading-state/lf-loading-state.wxml",
+    "lf041": "832576f8a98ddc51b2088c172d1c422de92d9c8d1a22e81763f58e07233c6f11",
+    "before": "832576f8a98ddc51b2088c172d1c422de92d9c8d1a22e81763f58e07233c6f11"
+  },
+  {
+    "path": "miniprogram/components/lf-loading-state/lf-loading-state.wxss",
+    "lf041": "c851f28b299dabd2eabd7060358cfc6d56e6d9a8851ec973bbbbaaade42e9c8c",
+    "before": "c851f28b299dabd2eabd7060358cfc6d56e6d9a8851ec973bbbbaaade42e9c8c"
+  },
+  {
+    "path": "miniprogram/components/lf-order-card/lf-order-card.js",
+    "lf041": "55d8f79f2542d0fba0251d85b8449c143c42bb845c6905c812a12289450b4ecd",
+    "before": "55d8f79f2542d0fba0251d85b8449c143c42bb845c6905c812a12289450b4ecd"
+  },
+  {
+    "path": "miniprogram/components/lf-order-card/lf-order-card.json",
+    "lf041": "35a04d912bb1f7ccd47de460e59a270a59ac45972c44dbd61902aadf3aebf1bd",
+    "before": "35a04d912bb1f7ccd47de460e59a270a59ac45972c44dbd61902aadf3aebf1bd"
+  },
+  {
+    "path": "miniprogram/components/lf-order-card/lf-order-card.ts",
+    "lf041": "b001bd695c0a24e37fcaee279fef69adc4d990b9c97e3547066d6050b2473b8c",
+    "before": "b001bd695c0a24e37fcaee279fef69adc4d990b9c97e3547066d6050b2473b8c"
+  },
+  {
+    "path": "miniprogram/components/lf-order-card/lf-order-card.wxml",
+    "lf041": "15d28b2b8f69f5295f3e22e76ded7486416f9e2d0f987e399c39c0b5e6f06df2",
+    "before": "15d28b2b8f69f5295f3e22e76ded7486416f9e2d0f987e399c39c0b5e6f06df2"
+  },
+  {
+    "path": "miniprogram/components/lf-order-card/lf-order-card.wxss",
+    "lf041": "3b4928d79d43b756b6eddea06f7d598587a86add1afa581a228a22067330c8ca",
+    "before": "3b4928d79d43b756b6eddea06f7d598587a86add1afa581a228a22067330c8ca"
+  },
+  {
+    "path": "miniprogram/components/lf-panel/lf-panel.js",
+    "lf041": "7b2841f8088b9adb9d5f9fdb0b6ed01858b02eaa7e0639814df88db62ee47f03",
+    "before": "7b2841f8088b9adb9d5f9fdb0b6ed01858b02eaa7e0639814df88db62ee47f03"
+  },
+  {
+    "path": "miniprogram/components/lf-panel/lf-panel.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-panel/lf-panel.ts",
+    "lf041": "a6f6f13301c04c213d4fde8bf82fa1be88232b1c8a36c17ed95c4e01e371be75",
+    "before": "a6f6f13301c04c213d4fde8bf82fa1be88232b1c8a36c17ed95c4e01e371be75"
+  },
+  {
+    "path": "miniprogram/components/lf-panel/lf-panel.wxml",
+    "lf041": "452fb05e56ab43773e47dbb1385e339711e10ad786ad5d44234e7ad7c8dab3b2",
+    "before": "452fb05e56ab43773e47dbb1385e339711e10ad786ad5d44234e7ad7c8dab3b2"
+  },
+  {
+    "path": "miniprogram/components/lf-panel/lf-panel.wxss",
+    "lf041": "7f4e2583b01f991d1386151a7e3ee38b072f50049bb161e8e4cb18a34fc2c159",
+    "before": "7f4e2583b01f991d1386151a7e3ee38b072f50049bb161e8e4cb18a34fc2c159"
+  },
+  {
+    "path": "miniprogram/components/lf-photo-card/lf-photo-card.js",
+    "lf041": "573c3f3110e4c6d81ae8e2dbb0316a208894b7011c0d153df648319312e4bce7",
+    "before": "573c3f3110e4c6d81ae8e2dbb0316a208894b7011c0d153df648319312e4bce7"
+  },
+  {
+    "path": "miniprogram/components/lf-photo-card/lf-photo-card.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-photo-card/lf-photo-card.ts",
+    "lf041": "284696b4aaa7f144ebc5e72079fd5ba69872020c88a7f5197592ca3f55f15aee",
+    "before": "284696b4aaa7f144ebc5e72079fd5ba69872020c88a7f5197592ca3f55f15aee"
+  },
+  {
+    "path": "miniprogram/components/lf-photo-card/lf-photo-card.wxml",
+    "lf041": "8c4363449fa56d83e068c9b9b1af0c2dc0d2a84db65cad9aa5c9286e3a2f5e05",
+    "before": "8c4363449fa56d83e068c9b9b1af0c2dc0d2a84db65cad9aa5c9286e3a2f5e05"
+  },
+  {
+    "path": "miniprogram/components/lf-photo-card/lf-photo-card.wxss",
+    "lf041": "c8650afaf7e8a86f7734a1c4b12596e1af34f412d20f2989cd11840fe227f1a6",
+    "before": "c8650afaf7e8a86f7734a1c4b12596e1af34f412d20f2989cd11840fe227f1a6"
+  },
+  {
+    "path": "miniprogram/components/lf-private-image/lf-private-image.js",
+    "lf041": "02609ff7fda7e6824724a778dd3661258ef0c996c336c23d24e660d2498c02ac",
+    "before": "02609ff7fda7e6824724a778dd3661258ef0c996c336c23d24e660d2498c02ac"
+  },
+  {
+    "path": "miniprogram/components/lf-private-image/lf-private-image.json",
+    "lf041": "3f316a87b9b912d079b5aec883d345185014d5aaaadd2fc8845ff502b97ca0e0",
+    "before": "3f316a87b9b912d079b5aec883d345185014d5aaaadd2fc8845ff502b97ca0e0"
+  },
+  {
+    "path": "miniprogram/components/lf-private-image/lf-private-image.ts",
+    "lf041": "74ef3563c730694a266823255b8b9bc63cf3e5ceb59bde286b840e5c491f1932",
+    "before": "74ef3563c730694a266823255b8b9bc63cf3e5ceb59bde286b840e5c491f1932"
+  },
+  {
+    "path": "miniprogram/components/lf-private-image/lf-private-image.wxml",
+    "lf041": "44adab932545e4f90aca3c123db110a01ba63ab50598324e1e634e4c464aaaa8",
+    "before": "44adab932545e4f90aca3c123db110a01ba63ab50598324e1e634e4c464aaaa8"
+  },
+  {
+    "path": "miniprogram/components/lf-private-image/lf-private-image.wxss",
+    "lf041": "041ec444ec488e228ef4fce3cb97303fd20e110c7222f4c954042f68331e46e3",
+    "before": "041ec444ec488e228ef4fce3cb97303fd20e110c7222f4c954042f68331e46e3"
+  },
+  {
+    "path": "miniprogram/components/lf-section-header/lf-section-header.js",
+    "lf041": "47ab7464b814341a02bc49b60de8c86c9a4692a5c3649660bbd99b8c25c87a60",
+    "before": "47ab7464b814341a02bc49b60de8c86c9a4692a5c3649660bbd99b8c25c87a60"
+  },
+  {
+    "path": "miniprogram/components/lf-section-header/lf-section-header.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-section-header/lf-section-header.ts",
+    "lf041": "3268b327f7666453e1f2af183127846ea21f12288d578dc58b49a992e74877c2",
+    "before": "3268b327f7666453e1f2af183127846ea21f12288d578dc58b49a992e74877c2"
+  },
+  {
+    "path": "miniprogram/components/lf-section-header/lf-section-header.wxml",
+    "lf041": "4fab227454a128ccbbb6c95f95337b0246f66ebe636b7adb1e0a6e235631e641",
+    "before": "4fab227454a128ccbbb6c95f95337b0246f66ebe636b7adb1e0a6e235631e641"
+  },
+  {
+    "path": "miniprogram/components/lf-section-header/lf-section-header.wxss",
+    "lf041": "dbb15873c89639d30a7117a2353e544bde618e7d6b8a0c43c9e9859a2e0c3a57",
+    "before": "dbb15873c89639d30a7117a2353e544bde618e7d6b8a0c43c9e9859a2e0c3a57"
+  },
+  {
+    "path": "miniprogram/components/lf-status-badge/lf-status-badge.js",
+    "lf041": "ea4be8284b2a1520e245d685e3fa9a7546c00c0ee8ebf6d665799d225cc8fc2b",
+    "before": "ea4be8284b2a1520e245d685e3fa9a7546c00c0ee8ebf6d665799d225cc8fc2b"
+  },
+  {
+    "path": "miniprogram/components/lf-status-badge/lf-status-badge.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-status-badge/lf-status-badge.ts",
+    "lf041": "f8df01d685c3719fa54bed90e215e7bb20c18bf670b09cf8fe8b9d1b36442eee",
+    "before": "f8df01d685c3719fa54bed90e215e7bb20c18bf670b09cf8fe8b9d1b36442eee"
+  },
+  {
+    "path": "miniprogram/components/lf-status-badge/lf-status-badge.wxml",
+    "lf041": "52d86601fe6dc63eef326619da368d2ffebe4a38d66542750588a0a662eb96a9",
+    "before": "52d86601fe6dc63eef326619da368d2ffebe4a38d66542750588a0a662eb96a9"
+  },
+  {
+    "path": "miniprogram/components/lf-status-badge/lf-status-badge.wxss",
+    "lf041": "eb9f23d830384c21fd6a98535deadc2ba2163b1ddeab1da58afe7e8a1f42b79b",
+    "before": "eb9f23d830384c21fd6a98535deadc2ba2163b1ddeab1da58afe7e8a1f42b79b"
+  },
+  {
+    "path": "miniprogram/components/lf-text-field/lf-text-field.js",
+    "lf041": "1ad3eabbf9c79de3f07fff86e1670e8a6c890572cfa649d029deab1af0ac05c6",
+    "before": "1ad3eabbf9c79de3f07fff86e1670e8a6c890572cfa649d029deab1af0ac05c6"
+  },
+  {
+    "path": "miniprogram/components/lf-text-field/lf-text-field.json",
+    "lf041": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7",
+    "before": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+  },
+  {
+    "path": "miniprogram/components/lf-text-field/lf-text-field.ts",
+    "lf041": "a95b65108847d9f83dd2d32a2ab9f2cc26cbc99a795959a8b726a98890a0a269",
+    "before": "a95b65108847d9f83dd2d32a2ab9f2cc26cbc99a795959a8b726a98890a0a269"
+  },
+  {
+    "path": "miniprogram/components/lf-text-field/lf-text-field.wxml",
+    "lf041": "62c3c96c31d1132e03d6b9ba13523276793bc730db2b3c720c490b056bf6d59a",
+    "before": "62c3c96c31d1132e03d6b9ba13523276793bc730db2b3c720c490b056bf6d59a"
+  },
+  {
+    "path": "miniprogram/components/lf-text-field/lf-text-field.wxss",
+    "lf041": "457c78f6e01b71f54139df0542559ab6f2dee9793c7a4cb0955f45a37bfa8121",
+    "before": "457c78f6e01b71f54139df0542559ab6f2dee9793c7a4cb0955f45a37bfa8121"
+  },
+  {
+    "path": "miniprogram/config/account-consent.js",
+    "lf041": "7551276bdb6f3404be4ff7465f73f3bb576c45a3441d751c03ce5fb62152ad33",
+    "before": "7551276bdb6f3404be4ff7465f73f3bb576c45a3441d751c03ce5fb62152ad33"
+  },
+  {
+    "path": "miniprogram/config/account-consent.ts",
+    "lf041": "ad192e427a49dc0c666ee79db17ad46cf897a48c173908592cfa93abb76ebc98",
+    "before": "ad192e427a49dc0c666ee79db17ad46cf897a48c173908592cfa93abb76ebc98"
+  },
+  {
+    "path": "miniprogram/config/api-endpoints.js",
+    "lf041": "6bb299b436fc7e19877b11c51b30482f1dc1e536f1c7b1c24d68a8f0d60da5b8",
+    "before": "6bb299b436fc7e19877b11c51b30482f1dc1e536f1c7b1c24d68a8f0d60da5b8"
+  },
+  {
+    "path": "miniprogram/config/api-endpoints.ts",
+    "lf041": "98dee1ee15f6175c64b569d904614a700dd752111d87308478a0e2dd6ba4fcac",
+    "before": "98dee1ee15f6175c64b569d904614a700dd752111d87308478a0e2dd6ba4fcac"
+  },
+  {
+    "path": "miniprogram/config/env.js",
+    "lf041": "4e00d143da1a596a9282ca8dec334ea1028ea07ea001cadd02c2ccfed7e9001b",
+    "before": "4e00d143da1a596a9282ca8dec334ea1028ea07ea001cadd02c2ccfed7e9001b"
+  },
+  {
+    "path": "miniprogram/config/env.ts",
+    "lf041": "3c7d7dc11753fb37631ae775d14bb1182bfc3032a0a08677f7d7fc35c312dd70",
+    "before": "3c7d7dc11753fb37631ae775d14bb1182bfc3032a0a08677f7d7fc35c312dd70"
+  },
+  {
+    "path": "miniprogram/models/company.js",
+    "lf041": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "before": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+  },
+  {
+    "path": "miniprogram/models/company.ts",
+    "lf041": "34d040dd3c7b5a685055e83e551a39ed08f8d2972837f94fb1d7867a64921b53",
+    "before": "34d040dd3c7b5a685055e83e551a39ed08f8d2972837f94fb1d7867a64921b53"
+  },
+  {
+    "path": "miniprogram/models/component.js",
+    "lf041": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "before": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+  },
+  {
+    "path": "miniprogram/models/component.ts",
+    "lf041": "14624cdd17fea80ff3127463e6c0727f7267ab99f25c911835ea5f72c57b563a",
+    "before": "14624cdd17fea80ff3127463e6c0727f7267ab99f25c911835ea5f72c57b563a"
+  },
+  {
+    "path": "miniprogram/models/customer-delivery.js",
+    "lf041": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "before": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+  },
+  {
+    "path": "miniprogram/models/customer-delivery.ts",
+    "lf041": "b03b4da1ae7fc7ada9b8bbae58916e46da7e682555f39c6bb523418bd276e59c",
+    "before": "b03b4da1ae7fc7ada9b8bbae58916e46da7e682555f39c6bb523418bd276e59c"
+  },
+  {
+    "path": "miniprogram/models/customer-gallery.js",
+    "lf041": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "before": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+  },
+  {
+    "path": "miniprogram/models/customer-gallery.ts",
+    "lf041": "dd8f1df3b23032338e33aaa62eb673e10de9b65d5fc25defc6e3978cc5d1c1ee",
+    "before": "dd8f1df3b23032338e33aaa62eb673e10de9b65d5fc25defc6e3978cc5d1c1ee"
+  },
+  {
+    "path": "miniprogram/models/customer-order.js",
+    "lf041": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "before": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+  },
+  {
+    "path": "miniprogram/models/customer-order.ts",
+    "lf041": "a6824115b2a9e0dc1d63beb8dd028c8e356c53a2e58b567d13f659a4d2084b37",
+    "before": "a6824115b2a9e0dc1d63beb8dd028c8e356c53a2e58b567d13f659a4d2084b37"
+  },
+  {
+    "path": "miniprogram/models/customer.js",
+    "lf041": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230",
+    "before": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+  },
+  {
+    "path": "miniprogram/models/customer.ts",
+    "lf041": "9524bed649e6ecad4ab8032b5fc2b81a8bd5ff2c0d42c931f25aadd760e8c923",
+    "before": "9524bed649e6ecad4ab8032b5fc2b81a8bd5ff2c0d42c931f25aadd760e8c923"
+  },
+  {
+    "path": "miniprogram/models/order.js",
+    "lf041": "79da61a4512c46b1f78096c1c15762a9042b56634ab554ca8d28cd3df2f833bd",
+    "before": "79da61a4512c46b1f78096c1c15762a9042b56634ab554ca8d28cd3df2f833bd"
+  },
+  {
+    "path": "miniprogram/models/order.ts",
+    "lf041": "ca1c2f57ec94b2c3949bdb5e20bc2208e003920d731a1e11d6da95fab2bba4b9",
+    "before": "ca1c2f57ec94b2c3949bdb5e20bc2208e003920d731a1e11d6da95fab2bba4b9"
+  },
+  {
+    "path": "miniprogram/models/theme.js",
+    "lf041": "176a16e2a07c2caa66b7df7ef97493c086f7e4f22cf8e2a566a4079f7b2e520b",
+    "before": "176a16e2a07c2caa66b7df7ef97493c086f7e4f22cf8e2a566a4079f7b2e520b"
+  },
+  {
+    "path": "miniprogram/models/theme.ts",
+    "lf041": "8774a0587f7aecdf9e442bc42d27bc72526248c8fb8a94ae4b714b662095eb2a",
+    "before": "8774a0587f7aecdf9e442bc42d27bc72526248c8fb8a94ae4b714b662095eb2a"
+  },
+  {
+    "path": "miniprogram/models/token.js",
+    "lf041": "3366ec22e22570ad5ad1a7118e499594b9a50408e14b5c1ffe7516663c870931",
+    "before": "3366ec22e22570ad5ad1a7118e499594b9a50408e14b5c1ffe7516663c870931"
+  },
+  {
+    "path": "miniprogram/models/token.ts",
+    "lf041": "038bbc3f7f2b9f36232c5a743c2bbcd8619453736856f2d282101021843b96d1",
+    "before": "038bbc3f7f2b9f36232c5a743c2bbcd8619453736856f2d282101021843b96d1"
+  },
+  {
+    "path": "miniprogram/pages/booking/booking.js",
+    "lf041": "b51777d53eb3e276f5cec9cf665c118f72388accf054c08503f5b0cbea8ddcf6",
+    "before": "b51777d53eb3e276f5cec9cf665c118f72388accf054c08503f5b0cbea8ddcf6"
+  },
+  {
+    "path": "miniprogram/pages/booking/booking.json",
+    "lf041": "848c3a5be500fa544aef00a455c5bb115349af583cf7814d3536306bdd9b04f9",
+    "before": "848c3a5be500fa544aef00a455c5bb115349af583cf7814d3536306bdd9b04f9"
+  },
+  {
+    "path": "miniprogram/pages/booking/booking.ts",
+    "lf041": "217ad63dfd8330e141e867487c92ebce247e0c3138a0930efd9f156748a644a7",
+    "before": "217ad63dfd8330e141e867487c92ebce247e0c3138a0930efd9f156748a644a7"
+  },
+  {
+    "path": "miniprogram/pages/booking/booking.wxml",
+    "lf041": "5653a820d0b5b6cca1de1aa00cf11fe4e8dab740ab11a650d84a42026f3ce78b",
+    "before": "5653a820d0b5b6cca1de1aa00cf11fe4e8dab740ab11a650d84a42026f3ce78b"
+  },
+  {
+    "path": "miniprogram/pages/booking/booking.wxss",
+    "lf041": "891641d4e04d0fbf4b06045e23a0a9028a7df768058ccb92a0cfdad9b346066c",
+    "before": "891641d4e04d0fbf4b06045e23a0a9028a7df768058ccb92a0cfdad9b346066c"
+  },
+  {
+    "path": "miniprogram/pages/booking-detail/booking-detail.js",
+    "lf041": "25f104aeda59ba1d6055887dba7a1218b305e6e74706364bb788a3622d4475de",
+    "before": "25f104aeda59ba1d6055887dba7a1218b305e6e74706364bb788a3622d4475de"
+  },
+  {
+    "path": "miniprogram/pages/booking-detail/booking-detail.json",
+    "lf041": "26a99a33401bf5dc6962f717a7917922f498ddccc5cc3a576d08ffa380b077cd",
+    "before": "26a99a33401bf5dc6962f717a7917922f498ddccc5cc3a576d08ffa380b077cd"
+  },
+  {
+    "path": "miniprogram/pages/booking-detail/booking-detail.ts",
+    "lf041": "fe53ec5105d0a761e031059a8e496e6a35e9c2f395e8fe4a03036e7855b12a71",
+    "before": "fe53ec5105d0a761e031059a8e496e6a35e9c2f395e8fe4a03036e7855b12a71"
+  },
+  {
+    "path": "miniprogram/pages/booking-detail/booking-detail.wxml",
+    "lf041": "f937043e547d48297015b65f8c2e8738a7e1563fb88e81734cc90400a4e65805",
+    "before": "f937043e547d48297015b65f8c2e8738a7e1563fb88e81734cc90400a4e65805"
+  },
+  {
+    "path": "miniprogram/pages/booking-detail/booking-detail.wxss",
+    "lf041": "37846eca7cc7f72b9ed46b3cb472bf3f2030602e15e11784faf82d51319fb7b5",
+    "before": "37846eca7cc7f72b9ed46b3cb472bf3f2030602e15e11784faf82d51319fb7b5"
+  },
+  {
+    "path": "miniprogram/pages/bookings/bookings.js",
+    "lf041": "553a34769d83e43dca39640370264b32e810f9e995a99bf725c21d88bec18f39",
+    "before": "553a34769d83e43dca39640370264b32e810f9e995a99bf725c21d88bec18f39"
+  },
+  {
+    "path": "miniprogram/pages/bookings/bookings.json",
+    "lf041": "0d9561862f2240ce3500f19730e1c99e09272bdecc1ed660dfc9e42c16a21629",
+    "before": "0d9561862f2240ce3500f19730e1c99e09272bdecc1ed660dfc9e42c16a21629"
+  },
+  {
+    "path": "miniprogram/pages/bookings/bookings.ts",
+    "lf041": "ff06cc46ad4b180ba13b08b6d5ebb0bc4c1df95f18a3e2e176c283ca4b707959",
+    "before": "ff06cc46ad4b180ba13b08b6d5ebb0bc4c1df95f18a3e2e176c283ca4b707959"
+  },
+  {
+    "path": "miniprogram/pages/bookings/bookings.wxml",
+    "lf041": "c9fe66f4df78695bf66cac77879089a2b211687679f83c1c725d7e36a4f12c4d",
+    "before": "c9fe66f4df78695bf66cac77879089a2b211687679f83c1c725d7e36a4f12c4d"
+  },
+  {
+    "path": "miniprogram/pages/bookings/bookings.wxss",
+    "lf041": "37846eca7cc7f72b9ed46b3cb472bf3f2030602e15e11784faf82d51319fb7b5",
+    "before": "37846eca7cc7f72b9ed46b3cb472bf3f2030602e15e11784faf82d51319fb7b5"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.js",
+    "lf041": "bf0752852cab7f4eba26ae323cd7a0eece0acbc99cffdba49090b4deaa6566cc",
+    "before": "bf0752852cab7f4eba26ae323cd7a0eece0acbc99cffdba49090b4deaa6566cc"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.json",
+    "lf041": "56bd4cb95b9cc031b506a278a099a4ba6e07d5240a58ea3e081a53eb3fbbf049",
+    "before": "56bd4cb95b9cc031b506a278a099a4ba6e07d5240a58ea3e081a53eb3fbbf049"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.ts",
+    "lf041": "e840defb64f8fbcc5288f9039d4f3efe9bfe67117773fa8863a4db435d8d4db9",
+    "before": "e840defb64f8fbcc5288f9039d4f3efe9bfe67117773fa8863a4db435d8d4db9"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.wxml",
+    "lf041": "0bb83d0491c350e9c033d9232ad2d6c761dd4a9c94cb9eb27c313ac439405111",
+    "before": "0bb83d0491c350e9c033d9232ad2d6c761dd4a9c94cb9eb27c313ac439405111"
+  },
+  {
+    "path": "miniprogram/pages/customer-delivery/customer-delivery.wxss",
+    "lf041": "599fb53375e4f6381768bccdf1f9b49aa9717513ae8110afa9cfd38125adede6",
+    "before": "599fb53375e4f6381768bccdf1f9b49aa9717513ae8110afa9cfd38125adede6"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.js",
+    "lf041": "5faa293562be68343cd4c07159a950111c0f038746fca76dec94c0091be4ca73",
+    "before": "5faa293562be68343cd4c07159a950111c0f038746fca76dec94c0091be4ca73"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.json",
+    "lf041": "3551e6d41599384fb3ae9ff5af22c14d0017f349215247e58d88752151b9baf5",
+    "before": "3551e6d41599384fb3ae9ff5af22c14d0017f349215247e58d88752151b9baf5"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.ts",
+    "lf041": "b15cf477e98495ecd00901bef6fa098c1d67a3f0f580ce99a5f182caa5894dec",
+    "before": "b15cf477e98495ecd00901bef6fa098c1d67a3f0f580ce99a5f182caa5894dec"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.wxml",
+    "lf041": "fb5058f966eb42215c277d5d1fa8cd3f7937937d340412c699704515992e963a",
+    "before": "fb5058f966eb42215c277d5d1fa8cd3f7937937d340412c699704515992e963a"
+  },
+  {
+    "path": "miniprogram/pages/customer-gallery/customer-gallery.wxss",
+    "lf041": "1fffe7c5e91b50d28bb0f9ab08fba77cce33e340fc907b12d3f9a95e4e8a0f96",
+    "before": "1fffe7c5e91b50d28bb0f9ab08fba77cce33e340fc907b12d3f9a95e4e8a0f96"
+  },
+  {
+    "path": "miniprogram/pages/home/home.js",
+    "lf041": "d40dda0f3e226b3d9724cb51bdced5eded2186e3a1468014fe30087ac41ba420",
+    "before": "d40dda0f3e226b3d9724cb51bdced5eded2186e3a1468014fe30087ac41ba420"
+  },
+  {
+    "path": "miniprogram/pages/home/home.json",
+    "lf041": "d94fb40f1f42ae600924ef499a08e717d3378955ce6f6ceb0994369b57b1a0d3",
+    "before": "d94fb40f1f42ae600924ef499a08e717d3378955ce6f6ceb0994369b57b1a0d3"
+  },
+  {
+    "path": "miniprogram/pages/home/home.ts",
+    "lf041": "ffc69c88d519a3732d1bf04e591935e24ffb362c8e8c59fb69145f481a5ac183",
+    "before": "ffc69c88d519a3732d1bf04e591935e24ffb362c8e8c59fb69145f481a5ac183"
+  },
+  {
+    "path": "miniprogram/pages/home/home.wxml",
+    "lf041": "12b538bf98c4686b87cfc31f8621de9142d40dca974a26774b4919234e9783a4",
+    "before": "12b538bf98c4686b87cfc31f8621de9142d40dca974a26774b4919234e9783a4"
+  },
+  {
+    "path": "miniprogram/pages/home/home.wxss",
+    "lf041": "e31627222d31a27e597c41e410a99ed8e30674030d742250bbf870e45d98a9ed",
+    "before": "e31627222d31a27e597c41e410a99ed8e30674030d742250bbf870e45d98a9ed"
+  },
+  {
+    "path": "miniprogram/pages/login/auth-layout.wxss",
+    "lf041": "159dbebe1059ca2ba69599b64a9de58b786a78882322902504003fbe06546f40",
+    "before": "159dbebe1059ca2ba69599b64a9de58b786a78882322902504003fbe06546f40"
+  },
+  {
+    "path": "miniprogram/pages/login/login.js",
+    "lf041": "bc7e90bc4b39a8aeae312aa8a8e88ba9fe3eff9e3b4387ceb9031d2523688af3",
+    "before": "bc7e90bc4b39a8aeae312aa8a8e88ba9fe3eff9e3b4387ceb9031d2523688af3"
+  },
+  {
+    "path": "miniprogram/pages/login/login.json",
+    "lf041": "862e4d87c16cbb1029099b737973c734bd82a90e06e302ed70c4e2023cc7dff9",
+    "before": "862e4d87c16cbb1029099b737973c734bd82a90e06e302ed70c4e2023cc7dff9"
+  },
+  {
+    "path": "miniprogram/pages/login/login.ts",
+    "lf041": "02558fb6cd07bbeed2e0654cfd35a3588aa08f089c229c97f843db98f0d762ce",
+    "before": "02558fb6cd07bbeed2e0654cfd35a3588aa08f089c229c97f843db98f0d762ce"
+  },
+  {
+    "path": "miniprogram/pages/login/login.wxml",
+    "lf041": "2cfd25598400740173d201a7adf5c789050dde23350bc21018f59b5ffd3c9998",
+    "before": "2cfd25598400740173d201a7adf5c789050dde23350bc21018f59b5ffd3c9998"
+  },
+  {
+    "path": "miniprogram/pages/login/login.wxss",
+    "lf041": "50279f684ceec88e3395461e93e8a63d11be7940c978f82149c8c30106613b30",
+    "before": "50279f684ceec88e3395461e93e8a63d11be7940c978f82149c8c30106613b30"
+  },
+  {
+    "path": "miniprogram/pages/order-detail/order-detail.js",
+    "lf041": "d20e6d9f90bb82dc7d5eda3751106d059c6a221c611c165b8329c38eeb1cc90d",
+    "before": "d20e6d9f90bb82dc7d5eda3751106d059c6a221c611c165b8329c38eeb1cc90d"
+  },
+  {
+    "path": "miniprogram/pages/order-detail/order-detail.json",
+    "lf041": "3145a9632b15774da44fe352e3b10b7576b8a54ce52165f9e98006040e75cb70",
+    "before": "3145a9632b15774da44fe352e3b10b7576b8a54ce52165f9e98006040e75cb70"
+  },
+  {
+    "path": "miniprogram/pages/order-detail/order-detail.ts",
+    "lf041": "5ab5ebc9108e1d3dbba1108a099e81c3bfb1d75fd9eb0c47b1e274e8ba8fbff5",
+    "before": "5ab5ebc9108e1d3dbba1108a099e81c3bfb1d75fd9eb0c47b1e274e8ba8fbff5"
+  },
+  {
+    "path": "miniprogram/pages/order-detail/order-detail.wxml",
+    "lf041": "7917877d02178b1cd9181cec74af3180f909337e67cdf86180add8f6b38ef756",
+    "before": "7917877d02178b1cd9181cec74af3180f909337e67cdf86180add8f6b38ef756"
+  },
+  {
+    "path": "miniprogram/pages/order-detail/order-detail.wxss",
+    "lf041": "bd0cbdb2ca39fb809fbc88d7887bdcd66e58b5bb12d4d28e30620330e0bbdf00",
+    "before": "bd0cbdb2ca39fb809fbc88d7887bdcd66e58b5bb12d4d28e30620330e0bbdf00"
+  },
+  {
+    "path": "miniprogram/pages/orders/orders.js",
+    "lf041": "9676a10d64723cc3b111faf46107d4627b045a9cb2e40af29af4a7d887deb47c",
+    "before": "9676a10d64723cc3b111faf46107d4627b045a9cb2e40af29af4a7d887deb47c"
+  },
+  {
+    "path": "miniprogram/pages/orders/orders.json",
+    "lf041": "8bdf45aec60e7f03b4b0d8d4073dd69b3e7b7436a8e13f1e55479c519b2082b1",
+    "before": "8bdf45aec60e7f03b4b0d8d4073dd69b3e7b7436a8e13f1e55479c519b2082b1"
+  },
+  {
+    "path": "miniprogram/pages/orders/orders.ts",
+    "lf041": "47938e68b64034766c4c999d3d9267bf03a38c4493990d755193d5d2d5322aae",
+    "before": "47938e68b64034766c4c999d3d9267bf03a38c4493990d755193d5d2d5322aae"
+  },
+  {
+    "path": "miniprogram/pages/orders/orders.wxml",
+    "lf041": "34351a1cf94d39264908c757bc450a1f3f4e4f38350cf3ef709917040d8a749f",
+    "before": "34351a1cf94d39264908c757bc450a1f3f4e4f38350cf3ef709917040d8a749f"
+  },
+  {
+    "path": "miniprogram/pages/orders/orders.wxss",
+    "lf041": "a4484f4059c3a1854cf94a153030c698d25c8cdfea398efeeb9d9fb79e827dd1",
+    "before": "a4484f4059c3a1854cf94a153030c698d25c8cdfea398efeeb9d9fb79e827dd1"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.js",
+    "lf041": "79ac0b1928c5885911235813863ba7c8449d03e3c60cb0196387c4dcee78f168",
+    "before": "79ac0b1928c5885911235813863ba7c8449d03e3c60cb0196387c4dcee78f168"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.json",
+    "lf041": "788fe14aa6e1be04433626508d02a07bb2b8ad63f9596977534875b412003b83",
+    "before": "788fe14aa6e1be04433626508d02a07bb2b8ad63f9596977534875b412003b83"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.ts",
+    "lf041": "2acbaf574c6d05ec976ce00ddabc926df1c8f7e17418678f8cafbe394391b5ac",
+    "before": "2acbaf574c6d05ec976ce00ddabc926df1c8f7e17418678f8cafbe394391b5ac"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.wxml",
+    "lf041": "81f887deeac519cc51bf99b9802f2a91ed77f062b154db21a6f193cb0ac353b3",
+    "before": "81f887deeac519cc51bf99b9802f2a91ed77f062b154db21a6f193cb0ac353b3"
+  },
+  {
+    "path": "miniprogram/pages/photo-viewer/photo-viewer.wxss",
+    "lf041": "85518448d6f39f2e4742a85375734a0f82568efcfce66d68aac7dc53bb5b060b",
+    "before": "85518448d6f39f2e4742a85375734a0f82568efcfce66d68aac7dc53bb5b060b"
+  },
+  {
+    "path": "miniprogram/pages/profile/profile.js",
+    "lf041": "672804d063bf662084568e9c885ca0881882bdc3078b47bbaf00547511fad028",
+    "before": "672804d063bf662084568e9c885ca0881882bdc3078b47bbaf00547511fad028"
+  },
+  {
+    "path": "miniprogram/pages/profile/profile.json",
+    "lf041": "a64c3f119398e56ce2ef6e1c1c5a8bc4a8dd25c156bbf8fe8d751f4090a0f0d4",
+    "before": "a64c3f119398e56ce2ef6e1c1c5a8bc4a8dd25c156bbf8fe8d751f4090a0f0d4"
+  },
+  {
+    "path": "miniprogram/pages/profile/profile.ts",
+    "lf041": "fe14fc882628a0a2f0502c769fe814731a8cdab8bd7e6604eebf649ca03fb384",
+    "before": "fe14fc882628a0a2f0502c769fe814731a8cdab8bd7e6604eebf649ca03fb384"
+  },
+  {
+    "path": "miniprogram/pages/profile/profile.wxml",
+    "lf041": "439113301997d7e9bb1d3f9bcef5c968f8427a08d09360a8a32371f9b462da6b",
+    "before": "439113301997d7e9bb1d3f9bcef5c968f8427a08d09360a8a32371f9b462da6b"
+  },
+  {
+    "path": "miniprogram/pages/profile/profile.wxss",
+    "lf041": "697103f8383d5e9d00851930b4bd619fd58f203c6021643393cada6ceae1b0cb",
+    "before": "697103f8383d5e9d00851930b4bd619fd58f203c6021643393cada6ceae1b0cb"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.js",
+    "lf041": "46c4d1d41468455c1c12bdac7cae88b0799989324976fddedd1dd2898ecd493c",
+    "before": "46c4d1d41468455c1c12bdac7cae88b0799989324976fddedd1dd2898ecd493c"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.json",
+    "lf041": "4e2250f9eb4e377ac2cb9edf0a68454a2a7e5039c707b0b936873b817c35a964",
+    "before": "4e2250f9eb4e377ac2cb9edf0a68454a2a7e5039c707b0b936873b817c35a964"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.ts",
+    "lf041": "523614fd913a18a709bfd318549bb4c57c1495ffbcd0f8e11d61dc0bf0b03faa",
+    "before": "523614fd913a18a709bfd318549bb4c57c1495ffbcd0f8e11d61dc0bf0b03faa"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.wxml",
+    "lf041": "d9e0ceedf149ccec0e35528ac89d9e76f30b568462de8c170705282ab261625a",
+    "before": "d9e0ceedf149ccec0e35528ac89d9e76f30b568462de8c170705282ab261625a"
+  },
+  {
+    "path": "miniprogram/pages/retouch-review/retouch-review.wxss",
+    "lf041": "ddd5085cdaa7310a25a06ed4a15e12ff048914f8e0310621aabbb6f6e6e02b7e",
+    "before": "ddd5085cdaa7310a25a06ed4a15e12ff048914f8e0310621aabbb6f6e6e02b7e"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.js",
+    "lf041": "476f3093896e195f5762ace7a9ffc54857cbe34b4b2b06a379da54f79218a343",
+    "before": "476f3093896e195f5762ace7a9ffc54857cbe34b4b2b06a379da54f79218a343"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.json",
+    "lf041": "59b36e0998d04f30970009cb2b6e5dd47e539b3bd106e83dae6e6628100bf40a",
+    "before": "59b36e0998d04f30970009cb2b6e5dd47e539b3bd106e83dae6e6628100bf40a"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.ts",
+    "lf041": "45593e177ffeb8215eeea96aedf92733158670fdbc4a3a4aacceef728e5341cb",
+    "before": "45593e177ffeb8215eeea96aedf92733158670fdbc4a3a4aacceef728e5341cb"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.wxml",
+    "lf041": "616ff0b578c64f2af4607b5188b1ad8f3dc4ae4741144d8605694f6b95ff1fee",
+    "before": "616ff0b578c64f2af4607b5188b1ad8f3dc4ae4741144d8605694f6b95ff1fee"
+  },
+  {
+    "path": "miniprogram/pages/selection-review/selection-review.wxss",
+    "lf041": "a922e235240044b0672350b1cde611e4642222b30f5381d763015457b25c162b",
+    "before": "a922e235240044b0672350b1cde611e4642222b30f5381d763015457b25c162b"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.js",
+    "lf041": "52c3a6a7a0d9f176b93c8c79164f88630a81cad1a86b68c55dcd99810bd8e555",
+    "before": "52c3a6a7a0d9f176b93c8c79164f88630a81cad1a86b68c55dcd99810bd8e555"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.json",
+    "lf041": "a4d39021b11df59ee680729d39b2900b3c92b5c6ac9c05edd181b971b02487ed",
+    "before": "a4d39021b11df59ee680729d39b2900b3c92b5c6ac9c05edd181b971b02487ed"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.ts",
+    "lf041": "b609c2d6b68b34a63b0db74cc6519abc768cd6ab825b72505890afe23c6542a0",
+    "before": "b609c2d6b68b34a63b0db74cc6519abc768cd6ab825b72505890afe23c6542a0"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.wxml",
+    "lf041": "e39f11ba39801a82cf6b2a0e5c1c87461323018fc0eedc6b66a92000cb798a51",
+    "before": "e39f11ba39801a82cf6b2a0e5c1c87461323018fc0eedc6b66a92000cb798a51"
+  },
+  {
+    "path": "miniprogram/pages/service-order/service-order.wxss",
+    "lf041": "fa7da640bfd2f68b1cb059a3cd96c2cf1d39aa6d8c11ffc45b7ba7d93f62983d",
+    "before": "fa7da640bfd2f68b1cb059a3cd96c2cf1d39aa6d8c11ffc45b7ba7d93f62983d"
+  },
+  {
+    "path": "miniprogram/pages/sms-code/sms-code.js",
+    "lf041": "148f9751871b26038480db4c6ef1decb3a6b1e093bd3edd8f2f9c7925b67b85f",
+    "before": "148f9751871b26038480db4c6ef1decb3a6b1e093bd3edd8f2f9c7925b67b85f"
+  },
+  {
+    "path": "miniprogram/pages/sms-code/sms-code.json",
+    "lf041": "862e4d87c16cbb1029099b737973c734bd82a90e06e302ed70c4e2023cc7dff9",
+    "before": "862e4d87c16cbb1029099b737973c734bd82a90e06e302ed70c4e2023cc7dff9"
+  },
+  {
+    "path": "miniprogram/pages/sms-code/sms-code.ts",
+    "lf041": "35183c17e0c716002d8ef5d687eddd5fedc65331b7c7af5159182cedbabf6b34",
+    "before": "35183c17e0c716002d8ef5d687eddd5fedc65331b7c7af5159182cedbabf6b34"
+  },
+  {
+    "path": "miniprogram/pages/sms-code/sms-code.wxml",
+    "lf041": "965514d148feeed4d04c6c62780d16d73019f02f3930c709bc3043e9af16e4c1",
+    "before": "965514d148feeed4d04c6c62780d16d73019f02f3930c709bc3043e9af16e4c1"
+  },
+  {
+    "path": "miniprogram/pages/sms-code/sms-code.wxss",
+    "lf041": "5f488f4a9d993e1f34516d46fa5d08cc73292aca745e7a52766cdce49be47de7",
+    "before": "5f488f4a9d993e1f34516d46fa5d08cc73292aca745e7a52766cdce49be47de7"
+  },
+  {
+    "path": "miniprogram/pages/sms-phone/sms-phone.js",
+    "lf041": "42152a48f23716dd8d0ec40ef9db4834402769e0e6b2fea043ebab4b9a857d2a",
+    "before": "42152a48f23716dd8d0ec40ef9db4834402769e0e6b2fea043ebab4b9a857d2a"
+  },
+  {
+    "path": "miniprogram/pages/sms-phone/sms-phone.json",
+    "lf041": "862e4d87c16cbb1029099b737973c734bd82a90e06e302ed70c4e2023cc7dff9",
+    "before": "862e4d87c16cbb1029099b737973c734bd82a90e06e302ed70c4e2023cc7dff9"
+  },
+  {
+    "path": "miniprogram/pages/sms-phone/sms-phone.ts",
+    "lf041": "6086fa72c871fedd6b5d0233d3fa9b71957501f3fc3c693e36450f0471ca384f",
+    "before": "6086fa72c871fedd6b5d0233d3fa9b71957501f3fc3c693e36450f0471ca384f"
+  },
+  {
+    "path": "miniprogram/pages/sms-phone/sms-phone.wxml",
+    "lf041": "b80cb4064f349d8a6a21c1678b87d5fd7cb4cb7bacc34868f248a4df50af7279",
+    "before": "b80cb4064f349d8a6a21c1678b87d5fd7cb4cb7bacc34868f248a4df50af7279"
+  },
+  {
+    "path": "miniprogram/pages/sms-phone/sms-phone.wxss",
+    "lf041": "67a68b80532ef6ba10bae7019df1cb4835869150031a91ca46e7af90a806af85",
+    "before": "67a68b80532ef6ba10bae7019df1cb4835869150031a91ca46e7af90a806af85"
+  },
+  {
+    "path": "miniprogram/pages/studio-detail/studio-detail.js",
+    "lf041": "9e4b4e910431c512baa96a6097b4cb439e16b7880b07d727c5c39bb2df3888f4",
+    "before": "9e4b4e910431c512baa96a6097b4cb439e16b7880b07d727c5c39bb2df3888f4"
+  },
+  {
+    "path": "miniprogram/pages/studio-detail/studio-detail.json",
+    "lf041": "a4273291f6a598de44cbcbec9ed6e348ea6b2183c14081b094425f90eb01097f",
+    "before": "a4273291f6a598de44cbcbec9ed6e348ea6b2183c14081b094425f90eb01097f"
+  },
+  {
+    "path": "miniprogram/pages/studio-detail/studio-detail.ts",
+    "lf041": "e1b83d224611b4be2436794db4751a0dc45182e1cc21f424bd606b8ff6cb575d",
+    "before": "e1b83d224611b4be2436794db4751a0dc45182e1cc21f424bd606b8ff6cb575d"
+  },
+  {
+    "path": "miniprogram/pages/studio-detail/studio-detail.wxml",
+    "lf041": "e6cf4cf041ee16ee4e5e2c1fe22bfc704394d5f7fc747f934ab663fd59fec322",
+    "before": "e6cf4cf041ee16ee4e5e2c1fe22bfc704394d5f7fc747f934ab663fd59fec322"
+  },
+  {
+    "path": "miniprogram/pages/studio-detail/studio-detail.wxss",
+    "lf041": "c032073266287846e88be8f37e85b7c5cb3ec21c646b393c5f7802026e4f41f3",
+    "before": "c032073266287846e88be8f37e85b7c5cb3ec21c646b393c5f7802026e4f41f3"
+  },
+  {
+    "path": "miniprogram/pages/studios/studios.js",
+    "lf041": "8de766bb7220115226b5067647e527623be8aa3ea3161f9a5fbe481971fe601e",
+    "before": "8de766bb7220115226b5067647e527623be8aa3ea3161f9a5fbe481971fe601e"
+  },
+  {
+    "path": "miniprogram/pages/studios/studios.json",
+    "lf041": "fe7ebae18649c499eda99998e58b03604a4965c46e6ceaf6d745ed2a3023139d",
+    "before": "fe7ebae18649c499eda99998e58b03604a4965c46e6ceaf6d745ed2a3023139d"
+  },
+  {
+    "path": "miniprogram/pages/studios/studios.ts",
+    "lf041": "89652db162b4e7d8f936158e27b156a6358ac281f76edbacc6027450770b1b20",
+    "before": "89652db162b4e7d8f936158e27b156a6358ac281f76edbacc6027450770b1b20"
+  },
+  {
+    "path": "miniprogram/pages/studios/studios.wxml",
+    "lf041": "6957cdfe669407ae1307d7be6290b7307df0e26cde6732e4a3e994d77a5e6031",
+    "before": "6957cdfe669407ae1307d7be6290b7307df0e26cde6732e4a3e994d77a5e6031"
+  },
+  {
+    "path": "miniprogram/pages/studios/studios.wxss",
+    "lf041": "cef5479791226f0cf3bb6d231ed5060110944b70b5ff3ac5135b369c2d76bd9a",
+    "before": "cef5479791226f0cf3bb6d231ed5060110944b70b5ff3ac5135b369c2d76bd9a"
+  },
+  {
+    "path": "miniprogram/pages/wechat-confirm/wechat-confirm.js",
+    "lf041": "be50145206019e64de534e68c456667e4904821fe5fe3952f7741bfdab346988",
+    "before": "be50145206019e64de534e68c456667e4904821fe5fe3952f7741bfdab346988"
+  },
+  {
+    "path": "miniprogram/pages/wechat-confirm/wechat-confirm.json",
+    "lf041": "2cc433f987c30067ddc3fb917304234d6356d868ee21ef8ca94bb303445dc6db",
+    "before": "2cc433f987c30067ddc3fb917304234d6356d868ee21ef8ca94bb303445dc6db"
+  },
+  {
+    "path": "miniprogram/pages/wechat-confirm/wechat-confirm.ts",
+    "lf041": "31189ca5ae9eb1c11edc2b0d670541a26e41e511ce331259dd1c86c1f6f18426",
+    "before": "31189ca5ae9eb1c11edc2b0d670541a26e41e511ce331259dd1c86c1f6f18426"
+  },
+  {
+    "path": "miniprogram/pages/wechat-confirm/wechat-confirm.wxml",
+    "lf041": "bf95e650a2880765a9b0756df282e5bd6a5eff191805f6d157ae6fdd8a1eabf4",
+    "before": "bf95e650a2880765a9b0756df282e5bd6a5eff191805f6d157ae6fdd8a1eabf4"
+  },
+  {
+    "path": "miniprogram/pages/wechat-confirm/wechat-confirm.wxss",
+    "lf041": "1b37ca90280f7e8a7b193b59ed1f438e07ed2709325750618084b8c632ebaeff",
+    "before": "1b37ca90280f7e8a7b193b59ed1f438e07ed2709325750618084b8c632ebaeff"
+  },
+  {
+    "path": "miniprogram/project.config.json",
+    "lf041": "fbbb9d2a2e4de4900a84c777e5977f2a960e7332da778fe25acd9afa3bd5dec3",
+    "before": "fbbb9d2a2e4de4900a84c777e5977f2a960e7332da778fe25acd9afa3bd5dec3"
+  },
+  {
+    "path": "miniprogram/project.private.config.json",
+    "lf041": "f788c1cfba4b1ebd651659bb7eb981cab469ac7773d2a25e9f170cf965b70705",
+    "before": "f788c1cfba4b1ebd651659bb7eb981cab469ac7773d2a25e9f170cf965b70705"
+  },
+  {
+    "path": "miniprogram/services/auth.js",
+    "lf041": "d7d2ec33f07f0b592a6db49aa074a57ec4f10ee44da41ac24c73017a1379508f",
+    "before": "d7d2ec33f07f0b592a6db49aa074a57ec4f10ee44da41ac24c73017a1379508f"
+  },
+  {
+    "path": "miniprogram/services/auth.ts",
+    "lf041": "e733e3ee9023d15cdc0949c411398b6fd773505a0b7779c4e5a9dc107c4ca688",
+    "before": "e733e3ee9023d15cdc0949c411398b6fd773505a0b7779c4e5a9dc107c4ca688"
+  },
+  {
+    "path": "miniprogram/services/binary-buffer.js",
+    "lf041": "21989b01e528fe0309ae505b058b5c9f49e2aaa3c96acca0ce3d1ae1e8616b66",
+    "before": "21989b01e528fe0309ae505b058b5c9f49e2aaa3c96acca0ce3d1ae1e8616b66"
+  },
+  {
+    "path": "miniprogram/services/binary-buffer.ts",
+    "lf041": "b413a1f737146ff449c5cffa6554d373944aa1988723983dd23b0b24e29a6213",
+    "before": "b413a1f737146ff449c5cffa6554d373944aa1988723983dd23b0b24e29a6213"
+  },
+  {
+    "path": "miniprogram/services/booking-order.js",
+    "lf041": "ea648344fc3f9d5dd34adf3c98a3fd695752b946217de24944f49f361443a14a",
+    "before": "ea648344fc3f9d5dd34adf3c98a3fd695752b946217de24944f49f361443a14a"
+  },
+  {
+    "path": "miniprogram/services/booking-order.ts",
+    "lf041": "5f7ff17d7e71326fe3c2d9a2aff419641e7e68336d03018027d4125dc8fb1d0b",
+    "before": "5f7ff17d7e71326fe3c2d9a2aff419641e7e68336d03018027d4125dc8fb1d0b"
+  },
+  {
+    "path": "miniprogram/services/bookings.js",
+    "lf041": "89e47918cc16fe11ac35b9913364ff9d5d2c4d25491cb7a97a362052636719b0",
+    "before": "89e47918cc16fe11ac35b9913364ff9d5d2c4d25491cb7a97a362052636719b0"
+  },
+  {
+    "path": "miniprogram/services/bookings.ts",
+    "lf041": "d2cf907adcd2938afdaf6ab150523c5a97ddf81e659c3cbc192b9fcb962f9143",
+    "before": "d2cf907adcd2938afdaf6ab150523c5a97ddf81e659c3cbc192b9fcb962f9143"
+  },
+  {
+    "path": "miniprogram/services/companies.js",
+    "lf041": "82344ff41ee0c80d3ab8e9a8eebf4afbe3935da35e662563f1f7c0e3096bb827",
+    "before": "82344ff41ee0c80d3ab8e9a8eebf4afbe3935da35e662563f1f7c0e3096bb827"
+  },
+  {
+    "path": "miniprogram/services/companies.ts",
+    "lf041": "16913579651a6e9cff8e8fbbdca97364f18bf6fd0b0569c4d85b68dbd311e9a3",
+    "before": "16913579651a6e9cff8e8fbbdca97364f18bf6fd0b0569c4d85b68dbd311e9a3"
+  },
+  {
+    "path": "miniprogram/services/customer-delivery.js",
+    "lf041": "22df9a4bb26b2712d33b63a731418932dc72cfe59b09334b854e4e765bd1787a",
+    "before": "22df9a4bb26b2712d33b63a731418932dc72cfe59b09334b854e4e765bd1787a"
+  },
+  {
+    "path": "miniprogram/services/customer-delivery.ts",
+    "lf041": "574e4387b7efd4eb4ad7aa41361580345284153ea4135b800254158dd306e634",
+    "before": "574e4387b7efd4eb4ad7aa41361580345284153ea4135b800254158dd306e634"
+  },
+  {
+    "path": "miniprogram/services/customer-gallery.js",
+    "lf041": "33b135d71d9ec608f58a948941d5e654fd69286e0f5761b4fa9dfeb3bfdd8f43",
+    "before": "33b135d71d9ec608f58a948941d5e654fd69286e0f5761b4fa9dfeb3bfdd8f43"
+  },
+  {
+    "path": "miniprogram/services/customer-gallery.ts",
+    "lf041": "746ad19a1b5a0ce37c6890a3abf1ba5b83b59f8936dc2d6b66da571924b9ef5c",
+    "before": "746ad19a1b5a0ce37c6890a3abf1ba5b83b59f8936dc2d6b66da571924b9ef5c"
+  },
+  {
+    "path": "miniprogram/services/customer-navigation.js",
+    "lf041": "1a6ba9907daaff41fa8166780b75c99838453dd3f7efda7e78d2c50577d3a2b5",
+    "before": "1a6ba9907daaff41fa8166780b75c99838453dd3f7efda7e78d2c50577d3a2b5"
+  },
+  {
+    "path": "miniprogram/services/customer-navigation.ts",
+    "lf041": "043f6ff8d120879728a388bcd9a78c649385a76bb57c819a5a858843c48cea28",
+    "before": "043f6ff8d120879728a388bcd9a78c649385a76bb57c819a5a858843c48cea28"
+  },
+  {
+    "path": "miniprogram/services/customer-orders.js",
+    "lf041": "1b858c1ccfd5a5b58627b16b4eecd7b883bf27ec3341ebe5c75cf835d3c80179",
+    "before": "1b858c1ccfd5a5b58627b16b4eecd7b883bf27ec3341ebe5c75cf835d3c80179"
+  },
+  {
+    "path": "miniprogram/services/customer-orders.ts",
+    "lf041": "ff736c64c3e73a0589ee266a1e2686802462d50dd665e4bb7f09e13248c531f1",
+    "before": "ff736c64c3e73a0589ee266a1e2686802462d50dd665e4bb7f09e13248c531f1"
+  },
+  {
+    "path": "miniprogram/services/delivery-download.js",
+    "lf041": "6a5e092bd4afe043ca4d0db22cf81d2b08ffb3708c8cb1f736ee512276c12cf1",
+    "before": "6a5e092bd4afe043ca4d0db22cf81d2b08ffb3708c8cb1f736ee512276c12cf1"
+  },
+  {
+    "path": "miniprogram/services/delivery-download.ts",
+    "lf041": "e8b3f5246e98194949439322fed1315d79dc93288fd182edbf05de2238dee364",
+    "before": "e8b3f5246e98194949439322fed1315d79dc93288fd182edbf05de2238dee364"
+  },
+  {
+    "path": "miniprogram/services/delivery-files.js",
+    "lf041": "27c6de4f31ae34713bbd3e9b35d8fd18521559959eee3e63d041875c9d4762d4",
+    "before": "27c6de4f31ae34713bbd3e9b35d8fd18521559959eee3e63d041875c9d4762d4"
+  },
+  {
+    "path": "miniprogram/services/delivery-files.ts",
+    "lf041": "f2ff75db4125f79e9f79201e710021028a2811ad6cd1c47b47ee76a6d04142d1",
+    "before": "f2ff75db4125f79e9f79201e710021028a2811ad6cd1c47b47ee76a6d04142d1"
+  },
+  {
+    "path": "miniprogram/services/delivery-list.js",
+    "lf041": "f70ed767fc7d99759c9e0053b7c2a2817b859ebfc1d9e166a53ea422b310edc1",
+    "before": "f70ed767fc7d99759c9e0053b7c2a2817b859ebfc1d9e166a53ea422b310edc1"
+  },
+  {
+    "path": "miniprogram/services/delivery-list.ts",
+    "lf041": "2fdd02bb56853a3ae8d9c71a018b5650f3e9c4720b0a72f614c68f14dcad724f",
+    "before": "2fdd02bb56853a3ae8d9c71a018b5650f3e9c4720b0a72f614c68f14dcad724f"
+  },
+  {
+    "path": "miniprogram/services/delivery-runtime.js",
+    "lf041": "fad273f6b5fc772fb75f9da536ffe8ffcaa4e5946a0b070f66d5948d7c6caae9",
+    "before": "fad273f6b5fc772fb75f9da536ffe8ffcaa4e5946a0b070f66d5948d7c6caae9"
+  },
+  {
+    "path": "miniprogram/services/delivery-runtime.ts",
+    "lf041": "8af543d49c6a0f03543388f53b96457830f14785d0fabfde09cafc2897f98e70",
+    "before": "8af543d49c6a0f03543388f53b96457830f14785d0fabfde09cafc2897f98e70"
+  },
+  {
+    "path": "miniprogram/services/gallery-controller.js",
+    "lf041": "42643b48dc35b4a3cc18c9b31099edcfd4ace8aef8c6564d94176729a71e1dfc",
+    "before": "42643b48dc35b4a3cc18c9b31099edcfd4ace8aef8c6564d94176729a71e1dfc"
+  },
+  {
+    "path": "miniprogram/services/gallery-controller.ts",
+    "lf041": "836ce2eff40dd4b19be15cacc9922753479cdd85ba18db5481f8d0bcd5c0f25c",
+    "before": "836ce2eff40dd4b19be15cacc9922753479cdd85ba18db5481f8d0bcd5c0f25c"
+  },
+  {
+    "path": "miniprogram/services/gallery-runtime.js",
+    "lf041": "ecd7c6556fea7c9f7351bfcec2a737a56b29d92a8834c842a994e00d888569b6",
+    "before": "ecd7c6556fea7c9f7351bfcec2a737a56b29d92a8834c842a994e00d888569b6"
+  },
+  {
+    "path": "miniprogram/services/gallery-runtime.ts",
+    "lf041": "c37e9f4aa8c029377cc977a569acce364d966109252dd505142acf7956ce22e9",
+    "before": "c37e9f4aa8c029377cc977a569acce364d966109252dd505142acf7956ce22e9"
+  },
+  {
+    "path": "miniprogram/services/http.js",
+    "lf041": "1d67a3eaa54be7185bea687bd73429c5817135c4579afe669e7853b258cb8b05",
+    "before": "1d67a3eaa54be7185bea687bd73429c5817135c4579afe669e7853b258cb8b05"
+  },
+  {
+    "path": "miniprogram/services/http.ts",
+    "lf041": "8aa42d7b59bcce9328ddaca3a3b45a101d1f2bf933aef12d03065778ced82ed9",
+    "before": "8aa42d7b59bcce9328ddaca3a3b45a101d1f2bf933aef12d03065778ced82ed9"
+  },
+  {
+    "path": "miniprogram/services/mock/bookings-mock.js",
+    "lf041": "d1bf8c045a4c99c2e36aa7c4bfc90740a2d13ddfd8380b35989efe633d4b7650",
+    "before": "d1bf8c045a4c99c2e36aa7c4bfc90740a2d13ddfd8380b35989efe633d4b7650"
+  },
+  {
+    "path": "miniprogram/services/mock/bookings-mock.ts",
+    "lf041": "c2f7cf09ddd4cfb3d5a0be26a1f9bc4c908e0088131ae2801f2ea8c4bbcc6018",
+    "before": "c2f7cf09ddd4cfb3d5a0be26a1f9bc4c908e0088131ae2801f2ea8c4bbcc6018"
+  },
+  {
+    "path": "miniprogram/services/mock/customer-delivery-mock.js",
+    "lf041": "95200cd71d53e8bc8e428b2bb730e513af28a3cd645938f7bc03bb12b564b0f3",
+    "before": "95200cd71d53e8bc8e428b2bb730e513af28a3cd645938f7bc03bb12b564b0f3"
+  },
+  {
+    "path": "miniprogram/services/mock/customer-delivery-mock.ts",
+    "lf041": "84d610c8d4a465221968df71d53d2dca4cc8a9bbcffc4a48f736065f80f2ff74",
+    "before": "84d610c8d4a465221968df71d53d2dca4cc8a9bbcffc4a48f736065f80f2ff74"
+  },
+  {
+    "path": "miniprogram/services/mock/customer-gallery-mock.js",
+    "lf041": "8fad014dcb44fc3f0457ff58ee9349b3848c5ea213e792ce425d0300287bb3db",
+    "before": "8fad014dcb44fc3f0457ff58ee9349b3848c5ea213e792ce425d0300287bb3db"
+  },
+  {
+    "path": "miniprogram/services/mock/customer-gallery-mock.ts",
+    "lf041": "900725c3397f392ad0d53609aab76b274587020f7b7cd628388f7b5ee29711fb",
+    "before": "900725c3397f392ad0d53609aab76b274587020f7b7cd628388f7b5ee29711fb"
+  },
+  {
+    "path": "miniprogram/services/mock/customer-orders-mock.js",
+    "lf041": "7d42d9b43a9f23a788e4aed78738a2e546cf43251371609c17126cba5e7ee361",
+    "before": "7d42d9b43a9f23a788e4aed78738a2e546cf43251371609c17126cba5e7ee361"
+  },
+  {
+    "path": "miniprogram/services/mock/customer-orders-mock.ts",
+    "lf041": "7204b77002394b4dfdd30d376b82f2fd7d8c1728a2e0373a6987fe820eedd8a1",
+    "before": "7204b77002394b4dfdd30d376b82f2fd7d8c1728a2e0373a6987fe820eedd8a1"
+  },
+  {
+    "path": "miniprogram/services/mock/mock-provider.js",
+    "lf041": "5c4bab1066086f5d1aaee860c20ea68d79ecadd4c808c4d0cac4f970806cdf65",
+    "before": "5c4bab1066086f5d1aaee860c20ea68d79ecadd4c808c4d0cac4f970806cdf65"
+  },
+  {
+    "path": "miniprogram/services/mock/mock-provider.ts",
+    "lf041": "63505730f6faab5d990504dc117fc44dccfd27c85e6f0885814f18f31aeb2eb4",
+    "before": "63505730f6faab5d990504dc117fc44dccfd27c85e6f0885814f18f31aeb2eb4"
+  },
+  {
+    "path": "miniprogram/services/mock/order-visual-cases.js",
+    "lf041": "35e2c78f35899726a517f42b1eec8111d713a8f76f210f96819788d1e943c6d3",
+    "before": "35e2c78f35899726a517f42b1eec8111d713a8f76f210f96819788d1e943c6d3"
+  },
+  {
+    "path": "miniprogram/services/mock/order-visual-cases.ts",
+    "lf041": "ae998f28fec069ca26563fc4c28c2609409c6ccad54dc050b583cd097413ddf6",
+    "before": "ae998f28fec069ca26563fc4c28c2609409c6ccad54dc050b583cd097413ddf6"
+  },
+  {
+    "path": "miniprogram/services/mock/orders-mock.js",
+    "lf041": "29fd566f52384ed170041189170a5ae6d420f7c6cbbbff4d8b00495489adcd0a",
+    "before": "29fd566f52384ed170041189170a5ae6d420f7c6cbbbff4d8b00495489adcd0a"
+  },
+  {
+    "path": "miniprogram/services/mock/orders-mock.ts",
+    "lf041": "e18106fca2898c3998fbf9fd2c4cdd9bb91e29022211250034c643ebdf861330",
+    "before": "e18106fca2898c3998fbf9fd2c4cdd9bb91e29022211250034c643ebdf861330"
+  },
+  {
+    "path": "miniprogram/services/mock/profile-mock.js",
+    "lf041": "c8c95df3e054fb62d173282f361f3a8d3ab3dac31876d9d10f52f5eab67d2d46",
+    "before": "c8c95df3e054fb62d173282f361f3a8d3ab3dac31876d9d10f52f5eab67d2d46"
+  },
+  {
+    "path": "miniprogram/services/mock/profile-mock.ts",
+    "lf041": "0afba2ea258eb8bc16a4515b6978fd5f2df7fbdc883edb6a2da1c3be6aa857ae",
+    "before": "0afba2ea258eb8bc16a4515b6978fd5f2df7fbdc883edb6a2da1c3be6aa857ae"
+  },
+  {
+    "path": "miniprogram/services/order-controllers.js",
+    "lf041": "8ca94cb06189466d4b4014e574d371d1a89ffa0bbd4ce5f49a528f80cce1c776",
+    "before": "8ca94cb06189466d4b4014e574d371d1a89ffa0bbd4ce5f49a528f80cce1c776"
+  },
+  {
+    "path": "miniprogram/services/order-controllers.ts",
+    "lf041": "235b297500f77ce5f59ce89c702dcc0cc5e20a59fc14f9ef35bac58aa9d3bdd8",
+    "before": "235b297500f77ce5f59ce89c702dcc0cc5e20a59fc14f9ef35bac58aa9d3bdd8"
+  },
+  {
+    "path": "miniprogram/services/order-presentation.js",
+    "lf041": "53178762dbe43e6c37fb4d6f089bdc72606e6be94c1c70e034b484ecb9a51669",
+    "before": "53178762dbe43e6c37fb4d6f089bdc72606e6be94c1c70e034b484ecb9a51669"
+  },
+  {
+    "path": "miniprogram/services/order-presentation.ts",
+    "lf041": "e8615baf09e10bba1793afb5b092bb54973f6be0bb5c5ff28ececace538c62c8",
+    "before": "e8615baf09e10bba1793afb5b092bb54973f6be0bb5c5ff28ececace538c62c8"
+  },
+  {
+    "path": "miniprogram/services/order-progress.js",
+    "lf041": "c0ba9056584c66114762e30529afc0aab52ef4835ca4f663ae016559a8b5f458",
+    "before": "c0ba9056584c66114762e30529afc0aab52ef4835ca4f663ae016559a8b5f458"
+  },
+  {
+    "path": "miniprogram/services/order-progress.ts",
+    "lf041": "801007e0cae1502cb51fd0a689a75f2625bc4df156b81e4f2afafa4cd2d10556",
+    "before": "801007e0cae1502cb51fd0a689a75f2625bc4df156b81e4f2afafa4cd2d10556"
+  },
+  {
+    "path": "miniprogram/services/order-runtime.js",
+    "lf041": "e5c23f3df4e6de5f09b69eb8e28858ee9b4ed6ce872817a3516d99f9d847070a",
+    "before": "e5c23f3df4e6de5f09b69eb8e28858ee9b4ed6ce872817a3516d99f9d847070a"
+  },
+  {
+    "path": "miniprogram/services/order-runtime.ts",
+    "lf041": "30dc8c0b7c769da3cbff1ff6c9b5440957208597cc3fe9444f463a6ed3cccd00",
+    "before": "30dc8c0b7c769da3cbff1ff6c9b5440957208597cc3fe9444f463a6ed3cccd00"
+  },
+  {
+    "path": "miniprogram/services/order-status-mapper.js",
+    "lf041": "8067e28df70ea329530cdfe63eb9ae931e4818f37ec4d20e428fb93cb8d32a5c",
+    "before": "8067e28df70ea329530cdfe63eb9ae931e4818f37ec4d20e428fb93cb8d32a5c"
+  },
+  {
+    "path": "miniprogram/services/order-status-mapper.ts",
+    "lf041": "b53d5cada82159570beac5fec1bc9b28d26b6460df27ff2bd3b37b329e0aead4",
+    "before": "b53d5cada82159570beac5fec1bc9b28d26b6460df27ff2bd3b37b329e0aead4"
+  },
+  {
+    "path": "miniprogram/services/page-theme.js",
+    "lf041": "4fb0ebbe3d3ebd1594335a81b9bf6de940956acd5a7e89246877c7847cb5910a",
+    "before": "4fb0ebbe3d3ebd1594335a81b9bf6de940956acd5a7e89246877c7847cb5910a"
+  },
+  {
+    "path": "miniprogram/services/page-theme.ts",
+    "lf041": "51059550230af8466a7d56a9acd18770d5f9f419ff59052fb8f57e42f926a83e",
+    "before": "51059550230af8466a7d56a9acd18770d5f9f419ff59052fb8f57e42f926a83e"
+  },
+  {
+    "path": "miniprogram/services/private-media-acceptance.js",
+    "lf041": "e5ce34af848e66282645c6426ef1039bd2e5e9b402697e9990352f846292e5f0",
+    "before": "e5ce34af848e66282645c6426ef1039bd2e5e9b402697e9990352f846292e5f0"
+  },
+  {
+    "path": "miniprogram/services/private-media-acceptance.ts",
+    "lf041": "9631a592262b0438e144f470038092f6d1f7f2cb1349ad428be84397047a5c86",
+    "before": "9631a592262b0438e144f470038092f6d1f7f2cb1349ad428be84397047a5c86"
+  },
+  {
+    "path": "miniprogram/services/private-media-platform.js",
+    "lf041": "4516043a8cf64bfc0b8b2667cf9fb5fcdd2d5825e589d3b4da8d21553d628d1d",
+    "before": "4516043a8cf64bfc0b8b2667cf9fb5fcdd2d5825e589d3b4da8d21553d628d1d"
+  },
+  {
+    "path": "miniprogram/services/private-media-platform.ts",
+    "lf041": "3c613b63a85a7c38bda298fb4e88206c1275ae94110fa9dae916587032bf4a35",
+    "before": "3c613b63a85a7c38bda298fb4e88206c1275ae94110fa9dae916587032bf4a35"
+  },
+  {
+    "path": "miniprogram/services/private-media.js",
+    "lf041": "b35ae0f3c037af0b334951ba3b7b5c1db7676e4f49a182328ef2b97b898f176d",
+    "before": "b35ae0f3c037af0b334951ba3b7b5c1db7676e4f49a182328ef2b97b898f176d"
+  },
+  {
+    "path": "miniprogram/services/private-media.ts",
+    "lf041": "28482bbb91748b007ba195f31f8eacb37caecda895338218ef350836afd95299",
+    "before": "28482bbb91748b007ba195f31f8eacb37caecda895338218ef350836afd95299"
+  },
+  {
+    "path": "miniprogram/services/request-scope.js",
+    "lf041": "9780e314b078a17e7f0807dc4a91b46dee5d7df4b479118323d3f29e24155fda",
+    "before": "9780e314b078a17e7f0807dc4a91b46dee5d7df4b479118323d3f29e24155fda"
+  },
+  {
+    "path": "miniprogram/services/request-scope.ts",
+    "lf041": "bb3f611478595d604f9608987ffd705ad66d6d0ce85dd9a03f42783198713d67",
+    "before": "bb3f611478595d604f9608987ffd705ad66d6d0ce85dd9a03f42783198713d67"
+  },
+  {
+    "path": "miniprogram/services/retouch-runtime.js",
+    "lf041": "937190dbe35c926094ed10c9642155f54407653d99d9d33df5d1b972f7c8a188",
+    "before": "937190dbe35c926094ed10c9642155f54407653d99d9d33df5d1b972f7c8a188"
+  },
+  {
+    "path": "miniprogram/services/retouch-runtime.ts",
+    "lf041": "aa0dcb9bddeb71f8c02f5e837faac5c1e73a36a4f79151c1611f57a70a121220",
+    "before": "aa0dcb9bddeb71f8c02f5e837faac5c1e73a36a4f79151c1611f57a70a121220"
+  },
+  {
+    "path": "miniprogram/services/selection-controller.js",
+    "lf041": "a7e65c58f51bb063cd2e34ec0bdf737137c364b058e2fe3b5da08ea879fc1c5b",
+    "before": "a7e65c58f51bb063cd2e34ec0bdf737137c364b058e2fe3b5da08ea879fc1c5b"
+  },
+  {
+    "path": "miniprogram/services/selection-controller.ts",
+    "lf041": "3f440664524e6a899589ca2f1d7821778a40e0f94b6c87c14008e03964bc225a",
+    "before": "3f440664524e6a899589ca2f1d7821778a40e0f94b6c87c14008e03964bc225a"
+  },
+  {
+    "path": "miniprogram/services/service-orders.js",
+    "lf041": "10542650fe52caf4b30918472b9e24df8936e82bab932350d8754a19ad247e98",
+    "before": "10542650fe52caf4b30918472b9e24df8936e82bab932350d8754a19ad247e98"
+  },
+  {
+    "path": "miniprogram/services/service-orders.ts",
+    "lf041": "a37cf618ba10f1a38e8e5e83a5a8a36568f00f2152b9ecaa6a5e38c34855f0b2",
+    "before": "a37cf618ba10f1a38e8e5e83a5a8a36568f00f2152b9ecaa6a5e38c34855f0b2"
+  },
+  {
+    "path": "miniprogram/services/session-start.js",
+    "lf041": "314d1a1f7c1106624933aa0f53870bd3f161eed77d076651b78f26f339c67a3b",
+    "before": "314d1a1f7c1106624933aa0f53870bd3f161eed77d076651b78f26f339c67a3b"
+  },
+  {
+    "path": "miniprogram/services/session-start.ts",
+    "lf041": "48add8459c8b843170c074379e1daf5f767a036d8e4ae1b7df675ea4d6b781d9",
+    "before": "48add8459c8b843170c074379e1daf5f767a036d8e4ae1b7df675ea4d6b781d9"
+  },
+  {
+    "path": "miniprogram/services/studio-discovery.js",
+    "lf041": "b8c4b3a742b188abe362e1ab5bfce7085e6fb22012b7ef04ac35607da79af65e",
+    "before": "b8c4b3a742b188abe362e1ab5bfce7085e6fb22012b7ef04ac35607da79af65e"
+  },
+  {
+    "path": "miniprogram/services/studio-discovery.ts",
+    "lf041": "d86eee7858d2dbab607d6e2e3424202580ef7f83062140b6a0045160de5ebedd",
+    "before": "d86eee7858d2dbab607d6e2e3424202580ef7f83062140b6a0045160de5ebedd"
+  },
+  {
+    "path": "miniprogram/services/wechat-phone.js",
+    "lf041": "c1f252f015d97b826a37721355daf99c7b15841575a6ccd752347286c41d19bf",
+    "before": "c1f252f015d97b826a37721355daf99c7b15841575a6ccd752347286c41d19bf"
+  },
+  {
+    "path": "miniprogram/services/wechat-phone.ts",
+    "lf041": "807904cd7fcb74dc74c406eed82fcd293cdfef33fd85b4999bca1fa588b27b15",
+    "before": "807904cd7fcb74dc74c406eed82fcd293cdfef33fd85b4999bca1fa588b27b15"
+  },
+  {
+    "path": "miniprogram/sitemap.json",
+    "lf041": "ed207342e3e2359aa22d98df79543a1109aa7207edae9eb46fca6cbe00a8a3e4",
+    "before": "ed207342e3e2359aa22d98df79543a1109aa7207edae9eb46fca6cbe00a8a3e4"
+  },
+  {
+    "path": "miniprogram/styles/base.wxss",
+    "lf041": "e81ab6893087834c6f37a14788239b6a2294f4d199193f16086fd5315b862c93",
+    "before": "e81ab6893087834c6f37a14788239b6a2294f4d199193f16086fd5315b862c93"
+  },
+  {
+    "path": "miniprogram/styles/components.wxss",
+    "lf041": "f40eb453e5376e516d32af92ce09f7004f8401300a8ec6b3b36777ec4597c06c",
+    "before": "f40eb453e5376e516d32af92ce09f7004f8401300a8ec6b3b36777ec4597c06c"
+  },
+  {
+    "path": "miniprogram/styles/m2.wxss",
+    "lf041": "3c5aa937ca8e57eedeb111cfed28613e9dd9a8580aea926601a4f6d5ca49f323",
+    "before": "3c5aa937ca8e57eedeb111cfed28613e9dd9a8580aea926601a4f6d5ca49f323"
+  },
+  {
+    "path": "miniprogram/styles/theme.js",
+    "lf041": "4d7dc618f7c087eb8b7fc2c33be90376d486eed1dcb0c9771222e91a329f12a3",
+    "before": "4d7dc618f7c087eb8b7fc2c33be90376d486eed1dcb0c9771222e91a329f12a3"
+  },
+  {
+    "path": "miniprogram/styles/theme.ts",
+    "lf041": "38cb62d7cadc6ecaa965f80d78b81c99be95b27e5c709e9b6519af0223038373",
+    "before": "38cb62d7cadc6ecaa965f80d78b81c99be95b27e5c709e9b6519af0223038373"
+  },
+  {
+    "path": "miniprogram/styles/tokens.js",
+    "lf041": "4a067c74a618da2effe6372e25177130762e6e104c0b7b3030fd20c65de36e90",
+    "before": "4a067c74a618da2effe6372e25177130762e6e104c0b7b3030fd20c65de36e90"
+  },
+  {
+    "path": "miniprogram/styles/tokens.ts",
+    "lf041": "eb409e987d86cf6440cb17e4984cb4aada66954a19cfebeaa86c1e0ffa70644d",
+    "before": "eb409e987d86cf6440cb17e4984cb4aada66954a19cfebeaa86c1e0ffa70644d"
+  },
+  {
+    "path": "miniprogram/styles/typography.wxss",
+    "lf041": "3604316de2bc761ef400e87431aa3114f0b42857a38d16bab511677310c3f176",
+    "before": "3604316de2bc761ef400e87431aa3114f0b42857a38d16bab511677310c3f176"
+  },
+  {
+    "path": "package.json",
+    "lf041": "5e6da55ddc87da2586ce0ae909abef921eddd5f9094911df31663f694bf280cc",
+    "before": "5e6da55ddc87da2586ce0ae909abef921eddd5f9094911df31663f694bf280cc"
+  },
+  {
+    "path": "project.config.json",
+    "lf041": "8658f56952d42e705c8ddfd83db288fed24d404148b6802d20be98b441c311cc",
+    "before": "8658f56952d42e705c8ddfd83db288fed24d404148b6802d20be98b441c311cc"
+  },
+  {
+    "path": "tests/unit/auth-adapter.test.ts",
+    "lf041": "5773e00862535e3a6afc3a671807950205ee6295acda948a824d78619e07ed2f",
+    "before": "5773e00862535e3a6afc3a671807950205ee6295acda948a824d78619e07ed2f"
+  },
+  {
+    "path": "tests/unit/customer-delivery.test.ts",
+    "lf041": "5aec4c2268cbebabcf5c0619b3ea1b2611e3cd76075c51333e4038e044550c2e",
+    "before": "5aec4c2268cbebabcf5c0619b3ea1b2611e3cd76075c51333e4038e044550c2e"
+  },
+  {
+    "path": "tests/unit/customer-gallery.test.ts",
+    "lf041": "15b51d32ecb5d740fe016184791423288c4ae7ab51180aed22ed9e72f6411bed",
+    "before": "15b51d32ecb5d740fe016184791423288c4ae7ab51180aed22ed9e72f6411bed"
+  },
+  {
+    "path": "tests/unit/customer-orders.test.ts",
+    "lf041": "50e4bf5c2065c49e8170a559432536a62bdd1524be4cad6c66be227aaab570bc",
+    "before": "50e4bf5c2065c49e8170a559432536a62bdd1524be4cad6c66be227aaab570bc"
+  },
+  {
+    "path": "tests/unit/delivery-download.test.ts",
+    "lf041": "3e5aef6c7e94416ce66a66bafab75eb55d090180d9ff46fc43549d9b98f5db5c",
+    "before": "3e5aef6c7e94416ce66a66bafab75eb55d090180d9ff46fc43549d9b98f5db5c"
+  },
+  {
+    "path": "tests/unit/delivery-files.test.ts",
+    "lf041": "042c98557c6525110e5fd6b6fef474bbebeeb6b1c569343c8f98f467a1a9e6a6",
+    "before": "042c98557c6525110e5fd6b6fef474bbebeeb6b1c569343c8f98f467a1a9e6a6"
+  },
+  {
+    "path": "tests/unit/http-client.test.ts",
+    "lf041": "4675df664e1001144e3dc96d755238283615a7be25dfa874cd5dce343ade16e0",
+    "before": "4675df664e1001144e3dc96d755238283615a7be25dfa874cd5dce343ade16e0"
+  },
+  {
+    "path": "tests/unit/interaction-refinement.test.ts",
+    "lf041": "98064e9aba8b981865fb10bc78e726a6c15e66fac7c34b22248bfa181aefddd7",
+    "before": "98064e9aba8b981865fb10bc78e726a6c15e66fac7c34b22248bfa181aefddd7"
+  },
+  {
+    "path": "tests/unit/m2-auth.test.ts",
+    "lf041": "2d08450451d1b4bd3d0b857a54c093db3fa50cf38e69f95092a673b0be8213e3",
+    "before": "2d08450451d1b4bd3d0b857a54c093db3fa50cf38e69f95092a673b0be8213e3"
+  },
+  {
+    "path": "tests/unit/m2-bookings.test.ts",
+    "lf041": "02fd3dc8cd07bf51ca5308095c05e7d62784baace1f6f053ef23b10900cd7bdf",
+    "before": "02fd3dc8cd07bf51ca5308095c05e7d62784baace1f6f053ef23b10900cd7bdf"
+  },
+  {
+    "path": "tests/unit/m2-navigation.test.ts",
+    "lf041": "7d7edfaf75889375a4495ded6b955022db067221169865892ce3555f91a05e1e",
+    "before": "7d7edfaf75889375a4495ded6b955022db067221169865892ce3555f91a05e1e"
+  },
+  {
+    "path": "tests/unit/m2-network-errors.test.ts",
+    "lf041": "339cdccffc861921863ed02b2f181ef509b78e21133fc4b79e83a5f68e989aef",
+    "before": "339cdccffc861921863ed02b2f181ef509b78e21133fc4b79e83a5f68e989aef"
+  },
+  {
+    "path": "tests/unit/m6-release-security.test.ts",
+    "lf041": "39ad193ea1180aed1bf43595234402cc33dd9bfd05772ab85138ca2d5e3b0685",
+    "before": "39ad193ea1180aed1bf43595234402cc33dd9bfd05772ab85138ca2d5e3b0685"
+  },
+  {
+    "path": "tests/unit/mock-provider.test.ts",
+    "lf041": "7aca5a94fb9ce975558ac276057eba519aac5afa33087fb080234495c531579f",
+    "before": "7aca5a94fb9ce975558ac276057eba519aac5afa33087fb080234495c531579f"
+  },
+  {
+    "path": "tests/unit/order-presentation.test.ts",
+    "lf041": "1d696c2ccd106b6f6dc4fbe9d2bcb5000a149d0c0bc96579a228d34433d3f26b",
+    "before": "1d696c2ccd106b6f6dc4fbe9d2bcb5000a149d0c0bc96579a228d34433d3f26b"
+  },
+  {
+    "path": "tests/unit/order-status-mapper.test.ts",
+    "lf041": "ea42efa3d33f0614e33985cea21bd7166cd5ef2eee554fe6812d77437d54d790",
+    "before": "ea42efa3d33f0614e33985cea21bd7166cd5ef2eee554fe6812d77437d54d790"
+  },
+  {
+    "path": "tests/unit/order-visual-cases.test.ts",
+    "lf041": "f1f19276b534073e2a886e75a8e6baeef3b2bae7df93bbbe020d4edc3368c53f",
+    "before": "f1f19276b534073e2a886e75a8e6baeef3b2bae7df93bbbe020d4edc3368c53f"
+  },
+  {
+    "path": "tests/unit/private-media.test.ts",
+    "lf041": "455bb7f81a3ba996ea5bcf692bf51dc05314bc8c013ccea109efac898a115ef1",
+    "before": "455bb7f81a3ba996ea5bcf692bf51dc05314bc8c013ccea109efac898a115ef1"
+  },
+  {
+    "path": "tests/unit/production-data-source.test.ts",
+    "lf041": "ea48bda3aee03617b7d4b29e64aa6c30018fec915c52dda3da05e1cdd741677d",
+    "before": "ea48bda3aee03617b7d4b29e64aa6c30018fec915c52dda3da05e1cdd741677d"
+  },
+  {
+    "path": "tests/unit/retouch-review.test.ts",
+    "lf041": "294d45b4ae6c91baa1ce4dffe1854501d287d20a006f92be4946f7d8b7d52bcd",
+    "before": "294d45b4ae6c91baa1ce4dffe1854501d287d20a006f92be4946f7d8b7d52bcd"
+  },
+  {
+    "path": "tests/unit/roadshow-companies.test.ts",
+    "lf041": "4da616b8e17ff92770c57af0a2774516e1485c8ff88c63c16182c0c86c413af3",
+    "before": "4da616b8e17ff92770c57af0a2774516e1485c8ff88c63c16182c0c86c413af3"
+  },
+  {
+    "path": "tests/unit/safe-area.test.ts",
+    "lf041": "296429fc9fc290717715ab8334410c7bab7a86e7c61e7d10b2c87b52d536b0bd",
+    "before": "296429fc9fc290717715ab8334410c7bab7a86e7c61e7d10b2c87b52d536b0bd"
+  },
+  {
+    "path": "tests/unit/selection-controller.test.ts",
+    "lf041": "15e55dbbd2d18c1a2a6e6df5a76a73296fbefc06e4000f1a96474141dda900f3",
+    "before": "15e55dbbd2d18c1a2a6e6df5a76a73296fbefc06e4000f1a96474141dda900f3"
+  },
+  {
+    "path": "tests/unit/session-start.test.ts",
+    "lf041": "8414499bca6260f1290d477a6639668503c51e8c3b64eaad16d73a0e923be4e6",
+    "before": "8414499bca6260f1290d477a6639668503c51e8c3b64eaad16d73a0e923be4e6"
+  },
+  {
+    "path": "tests/unit/theme-manager.test.ts",
+    "lf041": "49c11817168c305fab352359f45bfc685d53aeed63052391827c09f3f174a242",
+    "before": "49c11817168c305fab352359f45bfc685d53aeed63052391827c09f3f174a242"
+  },
+  {
+    "path": "tests/unit/tokens.test.ts",
+    "lf041": "ebf263477633893f6c1d1e0d58bda283237c1ba7ff52e2dc5942df3e1f4176d7",
+    "before": "ebf263477633893f6c1d1e0d58bda283237c1ba7ff52e2dc5942df3e1f4176d7"
+  },
+  {
+    "path": "tests/unit/unified-login.test.ts",
+    "lf041": "ddae05c4cc67f63763040480bb7b6cc8e7e26bbef8c616b7b75b738b395fac6b",
+    "before": "ddae05c4cc67f63763040480bb7b6cc8e7e26bbef8c616b7b75b738b395fac6b"
+  },
+  {
+    "path": "tests/unit/unified-orders.test.ts",
+    "lf041": "e1fc69bde93a567d5db6479dc6c61fb383e027405fb4346670f296516a549671",
+    "before": "e1fc69bde93a567d5db6479dc6c61fb383e027405fb4346670f296516a549671"
+  },
+  {
+    "path": "tests/unit/wechat-bridge.test.ts",
+    "lf041": "fca6923f20fff8d96edeca0264d648dd73a5de21d2fe7f79403bb321c75cc9ed",
+    "before": "fca6923f20fff8d96edeca0264d648dd73a5de21d2fe7f79403bb321c75cc9ed"
+  },
+  {
+    "path": "tests/unit/wechat-session.test.ts",
+    "lf041": "24092fb6509bbb96ff03c7f24bcef45102a1e599228800af3ca814f8edc16aa0",
+    "before": "24092fb6509bbb96ff03c7f24bcef45102a1e599228800af3ca814f8edc16aa0"
+  }
+]

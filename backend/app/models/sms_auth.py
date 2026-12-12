@@ -10,11 +10,19 @@ from app.models.base import Base
 
 class PhoneIdentity(Base):
     __tablename__ = "phone_identities"
+    __table_args__ = (
+        CheckConstraint(
+            "verification_method IN ('sms','wechat_phone',"
+            "'controlled_fixture','trusted_migration')",
+            name="ck_phone_verification_method",
+        ),
+    )
     phone: Mapped[str] = mapped_column(String(16), primary_key=True)
     user_id: Mapped[int] = mapped_column(
         ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False
     )
     verified_at: Mapped[datetime] = mapped_column(DateTime, nullable=False)
+    verification_method: Mapped[str] = mapped_column(String(24), nullable=False, default="sms")
 
 
 class SmsChallenge(Base):
@@ -27,6 +35,7 @@ class SmsChallenge(Base):
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
     phone: Mapped[str] = mapped_column(String(16), nullable=False, index=True)
     purpose: Mapped[str] = mapped_column(String(8), nullable=False)
+    verification_method: Mapped[str] = mapped_column(String(24), nullable=False, default="sms")
     code_digest: Mapped[str] = mapped_column(String(64), nullable=False)
     state: Mapped[str] = mapped_column(String(8), nullable=False)
     attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0)

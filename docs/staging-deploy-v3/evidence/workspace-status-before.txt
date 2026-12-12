@@ -1,0 +1,137 @@
+ M .gitignore
+ M README.md
+ M backend/.env.example
+ M backend/app/api/v1/photos.py
+ M backend/app/core/config.py
+ M backend/app/core/database.py
+ M backend/app/core/logging.py
+ M backend/app/main.py
+ M backend/app/models/__init__.py
+ M backend/app/services/image_editor.py
+ M backend/app/services/notification_service.py
+ M backend/app/services/schema_readiness.py
+ M backend/app/services/storage.py
+ M backend/tests/conftest.py
+ M frontend/src/App.tsx
+ M frontend/src/api/photos.ts
+ M frontend/src/components/Layout.tsx
+ M frontend/src/components/photo-editor/DraftSession.test.ts
+ M frontend/src/components/photo-editor/DraftSession.ts
+ M frontend/src/components/photo-editor/DraftStatus.tsx
+ M frontend/src/components/photo-editor/EditPanel.tsx
+ M frontend/src/components/photo-editor/EditorAdjustments.tsx
+ M frontend/src/components/photo-editor/GeometryPanel.tsx
+ M frontend/src/components/photo-editor/PhotoViewport.test.tsx
+ M frontend/src/components/photo-editor/PhotoViewport.tsx
+ M frontend/src/components/photo-editor/PhotoWorkbench.tsx
+ M frontend/src/components/photo-editor/controls.test.tsx
+ M frontend/src/components/photo-editor/geometryControls.test.tsx
+ M frontend/src/components/photo-editor/history.test.tsx
+ M frontend/src/components/photo-editor/photo-editor.css
+ M frontend/src/components/photo-editor/usePhotoResource.ts
+ M frontend/src/components/photo-editor/useServerPreview.ts
+ M frontend/src/components/photo-library/ThumbnailPool.test.ts
+ M frontend/src/components/photo-library/ThumbnailPool.ts
+ M frontend/src/components/ui/Button.test.tsx
+ M frontend/src/components/ui/Button.tsx
+ M frontend/src/components/ui/Modal.test.tsx
+ M frontend/src/components/ui/Modal.tsx
+ M frontend/src/components/ui/index.ts
+ M frontend/src/index.css
+ M frontend/src/pages/DesignSystemMigration.test.tsx
+ M frontend/src/pages/client/DeliveryPage.tsx
+ M frontend/src/pages/photographer/DashboardPage.test.tsx
+ M frontend/src/pages/photographer/DashboardPage.tsx
+ M frontend/src/pages/photographer/OrderDetailPage.tsx
+ M frontend/src/pages/photographer/OrdersPage.test.tsx
+ M frontend/src/pages/photographer/OrdersPage.tsx
+ M frontend/src/pages/photographer/PhotoEditorPage.test.tsx
+ M frontend/src/pages/photographer/PhotoEditorPage.tsx
+ M frontend/src/pages/photographer/PhotoLibraryPage.tsx
+ M frontend/src/pages/photographer/UploadPage.tsx
+?? UI_V1_2_BEFORE_AFTER.md
+?? artifacts/
+?? backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py
+?? backend/alembic/versions/d0f2a4b6c878_photo_renditions.py
+?? backend/app/api/v1/photo_renditions.py
+?? backend/app/api/v1/wechat_auth.py
+?? backend/app/core/staging.py
+?? backend/app/models/photo_rendition.py
+?? backend/app/models/wechat_auth.py
+?? backend/app/schemas/photo_rendition.py
+?? backend/app/schemas/wechat_auth.py
+?? backend/app/services/photo_renditions.py
+?? backend/app/services/rendition_thumbnails.py
+?? backend/app/services/wechat_api.py
+?? backend/app/services/wechat_auth.py
+?? backend/scripts/audit_wechat_bridge.py
+?? backend/scripts/export_wechat_contract.py
+?? backend/scripts/finalize_wechat_bridge.py
+?? backend/tests/test_photo_renditions.py
+?? backend/tests/test_rendition_migration.py
+?? backend/tests/test_rendition_thumbnails.py
+?? backend/tests/test_staging_security.py
+?? backend/tests/test_staging_v2_http.py
+?? backend/tests/test_wechat_auth.py
+?? demo/
+?? deploy/
+?? docs/local-demo-launcher.md
+?? docs/photo-workbench-v2.md
+?? docs/staging-build/
+?? docs/staging-deploy-v2/
+?? docs/staging-host-capacity/
+?? docs/staging-recovery-r2/
+?? docs/staging-recovery/
+?? docs/staging-redeploy/
+?? docs/staging-rollback/
+?? docs/staging-ssh/
+?? docs/staging/
+?? docs/ui-v1-3/
+?? docs/wechat-phone-bridge/
+?? docs/workspace-redesign/
+?? frontend/src/api/photoRenditions.ts
+?? frontend/src/components/Layout.test.tsx
+?? frontend/src/components/delivery-library/
+?? frontend/src/components/order-photos/
+?? frontend/src/components/photo-editor/SaveRenditionButton.test.tsx
+?? frontend/src/components/photo-editor/SaveRenditionButton.tsx
+?? frontend/src/components/photo-editor/previewRetry.ts
+?? frontend/src/components/photo-editor/usePhotoResource.test.ts
+?? frontend/src/components/photo-editor/useViewportCamera.ts
+?? frontend/src/components/photo-editor/viewportTransform.test.ts
+?? frontend/src/components/photo-editor/viewportTransform.ts
+?? frontend/src/components/ui/Icon.tsx
+?? frontend/src/components/ui/button.css
+?? frontend/src/components/workspace.css
+?? frontend/src/components/workspace/
+?? frontend/src/pages/photographer/DeliveryLibraryPage.test.tsx
+?? frontend/src/pages/photographer/DeliveryLibraryPage.tsx
+?? frontend/src/pages/photographer/OrderDetailWorkspace.test.tsx
+?? frontend/src/pages/photographer/order-detail-workspace.css
+?? frontend/src/scrollbars.css
+?? frontend/src/utils/orderStatus.ts
+?? frontend/src/utils/orderWorkflow.test.ts
+?? frontend/src/utils/orderWorkflow.ts
+?? scripts/build_innovation_deck.py
+?? scripts/build_innovation_doc.py
+?? scripts/cleanup_staging_failed_cases.py
+?? scripts/demo_launcher.py
+?? scripts/finalize_staging.py
+?? scripts/prepare_local_demo.py
+?? scripts/report_staging.py
+?? scripts/staging/
+?? scripts/staging_deploy_v2/
+?? scripts/staging_host_capacity/
+?? scripts/staging_recovery/
+?? scripts/staging_rollback/
+?? scripts/staging_ssh/
+?? scripts/staging_v2/
+?? scripts/start-demo.ps1
+?? submission-qa/
+?? "\345\201\234\346\255\242\346\274\224\347\244\272.cmd"
+?? "\345\210\233\346\226\260\345\210\233\344\270\232\350\256\241\345\210\222\344\271\246-LensFlow-qa.pdf"
+?? "\345\210\233\346\226\260\345\210\233\344\270\232\350\256\241\345\210\222\344\271\246-LensFlow.docx"
+?? "\345\210\233\346\226\260\345\210\233\344\270\232\350\256\241\345\210\222\344\271\246-LensFlow.md"
+?? "\345\210\233\346\226\260\345\210\233\344\270\232\350\256\241\345\210\222\344\271\246-LensFlow.pptx"
+?? "\345\220\257\345\212\250\346\274\224\347\244\272.cmd"
+?? "\347\224\263\346\212\245\346\235\220\346\226\231/"

@@ -1,0 +1,1 @@
+{"correctedExitCode":0,"failedCommand":"docker buildx inspect desktop-linux --format <driver/endpoints>","result":"Unsupported format flag; corrected to native inspect output on independently verified local context"}

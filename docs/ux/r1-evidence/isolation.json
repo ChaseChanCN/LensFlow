@@ -1,0 +1,14 @@
+{
+  "mode": "ISOLATED_LOCAL_ONLY",
+  "database": "C:\\Users\\Chase\\AppData\\Local\\Temp\\lensflow-roadshow-http-k6zjh0hz\\demo.sqlite",
+  "uploads": "C:\\Users\\Chase\\AppData\\Local\\Temp\\lensflow-roadshow-http-k6zjh0hz\\uploads",
+  "api": "http://127.0.0.1:65226",
+  "web": "http://127.0.0.1:5192",
+  "realProviderCalls": 0,
+  "authTransport": "MOCK_SMS + actual JWT + auth/me",
+  "shutdownRequested": true,
+  "databaseRemoved": true,
+  "uploadsRemoved": true,
+  "privateControlRemoved": true,
+  "ownedServicesStopped": true
+}

@@ -1,0 +1,15 @@
+{
+  "approved": false,
+  "planSHA256": "30f6d87a8739cbc620c0ff52a60adf867ace6e361c61fa8c3c35d5954a29baff",
+  "scopeSHA256": "26faa3bd1515b1c32645116b60db61ab67d1ff0b052aec814fb2af54835bd286",
+  "issuedAt": "2026-11-11T11:30:31.757190+00:00",
+  "expiresAt": "2026-11-11T15:30:31.757190+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "sourceMigration": true,
+  "sourceAdministratorGrant": true,
+  "apiReplacement": true,
+  "webPublish": true,
+  "userReference": "ORIGINAL_CLOUD_RELEASE_AUTHORIZATION_AND_REAL_ADMIN_GATE_REQUIRED"
+}

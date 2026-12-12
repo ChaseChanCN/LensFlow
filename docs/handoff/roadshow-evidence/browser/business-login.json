@@ -1,0 +1,10 @@
+{
+  "status": "BROWSER_LOGIN_REFRESH_VERIFIED_MOCK_SMS",
+  "smsTransport": "MOCK",
+  "realProviderCalls": 0,
+  "checks": [
+    "Actual B SMS login uses /business/login (Mock transport)",
+    "Full reload restores /auth/me plus live business membership",
+    "Company sees actual WeChat/Harmony repository-created bookings on responsive Web"
+  ]
+}

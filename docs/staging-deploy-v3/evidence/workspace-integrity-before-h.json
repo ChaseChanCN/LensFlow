@@ -1,0 +1,1 @@
+{"changedExistingFiles":["backend/app/deps.py","backend/app/core/config.py","backend/app/core/staging.py","backend/app/api/v1/auth.py","backend/app/api/v1/photos.py"],"clientRepositoriesTouched":false,"filesChecked":707,"frontendUnchanged":true,"missingExistingFiles":[],"recordedAtUTC":"2026-10-31T07:32:03.407928+00:00","remoteDeploymentGrantPresent":false}

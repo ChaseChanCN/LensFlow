@@ -1,0 +1,21 @@
+{
+  "approved": true,
+  "planSHA256": "f136eb8787d48754df70c3b9a53ba45d4f112cba7bac10c8a90571b28145a5e6",
+  "scopeSHA256": "74ad7a0de729ee27ffb00bfd4736d9dac18241590ddf8e50aaaae35801471129",
+  "issuedAt": "2026-11-13T03:29:39+00:00",
+  "expiresAt": "2026-11-13T07:29:39+00:00",
+  "humanReference": "User explicitly approved call_fdbfbf18b6f84365a2cf67583eaad61d WeChat window 01 now for four hours",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "freeWechatPhoneQuotaConfirmed": true,
+  "permissions": {
+    "newSMS": 0,
+    "wechatPhoneExchanges": 1,
+    "wechatRequestCumulativeLimit": 20,
+    "newAccounts": 0,
+    "businessWrites": 0,
+    "imageBuilds": 0,
+    "migrations": 0
+  }
+}

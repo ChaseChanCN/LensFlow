@@ -1,0 +1,10 @@
+{
+  "status": "NOT_VERIFIED",
+  "servicesReplaced": false,
+  "databaseTouched": false,
+  "reason": "CONTEXT_UNSAFE_MEMBER",
+  "connectionClosed": true,
+  "seconds": 2.234,
+  "completedAt": "2026-11-10T12:37:43.048745+00:00",
+  "planSHA256": "35732a02ec0d89904ec470b03b742b86584ae354ce8699717ef8024e1a0e30dd"
+}

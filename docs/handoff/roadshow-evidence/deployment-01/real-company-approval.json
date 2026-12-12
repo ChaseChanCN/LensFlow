@@ -1,0 +1,15 @@
+{
+  "status": "REAL_COMPANY_APPROVED_IN_WEB_UI",
+  "origin": "http://127.0.0.1:5188",
+  "realProviderCalls": 0,
+  "approvalAttempted": true,
+  "privateBrowserContext": true,
+  "pending": [
+    {
+      "id": 1,
+      "founder_user_id": 6
+    }
+  ],
+  "companyId": 1,
+  "founderUserId": 6
+}

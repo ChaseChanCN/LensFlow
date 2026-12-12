@@ -1,0 +1,12 @@
+{
+  "status": "OWNED_COPY_ADMIN_REQUEST_LAYER_VERIFIED",
+  "sourcePromoted": false,
+  "sourceMigrated": false,
+  "servicesReplaced": false,
+  "connectionClosed": true,
+  "calls": {
+    "status": 3,
+    "authenticate": 1
+  },
+  "at": "2026-11-11T08:31:03.583685+00:00"
+}

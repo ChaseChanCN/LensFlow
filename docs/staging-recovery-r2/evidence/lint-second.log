@@ -1,0 +1,110 @@
+E501 Line too long (106 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:21:101
+   |
+19 | def inherited():
+20 |     historical = audit(ROOT)
+21 |     s1r = check_manifest(ROOT, load(ROOT, "docs/staging-recovery/evidence/evidence-sha256.json")["files"])
+   |                                                                                                     ^^^^^^
+22 |     candidate = load(ROOT, "docs/staging-recovery/evidence/s1r-candidate.json")
+23 |     prior = load(ROOT, "docs/staging-recovery/evidence/source-lineage.json")
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:27:101
+   |
+25 |           and prior["deployedBeforeReboot"]["sourceSHA"] == DEPLOYED
+26 |           and prior["laterS1Candidate"]["sourceSHA"] == CANDIDATE)
+27 |     return {"ok": ok, "status": "VERIFIED_HISTORICAL_EVIDENCE" if ok else "FROZEN_EVIDENCE_MISMATCH",
+   |                                                                                                     ^
+28 |             "S1": historical, "S1R": s1r, "versionsMatched": ok}
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:42:101
+   |
+40 |         **verified, "documentsReviewed": [file.relative_to(ROOT).as_posix() for file in required],
+41 |         "S1RManifestSHA256": hashlib.sha256(
+42 |             (ROOT / "docs/staging-recovery/evidence/evidence-sha256.json").read_bytes()).hexdigest(),
+   |                                                                                                     ^
+43 |     })
+44 |     write_new(ROOT, OUT + "/authorization-status.json", {
+   |
+
+E501 Line too long (106 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:54:101
+   |
+52 |               "source": None, "liveVerification": False}
+53 |     write_new(ROOT, OUT + "/host-observations.json", {
+54 |         **absent, "current": None, "console": None, "historicalMetrics": "HISTORICAL_METRICS_UNAVAILABLE",
+   |                                                                                                     ^^^^^^
+55 |         "historicalReferenceOnly": {"totalMiB": 1613, "availableMiB": 590, "swapTotalMiB": 1024,
+56 |             "rootDiskGiBApprox": 40, "rootFreeGiBApprox": 7.6,
+   |
+
+E501 Line too long (117 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:57:101
+   |
+55 |         "historicalReferenceOnly": {"totalMiB": 1613, "availableMiB": 590, "swapTotalMiB": 1024,
+56 |             "rootDiskGiBApprox": 40, "rootFreeGiBApprox": 7.6,
+57 |             "source": "docs/staging/evidence/server-initial-audit.json", "coverage": "SINGLE_PRE_INCIDENT_SNAPSHOT"},
+   |                                                                                                     ^^^^^^^^^^^^^^^^^
+58 |     })
+59 |     write_new(ROOT, OUT + "/existing-services.json", {
+   |
+
+E501 Line too long (104 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:61:101
+   |
+59 |     write_new(ROOT, OUT + "/existing-services.json", {
+60 |         **absent, "userObservation": "Prior forced reboot reported; no current health confirmation",
+61 |         "technicalObservations": {name: "NOT_VERIFIED" for name in ("website", "mail", "mysql", "ssh")},
+   |                                                                                                     ^^^^
+62 |         "serviceNamesAndApprovedHealthPaths": None,
+63 |     })
+   |
+
+E501 Line too long (106 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:64:101
+   |
+62 |         "serviceNamesAndApprovedHealthPaths": None,
+63 |     })
+64 |     write_new(ROOT, OUT + "/incident-hypotheses.json", {**assess({}), "actualRemoteEvidenceCollected": 0})
+   |                                                                                                     ^^^^^^
+65 |     write_new(ROOT, OUT + "/ssh-status.json", {
+66 |         **absent, "connectionAttempts": 0, "sessions": 0, "retryAllowed": False,
+   |
+
+E501 Line too long (102 > 100)
+  --> scripts\staging_recovery\r2\build_remote_readonly_report.py:87:101
+   |
+85 |         "localB": {"sourceSHA": CANDIDATE, "status": "LOCAL_PATCH_CANDIDATE_NOT_DEPLOYED"},
+86 |         "localC": {"sourceSHA": VERSION_C, "algorithm": "S1R_CAPSULE_SOURCE_V1",
+87 |                    "status": "LOCAL_PATCH_CANDIDATE_NOT_DEPLOYED", "legacyLauncherCompatible": False},
+   |                                                                                                     ^^
+88 |     })
+89 |     resource = analyze(load(ROOT, "docs/staging-recovery/evidence/resource-input.json"))
+   |
+
+E501 Line too long (102 > 100)
+   --> scripts\staging_recovery\r2\build_remote_readonly_report.py:103:101
+    |
+101 |         "nextLevelGranted": False, "readyForLevel2": False, "S1R3": "BLOCKED",
+102 |         "existingBusinessConfirmed": False, "currentHostSafeForReadOnly": "NOT_VERIFIED",
+103 |         "independentServer": "CONDITIONAL_RECOMMENDATION_IF_MEASURED_SHARED_HOST_BUDGET_INSUFFICIENT",
+    |                                                                                                     ^^
+104 |         "remoteRecovery": "NOT_PERFORMED", "deployment": "NOT_AUTHORIZED", "https": "DEFERRED",
+105 |     })
+    |
+
+E501 Line too long (105 > 100)
+   --> scripts\staging_recovery\r2\project_remote_evidence.py:143:101
+    |
+141 |     try:
+142 |         created = instant(state.get("createdAt")).isoformat()
+143 |         if state["status"] in {"exited", "dead"} and instant(state.get("finishedAt")) < instant(created):
+    |                                                                                                     ^^^^^
+144 |             return refused("CONTAINER_EXIT_TIME_INCONSISTENT")
+145 |     except ValueError:
+    |
+
+Found 11 errors (1 fixed, 10 remaining).

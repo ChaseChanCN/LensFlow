@@ -1,0 +1,60 @@
+{
+  "canonical": [],
+  "candidate": [
+    {
+      "file": "backend/app/services/customer_principal.py",
+      "line": 16,
+      "module": "app.models.sms_auth"
+    },
+    {
+      "file": "backend/app/services/customer_principal.py",
+      "line": 17,
+      "module": "app.models.wechat_auth"
+    },
+    {
+      "file": "backend/app/services/customer_service_orders.py",
+      "line": 190,
+      "module": "app.models.company"
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 158,
+      "module": "app.services.tenancy"
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 180,
+      "module": "app.models.company"
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 236,
+      "module": "app.models.company"
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 238,
+      "module": "app.services.tenancy"
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 285,
+      "module": "app.models.company"
+    },
+    {
+      "file": "backend/app/api/v1/customer_sms_auth.py",
+      "line": 18,
+      "module": "app.api.private_auth"
+    },
+    {
+      "file": "backend/app/api/v1/customer_sms_auth.py",
+      "line": 24,
+      "module": "app.models.sms_auth"
+    },
+    {
+      "file": "backend/app/api/v1/customer_sms_auth.py",
+      "line": 26,
+      "module": "app.schemas.sms_auth"
+    }
+  ]
+}

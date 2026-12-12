@@ -1,0 +1,81 @@
+E501 Line too long (101 > 100)
+  --> scripts\staging_recovery\r2\assess_incident_hypotheses.py:37:101
+   |
+35 |                            else "NOT_VERIFIED" for name, kinds in mapping.items()},
+36 |             "rootCause": "NOT_VERIFIED", "missingEvidence": missing,
+37 |             "oomEvidence": "OBSERVED_IN_INPUT" if "OOM" in supported else "OOM_EVIDENCE_UNAVAILABLE",
+   |                                                                                                     ^
+38 |             "historicalMetrics": "HISTORICAL_METRICS_UNAVAILABLE",
+39 |             "multipleFactors": "MULTIPLE_CONTRIBUTING_FACTORS_POSSIBLE" if len(supported) > 1
+   |
+
+E501 Line too long (106 > 100)
+  --> scripts\staging_recovery\r2\project_remote_evidence.py:77:101
+   |
+75 |     if (not keys(state, {"id", "status", "exitCode", "oomKilled", "restartCount", "createdAt"})
+76 |             or not SHA.fullmatch(str(state.get("id", "")))
+77 |             or state.get("status") not in {"running", "exited", "created", "paused", "restarting", "dead"}
+   |                                                                                                     ^^^^^^
+78 |             or type(state.get("exitCode")) is not int
+79 |             or type(state.get("oomKilled")) is not bool
+   |
+
+E501 Line too long (105 > 100)
+   --> scripts\staging_recovery\r2\project_remote_evidence.py:111:101
+    |
+109 |     known = {DEPLOYED: "A_HISTORICAL_S1", CANDIDATE: "B_LOCAL_PATCH", VERSION_C: "C_S1R_CAPSULE"}
+110 |     return {"ok": True, "status": "VALID_LOCAL_VERSION_INPUT",
+111 |             "sourceSHA": payload["sourceLabel"], "version": known.get(payload["sourceLabel"], "UNKNOWN"),
+    |                                                                                                     ^^^^^
+112 |             "runningVersionVerified": False, "manifestAuthenticityVerified": False,
+113 |             "inheritsHistoricalDeploymentVerification": False}
+    |
+
+E501 Line too long (104 > 100)
+   --> scripts\staging_recovery\r2\project_remote_evidence.py:179:101
+    |
+177 |         unhealthy = any(item["technical"] == "unhealthy" for item in payload.values())
+178 |         result = {"ok": all(values), "status": "EXISTING_SERVICES_NOT_HEALTHY" if unhealthy
+179 |                   else "VALID_LOCAL_SERVICE_INPUT" if all(values) else "EXISTING_SERVICES_NOT_VERIFIED",
+    |                                                                                                     ^^^^
+180 |                   "services": payload, "stop": unhealthy}
+181 |     else:
+    |
+
+E501 Line too long (102 > 100)
+  --> scripts\staging_recovery\r2\tests\test_readonly_evidence.py:56:101
+   |
+54 |     return observation("postgres", {"identity": identity(), "processRunning": True,
+55 |         "acceptingConnections": True, "transaction": "BEGIN READ ONLY", "statementTimeoutMs": 1000,
+56 |         "lockTimeoutMs": 200, "queryIds": ["database_identity", "alembic_revision", "required_tables",
+   |                                                                                                     ^^
+57 |         "synthetic_ids", "synthetic_relations"], "walErrorObserved": False,
+58 |         "requiredTablesPresent": True, "syntheticRecordsPresent": True})
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts\staging_recovery\r2\tests\test_readonly_evidence.py:64:101
+   |
+62 |     return observation("docker", {"exists": True, "containerName": identity()["container"],
+63 |         "identity": identity(), "state": {"id": "a" * 64, "status": "running", "exitCode": 0,
+64 |         "oomKilled": False, "restartCount": 0, "createdAt": (NOW - timedelta(hours=1)).isoformat()}})
+   |                                                                                                     ^
+
+E501 Line too long (113 > 100)
+  --> scripts\staging_recovery\r2\tests\test_readonly_evidence.py:74:101
+   |
+72 | def test_frozen_evidence_and_three_versions_unchanged():
+73 |     assert audit(ROOT)["ok"]
+74 |     assert check_manifest(ROOT, load(ROOT, "docs/staging-recovery/evidence/evidence-sha256.json")["files"])["ok"]
+   |                                                                                                     ^^^^^^^^^^^^^
+
+E501 Line too long (102 > 100)
+  --> scripts\staging_recovery\r2\tests\test_readonly_evidence.py:97:101
+   |
+97 | @pytest.mark.parametrize("field,value", [("host", "other-host"), ("operation", "start_owned_service"),
+   |                                                                                                     ^^
+98 |     ("mode", "SCOPED_RECOVERY"), ("mode", "DEPLOYMENT"), ("previousBannerTimeout", True),
+99 |     ("command", "arbitrary command")])
+   |
+
+Found 10 errors (2 fixed, 8 remaining).

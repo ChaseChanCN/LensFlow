@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./scrollbars.css";
 @source not "../scripts";
 @source not "./dev/effects-preview.tsx";
 
@@ -209,6 +210,12 @@ body {
 
 * {
   -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+  :where(button, select, summary, input[type=button], input[type=submit], input[type=reset], a[role=button], [role=tab], [role=menuitem]) {
+    border-radius: var(--radius-full);
+  }
 }
 
 @keyframes ds-toast-enter {

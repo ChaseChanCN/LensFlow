@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-11-13T03:13:59.364191+00:00",
+  "observedDateLocal": "2026-11-13",
+  "timezone": "Asia/Shanghai",
+  "evidenceLayer": "ROOT_REAL_PUBLIC_BROWSER_AND_SEPARATE_PUBLIC_HTTP_OBSERVATIONS",
+  "observer": "root",
+  "recorder": "member7_status_update",
+  "account": {
+    "maskedPhone": "159****6554",
+    "memberUserID": 7,
+    "companyName": "\u65f6\u9699\u6444\u5f71\u5de5\u4f5c\u5ba4",
+    "memberUserIDAttribution": "PRIOR_REGISTRATION_AND_ADMIN_MEMBER_UI_LINKAGE",
+    "currentAuthMeUIDDirectlyExported": false
+  },
+  "passwordLogin": {
+    "status": "VERIFIED_PUBLIC_BROWSER",
+    "credentialReadOrRecorded": false,
+    "dashboardURL": "https://lensflow.icu/dashboard",
+    "displayedIdentity": "\u65f6\u9699\u6444\u5f71\u5de5\u4f5c\u5ba4 \u00b7 \u6444\u5f71\u5e08"
+  },
+  "membership": {
+    "status": "VERIFIED_PUBLIC_BROWSER",
+    "url": "https://lensflow.icu/company/status",
+    "displayedAccess": "\u4f01\u4e1a\u8bbf\u95ee\u5df2\u5f00\u901a",
+    "displayedMemberStatus": "\u5df2\u6fc0\u6d3b",
+    "displayedRole": "\u6444\u5f71\u5e08"
+  },
+  "wholePageSessionRestore": "VERIFIED_PUBLIC_BROWSER",
+  "ordersList": {
+    "url": "https://lensflow.icu/orders",
+    "authorizedOrderCountDisplayed": 0,
+    "status": "VERIFIED_REAL_EMPTY_LIST_UI"
+  },
+  "unassignedOrder": {
+    "url": "https://lensflow.icu/orders/2",
+    "finalMessage": "\u6ca1\u6709\u6743\u9650\u8bbf\u95ee\u6b64\u8ba2\u5355",
+    "uiDenial": "VERIFIED",
+    "httpStatusCaptured": false,
+    "httpStatus": null,
+    "crossCompanyIsolation": "NOT_VERIFIED"
+  },
+  "roleUIRouteGuards": {
+    "https://lensflow.icu/company/members": {
+      "resultURL": "https://lensflow.icu/dashboard",
+      "result": "VERIFIED_UI_REDIRECT",
+      "backendHTTPStatusCaptured": false
+    },
+    "https://lensflow.icu/platform/companies": {
+      "resultURL": "https://lensflow.icu/dashboard",
+      "result": "VERIFIED_UI_REDIRECT",
+      "backendHTTPStatusCaptured": false
+    }
+  },
+  "sessionLifecycle": {
+    "normalLogout": "OBSERVED",
+    "protectedDashboardAfterLogout": "REDIRECTED_TO_LOGIN",
+    "passwordRelogin": "VERIFIED_PUBLIC_BROWSER",
+    "reloginUsed": "SAME_ACCOUNT_EXISTING_PASSWORD_FILLED_IN_PAGE",
+    "passwordOTPTokenReadOrRecorded": false,
+    "publicSameOldToken401Replay": "NOT_VERIFIED"
+  },
+  "publicBookableDirectory": {
+    "source": "member-7-public-directory-20261113T030601Z.json",
+    "sha256": "ca60ec2d1c6c8de0f2c83e143bc05aedbf14c1229e9f0607278d9f85dab8e516",
+    "url": "https://lensflow.icu/api/v1/companies/1/photographers",
+    "httpStatus": 200,
+    "tlsVerified": true,
+    "authenticatedSessionUsed": false,
+    "photographerIDs": [
+      6
+    ],
+    "member7Visible": false
+  },
+  "preservedMemberState": {
+    "source": "member-7-confirmed-20261113.json",
+    "member7InitiallyActive": true,
+    "priorActivationSource": "UNKNOWN_NOT_QUERIED",
+    "activationPerformedByAgent": false,
+    "member7Bookability": false,
+    "member7SettingsSaveCountThisRound": 1,
+    "member6PhotographerCapability": true,
+    "member6Bookability": true,
+    "member6ChangedByAgent": false
+  },
+  "notVerified": [
+    "PHOTO_WORKBENCH",
+    "REAL_PHOTO_PIXEL_EDITING",
+    "FORMAL_DELIVERY",
+    "COMPLETE_CROSS_COMPANY_ISOLATION",
+    "BACKEND_MEMBER_API_HTTP_STATUS",
+    "BACKEND_PLATFORM_API_HTTP_STATUS",
+    "PUBLIC_SAME_OLD_TOKEN_401_REPLAY",
+    "CURRENT_RELEASE_WECHAT_DEVICE_INTEGRATION"
+  ],
+  "scope": {
+    "sshConnections": 0,
+    "smsSent": 0,
+    "wechatCalls": 0,
+    "serverConfigurationChanges": false,
+    "ordersCreatedOrAssigned": false,
+    "jwtInjected": false,
+    "authWindow": "EXPIRED_NOT_RENEWED",
+    "billingLimitsChanged": false
+  },
+  "screenshots": [
+    {
+      "path": "photographer-password-dashboard-20261113.png",
+      "bytes": 33705,
+      "sha256": "872b73450103105777036eae3d3a594478e00a0af79d7e97e181eb3fffff0473"
+    },
+    {
+      "path": "photographer-membership-20261113.png",
+      "bytes": 23218,
+      "sha256": "aee49a60bd93601e9a58557bf943ce77a667b6d279f243e178c38a20f27b9ec8"
+    },
+    {
+      "path": "photographer-empty-orders-20261113.png",
+      "bytes": 30213,
+      "sha256": "d6e35b58692f047944ba1f27b185feee9e3b07397e998c059751f3315405ab8c"
+    },
+    {
+      "path": "photographer-unassigned-order-denied-20261113.png",
+      "bytes": 14007,
+      "sha256": "9df836d950de7064d6cbb6954b7d22c08218c7f229b5349af80f262128e92bc0"
+    },
+    {
+      "path": "photographer-members-guard-20261113.png",
+      "bytes": 33705,
+      "sha256": "872b73450103105777036eae3d3a594478e00a0af79d7e97e181eb3fffff0473"
+    },
+    {
+      "path": "photographer-platform-guard-20261113.png",
+      "bytes": 33705,
+      "sha256": "872b73450103105777036eae3d3a594478e00a0af79d7e97e181eb3fffff0473"
+    },
+    {
+      "path": "photographer-logout-guard-20261113.png",
+      "bytes": 29788,
+      "sha256": "a690bf1866f74b85710bded3afa0351a55c3c64a4fd42c00d1d421b2908e7517"
+    },
+    {
+      "path": "photographer-password-relogin-20261113.png",
+      "bytes": 33719,
+      "sha256": "0ffff063f3d928cdddb2241e5cbcd79811e94b64c1a3fc2142031024e7fc60b6"
+    }
+  ],
+  "processOnlyScreenshotsExcludedFromPassEvidence": [
+    "photographer-unassigned-order-loading-20261113.png"
+  ]
+}

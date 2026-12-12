@@ -1,18 +1,34 @@
 import { useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { Layout } from '@/components/Layout'
-import { getBooking, updateBooking, cancelBooking, confirmBooking } from '@/api/bookings'
+import { getBooking, updateBooking } from '@/api/bookings'
+import { useBusinessSession } from '@/components/business/useBusinessSession'
+import { hasBookingWriteAccess } from '@/api/business'
+import { safeBusinessReturn, businessReturnLabel } from '@/utils/businessNavigation'
+import { BookingConfirmation } from '@/components/business/BookingConfirmation'
 import { useAuthStore } from '@/stores/auth'
 import { extractErrorMessage } from '@/api/auth'
-import { LargeTitle, ListGroup, ListItem, Button, Input, Select, Textarea, StatusBadge, EmptyState, LoadingState, ErrorState, Spinner } from '@/components/ui'
+import { shootingPlanRows } from '@/utils/shootingPlan'
+import { LargeTitle, ListGroup, ListItem, Button, Input, Select, Textarea, StatusBadge, EmptyState, LoadingState, ErrorState } from '@/components/ui'
 
 export function BookingDetailPage() {
+  const { id } = useParams()
+  const userId = useAuthStore(state => state.user?.id)
+  const token = useAuthStore(state => state.token)
+  return <BookingDetail key={`${id}-${userId}-${token}`} />
+}
+
+function BookingDetail() {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
+  const location = useLocation()
+  const [search] = useSearchParams()
+  const returnTo = safeBusinessReturn(search.get('returnTo'), '/bookings')
   const queryClient = useQueryClient()
-  const user = useAuthStore((s) => s.user)
+  const business = useBusinessSession()
   const bookingId = Number(id)
+  const valid = Number.isSafeInteger(bookingId) && bookingId > 0
 
   const [editing, setEditing] = useState(false)
   const [error, setError] = useState('')
@@ -26,14 +42,12 @@ export function BookingDetailPage() {
   })
 
   const { data: booking, isLoading, isError, refetch } = useQuery({
-    queryKey: ['booking', id],
+    queryKey: ['booking', id, business.data?.user.id],
     queryFn: () => getBooking(bookingId),
-    enabled: !!id,
+    enabled: valid, retry: false,
   })
 
-  const isClient = user?.role === 'client'
-  const isPhotographer = user?.role === 'photographer'
-  const canEdit = booking?.status === 'pending'
+  const canEdit = hasBookingWriteAccess(business.data, booking)
 
   const startEdit = () => {
     if (!booking) return
@@ -51,14 +65,14 @@ export function BookingDetailPage() {
 
   const updateMutation = useMutation({
     mutationFn: () =>
-      updateBooking(bookingId, {
-        shoot_type: form.shoot_type,
+      canEdit && !isError ? updateBooking(bookingId, {
+        ...(booking?.shoot_project_id ? {} : { shoot_type: form.shoot_type }),
         preferred_date: form.preferred_date || null,
         contact_info: form.contact_info,
         location: form.location || null,
         duration_hours: form.duration_hours ? Number(form.duration_hours) : null,
         note: form.note || null,
-      }),
+      }) : Promise.reject(new Error('预约状态或操作权限已变化，请重新读取。')),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['booking', id] })
       queryClient.invalidateQueries({ queryKey: ['bookings'] })
@@ -67,34 +81,14 @@ export function BookingDetailPage() {
     onError: (err) => setError(extractErrorMessage(err)),
   })
 
-  const cancelMutation = useMutation({
-    mutationFn: () => cancelBooking(bookingId),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['booking', id] })
-      queryClient.invalidateQueries({ queryKey: ['bookings'] })
-    },
-    onError: (err) => setError(extractErrorMessage(err)),
-  })
-
-  const confirmMutation = useMutation({
-    mutationFn: () => {
-      if (!user) throw new Error('登录已过期，请重新登录')
-      return confirmBooking(bookingId, user.id)
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['booking', id] })
-      queryClient.invalidateQueries({ queryKey: ['bookings'] })
-      queryClient.invalidateQueries({ queryKey: ['orders'] })
-    },
-    onError: (err) => setError(extractErrorMessage(err)),
-  })
-
+  if (!valid) return <Layout><ErrorState title="预约地址无效" /></Layout>
+  if (booking && booking.id !== bookingId) return <Layout><ErrorState title="预约响应与当前地址不一致" /></Layout>
   return (
     <Layout title="LensFlow">
       <LargeTitle
         title={`预约 #${bookingId}`}
         action={
-          <Button type="button" variant="plain" onClick={() => navigate(-1)}>← 返回</Button>
+          <Button type="button" variant="plain" onClick={() => navigate(returnTo)}>← {businessReturnLabel(returnTo)}</Button>
         }
       />
 
@@ -108,16 +102,28 @@ export function BookingDetailPage() {
       {isError && <ErrorState title="预约加载失败" onRetry={() => { void refetch() }} />}
       {!isLoading && !isError && !booking && <EmptyState title="预约不存在" />}
 
-      {booking && !editing && (
+      {editing && !canEdit && !isError && <p role="status" className="px-4 text-label-muted">预约状态或操作权限已变化，已停止编辑。请核对最新预约信息。</p>}
+      {booking && !isError && (!editing || !canEdit) && (
         <>
           <ListGroup header="预约信息">
             <ListItem title="状态" trailing={<StatusBadge status={booking.status} />} />
-            <ListItem title="拍摄类型" trailing={booking.shoot_type} />
+            <ListItem title={booking.shoot_project_id ? '拍摄项目' : '拍摄类型'} trailing={booking.shoot_type} />
+            {booking.shoot_project_category && <ListItem title="项目分类" trailing={booking.shoot_project_category} />}
             <ListItem title="期望日期" trailing={booking.preferred_date || '未指定'} />
             <ListItem title="拍摄地点" trailing={booking.location || '未指定'} />
             <ListItem title="拍摄时长" trailing={booking.duration_hours ? `${booking.duration_hours} 小时` : '未指定'} />
             <ListItem title="联系方式" trailing={booking.contact_info} isLast />
           </ListGroup>
+
+          {booking.shoot_project_snapshot && (
+            <ListGroup header="提交时的拍摄方案">
+              {shootingPlanRows(booking.shoot_project_snapshot.plan).map(([label, value]) =>
+                <ListItem key={label} title={label} trailing={value} />)}
+              <ListItem title="怎么拍" subtitle={booking.shoot_project_snapshot.shooting_guide} />
+              {booking.shoot_project_snapshot.delivery_notes &&
+                <ListItem title="交付说明" subtitle={booking.shoot_project_snapshot.delivery_notes} />}
+            </ListGroup>
+          )}
 
           {booking.note && (
             <ListGroup header="备注">
@@ -127,38 +133,22 @@ export function BookingDetailPage() {
 
           {canEdit && (
             <ListGroup header="操作">
-              <ListItem title="修改详情" onClick={startEdit} disabled={cancelMutation.isPending || confirmMutation.isPending} showChevron />
-              {isClient && (
-                <ListItem
-                  title="取消预约"
-                  destructive
-                  disabled={cancelMutation.isPending}
-                  aria-busy={cancelMutation.isPending}
-                  trailing={cancelMutation.isPending ? <Spinner decorative size="sm" /> : undefined}
-                  onClick={() => { setError(''); cancelMutation.mutate() }}
-                />
-              )}
-              {isPhotographer && (
-                <ListItem
-                  title="确认预约"
-                  effect="beam"
-                  disabled={confirmMutation.isPending}
-                  aria-busy={confirmMutation.isPending}
-                  trailing={confirmMutation.isPending ? <Spinner decorative size="sm" /> : undefined}
-                  onClick={() => { setError(''); confirmMutation.mutate() }}
-                  isLast
-                />
-              )}
+              <ListItem title="修改详情" onClick={startEdit} showChevron isLast />
             </ListGroup>
           )}
+          <div className="px-4 py-4"><BookingConfirmation key={`${business.data?.user.id}:${booking.id}:${business.data?.company?.id}:${business.data?.company?.status}:${business.data?.membership?.role}:${business.data?.membership?.status}`} booking={booking} returnTo={location.pathname + location.search}
+            onBookingChanged={fresh => queryClient.setQueryData(['booking', id, business.data?.user.id], fresh)} /></div>
         </>
       )}
 
-      {booking && editing && (
-        <form onSubmit={(event) => { event.preventDefault(); setError(''); if (!updateMutation.isPending) updateMutation.mutate() }}>
+      {booking && editing && canEdit && !isError && (
+        <form onSubmit={(event) => { event.preventDefault(); setError(''); if (canEdit && !isError && !updateMutation.isPending) updateMutation.mutate() }}>
           <div className="px-4">
             <div className="overflow-hidden rounded-card bg-system-bg shadow-card">
-              <div className="border-b border-separator-opaque p-4">
+              {booking.shoot_project_id ? <div className="border-b border-separator-opaque p-4">
+                <p className="text-form-label font-medium">拍摄项目</p>
+                <p className="mt-1 text-body-sm">{booking.shoot_type}</p>
+              </div> : <div className="border-b border-separator-opaque p-4">
                 <Select
                   label="拍摄类型" aria-label="拍摄类型" name="shoot_type"
                   value={form.shoot_type}
@@ -171,7 +161,7 @@ export function BookingDetailPage() {
                   <option value="product">产品摄影</option>
                   <option value="event">活动记录</option>
                 </Select>
-              </div>
+              </div>}
               <div className="border-b border-separator-opaque p-4">
                 <Input
                   type="date" label="期望日期"

@@ -1,0 +1,1392 @@
+{
+  "root": "C:\\Users\\Chase\\Desktop\\LensFlow",
+  "head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+  "branch": "design-system",
+  "commonDir": ".git",
+  "headUnchanged": true,
+  "branchUnchanged": true,
+  "gitStatusUnchanged": false,
+  "changed": [
+    {
+      "file": ".ruff_cache/0.17.1/11928082057258107787",
+      "beforeSHA": null,
+      "afterSHA": "b29fef9d7417b548863983b7f0ef741db26c56ec2b940c731037bb5c42baf70a"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/14912612624362386382",
+      "beforeSHA": null,
+      "afterSHA": "60b222c4dd6208cd8650022cd1dde1532b2ecba260033dae46d14c4e586a34cb"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/15242872438310721287",
+      "beforeSHA": null,
+      "afterSHA": "641dfef84cdecd35dfdc5e958c0ea07fb56c384de35f7ff4403815a1242c5f97"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/15447638351362955529",
+      "beforeSHA": null,
+      "afterSHA": "ae34fdaf24b020c939a97d50bf98a98c95488c64f78c398a21b56f6afc0ce035"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/16142279413710098718",
+      "beforeSHA": null,
+      "afterSHA": "fafa27bbcf9c998949b1785f12cadf123393371ebde3ad4092fcbde2c6f040cd"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/2129360637397937418",
+      "beforeSHA": null,
+      "afterSHA": "ecc409b02e69d40674f9069963857a005efc3e313006e1138972391b0d3dd87a"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/2184363074360200887",
+      "beforeSHA": null,
+      "afterSHA": "c14c7e8f006f6ef0a52bd1fb9f4ef733280da8e2a5f9786392846eaf7c64e636"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/4389631786104176027",
+      "beforeSHA": null,
+      "afterSHA": "a1a70b0bda0be4a70ce98e513695fb3b7bfba3926a2a73f8ddce13f270a53cf4"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/7609070346055843226",
+      "beforeSHA": null,
+      "afterSHA": "fe8fc3183d928ac0548285b13c1157704d5d44bebf80510a39a52689d6af0a8c"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/9239718175878307675",
+      "beforeSHA": null,
+      "afterSHA": "d1345eb354b579988d87edfcb9e24ea8dfa7dbfd4ed5c33c48eb73868ca8712c"
+    },
+    {
+      "file": ".ruff_cache/0.17.1/9458019966376823475",
+      "beforeSHA": "d80995baef94c9d76756575ec410981251ef4d6bb0f13412620e5e127a34ac1a",
+      "afterSHA": "54d9cc504dfcefb40df9723f4e4cbd35ef1582344975da7fb0991875bb005706"
+    },
+    {
+      "file": "artifacts/staging/lensflow-staging-candidate-97d8bbc3b45c.tar.gz",
+      "beforeSHA": null,
+      "afterSHA": "a5baf5bd85c155301064dda858e6bd5edf0aeee2767166f06b743ed8447249b4"
+    },
+    {
+      "file": "artifacts/staging/lensflow-staging-source-b700feeb5453.tar.gz",
+      "beforeSHA": null,
+      "afterSHA": "56247033e28f7d4e18e2cf7de2ad2e439d357aae154bb541b1c33eb174024ce0"
+    },
+    {
+      "file": "backend/.ruff_cache/0.17.1/11268789680135621604",
+      "beforeSHA": "08ccf47bfff5fc356f7c5914adea71ccea68c36d9ab816286fc3f9176bc26fa0",
+      "afterSHA": "8396d500465448b021e5db821b4794fdf01ca9f74aacb472411a0ee7a613a505"
+    },
+    {
+      "file": "backend/.ruff_cache/0.17.1/11307640055356509868",
+      "beforeSHA": "848111c4360791c61e8e205a4d10b86417e73957d4da5f5e24e6313ddd22b0f3",
+      "afterSHA": "15cc07edac342b379d68b253e87cbd6cd10ded4e2c7bf2a9ed13399d28bc557b"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "beforeSHA": "c1bbc7215cea258bfe28e3a2b8456e93cdf74c3b7b7411ed855c027a35c8cbfb",
+      "afterSHA": "3b6146fdeb2f922a373f7d83b9b34103b1157d0c4411a9a4f690b3ec88d160ff"
+    },
+    {
+      "file": "backend/app/core/logging.py",
+      "beforeSHA": "29fc7a32b506b2f33008ef1f51685499d0751be29cc07248d50c869409ae2b47",
+      "afterSHA": "c71fd9d524278c0454f16204b3909480f09fdcd5b1290215923dd81b5a29b682"
+    },
+    {
+      "file": "backend/app/core/staging.py",
+      "beforeSHA": null,
+      "afterSHA": "218ab30a98580f4f5027e761f11b6f9119e9ec26a326b86f22d412ebfef42ef9"
+    },
+    {
+      "file": "backend/app/main.py",
+      "beforeSHA": "01221380bed829d23fbff56c119e65a90c47f758e2c664cf6bfef6e730fac931",
+      "afterSHA": "a377417c2cae15e3e89303c3b55401708b7e31990b302bb765e9c2360fc0c3af"
+    },
+    {
+      "file": "backend/app/services/notification_service.py",
+      "beforeSHA": "6232244b34f390b6303108c69da1a6a56c1d4f2d4ebfeafbc764f4f81e26a8cf",
+      "afterSHA": "744dd60c49a1325d3878f4160131d9cfd969cdce37423067073ef7b44154f86e"
+    },
+    {
+      "file": "backend/tests/test_staging_security.py",
+      "beforeSHA": null,
+      "afterSHA": "0898c5214cca11665e31f95eea852edea59d721c79c1728f6a4970b1ab0e772a"
+    },
+    {
+      "file": "deploy/staging/.env.staging.example",
+      "beforeSHA": null,
+      "afterSHA": "c66e2e6fe548d4f9355261e8b853d07b59d835538ba48d48df063dfb39bd46de"
+    },
+    {
+      "file": "deploy/staging/.gitignore",
+      "beforeSHA": null,
+      "afterSHA": "5d77b50736494aa2af89bb7d99736e487b13e6f1444f8b0e6ff67b5b531ad558"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic.ini",
+      "beforeSHA": null,
+      "afterSHA": "062177daa3d156c8d656095c99d566cf5fe5b584b04272ae4be86f179478cd97"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/env.py",
+      "beforeSHA": null,
+      "afterSHA": "06fc02312321bb93084374ffa14e681b8a5ae58abc13a83ee5b3da5c69805ef3"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/script.py.mako",
+      "beforeSHA": null,
+      "afterSHA": "304a8bfb6a804e5493f5300e79882c70c9f5bb2e87512f4d16f0e097dddd323f"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+      "beforeSHA": null,
+      "afterSHA": "21cceefc8ef5b6c3aa1cd62020e8f3eaf56763d4eadefb176382ed907ebbf735"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/a8c0e2f4b656_sms_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "03e61c5f60c20a92395a6981f772fe556e008e72721c371a5bfb5ac80531d8c2"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+      "beforeSHA": null,
+      "afterSHA": "d0df012d5ef30f24b72a04b73d5af65d3c2b5b03478c93afb9af1d23725747cd"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+      "beforeSHA": null,
+      "afterSHA": "45cd0c93fa9459f3bb77d438cd22f51284fd9f065ca538ba4418d93701db986a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py",
+      "beforeSHA": null,
+      "afterSHA": "9d40671b34ad06cd318300a86d6c72777c6fc62e68d60cb52cab7ca3df0bdc1a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+      "beforeSHA": null,
+      "afterSHA": "2ce4dd948e42d92802cfaa62d7880d8580c9b5b19c8d22e99b9fb6c64ddcedbe"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "256a5219638c1e261c7850866ee3ffffa37ea65e5da321503f0987a946f2d041"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+      "beforeSHA": null,
+      "afterSHA": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+      "beforeSHA": null,
+      "afterSHA": "baea27d105768adf1b2c40f1a68e4daad76a3e0235e51402e1cf7f5dc3ef1f55"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/auth.py",
+      "beforeSHA": null,
+      "afterSHA": "f59a1144cedcbacf7672b3456f30a2248e546ca95daacbd4126614fb106c6c20"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/bookings.py",
+      "beforeSHA": null,
+      "afterSHA": "0c1a40eef2ba7c6ea948be10ac4290984bf62ef8f2379832d2c49cd2fe255223"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/customer.py",
+      "beforeSHA": null,
+      "afterSHA": "4ad42c86523e2268f958e150fe98060d275a864aa6d88e7f5e2664e5edb26fda"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/deliveries.py",
+      "beforeSHA": null,
+      "afterSHA": "cf73f3b428f5240fa1466b78809a28242c2a59f4c09b4fd3ef91e35c1321ac7d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/image_edit.py",
+      "beforeSHA": null,
+      "afterSHA": "8683f56df26696136159fe49ae21f624e7407e45881579ecd4d910117de72803"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/metadata_index.py",
+      "beforeSHA": null,
+      "afterSHA": "27d317ef6130af99a1289bab580c08b52cb3197f0a9d85310196f77b956ee0d8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/metadata_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "90e0adadcd06af37bf71aada66a7cac6def0a6c1bfbcda2e68fe18561fbfc8a7"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/orders.py",
+      "beforeSHA": null,
+      "afterSHA": "5cf446ed2745dada7bb74e770f3e6225bec132e5b26123f66a8911402cef1f74"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/photo_annotation.py",
+      "beforeSHA": null,
+      "afterSHA": "560fb033fad1553a84ed43c5a3a78c4337508c14019e92feb87f39471e36dcbc"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/photo_catalog.py",
+      "beforeSHA": null,
+      "afterSHA": "e93036a9152e39122b1f4f5c169ca6b8e7ed8f4ef7e60b2b803195967b57c073"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/photo_edit_draft.py",
+      "beforeSHA": null,
+      "afterSHA": "d3f4147500c0fa4e9ac9982b81a0929ce80a071fab40f87191aab89e21432c30"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/photo_metadata.py",
+      "beforeSHA": null,
+      "afterSHA": "c440802824237a74fc2304db3c0d3087d3515ff84ad6943e4d9550585640a97c"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/photos.py",
+      "beforeSHA": null,
+      "afterSHA": "06791bd08a395bb9606d8220d5b879d64224d74ee6ef8f6137a6001c487dbac3"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/retouch.py",
+      "beforeSHA": null,
+      "afterSHA": "7eecebc0710d437908f8ab8163086438ddec0a6529508f4c21624646f48b2d5b"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/selections.py",
+      "beforeSHA": null,
+      "afterSHA": "309c0aeb2587858883d514004d3dde33396b1edd551ca53df13438874a731258"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/todos.py",
+      "beforeSHA": null,
+      "afterSHA": "745cb8150afb3422fe7c2468ee79765b270a428b74d53541d5ad33bc8fb3be24"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/api/v1/wechat_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "d8148a25896473df29761b03003b27119cc08b173578e96b1a0a791df735c655"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/core/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/core/config.py",
+      "beforeSHA": null,
+      "afterSHA": "3b6146fdeb2f922a373f7d83b9b34103b1157d0c4411a9a4f690b3ec88d160ff"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/core/database.py",
+      "beforeSHA": null,
+      "afterSHA": "65b8b164da130dd4a915496df7b8b6288c2f763052e63e8515dadf0870596588"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/core/exceptions.py",
+      "beforeSHA": null,
+      "afterSHA": "1aa0821da2a708b0e39d7c7f5153dfe216f7ecab0f2dd054200d3cab8f6912d0"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/core/logging.py",
+      "beforeSHA": null,
+      "afterSHA": "c71fd9d524278c0454f16204b3909480f09fdcd5b1290215923dd81b5a29b682"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/core/security.py",
+      "beforeSHA": null,
+      "afterSHA": "e14bf72944a5f39bec324993af783a5b7db306b260fa443e75ad4785174b4534"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/core/staging.py",
+      "beforeSHA": null,
+      "afterSHA": "1e7563747c7d98866f0211a1320b839d0c0ad7f8d33ad8d99ff955039b755eaf"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/deps.py",
+      "beforeSHA": null,
+      "afterSHA": "062660ab640a24102cbd726372c185ccc24777f6b4a6708de75b293ae0da1742"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/main.py",
+      "beforeSHA": null,
+      "afterSHA": "a377417c2cae15e3e89303c3b55401708b7e31990b302bb765e9c2360fc0c3af"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "ef989f5274ca4fe0046b38a4adbdf23786b1ceb802495b9ab0d0a821a8edf9c1"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/analysis.py",
+      "beforeSHA": null,
+      "afterSHA": "347cce8c50c07c8db1575e08316548c73f294d2cee4815a324cd2c3a3335d548"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/audit.py",
+      "beforeSHA": null,
+      "afterSHA": "fdec4dd8e8d3dda6ffc795746248735a3af4de3c1ddbbf4a88e1ca5dc8b566a3"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/base.py",
+      "beforeSHA": null,
+      "afterSHA": "80795c1f2ac4ab2bc8121aef8b80fa5066a9c00ef8e23a89ff2c099ba07e0d87"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/booking.py",
+      "beforeSHA": null,
+      "afterSHA": "8d00002b61e3b1c90c8014e5c1ffaad595117e0854ebbefc400406570defd466"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/customer_bridge.py",
+      "beforeSHA": null,
+      "afterSHA": "fbe4877712420423a4eb9accb0b56c1fac8e89243db8a1e15f94160e3e39b5b1"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/delivery.py",
+      "beforeSHA": null,
+      "afterSHA": "ef2b4d270bdffebead490871539b700392560aa215498ef1a1dabe3d3e25b0dd"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/notification.py",
+      "beforeSHA": null,
+      "afterSHA": "b3daa6a332597578a4365987bb9da400bc52aa110f6ded73f3b585d3d5dc22e8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/order.py",
+      "beforeSHA": null,
+      "afterSHA": "3726a8fac510827b32f068421cf4269a4cdf8d9a99cdbdd56d47e9ea6df2acaa"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/photo.py",
+      "beforeSHA": null,
+      "afterSHA": "eb9227107be55d4e8ef8ff106221dda45191ce1060e25bbe7fe0ee881a8529f6"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/photo_asset_annotation.py",
+      "beforeSHA": null,
+      "afterSHA": "e72fa39a7d1dc6c5a39416e9d772b9b85aa8d5f39307305b493ae6ba95a22ab5"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/photo_edit_draft.py",
+      "beforeSHA": null,
+      "afterSHA": "718c9957814d217d7234f3efc9f294cc0a2779e1b63d1ce09b943cad87d55edf"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/photo_metadata_index.py",
+      "beforeSHA": null,
+      "afterSHA": "134f5742017510a9f84b579f3dfdb63aacd26e1e335b07735efc0d14286e3ea8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/photo_metadata_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "88577f49436eb79781f092ca0c1bb8344bd0d1adbb59acc5cd517cb04083227c"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/retouch.py",
+      "beforeSHA": null,
+      "afterSHA": "cf3a3adf19f33da051f47682986371f00ed4eac96ab9f694d29b88492ccb52ed"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/selection.py",
+      "beforeSHA": null,
+      "afterSHA": "8d884589aff7c629c97a2422e47a9eb13393f3123bc0473eba3372f2bf318e9d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/sms_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "ab2e93ea5f749f4249e342d862860798480f9b202b5eccdd65583cb11fbb1d7c"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/todo.py",
+      "beforeSHA": null,
+      "afterSHA": "1376e24dd84e80dc4bb4e2a7cdc0c70259650b96f3c3540f5a1328e5e0d1e056"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/user.py",
+      "beforeSHA": null,
+      "afterSHA": "41277da0f37703323c7d014a342ee6ca2f90621c6151006bebe7d6fd41e5803c"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/models/wechat_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "c4dc83276b8aed8e22e52eeef6273b3cc9b1178f8aa779fd44e5b00435a85ff5"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/analysis.py",
+      "beforeSHA": null,
+      "afterSHA": "83bf7b2b3fb975800043c56f319bffc697a7ac516fdcdc71694ad2f9235212d5"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/auth.py",
+      "beforeSHA": null,
+      "afterSHA": "48ef6a96b07d31e072be786f8710caa6b90b78a389a7ab34cd74675a174698ab"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/booking.py",
+      "beforeSHA": null,
+      "afterSHA": "e155e873daed0c56090f6a4cd5317354a884e3ff87bd2f7c83fe9c970d4df45d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/catalog_filters.py",
+      "beforeSHA": null,
+      "afterSHA": "94048774d27b57f087b674d1bed797b70eb0da1befe1d6abdd303318942bee2e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/customer.py",
+      "beforeSHA": null,
+      "afterSHA": "d3e768819c9c89cbdaec052c25848056f9d4df2459016912462b25025ff5fd65"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/delivery.py",
+      "beforeSHA": null,
+      "afterSHA": "7914ec70cb9a8d367e1b6373f6faab6593466fa6a094339197218b52f5d28263"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/image_edit.py",
+      "beforeSHA": null,
+      "afterSHA": "f5dda6fc2a1dd8b8b46a9dc8b298bbac0f1205d338c7faeeb7832ce593d3deda"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/metadata_filters.py",
+      "beforeSHA": null,
+      "afterSHA": "567805aa7e5d38521f7d0e9f5296b4612c2f25218ad71c1321abea56e602287e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/metadata_index.py",
+      "beforeSHA": null,
+      "afterSHA": "7d12473404d549358d35800dbcd827e06616140e9eb2149490dc22ef47a0839e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/metadata_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "740c6552259a045d2342c1fb3cf2929a175fd31c443226ec5b642a5c4ddb5080"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/order.py",
+      "beforeSHA": null,
+      "afterSHA": "d02bc1558785a3edc098df2140a189a53d7ff9c1a168a67339dbdae2a0f00753"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/photo.py",
+      "beforeSHA": null,
+      "afterSHA": "ea5ba0479d1ac0ccfaaf390024448eba22ea143af30073403ed892751c119e3f"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/photo_annotation.py",
+      "beforeSHA": null,
+      "afterSHA": "8be65c59bacdb56fdd21dc0fefe50a787009b5dd19b2257b43404a1e1311acc1"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/photo_catalog.py",
+      "beforeSHA": null,
+      "afterSHA": "b98ab5847d3c6dc0d4dd56f60f562f4b665928fcc16324eb930724723d29e905"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/photo_edit_draft.py",
+      "beforeSHA": null,
+      "afterSHA": "bfc4f6a8414b3c88248c31fa5e9008981f842617152dc775b79fa7fbf919d2ee"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/photo_metadata.py",
+      "beforeSHA": null,
+      "afterSHA": "9c3043c49cdb3226b39d890e9ab96866ebe4882e04eb344505fc11c953190ba8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/retouch.py",
+      "beforeSHA": null,
+      "afterSHA": "89aa20030576d1d4aba70cd6c974419bc3ae10b9c9d062569a2dc83240d2597e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/selection.py",
+      "beforeSHA": null,
+      "afterSHA": "b7065dc7751ddf6521e001750b5ab45d12945283ba6ada18790ca5d58fa70651"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/sms_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "5682710da8495f34956e756aef205c07904d929801d826993070b8818d424725"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/todo.py",
+      "beforeSHA": null,
+      "afterSHA": "b90afd36c171e2270cf30fd61295c9d751477c48ff430c54d7732a76e39f1bff"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/schemas/wechat_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "277364564d7ae001674841a772a2c01d254703c8c8c4460a2675cc67bf7accbc"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/aliyun_sms.py",
+      "beforeSHA": null,
+      "afterSHA": "2833adc07e09655b47f7f162f780a45c77f55a27c20a5720ea177471cde8fbe3"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/customer_media.py",
+      "beforeSHA": null,
+      "afterSHA": "692997c4c76bf82f4f0b0474b7e05e210c81c15e2390655f8220d25e5b11102d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/customer_workflow.py",
+      "beforeSHA": null,
+      "afterSHA": "2f61dfb14e82aeb017cdf75ab309e3c8736d66336592735ddb2fd9822314db21"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/image_analyzer.py",
+      "beforeSHA": null,
+      "afterSHA": "498f802c1a775ddbf0b7ef6a5556d00b90b14e01b0152c645941397c697bb63a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/image_editor.py",
+      "beforeSHA": null,
+      "afterSHA": "a75679392529ac0c06a1d349c1b6a226625ed5cc84c68cb487936d95566e8898"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/image_geometry.py",
+      "beforeSHA": null,
+      "afterSHA": "52a26b7327d2033cfcc4b0962b82829e7c915c1b0fa2cf0c8445dbb304bd9263"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/keyword_search.py",
+      "beforeSHA": null,
+      "afterSHA": "f05d7baebd037e6a433bf369da91ecb2de5acfe9942495a4cb2c7f62407804ff"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/metadata_embedded.py",
+      "beforeSHA": null,
+      "afterSHA": "ef81736c6fe10ea0746bdf16e9a5eb27e35d902ce53efda8a9ffea40a04bf8de"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/metadata_index.py",
+      "beforeSHA": null,
+      "afterSHA": "7cff30db6bd87bf3b8fd72ef1c3c3c3e345b65aa8f65952874f3e2ec3760ae57"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/metadata_issues.py",
+      "beforeSHA": null,
+      "afterSHA": "99e925478e95d9f0ebe28edef14f30bcb104e8751c830bfb91f3b691ad13c96d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/metadata_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "4d5dcb3778003428b35e7f0c2b02fa980bd166f8d62c1e7b6424642ce8d7bace"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/metadata_search.py",
+      "beforeSHA": null,
+      "afterSHA": "7f43315dde7b6ce69c458a98ca63cabe614e7643ecd92954cc71e1a921d0c80f"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/metadata_segments.py",
+      "beforeSHA": null,
+      "afterSHA": "2a004ed6c5019e5185a470940e1ef94c90fcfc2b08b34a78059cb05f6eab1b7d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/metadata_sidecar.py",
+      "beforeSHA": null,
+      "afterSHA": "e1f40bb6f3857a80df52d65f858acc9d5d787b274b5069a6f8539dcd7b3af3f7"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/notification_service.py",
+      "beforeSHA": null,
+      "afterSHA": "744dd60c49a1325d3878f4160131d9cfd969cdce37423067073ef7b44154f86e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/notifier.py",
+      "beforeSHA": null,
+      "afterSHA": "e555b1cb29dc43fa93b5221ad49be07786ea12265d95642c88083c9025291528"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/order_state.py",
+      "beforeSHA": null,
+      "afterSHA": "9699e1189b66bef01794fff0429f8a3826999295a6fcc18c7326e6d3a3c532c5"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/photo_access.py",
+      "beforeSHA": null,
+      "afterSHA": "b9c27724084e2af375946eee2213805f40c0a5e36e6ff0a8c6461e1c344b903c"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/photo_annotation.py",
+      "beforeSHA": null,
+      "afterSHA": "fa3b05e48d5e617c280d659be8657df8d6efa59b4ece7a10951dfc8da4bf53c4"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/photo_catalog.py",
+      "beforeSHA": null,
+      "afterSHA": "6d3e71477617eb4ad22552d9c286e8f9533fbd1187c2e24acee867843c6ed968"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/photo_edit_draft.py",
+      "beforeSHA": null,
+      "afterSHA": "13be18cbeae9d6753b4559fa5d3f1eb8d22df115ea70329d1005227b08ec94ac"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/photo_metadata.py",
+      "beforeSHA": null,
+      "afterSHA": "0c756faa2970ed56fffb881b2182318e3191b072f7465f452d287ad5348061b1"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/schema_readiness.py",
+      "beforeSHA": null,
+      "afterSHA": "9d2e65b4ad7f55135ef13b0b549ec30723212b63d6475a144259f31a0ea5b063"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/sms_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "cec3cf0765869934c7ae979e49816da6e2601b9ae1b50c759cf1a519aa7b82db"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/storage.py",
+      "beforeSHA": null,
+      "afterSHA": "e268108a419d2f315b2e708e438df0154645d2cdcf3a7d161bf2a7a13bd075b1"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/thumbnails.py",
+      "beforeSHA": null,
+      "afterSHA": "dec1a926443b9d108d20c0d1ae7e951442eb5b5a6ff92faf4648747ae7f8c277"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/wechat_api.py",
+      "beforeSHA": null,
+      "afterSHA": "bd4fbefb21ba8748a11e435480d4fd80e15e8c6abd55c936d96f60f0f22eb5d4"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/services/wechat_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "dcccd350ac0f8fe8b61a25861a6ea929b3ba3eb03c857d57f5b8dbd1f80a318c"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/app/types.py",
+      "beforeSHA": null,
+      "afterSHA": "1e23d6aa3681f8a0c1a404f996cdc073cd54bc73c3758f856ac5262d1de46046"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/pyproject.toml",
+      "beforeSHA": null,
+      "afterSHA": "d996d6465f009451e1fe21e179fb3fc7cbc1e2f0748f7ba9d71c9e91fd263a36"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/ai_accuracy.py",
+      "beforeSHA": null,
+      "afterSHA": "a88498bfc7b65cdae58157a4764ac07d03d9379248faa2f0a1c267d1efcce196"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/audit_wechat_bridge.py",
+      "beforeSHA": null,
+      "afterSHA": "c4cf41ef3b58d68563bfae55353b333c07ffaed5d25e760caa7b5b2835a43845"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/benchmark_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "1f70ea45b4fe8b944663f7064ba8dd1144829abd0cee68edac687cf3413087e8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/check_design_system_flow.py",
+      "beforeSHA": null,
+      "afterSHA": "237171cf575485b29d7552c7b6e36d4c7802dfebc3aa00bee85391cf468fe6fb"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/create_admin.py",
+      "beforeSHA": null,
+      "afterSHA": "cfb3ff8e62a0ae75306b57f02fb91feda805852f5bdc1f6f1ab8c7c962bf95cd"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/export_wechat_contract.py",
+      "beforeSHA": null,
+      "afterSHA": "75e626db5c2e1aced1e0d3af9c7ce0bed90975ad272d518f3c62bfa14f042cd2"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/finalize_wechat_bridge.py",
+      "beforeSHA": null,
+      "afterSHA": "57bd20a10901bb62b96821c82adc8caf1eafe345a550cd7f91c654d38c393fa2"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/postgres_sandbox.py",
+      "beforeSHA": null,
+      "afterSHA": "52b370d0bc71d2f27e475923997e4ac1648fd3fff5cea73ac5c733d214a59928"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/run_design_system_acceptance.py",
+      "beforeSHA": null,
+      "afterSHA": "feb302a176453687df5d159a06669ca5d526d9bb0c5565450b72ba24e94dadb7"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/seed_demo.py",
+      "beforeSHA": null,
+      "afterSHA": "a76e0faf7eeb9256109f8bf80cd631af7ff2b5a41491b9afca59c9565b614887"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/test_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "bf51b4344fcc03332dfc42c7cd89578086cf7b2650327c77f154efc936da202a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/verify_customer_bridge_http.py",
+      "beforeSHA": null,
+      "afterSHA": "a6f2f82a453a80c65c7883e95d1a8fa17438f92e215d749ed7b1671b27f837c6"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/verify_metadata_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "459accd36e71202a12609deb08fb431b96ef582a5dcf46ab6e80d78432d09c7d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/scripts/verify_postgres_http.py",
+      "beforeSHA": null,
+      "afterSHA": "51cb8afb71848b7de64ba23f64912670462320f2dac2e96a711c3b79551aa7b2"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/conftest.py",
+      "beforeSHA": null,
+      "afterSHA": "44e39dc264a14e890942945d64eafd044b0b3033ddd00d5bf2865b7a324d44e2"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/fixtures/README.md",
+      "beforeSHA": null,
+      "afterSHA": "245e11d482cec8d1d0c1300ad3d5333dc5392a7aa6e436cd72768f1738f03d82"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/fixtures/grace_hopper.jpg",
+      "beforeSHA": null,
+      "afterSHA": "e1f57e98cf38076c0f9a058d74ffddf90f20453e436033784606b63c8ed2e49a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/fixtures/metadata-manifest.json",
+      "beforeSHA": null,
+      "afterSHA": "f7f7e96fec377d0503c0aad727b617037e1cbca44458413765083adc05f580f8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/media_fixtures.py",
+      "beforeSHA": null,
+      "afterSHA": "401d76d45edb69dc5f1122d75dce6fb56f39a1e857f66b8c41a19a9c882096a6"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/metadata_samples.py",
+      "beforeSHA": null,
+      "afterSHA": "bd619dba10c46fba2d9f3afb722246a345b439c1839f3158311ce7f20f069482"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/__init__.py",
+      "beforeSHA": null,
+      "afterSHA": "5810dd66ba35cc19caf729e3440f2f061b2d50d0a1604dde36571b614564a973"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/c4_workers.py",
+      "beforeSHA": null,
+      "afterSHA": "7ca13bb296cf72d6e33790dd608e6b1d8d9efd040ebb89d89717aa695ac6d1a8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/conftest.py",
+      "beforeSHA": null,
+      "afterSHA": "635cc78a05ebee184087effeda5f43511cb9402ae9092b804a35ee32371e072d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/pg_workers.py",
+      "beforeSHA": null,
+      "afterSHA": "ffb19385c1fa90a3220dcf3f37f0f2430435e6e7f74c4b38a608d69c725d298a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/pytest.ini",
+      "beforeSHA": null,
+      "afterSHA": "acadd3177b728c9bbdc709cbfb6421fcb5125972179f13093d16eefc120022eb"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/test_concurrency.py",
+      "beforeSHA": null,
+      "afterSHA": "0d82ee77a9689440fe6a8b7d3e0aca4f9dee8161113b3aa23b12899e8bd484ae"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/test_customer_bridge.py",
+      "beforeSHA": null,
+      "afterSHA": "d4022b02013e2c0445b65db994ca3c139bb73f4b7b2a2d17d4da9b88ccef7d79"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/test_metadata_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "99af326016ac416069ce76a7d5223abaa1c6e28998f145e542ec2122d7b661d0"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/test_migrations.py",
+      "beforeSHA": null,
+      "afterSHA": "ad69eb8f8af7cab0c048df3d43af34e8356cd1fce23659be3fb6fd47cade8e0e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/test_queries.py",
+      "beforeSHA": null,
+      "afterSHA": "58e511bf1e1eed50e067e98ab68560a4697ebefd116395d801eddc74a8c04dae"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/test_runtime.py",
+      "beforeSHA": null,
+      "afterSHA": "db700134aafcc83016093fc7fb559d6e85556422b7a419d5dba9ab55b69a94b2"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/postgres/test_sandbox_guards.py",
+      "beforeSHA": null,
+      "afterSHA": "ca055638b0fefd9d6159a33c2218bd284fbe37398db3e1fddd1f4c359a7408a7"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_analyzer.py",
+      "beforeSHA": null,
+      "afterSHA": "4ae870184a9561ef4a1523417229a443c05c601ba256b80175cf61029862e6fa"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "2214fd72e3a328b4d6854b1db58b23ac67cd4ffc561f03020814df8c82bfcd50"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_catalog_filters.py",
+      "beforeSHA": null,
+      "afterSHA": "4fe414e31feabfe894f7d8a6b56142886e7c88e0e14a60329b22ec19da1ff9ab"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_customer_bridge.py",
+      "beforeSHA": null,
+      "afterSHA": "ce730a5e9bda6c30158d420b100d22702ea16b1aba72e61d09b42a3eae677e5d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_deliveries.py",
+      "beforeSHA": null,
+      "afterSHA": "d62243803eae589717af3c511f0fe8d30af0a2403c1e1e3a803a88078a3da15e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_draft_migration.py",
+      "beforeSHA": null,
+      "afterSHA": "931005a961ad5b1853abb17999d0d0f364385eecff26746cc8e0de5a4a2845a7"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_geometry_contract.py",
+      "beforeSHA": null,
+      "afterSHA": "199663672ba6ccc3432066ea792246eb04e083b9486eb05e0bd019df3df84da8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_health.py",
+      "beforeSHA": null,
+      "afterSHA": "b0556d7dd6823a520feca3365eb3f1038c91e733f4457c7d3c00d5946486963b"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_image_export.py",
+      "beforeSHA": null,
+      "afterSHA": "fb170b080505616c54fade20952756a53ac2f782c8a47c8d7e611b7da009e456"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_image_geometry.py",
+      "beforeSHA": null,
+      "afterSHA": "93cb445e458ad31e4bee63af8ba93ab76c9143339349260ae2712b8fa27d48d6"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_image_preview.py",
+      "beforeSHA": null,
+      "afterSHA": "51bfbb5152f3c3e7717852473d5709728cb219056315b7980dcfcc8d451730a6"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_isolation.py",
+      "beforeSHA": null,
+      "afterSHA": "ade07c4d69758a24012009292922a98f8aedb2a55768d0c6d4d343d91d1c7450"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_metadata_compatibility.py",
+      "beforeSHA": null,
+      "afterSHA": "2791b23752ec68654b35167755c7e30367adf08515ed4ff6f0fd57c3f2493a1a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_metadata_index.py",
+      "beforeSHA": null,
+      "afterSHA": "a4b82104292c9e0b4913d49c13b191b9be5f9b53ae8482c3a5a8509584e014ed"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_metadata_index_edges.py",
+      "beforeSHA": null,
+      "afterSHA": "1db5256c6b05f4ca3b1d7fd81a1150ef30c76185d9da99ca7be0c77fa1c4d42e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_metadata_issues.py",
+      "beforeSHA": null,
+      "afterSHA": "00aa30b77574a2ef28efc30815b6187aeed2953ced3e8c9c1abb80c6baf56647"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_metadata_overlay.py",
+      "beforeSHA": null,
+      "afterSHA": "e1fd91247c989e3d8fc758fcc71a461614ce1a736af3addba3249c72e601bfc0"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_metadata_reliability.py",
+      "beforeSHA": null,
+      "afterSHA": "4c0bee0b6e6e96e2fab1e4e11a117a9b5ee7929011199b1fa312a23ee580d920"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_notifications.py",
+      "beforeSHA": null,
+      "afterSHA": "ba7e6f083862215033c84cd8d74c46fb49e49f9d9f9813e653bc77bbabb8ff20"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_orders.py",
+      "beforeSHA": null,
+      "afterSHA": "a8a932a8806266b25bb334978dc3fe58c5a39a2dbd6c50bd814f66b93800a059"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_photo_access.py",
+      "beforeSHA": null,
+      "afterSHA": "75fd8afecae1c28a40d83ff90139d0b299d5b54593c656ed6c3621688df80c09"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_photo_annotation.py",
+      "beforeSHA": null,
+      "afterSHA": "79a5f6e8a56e89f953d36fc01db034127587e89b684d6d35ec0b7d3afb817501"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_photo_catalog.py",
+      "beforeSHA": null,
+      "afterSHA": "8cf9eb229860373703b7d37c2bd11c0d4228aab0704d44d87c273c2290ac60ee"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_photo_edit_draft.py",
+      "beforeSHA": null,
+      "afterSHA": "6c4bc0716b8527ebd2d4e478203d35a388734e05408eb894c633eb198d35d0e4"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_photo_metadata.py",
+      "beforeSHA": null,
+      "afterSHA": "cf4107cee5fe903dabf878bc5b87765cd2622702379637e73609e86d1835643a"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_photos.py",
+      "beforeSHA": null,
+      "afterSHA": "b57d8979b637689c3e7c8b23b1cab76036b62f50dadd61a0d227d8bb0fa46f6b"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_registration_security.py",
+      "beforeSHA": null,
+      "afterSHA": "3800fd70d3ae4b6b67f7c4cebb0902100d225c2d058fb83f094e7454ac11f041"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_selections.py",
+      "beforeSHA": null,
+      "afterSHA": "c06ba726b2fce0e108039491832d503e06b807f616a2d73892feded8aac887c6"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_sms_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "33dd856c04b91eb6e9063bdf5903a3dbe2453c0f132b28cf2c15d16f365c04f8"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_staging_security.py",
+      "beforeSHA": null,
+      "afterSHA": "b4993bd0861194d0eba5fe133afdce15fa6dcbf86926b89ff514180eac044fe6"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_state_machine.py",
+      "beforeSHA": null,
+      "afterSHA": "23031da518c15bbf974aaf8b7e4c5f7922939e492d489d648d7aa959b7af8730"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_storage.py",
+      "beforeSHA": null,
+      "afterSHA": "ea0f7b07a2a130bed5030f44043f132314c0c83ac1d4653fdf2d378789ef8102"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_storage_security.py",
+      "beforeSHA": null,
+      "afterSHA": "1cf5b529e6392f5c7508631449894e034a846c5311006ca9d65033a4d0c11dc1"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/backend/tests/test_wechat_auth.py",
+      "beforeSHA": null,
+      "afterSHA": "5a8d3ec2754cc3ca467bf698ba154821408c502b579f51e0bf0a1cbd2ad710f0"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/.env.staging.example",
+      "beforeSHA": null,
+      "afterSHA": "c66e2e6fe548d4f9355261e8b853d07b59d835538ba48d48df063dfb39bd46de"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/.gitignore",
+      "beforeSHA": null,
+      "afterSHA": "5d77b50736494aa2af89bb7d99736e487b13e6f1444f8b0e6ff67b5b531ad558"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/Dockerfile",
+      "beforeSHA": null,
+      "afterSHA": "9e0e31230ae8032294e57e4457dd4196dc207c6cc26ba04d8ddfa35a8c793f63"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/bootstrap-isolated-docker.sh",
+      "beforeSHA": null,
+      "afterSHA": "c4eb787f99d2eb25a4e19a97a3ec02c61882d84ca903449df63d78d656fa3d0e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/compose.staging.yml",
+      "beforeSHA": null,
+      "afterSHA": "20608a9a9a8472243d54ff3222e5324ba85de05b548abc115e882435f8999468"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/entrypoint.py",
+      "beforeSHA": null,
+      "afterSHA": "53066eba14b75174b19fb714c39ebc4be9971f80d6e3a0e710470280e0aacd05"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/init-db.sh",
+      "beforeSHA": null,
+      "afterSHA": "310642c4f187904627b9fa573e16b97b6a8dda3cb01dbb0904ec0ebc6c0cdc5e"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/nginx.conf",
+      "beforeSHA": null,
+      "afterSHA": "be85600e3b8f4e97833e8ab260ff496f80614ce437d2d8a3f76af09e47ec22c5"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/nginx.tls.conf.example",
+      "beforeSHA": null,
+      "afterSHA": "ce88e336ba9f338b7c24ccdc7528a215da14a1771ee8cbb5193aff799773d9ca"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/deploy/staging/requirements.lock",
+      "beforeSHA": null,
+      "afterSHA": "472499a502579369f6e6563adb0312542a0c450fe31f8f4fa6949f1eba22d025"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/backup.py",
+      "beforeSHA": null,
+      "afterSHA": "174da7934454babea5e7c547fa32f9cc05fa0ce2894419c42c300d09e685b7d1"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/baseline.py",
+      "beforeSHA": null,
+      "afterSHA": "f4f5359ccf96a5b6ab75259181d2dae345e1f4c5951b49b14e5980c494a98281"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/container_migrate.py",
+      "beforeSHA": null,
+      "afterSHA": "361679f74a084378433910809b7afe7411b05eba5a82a200db2baf120148472c"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/container_workflow.py",
+      "beforeSHA": null,
+      "afterSHA": "7cb6befee2f34d4810e3bcfe7bfeaf171e3726e2e155d7106984fce6de7f2792"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/diagnostics.py",
+      "beforeSHA": null,
+      "afterSHA": "bd5f918676e9f11a8e70a26abdcf625fbdbc9efab09b3fac7ea78bf3d919fa17"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/local_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "8b50e98fca72077f6f0878fae7a8f20f9818da3551aa07bc4f20fd63a2f0f906"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/lock_dependencies.py",
+      "beforeSHA": null,
+      "afterSHA": "daa1a91cdf77a225f0686dc1741250aec535ec4e04beaf81f8c2b2e43b9d1707"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/pack.py",
+      "beforeSHA": null,
+      "afterSHA": "cfcf63ba94013a2d53557e3bc516f2b467d94384bdfcc7b404d2b4cf5847474b"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/pg_s1_workers.py",
+      "beforeSHA": null,
+      "afterSHA": "be1718b75c002d53d4a3d0747b39e1d6c9638687efed362ff6e5e2f113d7eecf"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/recover_failed_run.py",
+      "beforeSHA": null,
+      "afterSHA": "2b941ded338e243d84c019ba860caf2e9e01135874c45ea062cee1d394b9edbf"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/run_e2e.py",
+      "beforeSHA": null,
+      "afterSHA": "233d78743098768851754214481d9ac1066777d44021b48cab5ad2e39efc1e1b"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/run_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "709269ee1409d385aa702eb7e4d61807fdd5fb9ceffef5f3b55ffb40e30f58fc"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/ssh_transport.py",
+      "beforeSHA": null,
+      "afterSHA": "8f73541502a6b8c5fdc14d1a11b7d6176a516d55289fbb6eeaab5d46bdf9b87d"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/staging.py",
+      "beforeSHA": null,
+      "afterSHA": "7b565a827e86e900d34af8ad86bafd516498b1d64e76f41a9586a1dbf263bdd0"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/tests/conftest.py",
+      "beforeSHA": null,
+      "afterSHA": "88d45cb7aeca8a9ddffb546db87ecca97f4b7df090346512ab4b8c8378a42434"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/tests/test_s1_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "b1740e7088a8704c02a637cab3367ad8278be5d952719662d93a254361258a8f"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/tests/test_wechat_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "8d5960389531679b8eb872cb083df06954adcb6fd7dadcfbd130224ebf3e994b"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/unit_tests/test_operator_guards.py",
+      "beforeSHA": null,
+      "afterSHA": "8bdddca6fa6f507a3ff50975e0760ffaae4082a2bb6ce7de2185c235c6c51472"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/workflow.py",
+      "beforeSHA": null,
+      "afterSHA": "ea501931716f4b8e29a25d4cd0a9c15076e56ad28fe13ff9c7cdee13462ccc11"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/context/scripts/staging/workspace.py",
+      "beforeSHA": null,
+      "afterSHA": "fc54ae9cff5359c2de7069a8c8cf33ecf71788b89510915dd2e2d9e84bb5437f"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/env",
+      "beforeSHA": null,
+      "afterSHA": "86d76e2ae09801763728d226f6e631350c0ef5b8409db6c145156ee3fa6e2090"
+    },
+    {
+      "file": "deploy/staging/.runtime/lensflow_s1_e959b67c7d4b8fa7/owner.json",
+      "beforeSHA": null,
+      "afterSHA": "c571df8d4e7cff186da43d44610f3c7871fae8f0134fb9aa43dcf454b3eb18db"
+    },
+    {
+      "file": "deploy/staging/Dockerfile",
+      "beforeSHA": null,
+      "afterSHA": "0a656539e4a6e2616f2c844b7f7735418368e56170dfe81c9279e213f47e330c"
+    },
+    {
+      "file": "deploy/staging/README.md",
+      "beforeSHA": null,
+      "afterSHA": "8213ec7565b5f45f53b5c9f162b839a49b71bc75f7bc5b94e3c50a045e914dac"
+    },
+    {
+      "file": "deploy/staging/bootstrap-isolated-docker.sh",
+      "beforeSHA": null,
+      "afterSHA": "c4eb787f99d2eb25a4e19a97a3ec02c61882d84ca903449df63d78d656fa3d0e"
+    },
+    {
+      "file": "deploy/staging/compose.staging.yml",
+      "beforeSHA": null,
+      "afterSHA": "f225d518e5411b4ea969fb7975fbceb30b53dc26fb3230db4b5c3e63a6d23614"
+    },
+    {
+      "file": "deploy/staging/entrypoint.py",
+      "beforeSHA": null,
+      "afterSHA": "ccb624fcf874d76940d2b25efdfdd67b9e28ba925d3483c7d12792d4aceb6f59"
+    },
+    {
+      "file": "deploy/staging/init-db.sh",
+      "beforeSHA": null,
+      "afterSHA": "310642c4f187904627b9fa573e16b97b6a8dda3cb01dbb0904ec0ebc6c0cdc5e"
+    },
+    {
+      "file": "deploy/staging/nginx.conf",
+      "beforeSHA": null,
+      "afterSHA": "887385ace6c711fad42fca4d1d75f8d6f7be3cf5ce5db812de47c612d0757964"
+    },
+    {
+      "file": "deploy/staging/nginx.tls.conf.example",
+      "beforeSHA": null,
+      "afterSHA": "02ed7c5139c5bb70967b20523c8a2f872f05fa303e5d70053bd2546c88bbea95"
+    },
+    {
+      "file": "deploy/staging/requirements.lock",
+      "beforeSHA": null,
+      "afterSHA": "472499a502579369f6e6563adb0312542a0c450fe31f8f4fa6949f1eba22d025"
+    },
+    {
+      "file": "deploy/staging/verify_wheels.py",
+      "beforeSHA": null,
+      "afterSHA": "96734c5800b8ddc7308b4ef71537abc03a7da3155731954c2499599ac2643550"
+    },
+    {
+      "file": "scripts/cleanup_staging_failed_cases.py",
+      "beforeSHA": null,
+      "afterSHA": "d6a6b3b9e0a9afd1303e6ae062665420068bc17bd88f1bc7cf9ddc870e10ea9f"
+    },
+    {
+      "file": "scripts/finalize_staging.py",
+      "beforeSHA": null,
+      "afterSHA": "6b2206a790fcf8c0c709957453dbfe9b0ecc878e46889d5e04ff317accfbc6ac"
+    },
+    {
+      "file": "scripts/report_staging.py",
+      "beforeSHA": null,
+      "afterSHA": "01e462bb1292e4ff9730420bf057fae82d84862739d92eaf40db7e6de27b0120"
+    },
+    {
+      "file": "scripts/staging/backup.py",
+      "beforeSHA": null,
+      "afterSHA": "28ecad6a31ca158b0b32cbcff07f3d57e7b9da5855d189717dc58e0509508682"
+    },
+    {
+      "file": "scripts/staging/baseline.py",
+      "beforeSHA": "fd182c0db9e3a91fa7ff8ff21a190b79312affd305445a002c660391956bbcbd",
+      "afterSHA": "2ef1023ea4a10f4d50d3e17e1ba42788aa5367360cadf2dc8c3852b9470ca10b"
+    },
+    {
+      "file": "scripts/staging/container_migrate.py",
+      "beforeSHA": null,
+      "afterSHA": "3aa7a57d97c4196190b6b9cfb2f560ed68ba781f6381f39830b2d2ed42d04f8b"
+    },
+    {
+      "file": "scripts/staging/container_workflow.py",
+      "beforeSHA": null,
+      "afterSHA": "c022205ea0f36b08497e4f0ef5488946e755c19c86f3dcb26376e16fe29b631a"
+    },
+    {
+      "file": "scripts/staging/diagnostics.py",
+      "beforeSHA": null,
+      "afterSHA": "9fbe2850fcc0a1ecf5a072a8d8860b445be382135f0e2cad3b671ebbdd31a0e3"
+    },
+    {
+      "file": "scripts/staging/local_backup_check.py",
+      "beforeSHA": null,
+      "afterSHA": "bedbe775b383c7e3d6deacd78f91b62ffeb8027420cd7becfb99a6217ef9deaa"
+    },
+    {
+      "file": "scripts/staging/local_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "8be6ec17ce0908d8e4a089b960be50e9d1c21ac5493d08fd2a8ee428fe3c1fa9"
+    },
+    {
+      "file": "scripts/staging/local_tls.py",
+      "beforeSHA": null,
+      "afterSHA": "ebcee5689bb15fc3dd99845632411462e40547f9594388da7d993aafdcc098e7"
+    },
+    {
+      "file": "scripts/staging/lock_dependencies.py",
+      "beforeSHA": null,
+      "afterSHA": "a64e486a02d5390917928f815fa7544208f04ee5a5f8e1edcfd76bfb9aa61b26"
+    },
+    {
+      "file": "scripts/staging/pack.py",
+      "beforeSHA": null,
+      "afterSHA": "b383ee15896d015d382f7205c67cd7d6e57d6579d5bccc2cf03b5cc4e1b8a58b"
+    },
+    {
+      "file": "scripts/staging/pg_s1_workers.py",
+      "beforeSHA": null,
+      "afterSHA": "95817299eae215bdb5c48cec1c1c0f820a1d90576943088c6371091624387323"
+    },
+    {
+      "file": "scripts/staging/recover_failed_run.py",
+      "beforeSHA": null,
+      "afterSHA": "c1825d15c05303a8f63918ffb2b10296e24f39a1261aea7faf5d5cb291e54f38"
+    },
+    {
+      "file": "scripts/staging/run_e2e.py",
+      "beforeSHA": null,
+      "afterSHA": "a182ddfc6100bb5ccd078542245ffe2d6ac96ecb68b8af69ea8c9820305cfe40"
+    },
+    {
+      "file": "scripts/staging/run_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "6ca3308b47f8f8a06fae43d671d783525027c90ce75cdd4bb34828e0afc4c6c9"
+    },
+    {
+      "file": "scripts/staging/ssh_transport.py",
+      "beforeSHA": "8f73541502a6b8c5fdc14d1a11b7d6176a516d55289fbb6eeaab5d46bdf9b87d",
+      "afterSHA": "ff376d06afd349c98bf60ad234b62431984389864c560db5e8dc97c2f35511d7"
+    },
+    {
+      "file": "scripts/staging/staging.py",
+      "beforeSHA": null,
+      "afterSHA": "4d33f7a7e5055bb25a3cd75f4c847d5fc64dde7ef8d5ff52887fe5eeac5f3db2"
+    },
+    {
+      "file": "scripts/staging/tests/conftest.py",
+      "beforeSHA": null,
+      "afterSHA": "1a43406e3e4ed48c4b0bcd498bb394c2cd52c40966cde420d099563eeb0c7d3d"
+    },
+    {
+      "file": "scripts/staging/tests/test_s1_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "545668fee81381be2b419e24a591015fbe32e5ed9199589f0764f121ecd1bba5"
+    },
+    {
+      "file": "scripts/staging/tests/test_wechat_postgres.py",
+      "beforeSHA": null,
+      "afterSHA": "3d71dee29714dc6d1ff593acf3ac2512ba373bb2fa88b8575cabbc8b5db6bba1"
+    },
+    {
+      "file": "scripts/staging/unit_tests/test_operator_guards.py",
+      "beforeSHA": null,
+      "afterSHA": "30133783f306bab30e5d75ec9baf9016ff1856573d6bce3416d00313e5b227e4"
+    },
+    {
+      "file": "scripts/staging/wheels.py",
+      "beforeSHA": null,
+      "afterSHA": "ef4ace699c891013779c7036526afcc69cdacce15169cba6c77a1bc434375a3d"
+    },
+    {
+      "file": "scripts/staging/workflow.py",
+      "beforeSHA": null,
+      "afterSHA": "416634e96e676a9ab7046f4aecc5216f16869d62ba48da1dcee9f92d10b93191"
+    },
+    {
+      "file": "scripts/staging/workspace.py",
+      "beforeSHA": "fc54ae9cff5359c2de7069a8c8cf33ecf71788b89510915dd2e2d9e84bb5437f",
+      "afterSHA": "fe59ca347572971ca7e9b4f5ccb749aa0624c9a91371607a4c62c713945c0f84"
+    }
+  ],
+  "stagingDocumentation": [
+    "docs/staging/01-current-architecture-audit.md",
+    "docs/staging/02-isolation-and-threat-model.md",
+    "docs/staging/03-compose-and-container-design.md",
+    "docs/staging/04-environment-and-secrets.md",
+    "docs/staging/05-postgresql-migration-validation.md",
+    "docs/staging/06-postgresql-concurrency.md",
+    "docs/staging/07-private-media-security.md",
+    "docs/staging/08-https-and-reverse-proxy.md",
+    "docs/staging/09-synthetic-test-data.md",
+    "docs/staging/10-backend-e2e-validation.md",
+    "docs/staging/11-health-and-observability.md",
+    "docs/staging/12-wechat-integration-handoff.md",
+    "docs/staging/13-harmonyos-integration-handoff.md",
+    "docs/staging/14-release-security-gates.md",
+    "docs/staging/15-backup-restore-and-cleanup.md",
+    "docs/staging/16-test-results.md",
+    "docs/staging/17-blockers-and-external-requirements.md",
+    "docs/staging/18-staging-delivery-report.md"
+  ],
+  "note": "Compared with the original S1 audit; pre-existing modifications are preserved, no reset/clean/branch switch/commit/push."
+}

@@ -1,0 +1,2344 @@
+[
+  {
+    "label": "r3-admin-1440-light",
+    "blocks": [
+      {
+        "bottom": 819.5104370117188,
+        "class": "r3-work-area has-project",
+        "height": 440.8125,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 819.5104370117188,
+        "class": "r3-project",
+        "height": 440.8125,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 819.5104370117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 440.8125,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 942.6666870117188,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 855.1041870117188
+      },
+      {
+        "bottom": 1211.218780517578,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 972.6666870117188
+      },
+      {
+        "bottom": 1770.0729370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1239.21875
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #710 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r3-admin-1440-dark",
+    "blocks": [
+      {
+        "bottom": 819.5104370117188,
+        "class": "r3-work-area has-project",
+        "height": 440.8125,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 819.5104370117188,
+        "class": "r3-project",
+        "height": 440.8125,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 819.5104370117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 440.8125,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 942.6666870117188,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 855.1041870117188
+      },
+      {
+        "bottom": 1211.218780517578,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 972.6666870117188
+      },
+      {
+        "bottom": 1770.0729370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1239.21875
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #710 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r2-admin-1440-light",
+    "blocks": [
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-first-screen",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 853.7604217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 640.59375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-side",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1486.3333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 1110.25
+      },
+      {
+        "bottom": 2106.937561035156,
+        "class": "dashboard-panel work-activity",
+        "height": 592.6041870117188,
+        "top": 1514.3333740234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r2-admin-1440-dark",
+    "blocks": [
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-first-screen",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 853.7604217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 640.59375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-side",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1486.3333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 1110.25
+      },
+      {
+        "bottom": 2106.937561035156,
+        "class": "dashboard-panel work-activity",
+        "height": 592.6041870117188,
+        "top": 1514.3333740234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r3-admin-1280-light",
+    "blocks": [
+      {
+        "bottom": 782.9896240234375,
+        "class": "r3-work-area has-project",
+        "height": 404.2916870117187,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 782.9896240234375,
+        "class": "r3-project",
+        "height": 404.2916870117187,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 782.9896240234375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 404.2916870117187,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 906.1458740234376,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 818.5833740234375
+      },
+      {
+        "bottom": 1174.6979675292969,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 936.1458740234376
+      },
+      {
+        "bottom": 1733.5521850585938,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1202.697998046875
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #710 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dev/dashboard-r3",
+    "width": 1280
+  },
+  {
+    "label": "r2-admin-1280-light",
+    "blocks": [
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-first-screen",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 853.7604217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 640.59375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-side",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1486.3333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 1110.25
+      },
+      {
+        "bottom": 2085.791748046875,
+        "class": "dashboard-panel work-activity",
+        "height": 571.4583740234375,
+        "top": 1514.3333740234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dashboard",
+    "width": 1280
+  },
+  {
+    "label": "r3-admin-390-light",
+    "blocks": [
+      {
+        "bottom": 1368.5208435058594,
+        "class": "r3-work-area has-project",
+        "height": 883.625,
+        "top": 484.8958435058594
+      },
+      {
+        "bottom": 786.2291870117188,
+        "class": "r3-project",
+        "height": 301.3333435058594,
+        "top": 484.8958435058594
+      },
+      {
+        "bottom": 1368.5208740234375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 562.2916870117188,
+        "top": 806.2291870117188
+      },
+      {
+        "bottom": 1618.0729675292969,
+        "class": "r3-waiting",
+        "height": 213.95834350585935,
+        "top": 1404.1146240234375
+      },
+      {
+        "bottom": 2016.8021850585935,
+        "class": "r3-resources",
+        "height": 368.7291870117187,
+        "top": 1648.072998046875
+      },
+      {
+        "bottom": 2642.187561035156,
+        "class": "dashboard-panel work-activity",
+        "height": 597.3854370117188,
+        "top": 2044.8021240234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #710 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  },
+  {
+    "label": "r2-admin-390-light",
+    "blocks": [
+      {
+        "bottom": 1970.8437957763672,
+        "class": "dashboard-first-screen",
+        "height": 1739.6771240234375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1129.7604217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 898.59375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1970.8438720703125,
+        "class": "dashboard-side",
+        "height": 823.0833740234375,
+        "top": 1147.760498046875
+      },
+      {
+        "bottom": 2655.59375,
+        "class": "dashboard-resources",
+        "height": 646.75,
+        "top": 2008.84375
+      },
+      {
+        "bottom": 3341.6146240234375,
+        "class": "dashboard-panel work-activity",
+        "height": 658.0208740234375,
+        "top": 2683.59375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dashboard",
+    "width": 390
+  },
+  {
+    "label": "r3-admin-390-dark",
+    "blocks": [
+      {
+        "bottom": 1368.5208435058594,
+        "class": "r3-work-area has-project",
+        "height": 883.625,
+        "top": 484.8958435058594
+      },
+      {
+        "bottom": 786.2291870117188,
+        "class": "r3-project",
+        "height": 301.3333435058594,
+        "top": 484.8958435058594
+      },
+      {
+        "bottom": 1368.5208740234375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 562.2916870117188,
+        "top": 806.2291870117188
+      },
+      {
+        "bottom": 1618.0729675292969,
+        "class": "r3-waiting",
+        "height": 213.95834350585935,
+        "top": 1404.1146240234375
+      },
+      {
+        "bottom": 2016.8021850585935,
+        "class": "r3-resources",
+        "height": 368.7291870117187,
+        "top": 1648.072998046875
+      },
+      {
+        "bottom": 2642.187561035156,
+        "class": "dashboard-panel work-activity",
+        "height": 597.3854370117188,
+        "top": 2044.8021240234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #710 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  },
+  {
+    "label": "r2-admin-390-dark",
+    "blocks": [
+      {
+        "bottom": 1970.8437957763672,
+        "class": "dashboard-first-screen",
+        "height": 1739.6771240234375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1129.7604217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 898.59375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1970.8438720703125,
+        "class": "dashboard-side",
+        "height": 823.0833740234375,
+        "top": 1147.760498046875
+      },
+      {
+        "bottom": 2655.59375,
+        "class": "dashboard-resources",
+        "height": 646.75,
+        "top": 2008.84375
+      },
+      {
+        "bottom": 3341.6146240234375,
+        "class": "dashboard-panel work-activity",
+        "height": 658.0208740234375,
+        "top": 2683.59375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dashboard",
+    "width": 390
+  },
+  {
+    "label": "r3-admin-1280-dark",
+    "blocks": [
+      {
+        "bottom": 782.9896240234375,
+        "class": "r3-work-area has-project",
+        "height": 404.2916870117187,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 782.9896240234375,
+        "class": "r3-project",
+        "height": 404.2916870117187,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 782.9896240234375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 404.2916870117187,
+        "top": 378.6979370117187
+      },
+      {
+        "bottom": 906.1458740234376,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 818.5833740234375
+      },
+      {
+        "bottom": 1174.6979675292969,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 936.1458740234376
+      },
+      {
+        "bottom": 1733.5521850585938,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1202.697998046875
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #710 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dev/dashboard-r3",
+    "width": 1280
+  },
+  {
+    "label": "r2-admin-1280-dark",
+    "blocks": [
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-first-screen",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 853.7604217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 640.59375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1072.2500457763672,
+        "class": "dashboard-side",
+        "height": 859.0833740234375,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1486.3333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 1110.25
+      },
+      {
+        "bottom": 2085.791748046875,
+        "class": "dashboard-panel work-activity",
+        "height": 571.4583740234375,
+        "top": 1514.3333740234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dashboard",
+    "width": 1280
+  },
+  {
+    "label": "r3-photographer-1440-light",
+    "blocks": [
+      {
+        "bottom": 784.8125,
+        "class": "r3-work-area has-project",
+        "height": 440.8125,
+        "top": 344
+      },
+      {
+        "bottom": 784.8125,
+        "class": "r3-project",
+        "height": 440.8125,
+        "top": 344
+      },
+      {
+        "bottom": 784.8125,
+        "class": "dashboard-panel r3-tasks",
+        "height": 440.8125,
+        "top": 344
+      },
+      {
+        "bottom": 872.375,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 784.8125
+      },
+      {
+        "bottom": 1140.9270935058594,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 902.375
+      },
+      {
+        "bottom": 1699.7813110351562,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1168.9271240234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #705 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r2-photographer-1440-light",
+    "blocks": [
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-first-screen",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 644.6562652587891,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 431.4895935058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-side",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1125.8333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 749.75
+      },
+      {
+        "bottom": 1746.4375610351562,
+        "class": "dashboard-panel work-activity",
+        "height": 592.6041870117188,
+        "top": 1153.8333740234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r3-photographer-1280-light",
+    "blocks": [
+      {
+        "bottom": 732.8541870117188,
+        "class": "r3-work-area has-project",
+        "height": 388.8541870117187,
+        "top": 344
+      },
+      {
+        "bottom": 732.8541870117188,
+        "class": "r3-project",
+        "height": 388.8541870117187,
+        "top": 344
+      },
+      {
+        "bottom": 732.8541870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 388.8541870117187,
+        "top": 344
+      },
+      {
+        "bottom": 820.4166870117188,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 732.8541870117188
+      },
+      {
+        "bottom": 1088.968780517578,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 850.4166870117188
+      },
+      {
+        "bottom": 1647.8229370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1116.96875
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #705 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dev/dashboard-r3",
+    "width": 1280
+  },
+  {
+    "label": "r2-photographer-1280-light",
+    "blocks": [
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-first-screen",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 644.6562652587891,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 431.4895935058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-side",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1125.8333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 749.75
+      },
+      {
+        "bottom": 1725.291748046875,
+        "class": "dashboard-panel work-activity",
+        "height": 571.4583740234375,
+        "top": 1153.8333740234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dashboard",
+    "width": 1280
+  },
+  {
+    "label": "r3-photographer-390-light",
+    "blocks": [
+      {
+        "bottom": 1045.7916870117188,
+        "class": "r3-work-area has-project",
+        "height": 626.2916870117188,
+        "top": 419.5
+      },
+      {
+        "bottom": 720.8333435058594,
+        "class": "r3-project",
+        "height": 301.3333435058594,
+        "top": 419.5
+      },
+      {
+        "bottom": 1045.7917175292969,
+        "class": "dashboard-panel r3-tasks",
+        "height": 304.9583435058594,
+        "top": 740.8333740234375
+      },
+      {
+        "bottom": 1192.854248046875,
+        "class": "r3-waiting",
+        "height": 147.0625,
+        "top": 1045.791748046875
+      },
+      {
+        "bottom": 1591.5834350585938,
+        "class": "r3-resources",
+        "height": 368.7291870117187,
+        "top": 1222.854248046875
+      },
+      {
+        "bottom": 2197.135498046875,
+        "class": "dashboard-panel work-activity",
+        "height": 577.5521240234375,
+        "top": 1619.5833740234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #705 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  },
+  {
+    "label": "r2-photographer-390-light",
+    "blocks": [
+      {
+        "bottom": 1305.2396697998047,
+        "class": "dashboard-first-screen",
+        "height": 1074.072998046875,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 812.6562957763672,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 581.4896240234375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1305.2395935058594,
+        "class": "dashboard-side",
+        "height": 474.5833435058594,
+        "top": 830.65625
+      },
+      {
+        "bottom": 1989.9896240234375,
+        "class": "dashboard-resources",
+        "height": 646.75,
+        "top": 1343.2396240234375
+      },
+      {
+        "bottom": 2656.1771240234375,
+        "class": "dashboard-panel work-activity",
+        "height": 638.1875,
+        "top": 2017.9896240234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dashboard",
+    "width": 390
+  },
+  {
+    "label": "r3-photographer-1440-dark",
+    "blocks": [
+      {
+        "bottom": 784.8125,
+        "class": "r3-work-area has-project",
+        "height": 440.8125,
+        "top": 344
+      },
+      {
+        "bottom": 784.8125,
+        "class": "r3-project",
+        "height": 440.8125,
+        "top": 344
+      },
+      {
+        "bottom": 784.8125,
+        "class": "dashboard-panel r3-tasks",
+        "height": 440.8125,
+        "top": 344
+      },
+      {
+        "bottom": 872.375,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 784.8125
+      },
+      {
+        "bottom": 1140.9270935058594,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 902.375
+      },
+      {
+        "bottom": 1699.7813110351562,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1168.9271240234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #705 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r2-photographer-1440-dark",
+    "blocks": [
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-first-screen",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 644.6562652587891,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 431.4895935058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-side",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1125.8333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 749.75
+      },
+      {
+        "bottom": 1746.4375610351562,
+        "class": "dashboard-panel work-activity",
+        "height": 592.6041870117188,
+        "top": 1153.8333740234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r3-photographer-1280-dark",
+    "blocks": [
+      {
+        "bottom": 732.8541870117188,
+        "class": "r3-work-area has-project",
+        "height": 388.8541870117187,
+        "top": 344
+      },
+      {
+        "bottom": 732.8541870117188,
+        "class": "r3-project",
+        "height": 388.8541870117187,
+        "top": 344
+      },
+      {
+        "bottom": 732.8541870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 388.8541870117187,
+        "top": 344
+      },
+      {
+        "bottom": 820.4166870117188,
+        "class": "r3-waiting",
+        "height": 87.5625,
+        "top": 732.8541870117188
+      },
+      {
+        "bottom": 1088.968780517578,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 850.4166870117188
+      },
+      {
+        "bottom": 1647.8229370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1116.96875
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #705 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dev/dashboard-r3",
+    "width": 1280
+  },
+  {
+    "label": "r2-photographer-1280-dark",
+    "blocks": [
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-first-screen",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 644.6562652587891,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 431.4895935058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 711.7500152587891,
+        "class": "dashboard-side",
+        "height": 498.5833435058594,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1125.8333435058594,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 749.75
+      },
+      {
+        "bottom": 1725.291748046875,
+        "class": "dashboard-panel work-activity",
+        "height": 571.4583740234375,
+        "top": 1153.8333740234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dashboard",
+    "width": 1280
+  },
+  {
+    "label": "r3-photographer-390-dark",
+    "blocks": [
+      {
+        "bottom": 1045.7916870117188,
+        "class": "r3-work-area has-project",
+        "height": 626.2916870117188,
+        "top": 419.5
+      },
+      {
+        "bottom": 720.8333435058594,
+        "class": "r3-project",
+        "height": 301.3333435058594,
+        "top": 419.5
+      },
+      {
+        "bottom": 1045.7917175292969,
+        "class": "dashboard-panel r3-tasks",
+        "height": 304.9583435058594,
+        "top": 740.8333740234375
+      },
+      {
+        "bottom": 1192.854248046875,
+        "class": "r3-waiting",
+        "height": 147.0625,
+        "top": 1045.791748046875
+      },
+      {
+        "bottom": 1591.5834350585938,
+        "class": "r3-resources",
+        "height": 368.7291870117187,
+        "top": 1222.854248046875
+      },
+      {
+        "bottom": 2197.135498046875,
+        "class": "dashboard-panel work-activity",
+        "height": 577.5521240234375,
+        "top": 1619.5833740234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单 #705 的真实照片封面",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  },
+  {
+    "label": "r2-photographer-390-dark",
+    "blocks": [
+      {
+        "bottom": 1305.2396697998047,
+        "class": "dashboard-first-screen",
+        "height": 1074.072998046875,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 812.6562957763672,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 581.4896240234375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1305.2395935058594,
+        "class": "dashboard-side",
+        "height": 474.5833435058594,
+        "top": 830.65625
+      },
+      {
+        "bottom": 1989.9896240234375,
+        "class": "dashboard-resources",
+        "height": 646.75,
+        "top": 1343.2396240234375
+      },
+      {
+        "bottom": 2656.1771240234375,
+        "class": "dashboard-panel work-activity",
+        "height": 638.1875,
+        "top": 2017.9896240234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dashboard",
+    "width": 390
+  },
+  {
+    "label": "r3-staff-1440-light",
+    "blocks": [
+      {
+        "bottom": 772.2916870117188,
+        "class": "r3-work-area",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 772.2916870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 996.843780517578,
+        "class": "r3-resources",
+        "height": 196.55209350585935,
+        "top": 800.2916870117188
+      },
+      {
+        "bottom": 1555.6979370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1024.84375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r2-staff-1440-light",
+    "blocks": [
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-first-screen",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 505.9583587646485,
+        "class": "dashboard-side",
+        "height": 292.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1260.7188110351562,
+        "class": "dashboard-resources",
+        "height": 335.16668701171875,
+        "top": 925.5521240234376
+      },
+      {
+        "bottom": 1881.3229370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 592.6041870117188,
+        "top": 1288.71875
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r3-staff-1280-light",
+    "blocks": [
+      {
+        "bottom": 772.2916870117188,
+        "class": "r3-work-area",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 772.2916870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 996.843780517578,
+        "class": "r3-resources",
+        "height": 196.55209350585935,
+        "top": 800.2916870117188
+      },
+      {
+        "bottom": 1555.6979370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1024.84375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dev/dashboard-r3",
+    "width": 1280
+  },
+  {
+    "label": "r2-staff-1280-light",
+    "blocks": [
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-first-screen",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 505.9583587646485,
+        "class": "dashboard-side",
+        "height": 292.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1260.7188110351562,
+        "class": "dashboard-resources",
+        "height": 335.16668701171875,
+        "top": 925.5521240234376
+      },
+      {
+        "bottom": 1860.1771240234375,
+        "class": "dashboard-panel work-activity",
+        "height": 571.4583740234375,
+        "top": 1288.71875
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dashboard",
+    "width": 1280
+  },
+  {
+    "label": "r3-staff-390-light",
+    "blocks": [
+      {
+        "bottom": 1005.7916870117188,
+        "class": "r3-work-area",
+        "height": 586.2916870117188,
+        "top": 419.5
+      },
+      {
+        "bottom": 1005.7916870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 586.2916870117188,
+        "top": 419.5
+      },
+      {
+        "bottom": 1340.729248046875,
+        "class": "r3-resources",
+        "height": 306.9375,
+        "top": 1033.791748046875
+      },
+      {
+        "bottom": 1946.2813720703125,
+        "class": "dashboard-panel work-activity",
+        "height": 577.5521240234375,
+        "top": 1368.729248046875
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  },
+  {
+    "label": "r2-staff-390-light",
+    "blocks": [
+      {
+        "bottom": 1462.3437957763672,
+        "class": "dashboard-first-screen",
+        "height": 1231.1771240234375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1163.5521087646484,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 932.3854370117188,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1462.3438110351562,
+        "class": "dashboard-side",
+        "height": 280.79168701171875,
+        "top": 1181.5521240234375
+      },
+      {
+        "bottom": 2106.1771240234375,
+        "class": "dashboard-resources",
+        "height": 605.8333740234375,
+        "top": 1500.34375
+      },
+      {
+        "bottom": 2772.36474609375,
+        "class": "dashboard-panel work-activity",
+        "height": 638.1875,
+        "top": 2134.17724609375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dashboard",
+    "width": 390
+  },
+  {
+    "label": "r3-staff-1440-dark",
+    "blocks": [
+      {
+        "bottom": 772.2916870117188,
+        "class": "r3-work-area",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 772.2916870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 996.843780517578,
+        "class": "r3-resources",
+        "height": 196.55209350585935,
+        "top": 800.2916870117188
+      },
+      {
+        "bottom": 1555.6979370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1024.84375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r2-staff-1440-dark",
+    "blocks": [
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-first-screen",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 505.9583587646485,
+        "class": "dashboard-side",
+        "height": 292.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1260.7188110351562,
+        "class": "dashboard-resources",
+        "height": 335.16668701171875,
+        "top": 925.5521240234376
+      },
+      {
+        "bottom": 1881.3229370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 592.6041870117188,
+        "top": 1288.71875
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r3-staff-1280-dark",
+    "blocks": [
+      {
+        "bottom": 772.2916870117188,
+        "class": "r3-work-area",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 772.2916870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 428.2916870117187,
+        "top": 344
+      },
+      {
+        "bottom": 996.843780517578,
+        "class": "r3-resources",
+        "height": 196.55209350585935,
+        "top": 800.2916870117188
+      },
+      {
+        "bottom": 1555.6979370117188,
+        "class": "dashboard-panel work-activity",
+        "height": 530.8541870117188,
+        "top": 1024.84375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dev/dashboard-r3",
+    "width": 1280
+  },
+  {
+    "label": "r2-staff-1280-dark",
+    "blocks": [
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-first-screen",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 887.5521087646484,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 674.3854370117188,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 505.9583587646485,
+        "class": "dashboard-side",
+        "height": 292.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 1260.7188110351562,
+        "class": "dashboard-resources",
+        "height": 335.16668701171875,
+        "top": 925.5521240234376
+      },
+      {
+        "bottom": 1860.1771240234375,
+        "class": "dashboard-panel work-activity",
+        "height": 571.4583740234375,
+        "top": 1288.71875
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 1280,
+    "url": "/dashboard",
+    "width": 1280
+  },
+  {
+    "label": "r3-staff-390-dark",
+    "blocks": [
+      {
+        "bottom": 1005.7916870117188,
+        "class": "r3-work-area",
+        "height": 586.2916870117188,
+        "top": 419.5
+      },
+      {
+        "bottom": 1005.7916870117188,
+        "class": "dashboard-panel r3-tasks",
+        "height": 586.2916870117188,
+        "top": 419.5
+      },
+      {
+        "bottom": 1340.729248046875,
+        "class": "r3-resources",
+        "height": 306.9375,
+        "top": 1033.791748046875
+      },
+      {
+        "bottom": 1946.2813720703125,
+        "class": "dashboard-panel work-activity",
+        "height": 577.5521240234375,
+        "top": 1368.729248046875
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  },
+  {
+    "label": "r2-staff-390-dark",
+    "blocks": [
+      {
+        "bottom": 1462.3437957763672,
+        "class": "dashboard-first-screen",
+        "height": 1231.1771240234375,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1163.5521087646484,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 932.3854370117188,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 1462.3438110351562,
+        "class": "dashboard-side",
+        "height": 280.79168701171875,
+        "top": 1181.5521240234375
+      },
+      {
+        "bottom": 2106.1771240234375,
+        "class": "dashboard-resources",
+        "height": 605.8333740234375,
+        "top": 1500.34375
+      },
+      {
+        "bottom": 2772.36474609375,
+        "class": "dashboard-panel work-activity",
+        "height": 638.1875,
+        "top": 2134.17724609375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      },
+      {
+        "alt": "订单照片缩略图",
+        "loaded": true,
+        "private": true
+      }
+    ],
+    "scrollWidth": 390,
+    "url": "/dashboard",
+    "width": 390
+  },
+  {
+    "label": "r3-no-photo-1440-light",
+    "blocks": [
+      {
+        "bottom": 568.09375,
+        "class": "r3-work-area",
+        "height": 224.09375,
+        "top": 344
+      },
+      {
+        "bottom": 568.09375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 224.09375,
+        "top": 344
+      },
+      {
+        "bottom": 834.6458435058594,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 596.09375
+      },
+      {
+        "bottom": 1215.0938110351562,
+        "class": "dashboard-panel work-activity",
+        "height": 352.44793701171875,
+        "top": 862.6458740234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r2-no-photo-1440-light",
+    "blocks": [
+      {
+        "bottom": 545.9583587646484,
+        "class": "dashboard-first-screen",
+        "height": 332.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 490.9479217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 277.78125,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 545.9583587646484,
+        "class": "dashboard-side",
+        "height": 332.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 960.0417175292968,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 583.9583740234375
+      },
+      {
+        "bottom": 1353.750030517578,
+        "class": "dashboard-panel work-activity",
+        "height": 365.7083435058594,
+        "top": 988.0416870117188
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r3-no-photo-1440-dark",
+    "blocks": [
+      {
+        "bottom": 568.09375,
+        "class": "r3-work-area",
+        "height": 224.09375,
+        "top": 344
+      },
+      {
+        "bottom": 568.09375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 224.09375,
+        "top": 344
+      },
+      {
+        "bottom": 834.6458435058594,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 596.09375
+      },
+      {
+        "bottom": 1215.0938110351562,
+        "class": "dashboard-panel work-activity",
+        "height": 352.44793701171875,
+        "top": 862.6458740234375
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r2-no-photo-1440-dark",
+    "blocks": [
+      {
+        "bottom": 545.9583587646484,
+        "class": "dashboard-first-screen",
+        "height": 332.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 490.9479217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 277.78125,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 545.9583587646484,
+        "class": "dashboard-side",
+        "height": 332.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 960.0417175292968,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 583.9583740234375
+      },
+      {
+        "bottom": 1353.750030517578,
+        "class": "dashboard-panel work-activity",
+        "height": 365.7083435058594,
+        "top": 988.0416870117188
+      }
+    ],
+    "dark": true,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 1440,
+    "url": "/dashboard",
+    "width": 1440
+  },
+  {
+    "label": "r3-no-photo-1280-light",
+    "blocks": [
+      {
+        "bottom": 568.09375,
+        "class": "r3-work-area",
+        "height": 224.09375,
+        "top": 344
+      },
+      {
+        "bottom": 568.09375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 224.09375,
+        "top": 344
+      },
+      {
+        "bottom": 834.6458435058594,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 596.09375
+      },
+      {
+        "bottom": 1215.0938110351562,
+        "class": "dashboard-panel work-activity",
+        "height": 352.44793701171875,
+        "top": 862.6458740234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 1280,
+    "url": "/dev/dashboard-r3",
+    "width": 1280
+  },
+  {
+    "label": "r2-no-photo-1280-light",
+    "blocks": [
+      {
+        "bottom": 545.9583587646484,
+        "class": "dashboard-first-screen",
+        "height": 332.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 490.9479217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 277.78125,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 545.9583587646484,
+        "class": "dashboard-side",
+        "height": 332.79168701171875,
+        "top": 213.1666717529297
+      },
+      {
+        "bottom": 960.0417175292968,
+        "class": "dashboard-resources",
+        "height": 376.0833435058594,
+        "top": 583.9583740234375
+      },
+      {
+        "bottom": 1353.750030517578,
+        "class": "dashboard-panel work-activity",
+        "height": 365.7083435058594,
+        "top": 988.0416870117188
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 1280,
+    "url": "/dashboard",
+    "width": 1280
+  },
+  {
+    "label": "r3-no-photo-390-light",
+    "blocks": [
+      {
+        "bottom": 693.59375,
+        "class": "r3-work-area",
+        "height": 274.09375,
+        "top": 419.5
+      },
+      {
+        "bottom": 693.59375,
+        "class": "dashboard-panel r3-tasks",
+        "height": 274.09375,
+        "top": 419.5
+      },
+      {
+        "bottom": 1090.3229370117188,
+        "class": "r3-resources",
+        "height": 368.7291870117187,
+        "top": 721.59375
+      },
+      {
+        "bottom": 1569.5000915527344,
+        "class": "dashboard-panel work-activity",
+        "height": 451.1770935058594,
+        "top": 1118.322998046875
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  },
+  {
+    "label": "r2-no-photo-390-light",
+    "blocks": [
+      {
+        "bottom": 889.7396087646484,
+        "class": "dashboard-first-screen",
+        "height": 658.5729370117188,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 550.9479217529297,
+        "class": "dashboard-panel dashboard-priority",
+        "height": 319.78125,
+        "top": 231.1666717529297
+      },
+      {
+        "bottom": 889.7396240234375,
+        "class": "dashboard-side",
+        "height": 320.79168701171875,
+        "top": 568.9479370117188
+      },
+      {
+        "bottom": 1574.4896240234375,
+        "class": "dashboard-resources",
+        "height": 646.75,
+        "top": 927.7396240234376
+      },
+      {
+        "bottom": 2114.3021240234375,
+        "class": "dashboard-panel work-activity",
+        "height": 511.8125,
+        "top": 1602.4896240234375
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 390,
+    "url": "/dashboard",
+    "width": 390
+  },
+  {
+    "label": "r3-empty-1440-light",
+    "blocks": [
+      {
+        "bottom": 649.0833435058594,
+        "class": "r3-work-area",
+        "height": 305.0833435058594,
+        "top": 344
+      },
+      {
+        "bottom": 649.0833435058594,
+        "class": "dashboard-panel r3-tasks",
+        "height": 305.0833435058594,
+        "top": 344
+      },
+      {
+        "bottom": 915.6354675292968,
+        "class": "r3-resources",
+        "height": 238.55209350585935,
+        "top": 677.0833740234375
+      },
+      {
+        "bottom": 1296.0833740234375,
+        "class": "dashboard-panel work-activity",
+        "height": 352.44793701171875,
+        "top": 943.6354370117188
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 1440,
+    "url": "/dev/dashboard-r3",
+    "width": 1440
+  },
+  {
+    "label": "r3-empty-390-light",
+    "blocks": [
+      {
+        "bottom": 720.5833435058594,
+        "class": "r3-work-area",
+        "height": 301.0833435058594,
+        "top": 419.5
+      },
+      {
+        "bottom": 720.5833435058594,
+        "class": "dashboard-panel r3-tasks",
+        "height": 301.0833435058594,
+        "top": 419.5
+      },
+      {
+        "bottom": 1117.3125610351562,
+        "class": "r3-resources",
+        "height": 368.7291870117187,
+        "top": 748.5833740234375
+      },
+      {
+        "bottom": 1596.4895935058594,
+        "class": "dashboard-panel work-activity is-quarter",
+        "height": 451.1770935058594,
+        "top": 1145.3125
+      }
+    ],
+    "dark": false,
+    "height": 1000,
+    "images": [],
+    "scrollWidth": 390,
+    "url": "/dev/dashboard-r3",
+    "width": 390
+  }
+]

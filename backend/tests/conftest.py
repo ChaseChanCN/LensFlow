@@ -27,6 +27,9 @@ os.environ.update(
         # SMS tests explicitly disable this flag and inject a capturing sender.
         "AUTH_LEGACY_PASSWORD_ENABLED": "true",
         "SMS_ENABLED": "false",
+        "WECHAT_AUTH_ENABLED": "false",
+        "WECHAT_APP_SECRET": "",
+        "WECHAT_AUTH_PEPPER": "",
     }
 )
 

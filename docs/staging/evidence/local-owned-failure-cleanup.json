@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "removed": [
+    {
+      "database": "lensflow_test_1a808dc30ab8ddf2e9e1c4596e8381ae",
+      "oid": 112819,
+      "ownershipVerified": true
+    },
+    {
+      "database": "lensflow_test_6a79aac2d9eac81f9b0378a4c688f3b8",
+      "oid": 120743,
+      "ownershipVerified": true
+    },
+    {
+      "database": "lensflow_test_6d7e219f395bd0aa56ecc68fa4725254",
+      "oid": 30925,
+      "ownershipVerified": true
+    },
+    {
+      "database": "lensflow_test_aefba76bba24186a193d306e8c7f89f9",
+      "oid": 131514,
+      "ownershipVerified": true
+    }
+  ],
+  "remainingNonTemplateDatabases": 0,
+  "scope": "Only fresh S1 local cluster + exact failed trace names/OIDs/owners/markers; not name-only cleanup",
+  "sourceEvidence": [
+    "docs\\staging\\evidence\\pg-s1-first\\tests.log",
+    "docs\\staging\\evidence\\pg-s1-retest-01\\tests.log"
+  ]
+}

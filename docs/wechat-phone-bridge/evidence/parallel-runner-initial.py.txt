@@ -1,0 +1,116 @@
+"""Run the complete suite in three processes, each with its own DB/temp/cache sandbox."""
+
+import json
+import os
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BACKEND = ROOT / "backend"
+OUTPUT = ROOT / "docs/wechat-phone-bridge/evidence"
+OWNED = ROOT / ".agentwork/wechat-phone-bridge"
+
+
+def main():
+    initial = ET.parse(OUTPUT / "full-tests-initial-failure.xml").getroot().findall(".//testcase")
+    files = sorted((BACKEND / "tests").rglob("test_*.py"))
+    weights = {file: 0.0 for file in files}
+    for case in initial:
+        name = case.attrib.get("classname", "")
+        match = [
+            file
+            for file in files
+            if name == ".".join(file.relative_to(BACKEND).with_suffix("").parts)
+            or name.startswith(".".join(file.relative_to(BACKEND).with_suffix("").parts) + ".")
+        ]
+        assert len(match) == 1, "Unmapped prior test case"
+        weights[match[0]] += float(case.attrib.get("time", 0))
+    groups = [{"files": [], "weight": 0.0} for _ in range(3)]
+    for file in sorted(files, key=lambda item: weights[item], reverse=True):
+        group = min(groups, key=lambda item: item["weight"])
+        group["files"].append(file.relative_to(BACKEND).as_posix())
+        group["weight"] += weights[file]
+    processes, logs = [], []
+    for index, group in enumerate(groups):
+        env = {
+            **os.environ,
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "APP_DEBUG": "false",
+            "TEMP": str(OWNED / "tmp"),
+            "TMP": str(OWNED / "tmp"),
+            "DB_TYPE": "sqlite",
+            "DB_SQLITE_PATH": str(OWNED / f"preimport-{index}.sqlite"),
+            "STORAGE_TYPE": "local",
+            "STORAGE_LOCAL_PATH": str(OWNED / f"preimport-{index}"),
+            "WECHAT_AUTH_ENABLED": "false",
+            "SMS_ENABLED": "false",
+        }
+        log = (OUTPUT / f"full-shard-{index}.log").open("w", encoding="utf8")
+        logs.append(log)
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                "-B",
+                "-m",
+                "pytest",
+                *group["files"],
+                "-q",
+                "--tb=short",
+                "-o",
+                f"cache_dir={OWNED / ('cache-' + str(index))}",
+                f"--junitxml={OUTPUT / ('full-shard-' + str(index) + '.xml')}",
+            ],
+            cwd=BACKEND,
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+        )
+        group["pid"] = process.pid
+        processes.append(process)
+    record = {
+        "status": "RUNNING",
+        "scope": "Complete suite, disjoint files, independent sandboxes",
+        "groups": groups,
+    }
+    manifest = OUTPUT / "parallel-run.json"
+    manifest.write_text(json.dumps(record, indent=2), encoding="utf8")
+    last = 0.0
+    while any(process.poll() is None for process in processes):
+        if time.monotonic() - last >= 30:
+            print(
+                "Independent regression processes pending: "
+                + str(sum(process.poll() is None for process in processes)),
+                flush=True,
+            )
+            last = time.monotonic()
+        time.sleep(0.25)
+    for log in logs:
+        log.close()
+    result = ET.Element("testsuites")
+    for index, process in enumerate(processes):
+        groups[index]["exit_code"] = process.returncode
+        tree = ET.parse(OUTPUT / f"full-shard-{index}.xml").getroot()
+        result.extend(list(tree) if tree.tag == "testsuites" else [tree])
+    assert len(result.findall(".//testcase")) == len(initial), "Suite coverage changed"
+    ET.ElementTree(result).write(OUTPUT / "full-tests.xml", encoding="utf-8", xml_declaration=True)
+    (OUTPUT / "full-tests.log").write_text(
+        "\n\n".join(
+            f"Independent shard {index}\n"
+            + (OUTPUT / f"full-shard-{index}.log").read_text(encoding="utf8")
+            for index in range(3)
+        ),
+        encoding="utf8",
+    )
+    record["status"] = "PASS" if all(p.returncode == 0 for p in processes) else "FAIL"
+    record["test_count"] = len(initial)
+    manifest.write_text(json.dumps(record, indent=2), encoding="utf8")
+    print(record["status"] + " complete suite: " + str(len(initial)) + " cases", flush=True)
+    return 0 if record["status"] == "PASS" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

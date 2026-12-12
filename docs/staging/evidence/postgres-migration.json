@@ -1,0 +1,34 @@
+{
+  "status": "VERIFIED_MIGRATION",
+  "head": "c9d1e3f5a767",
+  "tables": 32,
+  "dockerDatabaseOID": 16385,
+  "oldPhoneIdentityPreserved": "PASS",
+  "dangerousWechatDowngradeRefused": "PASS",
+  "evidence": [
+    "server-migration-retest.json",
+    "server-proxy-refresh-serve.json",
+    "pg-s1-final-03/tests.xml"
+  ],
+  "currentRemoteStatus": {
+    "status": "BLOCKED",
+    "code": "SSH_BANNER_TIMEOUT",
+    "lastProbe": {
+      "host": "8.138.5.87",
+      "port": 22,
+      "credentialsSent": false,
+      "timeUTC": "2026-10-23T18:38:34.512040+00:00",
+      "status": "NOT_VERIFIED",
+      "errorType": "TimeoutError",
+      "seconds": 20.02
+    },
+    "lastVerifiedRuntime": "local-tls-edge-retest.json",
+    "lastVerifiedWorkflow": "server-workflow-tls-final.json",
+    "pendingOwnedContainer": "lensflow_s1_7559cb5ce249331c-pg16-audit-01",
+    "pendingTestResult": "NOT_VERIFIED",
+    "existingPublicServicesFinalAvailability": "NOT_VERIFIED",
+    "rootCause": "NOT_VERIFIED",
+    "noAdditionalRemoteLoadSubmittedAfterFailure": true,
+    "required": "Management-console check of only the owned S1 test container and host health"
+  }
+}

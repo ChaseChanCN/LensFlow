@@ -1,4 +1,5 @@
 export { Button } from './Button'
+export { Icon } from './Icon'
 export { Card } from './Card'
 export { Input, Select, Textarea } from './Input'
 export { Badge, StatusBadge } from './Badge'

@@ -1,0 +1,1495 @@
+{
+  "localActualTCP": {
+    "status": "PASS",
+    "scope": "POSTGRES_STAGING_BACKEND_E2E; synthetic identities issued by trusted fixture CLI, not live WeChat/SMS",
+    "ids": {
+      "users": [
+        1,
+        2,
+        3
+      ],
+      "booking": 1,
+      "order": 1,
+      "photos": [
+        1,
+        2,
+        3
+      ],
+      "delivery": 1,
+      "selectionRevision": 3
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 31.0,
+        "bytes": 144,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 31.0,
+        "bytes": 138,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 138,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/health",
+        "status": 200,
+        "duration_ms": 0.0,
+        "bytes": 66,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/ready",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 18,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/docs",
+        "status": 404,
+        "duration_ms": 15.0,
+        "bytes": 22,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/openapi.json",
+        "status": 404,
+        "duration_ms": 0.0,
+        "bytes": 22,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 201,
+        "duration_ms": 32.0,
+        "bytes": 288,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 201,
+        "duration_ms": 15.0,
+        "bytes": 288,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 409,
+        "duration_ms": 0.0,
+        "bytes": 90,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/bookings/1/confirm",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders",
+        "status": 200,
+        "duration_ms": 31.0,
+        "bytes": 328,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/1",
+        "status": 403,
+        "duration_ms": 0.0,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/1/status",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 185,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/1/status",
+        "status": 200,
+        "duration_ms": 15.0,
+        "bytes": 186,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/1/photos",
+        "status": 201,
+        "duration_ms": 31.0,
+        "bytes": 289,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/1/photos",
+        "status": 201,
+        "duration_ms": 47.0,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/1/photos",
+        "status": 201,
+        "duration_ms": 62.0,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/1/status",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 186,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/1/selection-set",
+        "status": 201,
+        "duration_ms": 47.0,
+        "bytes": 297,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/1/photos",
+        "status": 200,
+        "duration_ms": 15.0,
+        "bytes": 261,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 404,
+        "duration_ms": 16.0,
+        "bytes": 70,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 403,
+        "duration_ms": 0.0,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 16.0,
+        "bytes": 522,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 15.0,
+        "bytes": 2244,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 422,
+        "duration_ms": 0.0,
+        "bytes": 134,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 16.0,
+        "bytes": 521,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 15.0,
+        "bytes": 7536,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 422,
+        "duration_ms": 16.0,
+        "bytes": 134,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 401,
+        "duration_ms": 0.0,
+        "bytes": 104,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 401,
+        "duration_ms": 0.0,
+        "bytes": 101,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/1/selection",
+        "status": 200,
+        "duration_ms": 0.0,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/1/selection",
+        "status": 200,
+        "duration_ms": 31.0,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/1/selection",
+        "status": 409,
+        "duration_ms": 0.0,
+        "bytes": 297,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/1/selection",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/1/selection",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 190,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/orders/1/selection/submit",
+        "status": 200,
+        "duration_ms": 31.0,
+        "bytes": 196,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/orders/1/selection/submit",
+        "status": 200,
+        "duration_ms": 0.0,
+        "bytes": 196,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/1",
+        "status": 200,
+        "duration_ms": 15.0,
+        "bytes": 304,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/orders/1/retouch-tasks",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 225,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/retouch-tasks/1/versions",
+        "status": 201,
+        "duration_ms": 16.0,
+        "bytes": 139,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/retouch-tasks/2/versions",
+        "status": 201,
+        "duration_ms": 31.0,
+        "bytes": 139,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/retouch-tasks/1/status",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 113,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/retouch-tasks/2/status",
+        "status": 200,
+        "duration_ms": 15.0,
+        "bytes": 113,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/1/confirm-retouch",
+        "status": 200,
+        "duration_ms": 0.0,
+        "bytes": 113,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/1/delivery",
+        "status": 201,
+        "duration_ms": 79.0,
+        "bytes": 156,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/1/deliveries",
+        "status": 200,
+        "duration_ms": 31.0,
+        "bytes": 232,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 0.0,
+        "bytes": 526,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 47.0,
+        "bytes": 6291456,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 403,
+        "duration_ms": 15.0,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/1/status",
+        "status": 200,
+        "duration_ms": 0.0,
+        "bytes": 180,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/1",
+        "status": 200,
+        "duration_ms": 16.0,
+        "bytes": 296,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 31.0,
+        "bytes": 6291456,
+        "redirect": false
+      }
+    ],
+    "media": [
+      {
+        "variant": "thumbnail",
+        "bytes": 2244,
+        "sha256": "38716bf3adcfabdfa607ca925d38bd52f39944e751b4547ff9ed6316a2230f37",
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store, max-age=0",
+        "vary": "Authorization, Origin",
+        "nosniff": "nosniff"
+      },
+      {
+        "variant": "preview",
+        "bytes": 7536,
+        "sha256": "36269ea7e638bd47e0d7dc436c7e00d3b986a49b51c5087299a07be4bd93badd",
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store, max-age=0",
+        "vary": "Authorization, Origin",
+        "nosniff": "nosniff"
+      }
+    ],
+    "formalDownload": {
+      "bytes": 6291456,
+      "width": 2400,
+      "height": 1800,
+      "sha256": "94841a024b15475084d695e64a0f9d71ff829af59da259c9785ddb5c89072e94",
+      "sourceSHAEqual": true,
+      "contentDisposition": "attachment; filename*=UTF-8''SYNTHETIC_FINAL_6MiB.jpg"
+    },
+    "finalStatus": "ARCHIVED",
+    "fixtureSetup": [
+      "trusted CLI creates synthetic users and signs test JWTs; /auth/me is actually verified"
+    ],
+    "notVerified": [
+      "real platform authorization",
+      "actual client devices",
+      "public HTTPS"
+    ],
+    "independentHealthConnections": 16,
+    "actualTCP": true,
+    "workersRequested": 2,
+    "processTopology": "two independent one-worker FastAPI services; requests alternate, same owned PostgreSQL",
+    "environment": "staging",
+    "database": {
+      "engine": "postgresql",
+      "name": "lensflow_s1_000988438871fa22_app",
+      "oid": 192232,
+      "roleSuperuser": false,
+      "revision": "c9d1e3f5a767"
+    },
+    "disabledIdentityRejected": true,
+    "observedRequestWorkerPIDs": [
+      1988,
+      5716
+    ],
+    "logCredentialScan": "PASS",
+    "backupRestore": {
+      "status": "PASS",
+      "bytes": 128203,
+      "sha256": "b3f757f38baea744c9c9d0756ce8eb5c22723c7bbf7dc29e6eba10d38af3ccc8",
+      "counts": {
+        "users": 3,
+        "bookings": 1,
+        "orders": 1,
+        "photos": 3,
+        "selection_submissions": 1,
+        "retouch_tasks": 2,
+        "deliveries": 1
+      },
+      "restoreToFreshDB": true,
+      "sourceDatabaseUntouched": true,
+      "scratchOID": 192930,
+      "scratchCleaned": true
+    },
+    "databaseCleaned": true
+  },
+  "serverNginxHTTP": {
+    "status": "PASS",
+    "scope": "POSTGRES_STAGING_BACKEND_E2E; synthetic identities issued by trusted fixture CLI, not live WeChat/SMS",
+    "ids": {
+      "users": [
+        7,
+        8,
+        9
+      ],
+      "booking": 3,
+      "order": 3,
+      "photos": [
+        7,
+        8,
+        9
+      ],
+      "delivery": 1,
+      "selectionRevision": 3
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 58.07,
+        "bytes": 161,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 48.38,
+        "bytes": 155,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 49.83,
+        "bytes": 155,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/health",
+        "status": 200,
+        "duration_ms": 43.99,
+        "bytes": 66,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/ready",
+        "status": 200,
+        "duration_ms": 94.19,
+        "bytes": 18,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/docs",
+        "status": 404,
+        "duration_ms": 1.28,
+        "bytes": 146,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/openapi.json",
+        "status": 404,
+        "duration_ms": 0.96,
+        "bytes": 146,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 201,
+        "duration_ms": 71.69,
+        "bytes": 288,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 201,
+        "duration_ms": 56.59,
+        "bytes": 288,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 409,
+        "duration_ms": 51.03,
+        "bytes": 90,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/bookings/3/confirm",
+        "status": 200,
+        "duration_ms": 60.92,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders",
+        "status": 200,
+        "duration_ms": 59.48,
+        "bytes": 328,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/3",
+        "status": 403,
+        "duration_ms": 55.39,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/3/status",
+        "status": 200,
+        "duration_ms": 58.85,
+        "bytes": 185,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/3/status",
+        "status": 200,
+        "duration_ms": 55.06,
+        "bytes": 186,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/3/photos",
+        "status": 201,
+        "duration_ms": 134.48,
+        "bytes": 289,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/3/photos",
+        "status": 201,
+        "duration_ms": 200.49,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/3/photos",
+        "status": 201,
+        "duration_ms": 334.48,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/3/status",
+        "status": 200,
+        "duration_ms": 258.96,
+        "bytes": 186,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/3/selection-set",
+        "status": 201,
+        "duration_ms": 509.09,
+        "bytes": 297,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/3/photos",
+        "status": 200,
+        "duration_ms": 51.78,
+        "bytes": 261,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 404,
+        "duration_ms": 50.95,
+        "bytes": 70,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 403,
+        "duration_ms": 49.02,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 187.96,
+        "bytes": 522,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 581.66,
+        "bytes": 2244,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 422,
+        "duration_ms": 43.18,
+        "bytes": 134,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 48.97,
+        "bytes": 521,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 10.86,
+        "bytes": 7536,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 422,
+        "duration_ms": 42.99,
+        "bytes": 134,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 401,
+        "duration_ms": 43.96,
+        "bytes": 104,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 401,
+        "duration_ms": 58.06,
+        "bytes": 101,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/3/selection",
+        "status": 200,
+        "duration_ms": 50.91,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/3/selection",
+        "status": 200,
+        "duration_ms": 126.98,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/3/selection",
+        "status": 409,
+        "duration_ms": 53.88,
+        "bytes": 297,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/3/selection",
+        "status": 200,
+        "duration_ms": 47.99,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/3/selection",
+        "status": 200,
+        "duration_ms": 152.96,
+        "bytes": 190,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/orders/3/selection/submit",
+        "status": 200,
+        "duration_ms": 190.3,
+        "bytes": 196,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/orders/3/selection/submit",
+        "status": 200,
+        "duration_ms": 66.64,
+        "bytes": 196,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/3",
+        "status": 200,
+        "duration_ms": 150.12,
+        "bytes": 304,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/orders/3/retouch-tasks",
+        "status": 200,
+        "duration_ms": 67.86,
+        "bytes": 225,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/retouch-tasks/1/versions",
+        "status": 201,
+        "duration_ms": 66.1,
+        "bytes": 139,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/retouch-tasks/2/versions",
+        "status": 201,
+        "duration_ms": 53.72,
+        "bytes": 139,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/retouch-tasks/1/status",
+        "status": 200,
+        "duration_ms": 55.05,
+        "bytes": 113,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/retouch-tasks/2/status",
+        "status": 200,
+        "duration_ms": 54.05,
+        "bytes": 113,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/3/confirm-retouch",
+        "status": 200,
+        "duration_ms": 54.92,
+        "bytes": 113,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/3/delivery",
+        "status": 201,
+        "duration_ms": 88.57,
+        "bytes": 156,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/3/deliveries",
+        "status": 200,
+        "duration_ms": 50.01,
+        "bytes": 232,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 50.96,
+        "bytes": 526,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 105.03,
+        "bytes": 6291456,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 403,
+        "duration_ms": 49.61,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/3/status",
+        "status": 200,
+        "duration_ms": 54.16,
+        "bytes": 180,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/3",
+        "status": 200,
+        "duration_ms": 55.8,
+        "bytes": 296,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 57.98,
+        "bytes": 6291456,
+        "redirect": false
+      }
+    ],
+    "media": [
+      {
+        "variant": "thumbnail",
+        "bytes": 2244,
+        "sha256": "3518cb0cda05945ffb476c719e418eb5d3bdb342f328f7efe7b4d727123183de",
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store, max-age=0",
+        "vary": "Authorization, Origin",
+        "nosniff": "nosniff"
+      },
+      {
+        "variant": "preview",
+        "bytes": 7536,
+        "sha256": "c3c2ef855be562d9d06f333b95867ef5c8b131e4b96cbe117b79d91af1751491",
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store, max-age=0",
+        "vary": "Authorization, Origin",
+        "nosniff": "nosniff"
+      }
+    ],
+    "formalDownload": {
+      "bytes": 6291456,
+      "width": 2400,
+      "height": 1800,
+      "sha256": "94841a024b15475084d695e64a0f9d71ff829af59da259c9785ddb5c89072e94",
+      "sourceSHAEqual": true,
+      "contentDisposition": "attachment; filename*=UTF-8''SYNTHETIC_FINAL_6MiB.jpg"
+    },
+    "finalStatus": "ARCHIVED",
+    "fixtureSetup": [
+      "trusted CLI creates synthetic users and signs test JWTs; /auth/me is actually verified"
+    ],
+    "notVerified": [
+      "real platform authorization",
+      "actual client devices",
+      "public HTTPS"
+    ],
+    "transport": "actual isolated Docker network, Nginx HTTP, FastAPI and PostgreSQL",
+    "syntheticNamespace": "synthetic-7759486e69c754a6",
+    "transportScheme": "LOOPBACK_HTTP"
+  },
+  "serverNginxLocalTLS": {
+    "status": "PASS",
+    "scope": "POSTGRES_STAGING_BACKEND_E2E; synthetic identities issued by trusted fixture CLI, not live WeChat/SMS",
+    "ids": {
+      "users": [
+        10,
+        11,
+        12
+      ],
+      "booking": 4,
+      "order": 4,
+      "photos": [
+        10,
+        11,
+        12
+      ],
+      "delivery": 2,
+      "selectionRevision": 3
+    },
+    "requests": [
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 58.9,
+        "bytes": 162,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 47.46,
+        "bytes": 156,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/auth/me",
+        "status": 200,
+        "duration_ms": 46.02,
+        "bytes": 156,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/health",
+        "status": 200,
+        "duration_ms": 43.83,
+        "bytes": 66,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/ready",
+        "status": 200,
+        "duration_ms": 93.91,
+        "bytes": 18,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/docs",
+        "status": 404,
+        "duration_ms": 44.18,
+        "bytes": 22,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/openapi.json",
+        "status": 404,
+        "duration_ms": 47.9,
+        "bytes": 22,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 201,
+        "duration_ms": 72.11,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 201,
+        "duration_ms": 51.88,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/bookings",
+        "status": 409,
+        "duration_ms": 50.8,
+        "bytes": 90,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/bookings/4/confirm",
+        "status": 200,
+        "duration_ms": 58.1,
+        "bytes": 292,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders",
+        "status": 200,
+        "duration_ms": 59.07,
+        "bytes": 328,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/4",
+        "status": 403,
+        "duration_ms": 48.93,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/4/status",
+        "status": 200,
+        "duration_ms": 65.91,
+        "bytes": 187,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/4/status",
+        "status": 200,
+        "duration_ms": 53.9,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/4/photos",
+        "status": 201,
+        "duration_ms": 130.64,
+        "bytes": 290,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/4/photos",
+        "status": 201,
+        "duration_ms": 275.64,
+        "bytes": 291,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/4/photos",
+        "status": 201,
+        "duration_ms": 1269.61,
+        "bytes": 291,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/4/status",
+        "status": 200,
+        "duration_ms": 840.44,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/4/selection-set",
+        "status": 201,
+        "duration_ms": 192.86,
+        "bytes": 299,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/4/photos",
+        "status": 200,
+        "duration_ms": 57.55,
+        "bytes": 263,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 404,
+        "duration_ms": 54.2,
+        "bytes": 70,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 403,
+        "duration_ms": 49.9,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 53.03,
+        "bytes": 525,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 29.58,
+        "bytes": 2244,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 422,
+        "duration_ms": 44.24,
+        "bytes": 134,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 50.07,
+        "bytes": 524,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 13.54,
+        "bytes": 7536,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 422,
+        "duration_ms": 44.18,
+        "bytes": 134,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 401,
+        "duration_ms": 45.07,
+        "bytes": 104,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 401,
+        "duration_ms": 44.9,
+        "bytes": 101,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/4/selection",
+        "status": 200,
+        "duration_ms": 49.87,
+        "bytes": 188,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/4/selection",
+        "status": 200,
+        "duration_ms": 64.64,
+        "bytes": 189,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/4/selection",
+        "status": 409,
+        "duration_ms": 61.36,
+        "bytes": 298,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/4/selection",
+        "status": 200,
+        "duration_ms": 49.89,
+        "bytes": 189,
+        "redirect": false
+      },
+      {
+        "method": "PUT",
+        "endpoint": "/api/v1/customer/orders/4/selection",
+        "status": 200,
+        "duration_ms": 64.86,
+        "bytes": 192,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/orders/4/selection/submit",
+        "status": 200,
+        "duration_ms": 113.84,
+        "bytes": 198,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/orders/4/selection/submit",
+        "status": 200,
+        "duration_ms": 51.04,
+        "bytes": 198,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/4",
+        "status": 200,
+        "duration_ms": 75.92,
+        "bytes": 304,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/orders/4/retouch-tasks",
+        "status": 200,
+        "duration_ms": 80.92,
+        "bytes": 227,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/retouch-tasks/3/versions",
+        "status": 201,
+        "duration_ms": 173.91,
+        "bytes": 139,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/retouch-tasks/4/versions",
+        "status": 201,
+        "duration_ms": 106.04,
+        "bytes": 139,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/retouch-tasks/3/status",
+        "status": 200,
+        "duration_ms": 78.11,
+        "bytes": 114,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/retouch-tasks/4/status",
+        "status": 200,
+        "duration_ms": 71.48,
+        "bytes": 114,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/4/confirm-retouch",
+        "status": 200,
+        "duration_ms": 62.39,
+        "bytes": 114,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/orders/4/delivery",
+        "status": 201,
+        "duration_ms": 220.29,
+        "bytes": 156,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/4/deliveries",
+        "status": 200,
+        "duration_ms": 66.22,
+        "bytes": 232,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 201,
+        "duration_ms": 80.6,
+        "bytes": 528,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 110.32,
+        "bytes": 6291456,
+        "redirect": false
+      },
+      {
+        "method": "POST",
+        "endpoint": "/api/v1/customer/media-grants",
+        "status": 403,
+        "duration_ms": 47.71,
+        "bytes": 62,
+        "redirect": false
+      },
+      {
+        "method": "PATCH",
+        "endpoint": "/api/v1/orders/4/status",
+        "status": 200,
+        "duration_ms": 80.91,
+        "bytes": 182,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/orders/4",
+        "status": 200,
+        "duration_ms": 48.1,
+        "bytes": 296,
+        "redirect": false
+      },
+      {
+        "method": "GET",
+        "endpoint": "/api/v1/customer/media",
+        "status": 200,
+        "duration_ms": 138.63,
+        "bytes": 6291456,
+        "redirect": false
+      }
+    ],
+    "media": [
+      {
+        "variant": "thumbnail",
+        "bytes": 2244,
+        "sha256": "3518cb0cda05945ffb476c719e418eb5d3bdb342f328f7efe7b4d727123183de",
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store, max-age=0",
+        "vary": "Authorization, Origin",
+        "nosniff": "nosniff"
+      },
+      {
+        "variant": "preview",
+        "bytes": 7536,
+        "sha256": "02f6887096f2975a24747d79aca6c9a8b92be797332bde45fab44625a6aa610b",
+        "contentType": "image/jpeg",
+        "cacheControl": "private, no-store, max-age=0",
+        "vary": "Authorization, Origin",
+        "nosniff": "nosniff"
+      }
+    ],
+    "formalDownload": {
+      "bytes": 6291456,
+      "width": 2400,
+      "height": 1800,
+      "sha256": "94841a024b15475084d695e64a0f9d71ff829af59da259c9785ddb5c89072e94",
+      "sourceSHAEqual": true,
+      "contentDisposition": "attachment; filename*=UTF-8''SYNTHETIC_FINAL_6MiB.jpg"
+    },
+    "finalStatus": "ARCHIVED",
+    "fixtureSetup": [
+      "trusted CLI creates synthetic users and signs test JWTs; /auth/me is actually verified"
+    ],
+    "notVerified": [
+      "real platform authorization",
+      "actual client devices",
+      "public HTTPS"
+    ],
+    "transport": "actual isolated Docker network, Nginx HTTP, FastAPI and PostgreSQL",
+    "syntheticNamespace": "synthetic-aa6f9a7b741ba3e1",
+    "transportScheme": "LOCAL_TLS_ONLY"
+  },
+  "authenticationBoundary": "Trusted operator fixture creates synthetic User and signs backend JWT; /auth/me is real. Controlled WeChat/SMS tests are separate; no live authorization claim."
+}

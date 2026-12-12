@@ -1,0 +1,22 @@
+{
+  "changed": [
+    "frontend/src/App.tsx",
+    "frontend/src/utils/businessNavigation.ts",
+    "frontend/src/components/workspace/DashboardOrderTask.tsx",
+    "frontend/src/components/workspace/WorkActivity.tsx"
+  ],
+  "new": [
+    "frontend/src/utils/dashboardPreviewNavigation.test.ts",
+    "frontend/src/components/workspace/R3FeaturedProject.tsx",
+    "frontend/src/components/workspace/useR3Project.ts",
+    "frontend/src/pages/photographer/dashboard-r3.css",
+    "frontend/src/pages/photographer/DashboardR3Preview.test.tsx",
+    "frontend/src/pages/photographer/DashboardR3Preview.tsx"
+  ],
+  "missing": [],
+  "headUnchanged": true,
+  "priorGitEntriesPreserved": true,
+  "originalDataChanged": [],
+  "r2PageAndCssUnchanged": true,
+  "backendUnchanged": true
+}

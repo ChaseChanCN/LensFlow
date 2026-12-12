@@ -1,0 +1,6 @@
+{
+  "operation": "host_summary",
+  "host": "8.138.5.87",
+  "mode": "READ_ONLY_DIAGNOSTICS",
+  "resource": "8.138.5.87"
+}

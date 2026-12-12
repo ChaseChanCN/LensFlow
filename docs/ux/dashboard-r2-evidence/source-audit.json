@@ -1,0 +1,29 @@
+{
+  "source_files_checked": 426,
+  "changed_files": [
+    "frontend/src/utils/workActivity.test.ts",
+    "frontend/src/utils/workActivity.ts",
+    "frontend/src/components/workspace/RecentRenditionSummary.test.tsx",
+    "frontend/src/components/workspace/RecentRenditionSummary.tsx",
+    "frontend/src/components/workspace/work-activity.css",
+    "frontend/src/components/workspace/WorkActivity.test.tsx",
+    "frontend/src/components/workspace/WorkActivity.tsx",
+    "frontend/src/pages/photographer/dashboard-blueprint.css",
+    "frontend/src/pages/photographer/DashboardPage.test.tsx",
+    "frontend/src/pages/photographer/DashboardPage.tsx"
+  ],
+  "unexpected_source_changes": [],
+  "data_files_checked": 19,
+  "data_changed": [],
+  "head_unchanged": true,
+  "original_git_entries_missing": [],
+  "protected_implementations_unchanged": true,
+  "protected_files": [
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/pages/photographer/OrdersPage.tsx",
+    "frontend/src/pages/photographer/PhotoEditorPage.tsx",
+    "frontend/src/components/workspace/DashboardOrderTask.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/utils/dashboardTasks.ts"
+  ]
+}

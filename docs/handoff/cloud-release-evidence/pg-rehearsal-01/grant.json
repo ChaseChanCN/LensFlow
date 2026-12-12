@@ -1,0 +1,12 @@
+{
+  "approved": true,
+  "planSHA256": "5faaa1043a87d0bc5ec3883d2f64720f79b558ee5bc84dff2eaa1fc65749fcc9",
+  "issuedAt": "2026-11-10T13:02:14.1782168+00:00",
+  "expiresAt": "2026-11-10T17:02:14.1782168+00:00",
+  "userReference": "Current user Cloud Release Phase B expressly authorizes private consistent backup and disposable restore migration rehearsal. Latest continue. Fresh schema-only scope, no live source migration/service replacement/admin exception/provider calls.",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "operation": "PG_RESTORE_SCHEMA_ONLY",
+  "sourceDatabaseMigration": false
+}

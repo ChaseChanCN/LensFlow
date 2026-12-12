@@ -1,0 +1,32 @@
+{
+  "/health": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "app": "LensFlow",
+      "env": "development",
+      "version": "0.1.0"
+    }
+  },
+  "/ready": {
+    "status": 200,
+    "body": {
+      "status": "ready"
+    }
+  },
+  "frontend": {
+    "status": 200,
+    "current_vite_source": true
+  },
+  "existing_demo": {
+    "revision": "f2b4c6d8e090",
+    "orders": 1,
+    "photos": 7
+  },
+  "original_resource_checkpoint_unchanged": {
+    "files": 17,
+    "changed": []
+  },
+  "migration_run": false,
+  "seed_run": false
+}

@@ -1,0 +1,20 @@
+{
+  "status": "BROWSER_AND_LOCAL_API_VERIFIED",
+  "environment": "ISOLATED_LOCAL_API",
+  "realProviderCalls": 0,
+  "smsTransport": "MOCK",
+  "checks": [
+    "founder identity protected, availability initially off",
+    "real UI save exposes founder in shared B/C directory without role change",
+    "1440px light and 390px dark have no horizontal overflow",
+    "customer can book the enabled founder through real local API",
+    "B confirmation selects the same enabled founder and creates real order",
+    "turning availability off removes founder from shared directory",
+    "new bookings refused after disabling; existing order and admin access retained",
+    "refresh restores persisted availability; no uncaught browser exceptions"
+  ],
+  "captures": [
+    "admin-bookable-1440-light.png",
+    "admin-bookable-390-dark.png"
+  ]
+}

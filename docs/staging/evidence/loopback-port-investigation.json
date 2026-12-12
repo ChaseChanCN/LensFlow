@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "{\"8080/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"33829\"}],\"8443/tcp\":[{\"HostIp\":\"127.0.0.1\",\"HostPort\":\"49183\"}]} {} {\"lensflow_s1_7559cb5ce249331c_isolated\":{\"IPAMConfig\":null,\"Links\":null,\"Aliases\":[\"lensflow_s1_7559cb5ce249331c-proxy-1\",\"proxy\"],\"MacAddress\":\"16:a4:bc:00:27:b4\",\"DriverOpts\":null,\"GwPriority\":0,\"NetworkID\":\"8552808f84ec3061786a056183eb6109ac2b87c10d58309a066e34784bd69489\",\"EndpointID\":\"06c34b7491c287a625df29ad7b7e983045b519528eb055ed368fbbc8ce8a48ba\",\"Gateway\":\"\",\"IPAddress\":\"172.17.0.4\",\"IPPrefixLen\":16,\"IPv6Gateway\":\"\",\"GlobalIPv6Address\":\"\",\"GlobalIPv6PrefixLen\":0,\"DNSNames\":[\"lensflow_s1_7559cb5ce249331c-proxy-1\",\"proxy\",\"4fe2c3dbffe3\"]}}\n    listen 8080 default_server;\n    server_name _;\n    listen 8443 ssl;\n    server_name localhost proxy;\n0\n",
+  "stderr": ""
+}

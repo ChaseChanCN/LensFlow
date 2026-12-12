@@ -152,7 +152,10 @@ def test_order_and_photo_sql_pagination_no_n_plus_one(client, bridge_case):
 
 def test_booking_retry_recovery_mismatch_and_scope(client, bridge_case):
     db, users, *_ = bridge_case
+    from tests.tenant_fixtures import approved_studio
+
     body = {
+        "company_id": approved_studio(db, users[0]),
         "shoot_type": "portrait",
         "preferred_date": "2026-12-31",
         "contact_info": "123",

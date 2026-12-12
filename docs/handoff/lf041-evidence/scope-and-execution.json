@@ -1,0 +1,22 @@
+{
+  "task": "LF-041",
+  "formalInstructionPath": "C:\\Users\\Chase\\.codex\\attachments\\0cd1ff90-9107-4db3-b6d0-18f9e149e86c\\已粘贴的文本.txt",
+  "formalInstructionSHA256": "49e263dc5d9832f0b7dd4b2adf0788f2d792f03700b94b9a01ee8ccff5e78df8",
+  "mode": "Read-only Git/source/archive/log/AST audit; new reports/evidence only",
+  "previousDevelopmentPreserved": true,
+  "newApplicationTests": 0,
+  "newDatabaseConnections": 0,
+  "migrationsExecuted": 0,
+  "sshConnections": 0,
+  "providerCalls": 0,
+  "productionRequests": 0,
+  "dockerOperations": 0,
+  "businessSourceWritesAfterFormalInstruction": 0,
+  "excludedFromThisAudit": "Earlier broad development before the pasted scope; explicitly recorded in pre-audit-development-provenance.json",
+  "warnings": [
+    "No current published WeChat package identity",
+    "No current online image/schema verification",
+    "No PG16.15 restored production copy",
+    "Source frozen after premature development, not pristine f3"
+  ]
+}

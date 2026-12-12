@@ -1,0 +1,137 @@
+{
+  "scope": "LOCAL_TOOL_FILES_NOT_A_DEPLOYED_RELEASE",
+  "sourceFiles": [
+    {
+      "file": "scripts/staging_recovery/__init__.py",
+      "sha256": "c3b8f3f48a90a0cf990ae1bf108da76a2f7059018ddfa69bfd5ea00993ecff25"
+    },
+    {
+      "file": "scripts/staging_recovery/analyze_resource_budget.py",
+      "sha256": "d73c225846b6bcf765c5a83d583da7d6c0833166052c8716859a29239804b2ce"
+    },
+    {
+      "file": "scripts/staging_recovery/audit_frozen_evidence.py",
+      "sha256": "1ed38d6c1712a3de7380091bebdc504e4e0ad735efd83bfe2f92c3598527b5cd"
+    },
+    {
+      "file": "scripts/staging_recovery/build_incident_timeline.py",
+      "sha256": "cc86065ac8c68c5f87d223389d91984b63adba60aed2adbe33f055f57d0b8867"
+    },
+    {
+      "file": "scripts/staging_recovery/check_release_lineage.py",
+      "sha256": "5edf8d277879e4ed7759b7061236a69f3d803c43f3a35981fe7dbcce06b1f712"
+    },
+    {
+      "file": "scripts/staging_recovery/common.py",
+      "sha256": "f00908c35550d6f0039b08b730c63206c32e7c9af24242eb90e42b7c907ad9ef"
+    },
+    {
+      "file": "scripts/staging_recovery/finalize_local.py",
+      "sha256": "fee316f4e38e9c39f79a0a8cce32a0ba640cf9bab98388e744a2d5f613644b85"
+    },
+    {
+      "file": "scripts/staging_recovery/inspect_configuration.py",
+      "sha256": "6293e4e4c5ffa915776e536210c6628173a16ecfb2556b1b5fa92fb80c02bbad"
+    },
+    {
+      "file": "scripts/staging_recovery/package_candidate.py",
+      "sha256": "47aa10e4a5c9650ef7f2452d423d3a3fbe6696eb3cc1817f8a7ac39f42cf065f"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/__init__.py",
+      "sha256": "ec246756b57ec3957ea6b333b7527cbaae99a3bfeaca8b29750dfec4b8962adc"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/assess_incident_hypotheses.py",
+      "sha256": "4a3350c1b4ac71473fcb1e0b19006ca950605eccce014ceb7b2c7282fd3cead3"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/authorization_scope.py",
+      "sha256": "2fe174192928442b6bef61cc4bc51901160ac99f7261e1aebd54de8329c7c3bc"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/build_remote_readonly_report.py",
+      "sha256": "b0587953ca184220c343e9a8a0423adc0d034de97a1e3929c54743de6a516b06"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/common.py",
+      "sha256": "8552d9f2ae4ecc2e03f63b245aca41901612e318842c6d68b010c663c3a619da"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/compare_host_snapshots.py",
+      "sha256": "f1e87c80e74815c34db6c45c10f9de54d36e46dda59854c2114709aed9fc9622"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/project_remote_evidence.py",
+      "sha256": "dc1836da1a79379a3da3f1e35af4ceebc01d8f353e5120e152eaee25316d28c4"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/tests/test_readonly_evidence.py",
+      "sha256": "9f515e4035abcd73261268c0478ab7d133b9ea2173a46d795504dc66a2c0d065"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/validate_observation_provenance.py",
+      "sha256": "bde9e0368ea5d0f82d8cf97a4710df9013355801d5960581b80df2529a632687"
+    },
+    {
+      "file": "scripts/staging_recovery/redact_diagnostics.py",
+      "sha256": "ddb3cb3c941b17451d3dcc0ae7bb9ff8a6f970d0bc03f3d0fa35f95b4b57e728"
+    },
+    {
+      "file": "scripts/staging_recovery/tests/test_capsule.py",
+      "sha256": "44dcdae0dfb169ed9bbe48d03caeea80ad3a8665b8d02d47f76acf863a949659"
+    },
+    {
+      "file": "scripts/staging_recovery/tests/test_safety.py",
+      "sha256": "f022f43a88f4ccc440b050a5bc5861c7d0402e701bb45582baf9ff61ffb31ebe"
+    },
+    {
+      "file": "scripts/staging_recovery/validate_recovery_plan.py",
+      "sha256": "9ff6a42172fe108f16ff5e342e58c27a920bd01e06ef7455a1349ab0de613111"
+    },
+    {
+      "file": "scripts/staging_recovery/validate_resource_identity.py",
+      "sha256": "f7a72e512990e597a6d499551f843db1cf0126a956fff546d5c6c04e0e27e2f2"
+    }
+  ],
+  "r2Files": [
+    {
+      "file": "scripts/staging_recovery/r2/__init__.py",
+      "sha256": "ec246756b57ec3957ea6b333b7527cbaae99a3bfeaca8b29750dfec4b8962adc"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/assess_incident_hypotheses.py",
+      "sha256": "4a3350c1b4ac71473fcb1e0b19006ca950605eccce014ceb7b2c7282fd3cead3"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/authorization_scope.py",
+      "sha256": "2fe174192928442b6bef61cc4bc51901160ac99f7261e1aebd54de8329c7c3bc"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/build_remote_readonly_report.py",
+      "sha256": "b0587953ca184220c343e9a8a0423adc0d034de97a1e3929c54743de6a516b06"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/common.py",
+      "sha256": "8552d9f2ae4ecc2e03f63b245aca41901612e318842c6d68b010c663c3a619da"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/compare_host_snapshots.py",
+      "sha256": "f1e87c80e74815c34db6c45c10f9de54d36e46dda59854c2114709aed9fc9622"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/project_remote_evidence.py",
+      "sha256": "dc1836da1a79379a3da3f1e35af4ceebc01d8f353e5120e152eaee25316d28c4"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/tests/test_readonly_evidence.py",
+      "sha256": "9f515e4035abcd73261268c0478ab7d133b9ea2173a46d795504dc66a2c0d065"
+    },
+    {
+      "file": "scripts/staging_recovery/r2/validate_observation_provenance.py",
+      "sha256": "bde9e0368ea5d0f82d8cf97a4710df9013355801d5960581b80df2529a632687"
+    }
+  ],
+  "syntax": "PASS",
+  "bytecodeWritten": false
+}

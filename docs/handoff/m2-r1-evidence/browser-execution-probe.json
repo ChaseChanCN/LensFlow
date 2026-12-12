@@ -1,0 +1,9 @@
+{
+  "exit_code": 0,
+  "dom_observed": false,
+  "stdout_bytes": 0,
+  "stderr_bytes": 0,
+  "seconds": 0.062,
+  "security_flags_changed": false,
+  "real_page_interactions": false
+}

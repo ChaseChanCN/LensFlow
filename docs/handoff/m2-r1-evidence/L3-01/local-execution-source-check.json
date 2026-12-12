@@ -1,0 +1,12 @@
+{
+  "upload": {
+    "bytes": 13911,
+    "compressedCommandPayloadBytes": 7100,
+    "sourceSHA256": "d34d985116e85ba63f14d8c809c468ec42c1f33190576e135292a4aba72bf7ae"
+  },
+  "execute": {
+    "bytes": 31930,
+    "compressedCommandPayloadBytes": 12976,
+    "sourceSHA256": "3e761615ca677c4576d02c2a0ec53fce45e53ed431c736ba4edb36710628ebc6"
+  }
+}

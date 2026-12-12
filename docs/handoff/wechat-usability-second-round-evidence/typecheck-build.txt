@@ -1,0 +1,18 @@
+TypeScript typecheck and build passed.
+Verified 16 corresponding runtime scripts:
+miniprogram/pages/booking/booking.js
+miniprogram/pages/customer-delivery/customer-delivery.js
+miniprogram/pages/customer-gallery/customer-gallery.js
+miniprogram/pages/home/home.js
+miniprogram/pages/login/login.js
+miniprogram/pages/photo-viewer/photo-viewer.js
+miniprogram/pages/retouch-review/retouch-review.js
+miniprogram/pages/selection-review/selection-review.js
+miniprogram/pages/service-order/service-order.js
+miniprogram/services/bookings.js
+miniprogram/services/delivery-download.js
+miniprogram/services/delivery-runtime.js
+miniprogram/services/gallery-controller.js
+miniprogram/services/gallery-runtime.js
+miniprogram/services/selection-controller.js
+miniprogram/services/service-orders.js

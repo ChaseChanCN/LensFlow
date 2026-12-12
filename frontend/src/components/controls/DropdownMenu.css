@@ -1,0 +1,123 @@
+/* LensFlow Unified Controls - DropdownMenu Component */
+
+.lf-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.lf-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--mat-control);
+  border: 1px solid var(--mat-border);
+  border-radius: var(--radius-full);
+  color: var(--mat-text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.lf-dropdown-trigger:hover:not(:disabled) {
+  background: var(--mat-button-hover);
+  border-color: var(--mat-hover-border);
+}
+
+.lf-dropdown-trigger:focus-visible {
+  outline: 2px solid var(--mat-focus);
+  outline-offset: 2px;
+}
+
+.lf-dropdown-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lf-dropdown-menu {
+  position: fixed;
+  overflow-y: auto;
+  min-width: 200px;
+  max-width: min(300px, calc(100vw - 16px));
+  background: var(--mat-panel);
+  border: 1px solid var(--mat-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  padding: 6px;
+  list-style: none;
+  margin: 0;
+}
+
+.lf-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--mat-text);
+  cursor: pointer;
+  transition: background-color 0.1s;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  width: 100%;
+  text-align: left;
+}
+
+.lf-dropdown-item:hover:not(:disabled) {
+  background: var(--mat-hover);
+}
+.lf-dropdown-item:focus-visible { outline:2px solid var(--mat-focus); outline-offset:-3px; background:var(--mat-hover); }
+.lf-dropdown-trigger { white-space:nowrap; }
+
+.lf-dropdown-item:active:not(:disabled) {
+  background: var(--mat-button-hover);
+}
+
+.lf-dropdown-item:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lf-dropdown-item-icon {
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--mat-accent);
+}
+
+.lf-dropdown-item-label {
+  flex: 1;
+}
+
+.lf-dropdown-item-shortcut {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--mat-muted);
+}
+
+.lf-dropdown-separator {
+  height: 1px;
+  background: var(--mat-line);
+  margin: 6px 0;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .lf-dropdown-trigger {
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+
+  .lf-dropdown-menu {
+    min-width: 180px;
+  }
+
+  .lf-dropdown-item {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

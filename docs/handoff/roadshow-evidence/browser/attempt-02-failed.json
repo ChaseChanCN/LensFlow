@@ -1,0 +1,15 @@
+{
+  "status": "NOT_VERIFIED",
+  "environment": "LOCAL_ISOLATED_REAL_API",
+  "smsTransport": "MOCK",
+  "realProviderCalls": 0,
+  "checks": [
+    "B SMS form registers a pending company/founder via real isolated API (Mock SMS)"
+  ],
+  "captures": [
+    "01-company-pending.png"
+  ],
+  "companyId": 1,
+  "error": "PAGE_STATE_TIMEOUT: location.pathname==='/platform/companies'&&document.body.textContent.includes('Roadshow 浏览器工作室')",
+  "visibleAlerts": []
+}

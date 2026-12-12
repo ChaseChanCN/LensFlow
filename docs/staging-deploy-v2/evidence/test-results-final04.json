@@ -1,0 +1,17 @@
+{
+  "unitEvidence": "test-results-final03.json",
+  "unitLog": "safety-tests-final03.log",
+  "passed": 637,
+  "skipped": 1,
+  "lintCommand": [
+    "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "ruff",
+    "check",
+    "scripts/staging_deploy_v2"
+  ],
+  "lintExitCode": 0,
+  "lintLog": "lint-final04.log",
+  "finalChangeAfterUnitRun": "Only a justified S102 lint comment for executing the fixed probe source with subprocess fully replaced by a no-network test double. No semantic code change.",
+  "realNetworkCallsInTests": false
+}

@@ -1,0 +1,25 @@
+{
+  "mode": "READONLY_ONLY",
+  "target": "root@8.138.5.87:22",
+  "fingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "maxConnections": 1,
+  "maxPasswordPrompts": 1,
+  "clientSeconds": 120,
+  "remoteSeconds": 60,
+  "maximumWindowHours": 4,
+  "remoteWritesAuthorized": false,
+  "bindings": {
+    "deploy\\m2-r1\\remote_precheck.py": "5a5a695769382bd4d5bfc558f478da6ae58ec8988f1d3d1621653f38044cfcda",
+    "deploy\\m2-r1\\READONLY_SCOPE.md": "e5e6d5e19abb8a6eb14a125033615db7322ebfd7422c09f1989bdb2281092a72",
+    "scripts\\m2_r1_preflight.py": "00e49396630e89c3dc349fff356ef0df79668d676192c4a925eb345d2b833df0",
+    "scripts\\staging_deploy_v3\\native_preflight.py": "4c753878e7bb95282c1f94509270ba5418011def3e0a2c66198243158a9a54ea",
+    "scripts\\staging_deploy_v3\\preflight_program.py": "d6f417ec78101c2700a7e78e05b9837bb12ff7d3032e4a8a3d0e53353876753a",
+    "scripts\\staging_v2\\common.py": "ba7b5085b229bb68d475f16328857f54625481b50ad871926924860ee7254ca9",
+    "scripts\\run-approved-m2-r1-precheck.cmd": "91066661f42f9e7644d6465140c6f35d03a0f426644342bff9cc159f270ed073"
+  },
+  "pinSHA256": "d094aad44b2e36e6de780e6e4bc5e187e3e6332f74ea71bac22a82ae1d826c6e",
+  "sshSHA256": "98d447730047f5df91373e852d057928a921c3d1e89938700ab656ba84b19dc8",
+  "oldGrantReused": false,
+  "pythonExecutable": "C:\\Users\\Chase\\Desktop\\LensFlow\\.agentwork\\design-system\\p5-venv\\Scripts\\python.exe",
+  "pythonSHA256": "0b471133e110cfb53a061cad528ce8e517d7b9ac41a0a396c39ad795a487fc14"
+}

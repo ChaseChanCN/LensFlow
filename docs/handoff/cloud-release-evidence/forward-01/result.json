@@ -1,0 +1,44 @@
+{
+  "status": "NOT_VERIFIED",
+  "sourceMigrated": true,
+  "sourcePromoted": true,
+  "migrationRepeated": false,
+  "administratorGrantRepeated": false,
+  "apiDeployed": false,
+  "webPublished": false,
+  "automaticRollback": false,
+  "beforeServices": {
+    "api": {
+      "id": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+      "state": "exited",
+      "running": false,
+      "health": "unhealthy",
+      "oom": false,
+      "restarts": 0,
+      "imageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583"
+    },
+    "proxy": {
+      "id": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+      "state": "running",
+      "running": true,
+      "health": "unhealthy",
+      "oom": false,
+      "restarts": 0,
+      "imageID": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df"
+    },
+    "db": {
+      "id": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507",
+      "state": "running",
+      "running": true,
+      "health": "healthy",
+      "oom": false,
+      "restarts": 0,
+      "imageID": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+    }
+  },
+  "reason": "AttributeError",
+  "recoveryRequired": "FORWARD_REPAIR_NO_AUTOMATIC_OLD_AUTH_ROLLBACK",
+  "connectionClosed": true,
+  "at": "2026-11-11T11:41:41.945583+00:00",
+  "planSHA256": "3b6dfd6e38823c373d824d51100d2e7412b56b43dd11ce4e1417b8862d20b863"
+}

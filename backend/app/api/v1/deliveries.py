@@ -22,6 +22,7 @@ from app.services.customer_workflow import order_access
 from app.services.notification_service import send_notification
 from app.services.order_state import OrderStateMachine, OrderStatus
 from app.services.storage import get_storage
+from app.services.tenancy import require_photographer_capability
 
 MAX_FILE_SIZE = 100 * 1024 * 1024
 ALLOWED_MIME = {"image/jpeg", "image/png", "application/zip"}
@@ -41,6 +42,7 @@ def upload_delivery(
     db: Session = Depends(get_db),
 ):
     order = order_access(db, order_id, current_user, lock=True)
+    require_photographer_capability(db, current_user, order.company_id)
 
     if order.status != OrderStatus.WAITING_DELIVERY.value:
         raise ConflictException(message="Order must be in WAITING_DELIVERY state")
@@ -111,8 +113,6 @@ def get_delivery(
 
     if current_user.role == "client" and order.client_id != current_user.id:
         raise ForbiddenException(detail="Access denied")
-    if current_user.role == "photographer" and order.photographer_id != current_user.id:
-        raise ForbiddenException(detail="Access denied")
 
     if order.status not in DELIVERY_STATES:
         raise NotFoundException("Published delivery")
@@ -136,13 +136,10 @@ def download_delivery(
     if not delivery:
         raise NotFoundException("Delivery")
 
-    order = db.query(Order).filter(Order.id == delivery.order_id).first()
-    if not order:
-        raise NotFoundException("Order")
+    order = order_access(db, delivery.order_id, current_user,
+                         lock=current_user.role == "photographer")
 
     if current_user.role == "client" and order.client_id != current_user.id:
-        raise ForbiddenException(detail="Access denied")
-    if current_user.role == "photographer" and order.photographer_id != current_user.id:
         raise ForbiddenException(detail="Access denied")
 
     if order.status not in DELIVERY_STATES:

@@ -1,0 +1,86 @@
+Command: python -m pytest -v -ra --tb=short tests/test_unified_orders.py tests/test_unified_flow.py tests/test_orders.py tests/test_customer_bridge.py -p no:cacheprovider
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+ISOLATED SQLite: C:/Users/Chase/Desktop/LensFlow/.agentwork/lf043-sqlite-verified-f254b3426e7f4d299822d1139a8af123/lensflow-pytest-yydl5eqa/test.sqlite; storage sandbox: C:\Users\Chase\Desktop\LensFlow\.agentwork\lf043-sqlite-verified-f254b3426e7f4d299822d1139a8af123\lensflow-pytest-yydl5eqa
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend
+configfile: pyproject.toml
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 67 items
+
+tests/test_unified_orders.py::test_unified_identity_survives_confirmation_and_reopen PASSED [  1%]
+tests/test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[legacy_match] PASSED [  2%]
+tests/test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[company_match] PASSED [  4%]
+tests/test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[other_customer] PASSED [  5%]
+tests/test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[other_company] PASSED [  7%]
+tests/test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[matching_production] PASSED [  8%]
+tests/test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[different_customer] PASSED [ 10%]
+tests/test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[different_company] PASSED [ 11%]
+tests/test_unified_orders.py::test_unified_cancel_retains_same_order_and_is_idempotent PASSED [ 13%]
+tests/test_unified_orders.py::test_unified_owner_isolation_and_cursor_binding PASSED [ 14%]
+tests/test_unified_orders.py::test_unified_server_keyset_more_than_first_twenty PASSED [ 16%]
+tests/test_unified_orders.py::test_unified_keyset_preserves_exact_chronology_and_ties PASSED [ 17%]
+tests/test_unified_orders.py::test_unified_retouch_action_respects_review_capacity PASSED [ 19%]
+tests/test_unified_orders.py::test_unified_studio_rejection_uses_legacy_cancel_contract PASSED [ 20%]
+tests/test_unified_orders.py::test_unified_public_studio_logo_and_real_membership_flags PASSED [ 22%]
+tests/test_unified_flow.py::test_unified_intent_time_and_pending_reschedule PASSED [ 23%]
+tests/test_unified_flow.py::test_unified_full_photography_flow_real_apis_and_media PASSED [ 25%]
+tests/test_orders.py::TestBookingCreate::test_client_create_booking PASSED [ 26%]
+tests/test_orders.py::TestBookingCreate::test_photographer_cannot_create_booking PASSED [ 28%]
+tests/test_orders.py::TestBookingCreate::test_list_bookings_as_client PASSED [ 29%]
+tests/test_orders.py::TestBookingCreate::test_get_booking_detail PASSED  [ 31%]
+tests/test_orders.py::TestBookingConfirm::test_photographer_confirm_creates_order PASSED [ 32%]
+tests/test_orders.py::TestBookingConfirm::test_client_cannot_confirm_booking PASSED [ 34%]
+tests/test_orders.py::TestBookingConfirm::test_cancel_booking PASSED     [ 35%]
+tests/test_orders.py::TestOrderStatus::test_valid_status_transition PASSED [ 37%]
+tests/test_orders.py::TestOrderStatus::test_invalid_status_transition PASSED [ 38%]
+tests/test_orders.py::TestOrderStatus::test_role_permission_on_transition PASSED [ 40%]
+tests/test_orders.py::TestOrderTimeline::test_timeline_records_transition PASSED [ 41%]
+tests/test_orders.py::TestTodoAutoGenerate::test_todo_generated_on_status_change PASSED [ 43%]
+tests/test_orders.py::TestTodoAutoGenerate::test_todo_mark_done PASSED   [ 44%]
+tests/test_orders.py::TestPermissionIsolation::test_client_cannot_access_other_clients_booking PASSED [ 46%]
+tests/test_orders.py::TestPermissionIsolation::test_client_cannot_see_other_orders PASSED [ 47%]
+tests/test_customer_bridge.py::test_identity_auth_and_safe_order_projection PASSED [ 49%]
+tests/test_customer_bridge.py::test_order_and_photo_sql_pagination_no_n_plus_one PASSED [ 50%]
+tests/test_customer_bridge.py::test_booking_retry_recovery_mismatch_and_scope PASSED [ 52%]
+tests/test_customer_bridge.py::test_booking_legacy_access_boundaries[bookings/{id}-get] PASSED [ 53%]
+tests/test_customer_bridge.py::test_booking_legacy_access_boundaries[bookings/{id}/cancel-patch] PASSED [ 55%]
+tests/test_customer_bridge.py::test_booking_legacy_access_boundaries[bookings/{id}/confirm-patch] PASSED [ 56%]
+tests/test_customer_bridge.py::test_selection_operations_cas_web_coexistence_and_submission PASSED [ 58%]
+tests/test_customer_bridge.py::test_selection_validation[duplicate] PASSED [ 59%]
+tests/test_customer_bridge.py::test_selection_validation[cross_order] PASSED [ 61%]
+tests/test_customer_bridge.py::test_selection_validation[private] PASSED [ 62%]
+tests/test_customer_bridge.py::test_selection_validation[quota] PASSED   [ 64%]
+tests/test_customer_bridge.py::test_selection_validation[bool] PASSED    [ 65%]
+tests/test_customer_bridge.py::test_selection_validation[unknown] PASSED [ 67%]
+tests/test_customer_bridge.py::test_selection_validation[negative] PASSED [ 68%]
+tests/test_customer_bridge.py::test_selection_expiry_publication_and_empty_submit PASSED [ 70%]
+tests/test_customer_bridge.py::test_real_media_preview_reuse_scope_and_original_immutability PASSED [ 71%]
+tests/test_customer_bridge.py::test_grant_expiry_and_immediate_revocation[expired] PASSED [ 73%]
+tests/test_customer_bridge.py::test_grant_expiry_and_immediate_revocation[disabled] PASSED [ 74%]
+tests/test_customer_bridge.py::test_grant_expiry_and_immediate_revocation[owner] PASSED [ 76%]
+tests/test_customer_bridge.py::test_grant_expiry_and_immediate_revocation[cancelled] PASSED [ 77%]
+tests/test_customer_bridge.py::test_grant_expiry_and_immediate_revocation[unpublished] PASSED [ 79%]
+tests/test_customer_bridge.py::test_grant_expiry_and_immediate_revocation[replacement] PASSED [ 80%]
+tests/test_customer_bridge.py::test_grant_expiry_and_immediate_revocation[deleted] PASSED [ 82%]
+tests/test_customer_bridge.py::test_media_limits_and_missing_storage PASSED [ 83%]
+tests/test_customer_bridge.py::test_delivery_publication_stream_bytes_revocation_and_safe_legacy PASSED [ 85%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[orders/{order}] PASSED [ 86%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[orders/{order}/timeline] PASSED [ 88%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[orders/{order}/selection-set] PASSED [ 89%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[selection-sets/{selection}] PASSED [ 91%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[selection-sets/{selection}/submission] PASSED [ 92%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[orders/{order}/retouch-tasks] PASSED [ 94%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[retouch-tasks/{task}/versions] PASSED [ 95%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[retouch-tasks/{task}/feedback] PASSED [ 97%]
+tests/test_customer_bridge.py::test_cross_customer_legacy_routes[orders/{order}/delivery] PASSED [ 98%]
+tests/test_customer_bridge.py::test_customer_cannot_skip_selection_or_see_private_storage PASSED [100%]
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 67 passed, 1 warning in 115.71s (0:01:55) ==================
+Exit: 0

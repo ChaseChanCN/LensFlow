@@ -1,0 +1,56 @@
+/* Explicit density, with unchanged variant semantics and default controls. */
+.lf-material [data-ui-button][data-ui-density=compact] {
+  min-height:34px;
+  padding:6px 10px;
+  border-radius:var(--radius-full);
+  font-size:var(--text-caption);
+  line-height:1.4;
+}
+.lf-material [data-ui-button][data-ui-density=compact] > span:not(.absolute) { gap:6px; }
+[data-ui-button][aria-pressed=true] { background:var(--color-info-bg); color:var(--color-info-label); }
+@media (max-width:760px), (pointer:coarse) {
+  .lf-material [data-ui-button][data-ui-density=compact] { min-height:44px; }
+}
+
+.lf-material [data-ui-button][data-ui-surface=glass] {
+  --button-glass-base: #272727;
+  --button-glass-tint: rgb(33 33 33 / .58);
+  --button-glass-light: rgb(255 255 255 / .18);
+  --button-glass-edge: rgb(255 255 255 / .29);
+  --button-glass-shade: rgb(0 0 0 / .30);
+  min-height: 44px;
+  border: 1px solid var(--button-glass-edge);
+  background-color: var(--button-glass-base);
+  background-image: linear-gradient(155deg, var(--button-glass-light), transparent 68%);
+  box-shadow: inset 0 1px 1px var(--button-glass-light), inset 0 -1px 2px var(--button-glass-shade), 0 2px 7px var(--button-glass-shade);
+  color: var(--mat-nav-text);
+  font-weight: 600;
+}
+
+.lf-material[data-theme=light] [data-ui-button][data-ui-surface=glass] {
+  --button-glass-base: #fbfaf7;
+  --button-glass-tint: rgb(255 255 255 / .52);
+  --button-glass-light: rgb(255 255 255 / .74);
+  --button-glass-edge: rgb(0 0 0 / .20);
+  --button-glass-shade: rgb(0 0 0 / .09);
+}
+
+.lf-material [data-ui-button][data-ui-surface=glass]:hover:not(:disabled) {
+  border-color: var(--mat-focus);
+}
+
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .lf-material [data-ui-button][data-ui-surface=glass] {
+    background-color: var(--button-glass-tint);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .lf-material [data-ui-button][data-ui-surface=glass] {
+    background: var(--mat-control);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-m",
+    "pytest",
+    "scripts/staging_recovery/tests",
+    "scripts/staging_recovery/r2/tests",
+    "scripts/staging_rollback/tests",
+    "scripts/staging/unit_tests",
+    "scripts/staging_v2/tests",
+    "scripts/staging_deploy_v2/tests",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider"
+  ],
+  "exitCode": 2,
+  "seconds": 2.875,
+  "summary": "1 error in 1.14s",
+  "environment": "SYNTHETIC_LOCAL_TOOL_TESTS",
+  "realNetworkEngineOrSSHCalls": false
+}

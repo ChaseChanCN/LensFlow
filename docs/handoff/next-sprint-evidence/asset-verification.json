@@ -1,0 +1,50 @@
+[
+  {
+    "source": "black.png",
+    "width": 1122,
+    "height": 1402,
+    "mode": "RGB",
+    "alpha_extrema": [
+      255,
+      255
+    ],
+    "source_bytes": 4742855,
+    "optimized_bytes": 2644048,
+    "source_sha256": "f459d9840544f7e9ce64627d03227532bc1ed37d2fb31c55f6e7b59fe276c3f9",
+    "optimized_sha256": "ad43ad700bc6d9d64b2d07fc16a8f7786137629666eabe099fac4cc5e84516d2",
+    "comparison": "ALL_RGBA_BYTES_IDENTICAL",
+    "optimization": "lossless WebP; no resize, recolor or redraw"
+  },
+  {
+    "source": "white.png",
+    "width": 1217,
+    "height": 1293,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "source_bytes": 3350230,
+    "optimized_bytes": 1775930,
+    "source_sha256": "acdc6224f1b01289464b3d0739b708b053eb5847f6a34b74432f8fbad00412bc",
+    "optimized_sha256": "8e5dd7112c74afb929ab1eeb0ba2a807d233ec88baec59def39f4e5bf652370d",
+    "comparison": "ALL_RGBA_BYTES_IDENTICAL",
+    "optimization": "lossless WebP; no resize, recolor or redraw"
+  },
+  {
+    "source": "Landing.png",
+    "width": 1113,
+    "height": 1414,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "source_bytes": 4007928,
+    "optimized_bytes": 2308114,
+    "source_sha256": "0dc50251aad0028a7b719936f92036dd3a4c2193d49f8569a94d5f1cb02fda52",
+    "optimized_sha256": "c12fadb65f47a286dce8736f8b3b21a08ae8f854d64fa910c5c160fc58d1a850",
+    "comparison": "ALL_RGBA_BYTES_IDENTICAL",
+    "optimization": "lossless WebP; no resize, recolor or redraw"
+  }
+]

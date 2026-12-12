@@ -42,7 +42,7 @@ function ToastContent({ type, message, duration: requestedDuration = 3000, onClo
       onFocusCapture={() => setFocused(true)} onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false) }}>
       <svg className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[type]} /></svg>
       <p className="min-w-0 flex-1 break-words text-body-sm">{message}</p>
-      <button type="button" aria-label="关闭通知" onClick={dismiss} className="shrink-0 rounded-control p-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
+      <button type="button" aria-label="关闭通知" onClick={dismiss} className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current">
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
       </button>
     </div>

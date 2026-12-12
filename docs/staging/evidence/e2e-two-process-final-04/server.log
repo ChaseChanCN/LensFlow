@@ -1,0 +1,82 @@
+{"process_id": 5716, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 5716, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1988, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1988, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 5716, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+{"process_id": 1988, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+{"process_id": 1988, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 5716, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1988, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 5716, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1988, "request_id": "c5b7ec43f4face250122d0ec94283a13", "endpoint": "/ready", "status": 200, "duration_ms": 109.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "f6b0bb5e9e196a986c6b472f08d21338", "endpoint": "/ready", "status": 200, "duration_ms": 109.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "0d77462b0a9b5b6a2b2bf5d37de9a579", "endpoint": "/auth/me", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "20fb1a6b1457bb3ef0b9ac1a74cedc10", "endpoint": "/auth/me", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "1d03787e86fb7e316bd24be24cd2f6d8", "endpoint": "/auth/me", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "634a9ac3e8b65d4f05d520406e8ea798", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "ed2e2f490ba42b0df780e8d0350cfe66", "endpoint": "/ready", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "da3f81346d63a16070c9c219d3bca582", "endpoint": "unmatched", "status": 404, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "7dda4f406aec5ff3ef906ea50b7be41f", "endpoint": "unmatched", "status": 404, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "9d2f6eccdeabc8e29afb0e5ed0b58d64", "endpoint": "/bookings", "status": 201, "duration_ms": 32.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "775ce92ec7d65f99db1a10ab269a1270", "endpoint": "/bookings", "status": 201, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "7a981879dcf2cb6b8e8ca6fd2437c145", "endpoint": "/bookings", "status": 409, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "9808b237ef5b34925ccd905485782d00", "endpoint": "/bookings/{booking_id}/confirm", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "726544b0e490c86115966982d4981526", "endpoint": "/customer/orders", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "70564a6b46f3de1d083fa4656b595a4c", "endpoint": "/customer/orders/{order_id}", "status": 403, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "05735c353472249607f005e63a7a4876", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "d5c269e4f5c2c0893cebac7e199fbc8b", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "0aa13479fbcbe7022622f3f59d3f280f", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "1b10a01e6b8b4479413839eb298ca8f9", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 47.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "6628ad1c033250e39a1420bef1b8eac5", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 62.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "675f643b10f1aeabd2e1ab5402849eef", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "a70fda812400c20681e541210745e32b", "endpoint": "/orders/{order_id}/selection-set", "status": 201, "duration_ms": 47.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "4e6e766ef724d72c0c7540d2be6ad836", "endpoint": "/customer/orders/{order_id}/photos", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "21ee0b2163ede6eb568e587cf05e8d74", "endpoint": "/customer/media-grants", "status": 404, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "49a45c921151c754cc660c62d6c4736b", "endpoint": "/customer/media-grants", "status": 403, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "17b308bd6f6b8144262d21a632d53371", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "6bbf11631368583011942aeb1fcef39a", "endpoint": "/customer/media", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "ff6bd41b3ea0d8c7a9aab9d34266bbdc", "endpoint": "/customer/media", "status": 422, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "0ba09bc595e4931e58f19acb23d30c5e", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "6263fce55dea83955cbb140b62773ab1", "endpoint": "/customer/media", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "21a7b777e47057a3b852a84abedaa45b", "endpoint": "/customer/media", "status": 422, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "33e33aa497d4e18ab48e6abffc667898", "endpoint": "/customer/media", "status": 401, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "8523258aceb1a8471089c0aa2e630b1f", "endpoint": "/customer/media", "status": 401, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "e02f177184cb8bdad899882e99e78dcd", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "bd17cfbdbc77bb16be4c2de27ef46122", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "4e3191a49a97d21e4c55cbe1deea7d64", "endpoint": "/customer/orders/{order_id}/selection", "status": 409, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "3f55864126c69df57c34fb7b62151407", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "00e5c67fdb21b35d76309bcf7c3fbdbd", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "bf3b576860e5d1b1f26e9d1a2e3f44b0", "endpoint": "/customer/orders/{order_id}/selection/submit", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "3678cf93e44882c446ac35256abf6d97", "endpoint": "/customer/orders/{order_id}/selection/submit", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "2493e9667f668e35dbf9602ba9534127", "endpoint": "/customer/orders/{order_id}", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "b27cac23e9fc190fbcb28796743cab55", "endpoint": "/orders/{order_id}/retouch-tasks", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "807a918c65275ade265e692c5c3a3896", "endpoint": "/retouch-tasks/{task_id}/versions", "status": 201, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "4e3810303755ed0c51fe46f5afe617b2", "endpoint": "/retouch-tasks/{task_id}/versions", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "17ae3d391ef40071d4aeea44c3ea76bc", "endpoint": "/retouch-tasks/{task_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "a6f8a6fcd0934c7cbf71ebe4bd72b5a5", "endpoint": "/retouch-tasks/{task_id}/status", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "c7144653b1442da461f23cda8845fbbe", "endpoint": "/orders/{order_id}/confirm-retouch", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "970b17f667db6fde30ded845eb01a85b", "endpoint": "/orders/{order_id}/delivery", "status": 201, "duration_ms": 79.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "2cd7729cbda06ebbf8bf39ff824f9c6e", "endpoint": "/customer/orders/{order_id}/deliveries", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "5396ae6c69e542c43c1d9a8e3274bc79", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "92dad1b2ca05e75c826f6b0a6aeb7c2a", "endpoint": "/customer/media", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "6d136cdbae5b2b272e887062e0d8e722", "endpoint": "/customer/media-grants", "status": 403, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "aa58abff225c9f55af5dea1602958b71", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "f3a39ea8a30d4cc77ad38c5eef3260e8", "endpoint": "/customer/orders/{order_id}", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "0d0faff3168f6a3e189a4509bd10f6ce", "endpoint": "/customer/media", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "e76f2dd09c3a6e29e2e70b2b8a58fe71", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "9e470a3bf9ca8816db3bbf22b5ed5643", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "31788cbe97e63db862cb0183fa3eec61", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "e0afacc1f6cfb1da44dad9f6372272cb", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "7ef2961423b95863a6f318ee68ef062b", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "60d61cc15b8ccbf40a9a1f986f9821da", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "d2bfd70531310f9d196fa805bb477fef", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "55f2f5ead184c5e78afa928b4e1fc046", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "6639b7c30cbe47070c1197eb836e7084", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "ff0ef616fda68f8028192b806a6a9b7a", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "d7b859d0e33c147824b8578d620af16a", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "624fab5f1c7440b1e7f36d87a7de9438", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "eff19d79191cc2b732d8b2d5c05c4f5f", "endpoint": "/health", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "30cb1f253a6dc6b449d15f9c13fafb36", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "57a4f9f27743808b8d8e2acd98199a45", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 1988, "request_id": "b2031f9b1c79d30f91662c3032b5db95", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 5716, "request_id": "bc9dfb72059fce68b383f2d476263f70", "endpoint": "/auth/me", "status": 401, "duration_ms": 16.0, "version": "0.1.0"}

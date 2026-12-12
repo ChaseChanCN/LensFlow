@@ -1,0 +1,17 @@
+{
+  "scope": "LENSFLOW_ONLY_PUBLIC_CDN_HEAD",
+  "host": "lensflow.icu",
+  "observedAtUTC": "2026-10-31T01:49:40.298274+00:00",
+  "sshConnections": 0,
+  "credentialsUsed": false,
+  "configurationChanged": false,
+  "redirectsFollowed": false,
+  "maximumTLSConnections": 1,
+  "resolvedAddresses": [
+    "198.18.0.11"
+  ],
+  "selectedAddress": "198.18.0.11",
+  "status": "TLS_VERIFICATION_FAILED",
+  "verificationErrorCode": 62,
+  "elapsedSeconds": 0.14
+}

@@ -1,0 +1,3 @@
+Command: ruff check --no-cache app/api/v1/customer_sms_auth.py app/services/sms_auth.py tests/test_customer_sms_login.py
+All checks passed!
+Exit: 0

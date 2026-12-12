@@ -1,0 +1,45 @@
+E501 Line too long (101 > 100)
+  --> app\services\schema_readiness.py:19:101
+   |
+17 |     "booking_request_keys": {"user_id", "key_hash", "booking_id", "expires_at"},
+18 |     "customer_selection_drafts": {"selection_set_id", "user_id", "revision", "selected_photo_ids"},
+19 |     "photo_metadata_overlays": {"photo_id", "user_id", "revision", "source_sha256", "keywords_mode"},
+   |                                                                                                     ^
+20 |     "photo_keyword_states": {"photo_id", "user_id", "overlay_revision", "parser_version", "source_sha256"},
+21 |     "photo_effective_keywords": {"state_id", "keyword_key", "position"},
+   |
+
+E501 Line too long (107 > 100)
+  --> app\services\schema_readiness.py:20:101
+   |
+18 |     "customer_selection_drafts": {"selection_set_id", "user_id", "revision", "selected_photo_ids"},
+19 |     "photo_metadata_overlays": {"photo_id", "user_id", "revision", "source_sha256", "keywords_mode"},
+20 |     "photo_keyword_states": {"photo_id", "user_id", "overlay_revision", "parser_version", "source_sha256"},
+   |                                                                                                     ^^^^^^^
+21 |     "photo_effective_keywords": {"state_id", "keyword_key", "position"},
+22 |     "photo_metadata_indexes": {
+   |
+
+E501 Line too long (107 > 100)
+   --> app\services\wechat_auth.py:112:101
+    |
+110 |         openid = digest("openid", wechat_api.provider.openid(request.login_code))
+111 |         quota(db, "identity-hour", openid, 3600, settings.wechat_identity_hour_limit, utcnow())
+112 |         db.execute(update(WechatCodeUse).where(WechatCodeUse.code_digest == key).values(state="succeeded"))
+    |                                                                                                     ^^^^^^^
+113 |         db.commit()
+114 |     except AppException as error:
+    |
+
+E501 Line too long (107 > 100)
+   --> app\services\wechat_auth.py:123:86
+    |
+121 |     binding = db.get(WechatIdentity, (settings.wechat_app_id, openid))
+122 |     if not binding:
+123 |         raise AppException("WECHAT_PHONE_AUTH_REQUIRED", "请主动授权手机号以完成首次登录", status_code=409,
+    |                                                                                                     ^^^^^^^
+124 |                            detail={"same_code_retry": False})
+125 |     return client(db.get(User, binding.user_id))
+    |
+
+Found 5 errors (1 fixed, 4 remaining).

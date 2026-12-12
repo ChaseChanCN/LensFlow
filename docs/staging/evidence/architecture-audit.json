@@ -1,0 +1,52 @@
+{
+  "entry": "backend/app/main.py:app",
+  "configuration": "pydantic-settings; DB_PG_* (not DATABASE_URL)",
+  "database": "synchronous SQLAlchemy SessionLocal + psycopg2 for both API and Alembic",
+  "head": "c9d1e3f5a767",
+  "revisions": 9,
+  "runtimeTables": 32,
+  "existingCompose": "docker-compose.yml retained; production profile is not reused by S1",
+  "existingRisks": [
+    "root development image",
+    "existing production compose publishes PostgreSQL",
+    "placeholder fallback secrets in existing compose"
+  ],
+  "stagingChanges": [
+    "exclusive Compose, role/database/volumes/networks/JWT",
+    "non-root read-only API and proxy",
+    "two API workers",
+    "media and sibling thumbnail cache writable mounts",
+    "curated logs and disabled external channels"
+  ],
+  "rateLimiting": {
+    "wechatAndSMS": "durable database buckets",
+    "customerMedia": "bounded per-worker admission; not a global distributed quota"
+  },
+  "configurationSourcesInspected": [
+    "backend/app/core/config.py",
+    "backend/.env.example",
+    "docker-compose.yml"
+  ],
+  "actualDotEnvRead": false,
+  "productionDatabaseConnected": false,
+  "baselineGit": [
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow",
+      "head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+      "branch": "design-system",
+      "commonDir": ".git"
+    },
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow-Wechat",
+      "head": "b878566ca5a6b103200ab8d0201cc389c25fc010",
+      "branch": "dev/wechat",
+      "commonDir": "C:/Users/Chase/Desktop/LensFlow/.git"
+    },
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow-HarmonyOS",
+      "head": "UNAVAILABLE",
+      "branch": "codex/h0-h1",
+      "commonDir": ".git"
+    }
+  ]
+}

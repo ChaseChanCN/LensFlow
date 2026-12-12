@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "algorithm": "LEGACY_S1_FOUR_DIRECTORIES",
+  "currentSourceSHA": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5",
+  "expectedFrozenLocalCandidateSHA": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5",
+  "newS1RSourceUsesSeparateAlgorithm": true
+}

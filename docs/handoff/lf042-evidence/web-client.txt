@@ -1,0 +1,42 @@
+Command: tsc --noEmit -p tsconfig.app.json
+Exit: 0
+Command: vite build --outDir ../.agentwork/lf042-runtime/web-dist
+vite v8.3.4 building client environment for production...
+transforming...
+✓ 335 modules transformed.
+
+(!) outDir C:\Users\Chase\Desktop\LensFlow\.agentwork\lf042-runtime\web-dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../.agentwork/lf042-runtime/web-dist/index.html                                   0.79 kB │ gzip:   0.38 kB
+../.agentwork/lf042-runtime/web-dist/assets/logo-nav-n9qAG3m8.webp               43.03 kB
+../.agentwork/lf042-runtime/web-dist/assets/white-CN66cB5f.webp               1,775.93 kB
+../.agentwork/lf042-runtime/web-dist/assets/Landing-BdoQLdpt.webp             2,308.11 kB
+../.agentwork/lf042-runtime/web-dist/assets/black-CG1VsYrx.webp               2,644.04 kB
+../.agentwork/lf042-runtime/web-dist/assets/PhotoLibraryPage-CXm4CQCF.css         3.02 kB │ gzip:   0.85 kB
+../.agentwork/lf042-runtime/web-dist/assets/photo-library-TdByyvMr.css            5.06 kB │ gzip:   1.37 kB
+../.agentwork/lf042-runtime/web-dist/assets/DeliveryLibraryPage-D2HlLbZ2.css      7.22 kB │ gzip:   1.39 kB
+../.agentwork/lf042-runtime/web-dist/assets/DashboardR3Preview-BerWZYOU.css      10.52 kB │ gzip:   2.06 kB
+../.agentwork/lf042-runtime/web-dist/assets/PhotoEditorPage-CkoyECe7.css         18.87 kB │ gzip:   3.61 kB
+../.agentwork/lf042-runtime/web-dist/assets/imageEdit-odahVHPm.css               62.48 kB │ gzip:  10.90 kB
+../.agentwork/lf042-runtime/web-dist/assets/index-tirXUU3a.css                   69.50 kB │ gzip:  12.88 kB
+../.agentwork/lf042-runtime/web-dist/assets/axios-74ahJ8q1.js                     0.27 kB │ gzip:   0.22 kB
+../.agentwork/lf042-runtime/web-dist/assets/usePhotoResource-BN6enr6a.js          1.70 kB │ gzip:   0.91 kB
+../.agentwork/lf042-runtime/web-dist/assets/useQueries-CbZ7kA63.js                3.47 kB │ gzip:   1.50 kB
+../.agentwork/lf042-runtime/web-dist/assets/photo-library-DhMZ4iri.js             4.69 kB │ gzip:   2.27 kB
+../.agentwork/lf042-runtime/web-dist/assets/LightTablePage-C-g8puzf.js            7.85 kB │ gzip:   3.82 kB
+../.agentwork/lf042-runtime/web-dist/assets/jsx-runtime-D3jfb0Ew.js               8.90 kB │ gzip:   3.38 kB
+../.agentwork/lf042-runtime/web-dist/assets/DeliveryLibraryPage-BrOQncmI.js      10.68 kB │ gzip:   4.18 kB
+../.agentwork/lf042-runtime/web-dist/assets/DashboardR3Preview-CNfkfZhz.js       14.49 kB │ gzip:   5.02 kB
+../.agentwork/lf042-runtime/web-dist/assets/index.es-r4uJOXD9.js                 25.56 kB │ gzip:  10.52 kB
+../.agentwork/lf042-runtime/web-dist/assets/PhotoEditorPage-YsyaAt89.js          41.63 kB │ gzip:  14.20 kB
+../.agentwork/lf042-runtime/web-dist/assets/index.es-BF9mwRXD.js                 82.69 kB │ gzip:  12.68 kB
+../.agentwork/lf042-runtime/web-dist/assets/index.es-DAyr8qBc.js                 87.73 kB │ gzip:  29.71 kB
+../.agentwork/lf042-runtime/web-dist/assets/PhotoLibraryPage-DH6AZp0E.js         95.54 kB │ gzip:  30.66 kB
+../.agentwork/lf042-runtime/web-dist/assets/imageEdit-zJ86tHvq.js               232.36 kB │ gzip:  78.22 kB
+../.agentwork/lf042-runtime/web-dist/assets/index-Daw9WfBC.js                   367.91 kB │ gzip: 110.88 kB
+
+✓ built in 2.72s
+Exit: 0

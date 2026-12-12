@@ -1,0 +1,17 @@
+{
+  "mode": "REAL_ISOLATED_API_MOCK_SMS",
+  "harness": "backend/scripts/roadshow_demo.py",
+  "temporaryRootParent": "C:\\Users\\Chase\\AppData\\Local\\Temp",
+  "temporaryRootPrefix": "lensflow-roadshow-http-",
+  "exactTemporaryPathPersisted": false,
+  "control": ".agentwork/roadshow/pro-20261106/control.json",
+  "controlRemoved": true,
+  "processExitCode": 0,
+  "observedShutdownEvent": "ISOLATED_DEMO_STOPPED, controlRemoved=true",
+  "cleanupMechanism": "TemporaryDirectory context exited normally; successful process exit verifies cleanup did not raise",
+  "realProviderCalls": 0,
+  "frontendPreviewOnlyRemainsAt": [
+    5188,
+    5194
+  ]
+}

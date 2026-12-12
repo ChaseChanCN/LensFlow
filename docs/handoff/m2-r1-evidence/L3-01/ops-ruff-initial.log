@@ -1,0 +1,115 @@
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> scripts\m2_r1_ops\common.py:109:9
+    |
+107 |       for line in text.splitlines():
+108 |           fields = line.split()
+109 | /         if len(fields) >= 4 and fields[3].rsplit(":", 1)[-1].isdigit():
+110 | |             if int(fields[3].rsplit(":", 1)[-1]) in PORTS:
+    | |__________________________________________________________^
+111 |                   result["listeners"].append(fields[3])
+112 |       require(PORTS <= {int(p.rsplit(":", 1)[-1]) for p in result["listeners"]},
+    |
+help: Combine `if` statements using `and`
+
+BLE001 Do not catch blind exception: `Exception`
+   --> scripts\m2_r1_ops\execute.py:241:12
+    |
+239 |              apiContainerID=apiid, recoveryDatabase=RECOVERY, observationSeconds=60,
+240 |              availableMemoryBytes=samples[-1]["availableMemoryBytes"], availableDiskBytes=samples[-1]["availableDiskBytes"])
+241 |     except Exception as error:
+    |            ^^^^^^^^^
+242 |         state["errorCode"] = str(error) if type(error) is RuntimeError else type(error).__name__
+243 |         if state["apiStopped"] and not state["migrationAttempted"] and not state["adminCreated"]:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> scripts\m2_r1_ops\execute.py:248:20
+    |
+246 |                 docker(["start", OLD_IDS["api"]])
+247 |                 state["oldApiRestartRequested"] = True
+248 |             except Exception:
+    |                    ^^^^^^^^^
+249 |                 state["oldApiRestartRequested"] = False
+250 |         elif state["apiReplaced"]:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> scripts\m2_r1_ops\execute.py:256:20
+    |
+254 |                 docker(["stop", "--time", "25", cid], timeout=40)
+255 |                 state["newApiStoppedForSafety"] = True
+256 |             except Exception:
+    |                    ^^^^^^^^^
+257 |                 state["newApiStoppedForSafety"] = False
+258 |         emit("UPGRADE_STOPPED", **state)
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> scripts\m2_r1_ops\launch.py:87:16
+   |
+85 |                 process.stdin.write(payload())
+86 |             process.stdin.close()
+87 |         except Exception as error:
+   |                ^^^^^^^^^
+88 |             send_errors.append(type(error).__name__)
+   |
+
+S102 Use of `exec` detected
+  --> scripts\m2_r1_ops\tests\test_transport.py:22:5
+   |
+20 |     node.body = [n for n in node.body if not isinstance(n, ast.Expr) or not isinstance(n.value, ast.Call)]
+21 |     namespace = dict(common.__dict__)
+22 |     exec(compile(node, name, "exec"), namespace)
+   |     ^^^^
+23 |     return namespace
+   |
+
+PLW1510 `subprocess.run` without explicit `check` argument
+  --> scripts\m2_r1_ops\tests\test_transport.py:33:14
+   |
+31 |     )
+32 |     body = b"100000\n" + bytes(range(256)) * 400
+33 |     result = subprocess.run([sys.executable, "-c", code], input=body, capture_output=True, timeout=10)
+   |              ^^^^^^^^^^^^^^
+34 |     assert result.returncode == 0
+35 |     assert result.stdout.decode().strip() == hashlib.sha256(body).hexdigest()
+   |
+help: Add explicit `check=False`
+   |
+32 |     body = b"100000\n" + bytes(range(256)) * 400
+   -     result = subprocess.run([sys.executable, "-c", code], input=body, capture_output=True, timeout=10)
+33 +     result = subprocess.run([sys.executable, "-c", code], check=False, input=body, capture_output=True, timeout=10)
+34 |     assert result.returncode == 0
+   |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+  --> scripts\m2_r1_ops\tests\test_transport.py:44:14
+   |
+42 |         "sys.stdout.buffer.write(sys.stdin.buffer.read())"
+43 |     )
+44 |     result = subprocess.run([sys.executable, "-c", code], input=b"archive-is-still-intact", capture_output=True, timeout=10)
+   |              ^^^^^^^^^^^^^^
+45 |     assert result.returncode == 0 and result.stdout == b"archive-is-still-intact"
+   |
+help: Add explicit `check=False`
+   |
+43 |     )
+   -     result = subprocess.run([sys.executable, "-c", code], input=b"archive-is-still-intact", capture_output=True, timeout=10)
+44 +     result = subprocess.run([sys.executable, "-c", code], check=False, input=b"archive-is-still-intact", capture_output=True, timeout=10)
+45 |     assert result.returncode == 0 and result.stdout == b"archive-is-still-intact"
+   |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+BLE001 Do not catch blind exception: `Exception`
+  --> scripts\m2_r1_ops\upload.py:53:12
+   |
+51 |         emit("UPLOAD_VERIFIED", releaseDirectory=str(RELEASE), remoteWrites=True,
+52 |              originalComposeUnchanged=sha(ROOT / "docker-compose.yml") == COMPOSE_SHA)
+53 |     except Exception as error:
+   |            ^^^^^^^^^
+54 |         emit("UPLOAD_STOPPED", errorCode=str(error) if type(error) is RuntimeError else type(error).__name__,
+55 |              releaseDirectoryCreated=wrote, automaticRetry=False)
+   |
+
+Found 9 errors.

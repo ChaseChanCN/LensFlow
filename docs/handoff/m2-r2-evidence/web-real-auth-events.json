@@ -1,0 +1,100 @@
+{
+  "scope": "Real user-operated Web browser through local HTTPS proxy",
+  "expectedUserId": 5,
+  "expiresAt": "2026-11-02T17:39:37.542375+00:00",
+  "tokenPersisted": false,
+  "otpRequestBodiesRead": false,
+  "events": [
+    {
+      "utc": "2026-11-02T14:44:40.133Z",
+      "event": "SMS_SUBMISSION",
+      "status": 202,
+      "accepted": true
+    },
+    {
+      "utc": "2026-11-02T14:45:07.186Z",
+      "event": "REAL_CLIENT_LOGIN",
+      "status": 200,
+      "userId": 5,
+      "role": "client",
+      "sessionId": "0e0cee22-4389-4580-96f5-f8ea9f1a2c09"
+    },
+    {
+      "utc": "2026-11-02T14:45:07.343Z",
+      "event": "OWN_BOOKINGS_READ",
+      "status": 200,
+      "userId": 5,
+      "bookingIds": [
+        2
+      ]
+    },
+    {
+      "utc": "2026-11-02T14:45:07.353Z",
+      "event": "OWN_ORDERS_READ",
+      "status": 200,
+      "userId": 5,
+      "orderIds": []
+    },
+    {
+      "utc": "2026-11-02T14:48:34.843Z",
+      "event": "SERVER_SESSION_VERIFIED",
+      "status": 200,
+      "userId": 5,
+      "role": "client"
+    },
+    {
+      "utc": "2026-11-02T14:48:35.012Z",
+      "event": "OWN_BOOKINGS_READ",
+      "status": 200,
+      "userId": 5,
+      "bookingIds": [
+        2
+      ]
+    },
+    {
+      "utc": "2026-11-02T14:48:35.021Z",
+      "event": "OWN_ORDERS_READ",
+      "status": 200,
+      "userId": 5,
+      "orderIds": []
+    },
+    {
+      "utc": "2026-11-02T14:53:25.840Z",
+      "event": "SERVER_SESSION_VERIFIED",
+      "status": 200,
+      "userId": 5,
+      "role": "client"
+    },
+    {
+      "utc": "2026-11-02T14:53:25.951Z",
+      "event": "OWN_BOOKINGS_READ",
+      "status": 200,
+      "userId": 5,
+      "bookingIds": [
+        2
+      ]
+    },
+    {
+      "utc": "2026-11-02T14:53:25.953Z",
+      "event": "OWN_ORDERS_READ",
+      "status": 200,
+      "userId": 5,
+      "orderIds": []
+    },
+    {
+      "utc": "2026-11-02T14:53:29.501Z",
+      "event": "LOGOUT_ACCEPTED",
+      "status": 200,
+      "userId": 5,
+      "sessionId": "3ac94740-c125-45a3-85a6-0308aae11cd1"
+    },
+    {
+      "utc": "2026-11-02T14:53:29.581Z",
+      "event": "REVOKED_WEB_TOKEN_CHECK",
+      "status": 401,
+      "rejected": true,
+      "userId": 5,
+      "sessionId": "3ac94740-c125-45a3-85a6-0308aae11cd1"
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 .asset-library {padding:0 16px 24px;color:var(--color-label)}
+.asset-library-actions {display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.asset-library-filter {margin-bottom:8px;border-top:1px solid var(--color-separator)}
+.asset-library-filter > summary,.asset-library-help > summary {width:fit-content;min-height:44px;padding:12px 4px;color:var(--color-action-primary-strong);font-size:13px;cursor:pointer}
+.asset-library-help > p {margin:0 0 8px}
+.asset-library :is(summary,input):focus-visible,.light-table-options :is(summary,input):focus-visible {outline:2px solid var(--color-focus-ring);outline-offset:2px}
 .asset-grid-toolbar {display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;font-size:14px}
-.asset-grid-toolbar select {padding:8px 12px;border:1px solid var(--color-separator);border-radius:8px;background:var(--color-system-bg);color:var(--color-label)}
+.asset-grid-toolbar select {min-height:44px;padding:8px 12px;border:1px solid var(--color-separator);border-radius:var(--radius-full);background:var(--color-system-bg);color:var(--color-label)}
 .asset-grid-toolbar span,.asset-library-note {color:var(--color-label-muted);font-size:13px}
 .asset-grid-scroll {height:68vh;min-height:320px;max-height:800px;overflow:auto;contain:strict;outline-offset:3px;background:var(--color-system-bg);border:1px solid var(--color-separator);border-radius:8px}
 .asset-grid-space {position:relative;width:100%}.asset-grid-row {position:absolute;top:0;left:0;width:100%;display:grid;gap:12px;padding-bottom:12px;box-sizing:border-box}
@@ -18,7 +23,7 @@
 .asset-viewer-metadata {display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:13px;margin:16px 0;color:var(--color-label)}
 .asset-viewer-metadata dd {margin:0}.asset-viewer-metadata dt {color:var(--color-label-muted)}
 .asset-annotation-controls {display:flex;gap:3px;align-items:center;padding:3px 5px;flex-wrap:wrap;min-height:28px}
-.asset-annotation-controls select,.asset-batch-toolbar select {min-width:0;max-width:100%;border:1px solid var(--color-separator);background:var(--color-system-bg);color:var(--color-label);border-radius:5px;padding:4px;font-size:12px}
+.asset-annotation-controls select,.asset-batch-toolbar select {min-width:0;min-height:36px;max-width:100%;border:1px solid var(--color-separator);background:var(--color-system-bg);color:var(--color-label);border-radius:var(--radius-full);padding:4px 10px;font-size:12px}
 .asset-card .asset-annotation-controls select {max-width:74px}
 .asset-batch-toolbar {display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0}
 .asset-select {display:flex;align-items:center;gap:5px;height:24px;font-size:12px;padding:0 6px;cursor:pointer}
@@ -28,9 +33,27 @@
 .asset-color[data-color=red] {border-left:4px solid #cd4040}.asset-color[data-color=yellow] {border-left:4px solid #aa8500}.asset-color[data-color=green] {border-left:4px solid #26945d}.asset-color[data-color=blue] {border-left:4px solid #4074ce}.asset-color[data-color=purple] {border-left:4px solid #9860bf}
 .asset-filter-bar {display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0 16px;font-size:13px}
 .asset-filter-bar label {display:inline-flex;gap:5px;align-items:center}.asset-filter-bar fieldset {border:1px solid var(--color-separator);border-radius:8px;display:flex;gap:8px;flex-wrap:wrap;padding:6px 8px}.asset-filter-bar legend {font-size:12px;color:var(--color-label-muted)}
-.asset-filter-bar select {background:var(--color-system-bg);color:var(--color-label);border:1px solid var(--color-separator);border-radius:6px;padding:7px}
-.light-table-workspace {padding:0 16px 24px;color:var(--color-label)}.light-table-sync {display:flex;align-items:center;gap:8px;min-height:40px}
-.light-table-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.light-table-panel {min-width:0}.light-table-panel h2 {font-size:15px;overflow-wrap:anywhere}
-.light-table-tools {display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:8px 0}.light-table-tools button {min-height:40px;min-width:40px}.light-table-tools output {min-width:50px;text-align:center}
-.light-table-viewport {position:relative;height:52vh;min-height:260px;max-height:700px;overflow:hidden;background:#323232;cursor:grab;outline-offset:3px;user-select:none}.light-table-viewport:active {cursor:grabbing}.light-table-viewport:focus-visible {outline:2px solid var(--color-action-primary-strong)}.light-table-viewport canvas {display:block;max-width:none;max-height:none;pointer-events:none;filter:none;box-shadow:none}
-@media(max-width:760px){.light-table-panels {grid-template-columns:1fr}.light-table-viewport {height:45vh;min-height:260px}}
+.asset-filter-bar select {min-height:44px;max-width:100%;background:var(--color-system-bg);color:var(--color-label);border:1px solid var(--color-separator);border-radius:var(--radius-full);padding:7px 12px}
+@media (pointer:coarse) { .asset-annotation-controls select,.asset-batch-toolbar select {min-height:44px} }
+.light-table-workspace {padding:0 16px 24px;color:var(--color-label)}
+.light-table-options {display:flex;align-items:flex-start;flex-wrap:wrap;gap:0 16px;margin-bottom:8px}
+.light-table-sync {display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
+.light-table-panels {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.light-table-panel {min-width:0}
+.light-table-panel h2 {margin-bottom:8px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.light-table-tools {display:flex;gap:4px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.light-table-tools button {min-height:44px;min-width:44px}
+.light-table-tools output {min-width:36px;text-align:center;font-size:12px}
+.light-table-viewport {position:relative;height:52vh;min-height:260px;max-height:700px;overflow:hidden;border-radius:8px;background:#323232;cursor:grab;outline-offset:2px;user-select:none}
+.light-table-viewport:active {cursor:grabbing}
+.light-table-viewport:focus-visible {outline:2px solid var(--color-action-primary-strong)}
+.light-table-viewport canvas {display:block;max-width:none;max-height:none;pointer-events:none;filter:none;box-shadow:none}
+@media(max-width:760px) {
+  .lf-material .material-layout .material-shared-heading:has(+ .light-table-workspace) {padding-inline:0}
+  .light-table-workspace {padding-inline:0}
+  .light-table-panels {gap:8px}
+  .light-table-viewport {height:32dvh;min-height:160px;max-height:320px}
+  .light-table-tools {gap:0}
+  .light-table-tools button {padding-inline:4px}
+  .light-table-panel .asset-annotation-controls {padding-inline:0}
+}

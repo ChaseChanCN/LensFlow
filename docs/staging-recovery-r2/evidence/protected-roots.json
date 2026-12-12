@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "roots": [
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow-Wechat",
+      "ok": true,
+      "changedFiles": [],
+      "gitUnchanged": true
+    },
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow-HarmonyOS",
+      "ok": true,
+      "changedFiles": [],
+      "gitUnchanged": true
+    }
+  ],
+  "violations": [],
+  "gitIdentitiesUnchanged": true,
+  "historicalEvidenceUnchanged": true
+}

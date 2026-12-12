@@ -1,0 +1,56 @@
+{
+  "at": "2026-11-13T08:18:52.493849+00:00",
+  "status": "CODE_AND_LOCAL_TESTS_COMPLETE_REMOTE_AUTHORIZATION_PENDING",
+  "requestedAudience": "all-valid-mainland-+86",
+  "requestedDailyWholeSiteFeeCap": "unlimited-user-explicitly-confirmed",
+  "appEnvUnchanged": "staging",
+  "stagingProfileUnchanged": "auth-m2-r1",
+  "applicationChangedFiles": [
+    "backend/app/core/auth_continuous.py",
+    "backend/app/core/auth_pilot.py",
+    "backend/app/core/auth_staging.py",
+    "backend/app/core/config.py",
+    "backend/app/core/staging.py",
+    "backend/app/services/sms_auth.py",
+    "backend/app/services/sms_recipient.py",
+    "backend/app/services/wechat_auth.py"
+  ],
+  "testRuns": [
+    {
+      "command": "python -m pytest tests/test_auth_continuous_policy.py -q",
+      "passed": 105,
+      "seconds": 235.1
+    },
+    {
+      "command": "python -m pytest tests/test_auth_continuous_services.py -q",
+      "passed": 31
+    },
+    {
+      "command": "python -m pytest tests/test_sms_auth.py tests/test_wechat_auth.py tests/test_auth_pilot.py tests/test_cloud_release_auth_pilot.py -q",
+      "passed": 172,
+      "seconds": 295.82
+    },
+    {
+      "command": "python -m pytest tests/test_auth_staging_profile.py tests/test_unified_auth_m2.py tests/test_dual_customer_scope.py tests/test_password_initialization.py tests/test_email_identity.py -q",
+      "passed": 137,
+      "seconds": 236.81
+    },
+    {
+      "command": "python -m pytest scripts/auth_continuous_release/tests -q -p no:cacheprovider",
+      "passed": 73,
+      "seconds": 0.77
+    }
+  ],
+  "businessTestsPassed": 445,
+  "releaseToolTestsPassed": 73,
+  "ruff": "All checks passed!",
+  "testIsolation": "backend/tests/conftest.py creates and validates independent temporary SQLite and media roots; synthetic providers only; no real development database or media used",
+  "warnings": "Existing Starlette/httpx, Alembic path_separator and Python312 sqlite datetime deprecations; no test failures",
+  "environmentDiagnostic": "Non-escalated Windows TestClient blocked before application request at asyncio socketpair; those interrupted runs not counted. Final relevant integration runs used approved escalated local-loopback capability. Public fixtures were not weakened.",
+  "migrationsAdded": false,
+  "dependenciesChanged": false,
+  "providerCallsByTests": 0,
+  "remoteConnectionsByPreparation": 0,
+  "sourceSHA256": "5caeea6145d2bcb8b993dc443558e459d835d28002d0297474f293e2cbb1a673",
+  "planSHA256": "ffb5eef2feef66226894a811c5d15272c09311c1e27f9a9a65aaba10142a4191"
+}

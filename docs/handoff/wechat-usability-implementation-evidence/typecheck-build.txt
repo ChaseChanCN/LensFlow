@@ -1,0 +1,1 @@
+Typecheck passed; isolated TypeScript emit passed.

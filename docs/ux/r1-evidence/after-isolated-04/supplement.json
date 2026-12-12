@@ -1,0 +1,44 @@
+{
+  "environment": "LOCAL_ISOLATED_REAL_API",
+  "smsTransport": "MOCK",
+  "realProviderCalls": 0,
+  "priorPathRun": "result.json",
+  "pathChecksCompleted": [
+    "E: real pending company returns to status without operating navigation",
+    "E: real platform administrator only sees independent company review and approves isolated company",
+    "B: enable own bookability in members, preserve company_admin, return same booking and refresh actual directory",
+    "A: dashboard → detail → explicit photographer → one real confirmed booking → distinct authoritative Order ID → orders list",
+    "Order list stage survives detail and stable return",
+    "C: photographer own task, own authorized order action, no company/platform review",
+    "D: staff sees readonly progress/detail, no write CTAs; direct upload tool and backend write refused",
+    "E: real pending employee lands at approval status with responsible reviewer",
+    "F: disabled company membership with own NULL-company history grants only that actual object; tenant order and global writes denied"
+  ],
+  "captures": [
+    {
+      "file": "13-live-admin-dashboard-1440-light.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "13-live-admin-dashboard-1440-dark.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "dark"
+    },
+    {
+      "file": "13-live-admin-dashboard-390-light.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": "light"
+    },
+    {
+      "file": "13-live-admin-dashboard-390-dark.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": "dark"
+    }
+  ],
+  "status": "NOT_VERIFIED"
+}

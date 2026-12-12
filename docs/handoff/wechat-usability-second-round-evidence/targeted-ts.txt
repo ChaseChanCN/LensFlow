@@ -1,0 +1,29 @@
+PASS tests/unit/private-media.test.ts
+PASS tests/unit/m2-bookings.test.ts
+PASS tests/unit/unified-orders.test.ts
+PASS tests/unit/selection-controller.test.ts
+PASS tests/unit/delivery-download.test.ts
+PASS tests/component/customer-gallery-pages.test.ts
+PASS tests/component/customer-delivery-pages.test.ts
+PASS tests/component/wechat-auth-pages.test.ts
+PASS tests/unit/retouch-review-page.test.ts
+PASS tests/unit/customer-gallery.test.ts
+PASS tests/component/recovery-booking-context.test.ts
+PASS tests/unit/delivery-files.test.ts
+PASS tests/component/roadshow-booking-directory.test.ts
+PASS tests/unit/customer-delivery.test.ts
+PASS tests/component/interaction-pages.test.ts
+PASS tests/component/studio-usability.test.ts
+PASS tests/unit/roadshow-companies.test.ts
+PASS tests/unit/retouch-review.test.ts
+PASS tests/component/recovery-task-pages.test.ts
+PASS tests/component/customer-orders-pages.test.ts
+PASS tests/component/gallery-ux-availability.test.ts
+PASS tests/unit/m2-navigation.test.ts
+
+Test Suites: 22 passed, 22 total
+Tests:       521 passed, 521 total
+Snapshots:   0 total
+Time:        10.977 s
+Ran all test suites within paths "tests/unit/unified-orders.test.ts", "tests/unit/m2-bookings.test.ts", "tests/unit/m2-navigation.test.ts", "tests/unit/retouch-review.test.ts", "tests/unit/selection-controller.test.ts", "tests/unit/private-media.test.ts", "tests/component/recovery-booking-context.test.ts", "tests/component/customer-orders-pages.test.ts", "tests/component/customer-gallery-pages.test.ts", "tests/component/roadshow-booking-directory.test.ts", "tests/component/recovery-task-pages.test.ts", "tests/component/gallery-ux-availability.test.ts", "tests/component/studio-usability.test.ts", "tests/unit/retouch-review-page.test.ts", "tests/unit/customer-delivery.test.ts", "tests/unit/delivery-download.test.ts", "tests/unit/delivery-files.test.ts", "tests/component/customer-delivery-pages.test.ts", "tests/unit/customer-gallery.test.ts", "tests/component/interaction-pages.test.ts", "tests/component/wechat-auth-pages.test.ts", "tests/unit/roadshow-companies.test.ts".
+Test results written to: ..\..\docs\handoff\wechat-usability-second-round-evidence\targeted-ts.json

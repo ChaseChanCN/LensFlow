@@ -5,7 +5,7 @@ from contextlib import contextmanager
 
 from PIL import Image
 
-from app.schemas.image_edit import CropRectangle, GeometryParameters
+from app.schemas.image_edit import CropRectangle, GeometryParameters, GeometryParametersV3
 
 
 def transformed_size(width: int, height: int, quadrants: int):
@@ -30,6 +30,18 @@ def pixel_crop_box(width: int, height: int, crop: CropRectangle | None):
     return left, top, right, bottom
 
 
+def straighten_image(source: Image.Image, degrees: float) -> Image.Image:
+    """Rotate around the center and keep the largest covered frame of the same aspect."""
+    width, height = source.size
+    angle = math.radians(degrees)
+    cosine, sine = math.cos(angle), math.sin(angle)
+    zoom = cosine + abs(sine) * max(width / height, height / width)
+    a, b = cosine / zoom, sine / zoom
+    cx, cy = width / 2, height / 2
+    inverse = (a, b, cx - a * cx - b * cy, -b, a, cy + b * cx - a * cy)
+    return source.transform(source.size, Image.Transform.AFFINE, inverse, Image.Resampling.BILINEAR)
+
+
 @contextmanager
 def geometry_image(source: Image.Image, geometry: GeometryParameters):
     current = source
@@ -49,6 +61,11 @@ def geometry_image(source: Image.Image, geometry: GeometryParameters):
             operations.append(Image.Transpose.FLIP_TOP_BOTTOM)
         for operation in operations:
             next_image = current.transpose(operation)
+            if current is not source:
+                current.close()
+            current = next_image
+        if isinstance(geometry, GeometryParametersV3) and geometry.straighten_degrees:
+            next_image = straighten_image(current, geometry.straighten_degrees)
             if current is not source:
                 current.close()
             current = next_image

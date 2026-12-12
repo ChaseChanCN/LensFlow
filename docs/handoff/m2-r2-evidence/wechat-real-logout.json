@@ -1,0 +1,11 @@
+{
+  "scope": "DevTools real customer JWT logout and explicit fresh native login; no phone exchange",
+  "userId": 5,
+  "localSessionCleared": true,
+  "oldTokenStatus": 401,
+  "oldTokenRejected": true,
+  "relogin": "success",
+  "sameClient": true,
+  "ownBookingReadback": true,
+  "status": "REAL_WECHAT_LOGOUT_AND_RELOGIN_VERIFIED"
+}

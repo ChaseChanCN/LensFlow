@@ -1,0 +1,442 @@
+--- before/frontend/src/utils/workActivity.test.ts
++++ after/frontend/src/utils/workActivity.test.ts
+@@ -29,3 +29,15 @@
+     expect(calendar.days.length % 7).toBe(0); expect(new Date(calendar.days[0].date).getUTCDay()).toBe(0)
+   })
+ })
++
++it.each([90,365] as const)('keeps %s inclusive natural dates inside complete Sunday weeks',range=>{
++  const now=new Date('2026-11-07T20:00:00Z'),calendar=activityCalendar(now,range)
++  const dates=calendar.days.filter(d=>d.included)
++  expect(dates).toHaveLength(range)
++  expect(dates[0].date).toBe(calendar.start)
++  expect(dates.at(-1)?.date).toBe('2026-11-08')
++  expect(calendar.days.length%7).toBe(0)
++  expect(new Date(calendar.days[0].date).getUTCDay()).toBe(0)
++  const records=[{orderId:1,events:[event(1,{created_at:calendar.start+'T00:00:00+08:00'}),event(2,{created_at:'2026-11-08T23:00:00+08:00'}),event(3,{created_at:'2026-11-09T00:00:00+08:00'}),event(4,{created_at:new Date(Date.parse(calendar.start+'T00:00:00Z')-86400000).toISOString()})]}]
++  expect(aggregateActivity(records,scope,'mine',calendar.start,calendar.end).total).toBe(2)
++})
+--- before/frontend/src/utils/workActivity.ts
++++ after/frontend/src/utils/workActivity.ts
+@@ -25,10 +25,10 @@
+   }
+   return [...unique.values()].sort((a, b) => b.updated_at.localeCompare(a.updated_at) || b.id - a.id)
+ }
+-export function activityCalendar(now = new Date()) {
++export function activityCalendar(now = new Date(), rangeDays: 90 | 365 = 365) {
+   const today = activityDate(now)!
+   const end = Date.parse(today + 'T00:00:00Z')
+-  const start = end - 364 * dayMs
++  const start = end - (rangeDays - 1) * dayMs
+   const gridStart = start - new Date(start).getUTCDay() * dayMs
+   const days = Array.from({ length: Math.ceil((end - gridStart + dayMs) / (7 * dayMs)) * 7 }, (_, index) => {
+     const time = gridStart + index * dayMs
+--- before/frontend/src/components/workspace/RecentRenditionSummary.test.tsx
++++ after/frontend/src/components/workspace/RecentRenditionSummary.test.tsx
+@@ -13,7 +13,7 @@
+   company:{id:1,name:'公司',description:null,contact_phone:null,status:'approved',founder_user_id:3,reviewed_at:null,reviewed_by:null,review_reason:null,created_at:'',updated_at:''},
+   membership:{id:3,user_id:3,company_id:1,name:'P',role:'photographer',status:'active',is_bookable:false,created_at:'',approved_at:null},legacy_access_available:true }
+ beforeEach(()=>{vi.resetAllMocks();useAuthStore.setState({user:session.user,token:'test'});vi.mocked(useBusinessSession).mockReturnValue({data:session,isPending:false,isError:false} as unknown as ReturnType<typeof useBusinessSession>)})
+-function show(){render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0}}})}><MemoryRouter><RecentRenditionSummary/></MemoryRouter></QueryClientProvider>)}
++function show(compact=false){render(<QueryClientProvider client={new QueryClient({defaultOptions:{queries:{retry:false,gcTime:0}}})}><MemoryRouter><RecentRenditionSummary compact={compact}/></MemoryRouter></QueryClientProvider>)}
+ it('uses real ready metadata and offers the correct order collection without claiming delivery',async()=>{
+   vi.mocked(listRenditions).mockResolvedValue([{id:10,order_id:37,photo_id:11,version_no:2,updated_at:'2026-10-30T08:00:00Z'} as PhotoRendition]);show()
+   expect(await screen.findByText('照片 #11 · V2')).toBeInTheDocument()
+@@ -40,3 +40,10 @@
+   vi.mocked(useBusinessSession).mockReturnValue({data:{...session,company:null,membership:null},isPending:false,isError:false} as unknown as ReturnType<typeof useBusinessSession>)
+   show();expect(listRenditions).not.toHaveBeenCalled();expect(screen.queryByRole('link')).not.toBeInTheDocument()
+ })
++
++it('integrates a successful empty rendition read without an isolated heading',async()=>{
++  vi.mocked(listRenditions).mockResolvedValue([]);show(true)
++  expect(await screen.findByText('尚无已保存成品 · 从订单选择照片开始修图。')).toBeInTheDocument()
++  expect(screen.queryByRole('heading',{name:'最近成品'})).not.toBeInTheDocument()
++  expect(screen.queryByRole('link')).not.toBeInTheDocument()
++})
+--- before/frontend/src/components/workspace/RecentRenditionSummary.tsx
++++ after/frontend/src/components/workspace/RecentRenditionSummary.tsx
+@@ -7,7 +7,7 @@
+ import { useBusinessSession } from '@/components/business/useBusinessSession'
+ import { hasBusinessWriteAccess } from '@/api/business'
+ 
+-export function RecentRenditionSummary() {
++export function RecentRenditionSummary({ compact = false }: { compact?: boolean }) {
+   const user = useAuthStore(state => state.user), token = useAuthStore(state => state.token)
+   const business = useBusinessSession()
+   const enabled = !!token && !business.isPending && !business.isError && hasBusinessWriteAccess(business.data)
+@@ -15,9 +15,9 @@
+     queryFn: ({ signal }) => listRenditions(undefined, signal, undefined, undefined, 'ready'), enabled, retry: false, staleTime: 0, refetchOnWindowFocus: false })
+   if (!enabled) return null
+   const latest = query.data?.[0]
+-  return <section className="workspace-saved-summary" aria-label="最近成品"><h2>最近成品</h2>
++  return <section className={compact ? 'dashboard-rendition-note' : 'workspace-saved-summary'} aria-label="最近成品">{!compact && <h2>最近成品</h2>}
+     {query.isPending ? <p role="status">正在检查已保存成品</p> : query.isError ? <p role="alert">成品信息暂不可用 <Button variant="plain" density="compact" onClick={() => { void query.refetch() }}>重试成品信息</Button></p>
+       : latest ? <><p>照片 #{latest.photo_id} · V{latest.version_no}<span>订单 #{latest.order_id} · {workspaceDate(latest.updated_at)}</span></p>
+-        <Link to={`/orders/${latest.order_id}/delivery-library?state=ready`}>查看成品 →</Link></> : <p>尚未保存成品，修图完成后可保存至交付库。</p>}
++        <Link to={`/orders/${latest.order_id}/delivery-library?state=ready`}>查看成品 →</Link></> : <p>{compact ? '尚无已保存成品 · 从订单选择照片开始修图。' : '尚未保存成品，修图完成后可保存至交付库。'}</p>}
+   </section>
+ }
+--- before/frontend/src/components/workspace/work-activity.css
++++ after/frontend/src/components/workspace/work-activity.css
+@@ -1,2 +1,59 @@
+-.work-activity .dashboard-section-head p{font-size:13px;color:var(--mat-muted);margin-top:8px;line-height:1.7}.activity-scope,.activity-foot p{font-size:11px;line-height:1.8;color:var(--mat-muted)}.activity-scope{margin:16px 0}.activity-switch{display:flex;gap:4px;background:var(--mat-control);padding:4px;border:1px solid var(--mat-line);border-radius:var(--radius-control)}.activity-switch button{padding:7px 11px;border-radius:var(--radius-control);font-size:12px;white-space:nowrap}.activity-switch button[aria-pressed=true]{background:var(--mat-card);color:var(--mat-text);box-shadow:0 1px 4px #0001}.activity-summary{display:flex;align-items:center;gap:24px;margin:20px 0}.activity-summary strong{font-size:25px;font-weight:500;font-variant-numeric:tabular-nums}.activity-summary small{font-size:11px;color:var(--mat-muted);margin-left:8px;font-weight:400}.activity-summary>span{font-size:11px;color:var(--mat-muted);margin-left:auto}.activity-calendar-scroll{max-width:100%;overflow-x:auto;padding:5px 2px}.activity-calendar{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;min-width:650px}.activity-day{aspect-ratio:1;border:1px solid var(--mat-line);border-radius:3px;min-width:0;padding:0;display:block}.activity-day:focus-visible{outline:2px solid var(--mat-focus);outline-offset:2px}.activity-day:hover{outline:1px solid var(--mat-accent);outline-offset:1px}.activity-level-0{background:var(--mat-control)}.activity-level-1{background:#c0ccd6}.activity-level-2{background:#8fa9bf}.activity-level-3{background:#5d809f}.activity-level-4{background:#345b7e}.is-outside{visibility:hidden}.activity-calendar-labels{display:flex;justify-content:space-between;color:var(--mat-muted);font-size:10px;margin:8px 0 16px}.activity-detail{display:flex;flex-direction:column;gap:5px;min-height:52px;font-size:12px;color:var(--mat-body)}.activity-detail strong{font-weight:500}.activity-detail>span{font-size:11px;color:var(--mat-muted);overflow-wrap:anywhere}.activity-foot{display:flex;align-items:flex-end;gap:24px;border-top:1px solid var(--mat-line);padding-top:16px;margin-top:8px}.activity-foot p{flex:1}.activity-legend{display:flex;align-items:center;gap:4px;flex-shrink:0;font-size:10px;color:var(--mat-muted)}.activity-legend i{width:12px}.activity-warning{font-size:12px;color:var(--mat-body);padding:12px 0}.activity-warning button,.work-activity [role=alert] button{margin-left:8px;text-decoration:underline}.work-activity button:focus-visible{outline:2px solid var(--mat-focus);outline-offset:2px}@media(max-width:600px){.work-activity .dashboard-section-head{align-items:flex-start;flex-direction:column}.activity-summary{gap:16px;flex-wrap:wrap}.activity-summary>span{width:100%;margin-left:0}.activity-foot{flex-direction:column;align-items:flex-start;gap:12px}.activity-calendar-labels span:nth-child(2){display:none}}
+-.activity-months{display:grid;gap:4px;min-width:650px;color:var(--mat-muted);font-size:10px;height:24px}.activity-months span{white-space:nowrap}
++.work-activity .dashboard-section-head { margin-bottom:12px; }
++.work-activity .dashboard-section-head p { font-size:12px;color:var(--mat-muted);margin-top:6px;line-height:1.7; }
++.activity-scope,.activity-foot p { font-size:11px;line-height:1.8;color:var(--mat-muted); }
++.activity-scope { margin:12px 0;max-width:76em; }
++.activity-switch { display:flex;gap:3px;background:var(--mat-control);padding:3px;border:1px solid var(--mat-line);border-radius:var(--radius-control);width:fit-content; }
++.activity-switch button { padding:7px 10px;border-radius:var(--radius-control);font-size:11px;white-space:nowrap;color:var(--mat-body); }
++.activity-switch button[aria-pressed=true] { background:var(--mat-card);color:var(--mat-text);box-shadow:0 1px 4px #0001; }
++.activity-period-row { display:flex;align-items:center;gap:14px;flex-wrap:wrap; }
++.activity-period-row > span { font-size:10px;color:var(--mat-muted); }
++.activity-summary { display:flex;align-items:center;gap:24px;margin:18px 0 12px; }
++.activity-summary strong { font-size:24px;font-weight:500;font-variant-numeric:tabular-nums; }
++.activity-summary small { font-size:11px;color:var(--mat-muted);margin-left:8px;font-weight:400; }
++.activity-summary > span { font-size:11px;color:var(--mat-muted);margin-left:auto; }
++.activity-calendar-scroll { max-width:100%;overflow-x:auto;padding:5px 2px; }
++.activity-calendar { display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:4px;min-width:650px; }
++.activity-months { display:grid;gap:4px;min-width:650px;color:var(--mat-muted);font-size:10px;height:24px; }
++.activity-months span { white-space:nowrap; }
++.is-quarter .activity-calendar,.is-quarter .activity-months { min-width:230px;width:min(100%,280px); }
++.activity-day { aspect-ratio:1;border:1px solid var(--mat-line);border-radius:3px;min-width:0;padding:0;display:block; }
++.activity-day:focus-visible { outline:2px solid var(--mat-focus);outline-offset:2px; }
++.activity-day:hover { outline:1px solid var(--mat-accent);outline-offset:1px; }
++.activity-level-0 { background:var(--mat-control); }
++.activity-level-1 { background:#c0ccd6; }
++.activity-level-2 { background:#8fa9bf; }
++.activity-level-3 { background:#5d809f; }
++.activity-level-4 { background:#345b7e; }
++.is-outside { visibility:hidden; }
++.activity-calendar-labels { display:flex;justify-content:space-between;color:var(--mat-muted);font-size:10px;margin:8px 0 12px; }
++.is-quarter .activity-calendar-labels { max-width:284px; }
++.is-quarter .activity-calendar-labels span:nth-child(2) { display:none; }
++.activity-detail { display:flex;flex-direction:column;gap:5px;min-height:42px;font-size:12px;color:var(--mat-body); }
++.activity-detail strong { font-weight:500; }
++.activity-detail > span { font-size:11px;color:var(--mat-muted);overflow-wrap:anywhere; }
++.activity-foot { display:flex;align-items:flex-end;gap:24px;border-top:1px solid var(--mat-line);padding-top:12px;margin-top:8px; }
++.activity-foot p { flex:1; }
++.activity-legend { display:flex;align-items:center;gap:4px;flex-shrink:0;font-size:10px;color:var(--mat-muted); }
++.activity-legend i { width:12px; }
++.activity-warning { font-size:12px;color:var(--mat-body);padding:12px 0; }
++.activity-warning button,.work-activity [role=alert] button { margin-left:8px;text-decoration:underline; }
++.work-activity button:focus-visible { outline:2px solid var(--mat-focus);outline-offset:2px; }
++@media(max-width:600px) {
++ .work-activity .dashboard-section-head { align-items:flex-start;flex-direction:column; }
++ .activity-summary { gap:12px;flex-wrap:wrap; }
++ .activity-summary strong { font-size:22px; }
++ .activity-summary small { font-size:10px;margin-left:5px; }
++ .activity-summary > span { width:100%;margin-left:0; }
++ .activity-foot { flex-direction:column;align-items:flex-start;gap:12px; }
++ .activity-calendar-labels span:nth-child(2) { display:none; }
++ .activity-period-row { gap:9px; }
++}
++
++.activity-reading { min-width:0; }
++.activity-grid-region { min-width:0; }
++.is-quarter .activity-reading { display:grid;grid-template-columns:minmax(230px,284px) minmax(0,1fr);gap:32px;align-items:center; }
++.is-quarter .activity-detail { border-left:1px solid var(--mat-line);padding-left:24px;line-height:1.8; }
++@media(max-width:600px) {
++ .is-quarter .activity-reading { display:block; }
++ .is-quarter .activity-detail { border:0;padding:0; }
++}
+--- before/frontend/src/components/workspace/WorkActivity.test.tsx
++++ after/frontend/src/components/workspace/WorkActivity.test.tsx
+@@ -16,15 +16,15 @@
+   vi.mocked(getOrderTimeline).mockRejectedValueOnce(new Error('offline'))
+   show([order(1)])
+   expect(await screen.findByRole('alert')).toHaveTextContent('活动记录读取失败')
+-  expect(screen.queryByText('活跃天')).not.toBeInTheDocument()
++  expect(screen.queryByText('个有记录日期')).not.toBeInTheDocument()
+   await userEvent.click(screen.getByRole('button', { name: '重试活动记录' }))
+-  expect(await screen.findByText('条已记录活动')).toBeInTheDocument()
++  expect(await screen.findByText('条订单时间线事件')).toBeInTheDocument()
+   expect(getOrderTimeline).toHaveBeenCalledTimes(2)
+ })
+ it('excludes foreign tenants and legacy records from company view, while mine filters actors', async () => {
+   vi.mocked(getOrderTimeline).mockImplementation(async id => [event(id, id === 1 ? 8 : 7)])
+   show([order(1), order(2, 3, 8), order(3, null), order(9, 4)])
+-  await screen.findByText('条已记录活动')
++  await screen.findByText('条订单时间线事件')
+   expect(getOrderTimeline).toHaveBeenCalledTimes(2)
+   expect(getOrderTimeline).not.toHaveBeenCalledWith(9)
+   await userEvent.click(screen.getByRole('button', { name: '本公司订单活动' }))
+@@ -43,3 +43,41 @@
+   expect(document.activeElement).toHaveAttribute('data-date')
+   expect(within(screen.getByRole('region', { name: '工作轨迹' })).queryByRole('button', { name: '本公司订单活动' })).not.toBeInTheDocument()
+ })
++
++it('switches 90/365 days locally, resets an excluded date and preserves keyboard reachability', async () => {
++  const old = new Date(Date.now() - 120 * 86400000).toISOString()
++  vi.mocked(getOrderTimeline).mockResolvedValue([event(1), { ...event(1), id: 12, created_at: old }])
++  show([order(1)])
++  const total = await screen.findByText('条订单时间线事件')
++  expect(total.parentElement).toHaveTextContent('2条订单时间线事件')
++  await userEvent.click(screen.getByRole('button', {name: activityDate(old) + ' · 1 次已读取订单活动'}))
++  const period = screen.getByRole('group', { name: '活动时段' })
++  await userEvent.click(within(period).getByRole('button', { name: '最近90天' }))
++  expect(total.parentElement).toHaveTextContent('1条订单时间线事件')
++  expect(screen.getByLabelText('最近90天日期网格，可横向滚动')).toBeInTheDocument()
++  expect(document.querySelectorAll('.activity-calendar button')).toHaveLength(90)
++  expect(document.querySelectorAll('.activity-calendar button[tabindex="0"]')).toHaveLength(1)
++  expect(document.querySelector('.activity-detail')).toHaveTextContent('悬停、点击日期')
++  await userEvent.click(within(period).getByRole('button', { name: '近一年' }))
++  expect(total.parentElement).toHaveTextContent('2条订单时间线事件')
++  expect(document.querySelectorAll('.activity-calendar button')).toHaveLength(365)
++  expect(getOrderTimeline).toHaveBeenCalledTimes(1)
++})
++it('distinguishes successful no-event and partial-error views across periods', async () => {
++  vi.mocked(getOrderTimeline).mockResolvedValueOnce([]).mockRejectedValueOnce(Error('offline'))
++  show([order(1), order(2)])
++  expect(await screen.findByRole('alert')).toHaveTextContent('1 个订单记录未读取成功，统计不完整')
++  expect(screen.queryByText(/当前时段的已读取订单时间线中暂无事件/)).not.toBeInTheDocument()
++  await userEvent.click(screen.getByRole('button', {name:'最近90天'}))
++  expect(screen.getByRole('alert')).toHaveTextContent('统计不完整')
++  expect(getOrderTimeline).toHaveBeenCalledTimes(2)
++})
++it('shows a genuine empty timeline with no manufactured events', async () => {
++  vi.mocked(getOrderTimeline).mockResolvedValue([])
++  show([order(1)])
++  expect(await screen.findByText(/当前时段的已读取订单时间线中暂无事件/)).toBeInTheDocument()
++  await userEvent.click(screen.getByRole('button', {name:'最近90天'}))
++  expect(screen.getByText('条订单时间线事件').parentElement).toHaveTextContent('0条订单时间线事件')
++  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
++  expect(document.querySelector('.activity-calendar')).not.toBeInTheDocument()
++})
+--- before/frontend/src/components/workspace/WorkActivity.tsx
++++ after/frontend/src/components/workspace/WorkActivity.tsx
+@@ -13,9 +13,11 @@
+ }
+ function ActivityContent({ orders, scope, onForbidden }: { orders: Order[]; scope: DashboardScope; onForbidden?: () => void }) {
+   const [view, setView] = useState<ActivityView>(scope.role === 'staff' ? 'company' : 'mine')
++  const [range, setRange] = useState<90 | 365>(365)
++  const [today] = useState(() => new Date())
+   const [selected, setSelected] = useState<string>()
+   const scroll = useRef<HTMLDivElement>(null)
+-  const calendar = activityCalendar()
++  const calendar = activityCalendar(today, range)
+   const eligible = useMemo(() => activityOrders(orders, scope, view), [orders, scope, view])
+   const candidates = eligible.slice(0, ACTIVITY_LIMIT)
+   const query = useQuery({ queryKey: ['work-activity', scope.key, view, candidates.map(order => order.id + ':' + order.updated_at).join(',')], retry: false, staleTime: 60000, refetchOnWindowFocus: false,
+@@ -43,19 +45,20 @@
+   useEffect(() => { if (isAxiosError(query.error) && query.error.response?.status === 403) onForbidden?.() }, [query.error, onForbidden])
+   useEffect(() => {
+     if (query.isSuccess && scroll.current && window.matchMedia('(max-width: 600px)').matches) scroll.current.scrollLeft = scroll.current.scrollWidth
+-  }, [query.isSuccess, view])
++  }, [query.isSuccess, view, range])
+   const selectedDay = selected ? aggregation.days.get(selected) : undefined
+   const complete = query.isSuccess && query.data.failures === 0 && aggregation.invalid === 0
+   const description = (date: string) => date + ' · ' + (aggregation.days.get(date)?.total ?? 0) + ' 次已读取订单活动'
+-  return <section className="dashboard-panel work-activity" aria-label="工作轨迹" data-cursor-card>
++  return <section className={'dashboard-panel work-activity' + (range === 90 ? ' is-quarter' : '')} aria-label="工作轨迹" data-cursor-card>
+     <div className="dashboard-section-head"><div><span className="material-overline">CREATIVE RECORD</span><h2>工作轨迹</h2><p>让每一次创作与交付，都留下可以回望的记录。</p></div>
+       {scope.role === 'company_admin' ? <div className="activity-switch" role="group" aria-label="活动范围"><button type="button" aria-pressed={view === 'mine'} onClick={() => { setView('mine'); setSelected(undefined) }}>我的活动</button><button type="button" aria-pressed={view === 'company'} onClick={() => { setView('company'); setSelected(undefined) }}>本公司订单活动</button></div> : <span className="dashboard-scope">{view === 'mine' ? '我的活动' : '本公司订单活动 · 只读'}</span>}
+     </div>
+-    <p className="activity-scope">{view === 'mine' ? '本人负责的已授权订单，仅计入由本人执行的时间线事件。' : '仅当前公司订单的时间线事件，包含客户操作；不含本人历史订单。'} 时区：Asia/Shanghai。</p>
++    <p className="activity-scope">{view === 'mine' ? '本人负责的当前公司订单与本人历史（未关联公司）订单，仅计入本人执行的事件。' : '仅当前公司订单的时间线事件，包含客户操作；不含本人历史（未关联公司）订单。'}</p>
++    <div className="activity-period-row"><div className="activity-switch" role="group" aria-label="活动时段"><button type="button" aria-pressed={range === 90} onClick={() => { setRange(90); setSelected(undefined) }}>最近90天</button><button type="button" aria-pressed={range === 365} onClick={() => { setRange(365); setSelected(undefined) }}>近一年</button></div><span>仅已读取订单时间线 · 上海时区</span></div>
+     {query.isPending ? <p role="status">正在读取订单活动记录…</p> : query.isError || (query.data?.failures !== 0 && query.data?.records.length === 0) ? <div role="alert">活动记录读取失败。<button onClick={() => { void query.refetch() }}>重试活动记录</button></div> : <>
+-      <div className="activity-summary"><strong>{aggregation.days.size}<small>活跃天</small></strong><strong>{aggregation.total}<small>条已记录活动</small></strong><span>{calendar.start} — {calendar.end}</span></div>
++      <div className="activity-summary"><strong>{aggregation.days.size}<small>个有记录日期</small></strong><strong>{aggregation.total}<small>条订单时间线事件</small></strong><span>{calendar.start} — {calendar.end}</span></div>
+       {(query.data.failures > 0 || aggregation.invalid > 0) && <p className="activity-warning" role="alert">{query.data.failures > 0 ? query.data.failures + ' 个订单记录未读取成功，统计不完整。' : ''}{aggregation.invalid > 0 ? aggregation.invalid + ' 条归属或日期无效的记录已排除。' : ''}<button type="button" onClick={() => { void query.refetch() }}>重试活动记录</button></p>}
+-      <div ref={scroll} className="activity-calendar-scroll" tabIndex={0} aria-label="近一年日期网格，可横向滚动"><div className="activity-months" aria-hidden="true" style={{ gridTemplateColumns: 'repeat(' + calendar.days.length / 7 + ', minmax(9px, 1fr))' }}>{calendar.days.map((day, index) => (day.included && (day.date.endsWith('-01') || day.date === calendar.start)) ? <span key={day.date} style={{ gridColumn: Math.floor(index / 7) + 1 }}>{Number(day.date.slice(5, 7))}月</span> : null)}</div><div className="activity-calendar" style={{ gridTemplateColumns: 'repeat(' + calendar.days.length / 7 + ', minmax(9px, 1fr))' }}>
++      {(!complete || aggregation.total > 0) && <div className="activity-reading"><div className="activity-grid-region"><div ref={scroll} className="activity-calendar-scroll" tabIndex={0} aria-label={(range === 90 ? '最近90天' : '近一年') + '日期网格，可横向滚动'}><div className="activity-months" aria-hidden="true" style={{ gridTemplateColumns: 'repeat(' + calendar.days.length / 7 + ', minmax(9px, 1fr))' }}>{calendar.days.map((day, index) => (day.included && (day.date.endsWith('-01') || day.date === calendar.start)) ? <span key={day.date} style={{ gridColumn: Math.floor(index / 7) + 1 }}>{Number(day.date.slice(5, 7))}月</span> : null)}</div><div className="activity-calendar" style={{ gridTemplateColumns: 'repeat(' + calendar.days.length / 7 + ', minmax(9px, 1fr))' }}>
+         {calendar.days.map((day, index) => day.included ? <button key={day.date} type="button" className={'activity-day activity-level-' + activityIntensity(aggregation.days.get(day.date)?.total ?? 0)} aria-label={description(day.date)} title={description(day.date)} tabIndex={selected ? selected === day.date ? 0 : -1 : day.date === calendar.end ? 0 : -1} onFocus={() => setSelected(day.date)} onMouseEnter={() => setSelected(day.date)} onClick={() => setSelected(day.date)} onKeyDown={event => {
+           const offsets: Record<string, number> = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: -7, ArrowRight: 7, Home: -index, End: calendar.days.length - index - 1 }
+           const offset = offsets[event.key]
+@@ -68,10 +71,10 @@
+           if (calendar.days[target].included) { setSelected(date); event.currentTarget.parentElement?.querySelector<HTMLButtonElement>('[data-date="' + date + '"]')?.focus() }
+         }} data-date={day.date} /> : <span key={day.date} className="activity-day is-outside" />)}
+       </div></div>
+-      <div className="activity-calendar-labels"><span>{calendar.start.slice(0, 7)}</span><span>每列一周 · 每行周日至周六</span><span>{calendar.end.slice(0, 7)}</span></div>
+-      <div className="activity-detail" aria-live="polite">{selected ? <><strong>{description(selected)}</strong>{selectedDay && <span>{Object.entries(selectedDay.types).map(([type, count]) => (actionLabels[type] ?? '订单操作（' + type + '）') + ' ' + count + ' 次').join(' · ')}</span>}</> : <span>悬停、点击日期或用方向键查看每日记录。</span>}</div>
+-      {complete && aggregation.total === 0 && <p className="dashboard-quiet">当前已读取记录中暂无活动。处理业务后，已记录的订单操作会显示在这里。</p>}
+-      <div className="activity-foot"><p>已读取 {query.data.records.length}/{eligible.length} 个授权订单（最多最近 {ACTIVITY_LIMIT} 个）。{eligible.length > ACTIVITY_LIMIT || query.data.failures ? '部分范围。' : ''}空格仅表示已读取记录中没有活动。仅覆盖订单时间线，未计入草稿保存、分析完成、成品生成及成员审批。</p><div className="activity-legend" aria-label="活动强度：0、1、2至3、4至6、7次以上"><span>少</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={'activity-day activity-level-' + level} />)}<span>多</span></div></div>
++      <div className="activity-calendar-labels"><span>{calendar.start.slice(0, 7)}</span><span>每列一周 · 每行周日至周六</span><span>{calendar.end.slice(0, 7)}</span></div></div>
++      <div className="activity-detail" aria-live="polite">{selected ? <><strong>{description(selected)}</strong>{selectedDay && <span>{Object.entries(selectedDay.types).map(([type, count]) => (actionLabels[type] ?? '订单操作（' + type + '）') + ' ' + count + ' 次').join(' · ')}</span>}</> : <span>悬停、点击日期或用方向键查看每日记录。</span>}</div></div>}
++      {complete && aggregation.total === 0 && <p className="dashboard-quiet">当前时段的已读取订单时间线中暂无事件。新的订单操作被记录后，会显示在这里。</p>}
++      <div className="activity-foot"><p>已读取 {query.data.records.length}/{eligible.length} 个授权订单（最多最近 {ACTIVITY_LIMIT} 个）。{eligible.length > ACTIVITY_LIMIT || query.data.failures ? '部分范围。' : ''}{aggregation.total > 0 || !complete ? '空格仅表示此范围内没有已读取事件。' : '此时段暂无已读取事件，日期网格已收起。'}未计入草稿保存、照片编辑、分析完成、成品生成及成员审批。</p>{(!complete || aggregation.total > 0) && <div className="activity-legend" aria-label="活动强度：0、1、2至3、4至6、7次以上"><span>少</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={'activity-day activity-level-' + level} />)}<span>多</span></div>}</div>
+     </>}
+   </section>
+ }
+--- before/frontend/src/pages/photographer/dashboard-blueprint.css
++++ after/frontend/src/pages/photographer/dashboard-blueprint.css
+@@ -31,17 +31,55 @@
+ .dashboard-overview > a { margin-top:20px; }.dashboard-notices { font-size:12px;line-height:1.9; }.dashboard-notices:empty { display:none; }.dashboard-notices p + p { margin-top:16px; }.dashboard-notices a { display:block;color:var(--mat-accent);margin-top:5px; }
+ .dashboard-waiting h2 { font-size:15px;margin-bottom:18px; }.dashboard-waiting li { display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--mat-line);font-size:12px; }.dashboard-waiting small { display:block;color:var(--mat-muted);font-size:11px;margin-top:5px; }.dashboard-waiting a { color:var(--mat-accent);font-size:11px;white-space:nowrap; }
+ .dashboard-first-use { border-top:1px solid var(--mat-line);padding-top:20px; }.dashboard-first-use h3 { font-size:15px; }.dashboard-first-use p { font-size:12px;color:var(--mat-muted);line-height:1.8;margin:8px 0; }.dashboard-first-use a { color:var(--mat-accent);font-size:12px; }
+-.dashboard-resource-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px; }
+-.dashboard-resource { display:flex;flex-direction:column;min-width:0;border:1px solid var(--mat-line);border-radius:var(--radius-card);background:var(--mat-panel);padding:24px;transition:border-color .18s,background .18s; }
+-.dashboard-resource:hover { background:var(--mat-hover);border-color:var(--mat-hover-border); }.dashboard-resource:focus-within { border-color:var(--mat-focus); }
+-.dashboard-resource-icon { display:flex;color:var(--mat-accent);margin-bottom:20px; }.dashboard-resource h3 { font-size:16px;font-weight:500;margin-bottom:9px; }.dashboard-resource p { color:var(--mat-muted);font-size:12px;line-height:1.8;margin-bottom:16px; }.dashboard-resource small { color:var(--mat-body);font-size:11px;margin-bottom:22px; }.dashboard-resource > a { margin-top:auto;padding-top:10px; }
+-.dashboard-resource.is-featured { background:color-mix(in srgb,var(--mat-panel),var(--mat-accent) 5%); }
+-.dashboard-blueprint .workspace-saved-summary { display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:20px 0;margin:18px 0 24px;border-bottom:1px solid var(--mat-line);font-size:12px; }.dashboard-blueprint .workspace-saved-summary h2 { font-size:13px;font-weight:500; }.dashboard-blueprint .workspace-saved-summary p { color:var(--mat-muted);flex:1; }.dashboard-blueprint .workspace-saved-summary p span { margin-left:14px; }.dashboard-blueprint .workspace-saved-summary a { color:var(--mat-accent); }
+-@media(max-width:1100px) { .dashboard-first-screen { grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:18px; }.dashboard-panel { padding:20px; }.dashboard-resource-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+-@media(max-width:800px) { .dashboard-first-screen { grid-template-columns:1fr; }.dashboard-side { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }.dashboard-blueprint { padding-top:24px; }.dashboard-section-head > span { display:none; } }
+-@media(max-width:600px) { .dashboard-blueprint { padding-top:24px; }.dashboard-panel { padding:18px 16px; }.dashboard-side { display:flex; }.dashboard-resource-grid { grid-template-columns:1fr; }.dashboard-resource { padding:22px; }.dashboard-resource-icon { margin-bottom:14px; }.dashboard-task { flex-wrap:wrap;gap:12px; }.dashboard-task-copy { flex-basis:calc(100% - 74px); }.dashboard-task .workspace-action-link { margin-left:74px;min-height:42px; }.dashboard-section-head { gap:12px; }.dashboard-section-head > a { font-size:11px; }.dashboard-task p { overflow-wrap:anywhere; } }
++/* Compact business directory; task rows retain the existing private photo covers. */
++.dashboard-resources { margin-bottom:28px; }
++.dashboard-resources > .dashboard-section-head { margin-bottom:16px; }
++.dashboard-resource-grid { display:grid;grid-template-columns:1.15fr 1fr;gap:12px;align-items:start; }
++.dashboard-resource { display:flex;align-items:flex-start;gap:16px;min-width:0;border:1px solid var(--mat-line);border-radius:var(--radius-card);background:var(--mat-panel);padding:20px;transition:border-color .18s,background .18s; }
++.dashboard-resource:hover { background:var(--mat-hover);border-color:var(--mat-hover-border); }
++.dashboard-resource:focus-within { border-color:var(--mat-focus); }
++.dashboard-resource-icon { display:grid;place-items:center;flex-shrink:0;width:38px;height:38px;border:1px solid var(--mat-line);border-radius:12px;color:var(--mat-accent);background:var(--mat-control); }
++.dashboard-resource-body { flex:1;min-width:0; }
++.dashboard-resource h3 { font-size:15px;font-weight:500;letter-spacing:-.25px;line-height:1.6; }
++.dashboard-resource p { color:var(--mat-muted);font-size:12px;line-height:1.75;margin-top:4px; }
++.dashboard-resource-links { display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:12px; }
++.dashboard-resource-links a { display:inline-flex;align-items:center;gap:8px;min-height:28px;font-size:12px;color:var(--mat-accent); }
++.dashboard-resource-links .is-secondary { color:var(--mat-body);font-size:11px; }
++.dashboard-resource-links a:hover { text-decoration:underline;text-underline-offset:4px; }
++.dashboard-resource.is-featured { background:color-mix(in srgb,var(--mat-panel),var(--mat-accent) 4%); }
++.dashboard-rendition-note { margin-top:12px;border-top:1px solid var(--mat-line);padding-top:9px;display:flex;gap:10px;flex-wrap:wrap;align-items:center; }
++.dashboard-rendition-note p { font-size:11px;margin:0; }
++.dashboard-rendition-note p span { display:block;margin-top:2px; }
++.dashboard-rendition-note a { font-size:11px;color:var(--mat-accent);white-space:nowrap; }
++.dashboard-history-scope { border-top:1px solid var(--mat-line);margin-top:18px;padding-top:13px;font-size:11px;line-height:1.8; }
++.dashboard-history-scope strong { font-weight:500;color:var(--mat-body); }
++.dashboard-history-scope p { color:var(--mat-muted);margin-top:3px; }
++.dashboard-blueprint .workspace-header-actions { font-size:12px;color:var(--mat-muted); }
++.dashboard-blueprint a:focus-visible { outline:2px solid var(--mat-focus);outline-offset:4px;border-radius:4px; }
++@media(max-width:1100px) {
++ .dashboard-first-screen { grid-template-columns:minmax(0,1.8fr) minmax(250px,1fr);gap:18px; }
++ .dashboard-panel { padding:20px; }
++}
++@media(max-width:800px) {
++ .dashboard-first-screen { grid-template-columns:1fr; }
++ .dashboard-side { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
++ .dashboard-blueprint { padding-top:24px; }
++ .dashboard-resources > .dashboard-section-head > span { display:none; }
++}
++@media(max-width:600px) {
++ .dashboard-panel { padding:18px 16px; }
++ .dashboard-side { display:flex; }
++ .dashboard-resource-grid { grid-template-columns:1fr;gap:10px; }
++ .dashboard-resource { padding:17px 16px;gap:12px; }
++ .dashboard-resource-icon { width:32px;height:32px;border-radius:10px; }
++ .dashboard-resource-links { gap:14px;margin-top:8px; }
++ .dashboard-resource-links a { min-height:36px; }
++ .dashboard-task { flex-wrap:wrap;gap:12px; }
++ .dashboard-task-copy { flex-basis:calc(100% - 74px); }
++ .dashboard-task .workspace-action-link { margin-left:74px;min-height:42px; }
++ .dashboard-section-head { gap:12px; }
++ .dashboard-section-head > a { font-size:11px; }
++ .dashboard-task p { overflow-wrap:anywhere; }
++ .dashboard-blueprint > .workspace-page-header { align-items:flex-start;flex-direction:column;gap:12px; }
++}
+ @media(prefers-reduced-motion:reduce) { .dashboard-resource { transition:none; } }
+-
+-.dashboard-blueprint .workspace-header-actions { font-size:12px;color:var(--mat-muted); }
+-
+-.dashboard-resource-grid {grid-template-columns:1.4fr 1fr}.dashboard-resource.is-featured h3 {font-size:20px}.dashboard-resource.is-featured p {max-width:360px}.dashboard-resource.is-featured .dashboard-resource-icon {margin-bottom:20px}@media(max-width:600px){.dashboard-resource-grid{grid-template-columns:1fr}.dashboard-blueprint>.workspace-page-header {align-items:flex-start;flex-direction:column;gap:12px}}
+--- before/frontend/src/pages/photographer/DashboardPage.test.tsx
++++ after/frontend/src/pages/photographer/DashboardPage.test.tsx
+@@ -148,7 +148,7 @@
+     expect(link).toHaveAttribute('href', '/bookings/5?returnTo=%2Fdashboard')
+     expect(screen.queryByRole('button', { name: /确认预约/ })).not.toBeInTheDocument()
+     expect(screen.queryByRole('combobox')).not.toBeInTheDocument()
+-    expect(screen.getByRole('heading', { name: '最近成品' })).toBeInTheDocument()
++    expect(screen.queryByRole('heading', { name: '最近成品' })).not.toBeInTheDocument()
+     expect(screen.queryByRole('img')).not.toBeInTheDocument()
+     expect(document.querySelector('.workspace-work-grid')).toBeNull()
+     expect(confirmBooking).not.toHaveBeenCalled()
+@@ -289,3 +289,20 @@
+     expect(screen.queryByRole('button', { name: /加载更多|更多待确认/ })).not.toBeInTheDocument()
+   })
+ })
++
++it('keeps the company overview separate from owned NULL-company tasks and excludes other owners', async () => {
++  setBusiness(businessSession('company_admin'))
++  vi.mocked(listOrders).mockResolvedValue([order(37), order(38, 'RETOUCHING', { company_id: null }), order(39, 'RETOUCHING', { company_id: null, photographer_id: 8 }), order(40, 'WAITING_UPLOAD', { company_id: 9 })])
++  setup()
++  const overview = await screen.findByRole('region', { name: '当前业务概况' })
++  await within(overview).findByText('本人历史 · 未关联公司')
++  expect(within(overview).getByText('当前公司订单')).toBeInTheDocument()
++  expect(within(overview).getByText('可继续推进').nextElementSibling).toHaveTextContent('1')
++  expect(within(overview).getByText(/1 个进行中订单，已在任务中单独标注/)).toBeInTheDocument()
++  expect(screen.getByRole('heading', { name: /订单 #38.*本人历史/ })).toBeInTheDocument()
++  expect(screen.queryByRole('heading', { name: /订单 #39|订单 #40/ })).not.toBeInTheDocument()
++  const resources = screen.getByRole('region', { name: '业务资源' })
++  expect(within(resources).getByRole('link', { name: '进行中项目' })).toHaveAttribute('href', '/orders?stage=active')
++  expect(within(resources).getByRole('link', { name: '选择订单与照片' })).toHaveAttribute('href', '/orders')
++  expect(within(resources).queryByText(/个待确认预约|个进行中订单/)).not.toBeInTheDocument()
++})
+--- before/frontend/src/pages/photographer/DashboardPage.tsx
++++ after/frontend/src/pages/photographer/DashboardPage.tsx
+@@ -1,4 +1,4 @@
+-import { useEffect } from 'react'
++import { useEffect, type ReactNode } from 'react'
+ import { useQuery } from '@tanstack/react-query'
+ import { Link } from 'react-router-dom'
+ import { isAxiosError } from 'axios'
+@@ -46,6 +46,9 @@
+   const continuing = tasks.waiting.filter(task => ['CONFIRMED', 'WAITING_SHOOT', 'PENDING_CONFIRM'].includes(task.order.status))
+   const immediate = tasks.action
+   const waiting = tasks.waiting.filter(task => !continuing.includes(task))
++  const companyTasks = classifyDashboardOrders((orders.data ?? []).filter(order => order.company_id === scope.companyId), scope)
++  const historicalTasks = [...tasks.action, ...tasks.waiting].filter(task => task.source === 'legacy')
++  const companyPending = pending.filter(booking => booking.company_id === scope.companyId)
+   const pendingMembers = members.data?.filter(member => member.status === 'pending') ?? []
+   const blockedAssignment = bookings.isSuccess && pending.length > 0 && directory.isSuccess && directory.data.length === 0
+   const memberPath = withBusinessReturn('/company/members', '/dashboard')
+@@ -56,7 +59,7 @@
+     <div className="dashboard-first-screen"><section className="dashboard-panel dashboard-priority" aria-label={staff ? '公司订单进度' : '继续工作'} data-cursor-card>
+       <div className="dashboard-section-head"><div><span className="material-overline">{staff ? 'WORKSPACE / OVERVIEW' : 'UP NEXT'}</span><h2>{staff ? '公司业务进度' : '继续工作'}</h2></div><Link to="/orders?stage=active">{staff ? '查看订单' : '查看进行中订单'} <ConsoleIcon name="arrow" size={16} /></Link></div>
+       <section aria-label="待确认预约">
+-        {bookings.isPending ? <LoadingState label="正在加载预约" /> : bookings.isError ? <ErrorState title="预约加载失败" onRetry={() => { void bookings.refetch() }} /> : pending.length > 0 ? <ul className="dashboard-task-list">{pending.slice(0, 3).map(booking => <li key={booking.id} className="dashboard-task" data-cursor-card><div className="dashboard-task-symbol"><ConsoleIcon name="calendar" /></div><div className="dashboard-task-copy"><h3>预约 #{booking.id} · {booking.shoot_type}<span>待确认</span></h3><p>{dashboardBookingDate(booking.preferred_date)}{booking.location ? ` · ${booking.location}` : ''}{booking.photographer_id ? '' : ' · 待分配摄影师'}</p></div><Link className="workspace-action-link" to={withBusinessReturn(`/bookings/${booking.id}`, '/dashboard')}>{staff ? '查看预约' : '处理预约'} →</Link></li>)}</ul> : <p className="dashboard-quiet">暂无待确认预约。</p>}
++        {bookings.isPending ? <LoadingState label="正在加载预约" /> : bookings.isError ? <ErrorState title="预约加载失败" onRetry={() => { void bookings.refetch() }} /> : pending.length > 0 ? <ul className="dashboard-task-list">{pending.slice(0, 3).map(booking => <li key={booking.id} className="dashboard-task" data-cursor-card><div className="dashboard-task-symbol"><ConsoleIcon name="calendar" /></div><div className="dashboard-task-copy"><h3>预约 #{booking.id} · {booking.shoot_type}<span>待确认{booking.company_id === null ? ' · 本人历史' : ''}</span></h3><p>{dashboardBookingDate(booking.preferred_date)}{booking.location ? ` · ${booking.location}` : ''}{booking.photographer_id ? '' : ' · 待分配摄影师'}</p></div><Link className="workspace-action-link" to={withBusinessReturn(`/bookings/${booking.id}`, '/dashboard')}>{staff ? '查看预约' : '处理预约'} →</Link></li>)}</ul> : <p className="dashboard-quiet">暂无待确认预约。</p>}
+         {bookings.isSuccess && pending.length > 3 && <p className="dashboard-footnote">显示最近收到的3项，其余请进入预约管理。</p>}
+       </section>
+       {orders.isPending ? <LoadingState label="正在加载订单" /> : orders.isError ? <ErrorState title="订单任务加载失败" onRetry={() => { void orders.refetch() }} /> : <section aria-label={staff ? '只读订单动态' : '需你推进的订单'}><ul className="dashboard-task-list">{(staff ? [...tasks.waiting] : immediate).slice(0, 4).map(task => <DashboardOrderTask key={task.order.id} task={task} media={media} editable={!staff} />)}</ul>
+@@ -64,11 +67,11 @@
+         {(staff ? tasks.waiting : immediate).length > 4 && <p className="dashboard-footnote">首页显示4项，其余请进入订单管理。</p>}</section>}
+       {firstUse && <div className="dashboard-first-use"><h3>{admin ? '先完成接单准备' : '当前还没有业务记录'}</h3><p>{admin ? '核对团队成员和接拍资格，客户预约后即可开始安排工作。' : staff ? '收到业务后，公司动态会显示在这里。' : '分配给你的订单和可处理预约会显示在这里。'}</p><Link to={admin ? memberPath : '/orders'}>{admin ? '检查成员与预约资格' : '查看订单'} →</Link></div>}
+     </section><aside className="dashboard-side">
+-      <section className="dashboard-panel dashboard-overview" aria-label="当前业务概况"><div className="dashboard-section-head"><h2>当前业务概况</h2><span className="dashboard-scope">{staff || admin ? '本公司及授权历史' : '本人已授权范围'}</span></div><dl>
+-        {bookings.isSuccess && <div><dt>待确认预约</dt><dd>{pending.length}</dd></div>}
+-        {orders.isSuccess && <><div><dt>{staff ? '进行中订单' : '可继续推进'}</dt><dd>{staff ? tasks.waiting.length : immediate.length + continuing.length}</dd></div><div><dt>等待客户操作</dt><dd>{waiting.filter(task => ['WAITING_SELECTION', 'WAITING_CLIENT_CONFIRM'].includes(task.order.status)).length}</dd></div></>}
++      <section className="dashboard-panel dashboard-overview" aria-label="当前业务概况"><div className="dashboard-section-head"><h2>当前业务概况</h2><span className="dashboard-scope">{staff || admin ? '当前公司订单' : '当前公司 · 本人负责订单'}</span></div><dl>
++        {bookings.isSuccess && <div><dt>待确认预约</dt><dd>{companyPending.length}</dd></div>}
++        {orders.isSuccess && <><div><dt>{staff ? '进行中订单' : '可继续推进'}</dt><dd>{staff ? companyTasks.waiting.length : companyTasks.action.length + companyTasks.waiting.filter(task => ['CONFIRMED', 'WAITING_SHOOT', 'PENDING_CONFIRM'].includes(task.order.status)).length}</dd></div><div><dt>等待客户操作</dt><dd>{companyTasks.waiting.filter(task => ['WAITING_SELECTION', 'WAITING_CLIENT_CONFIRM'].includes(task.order.status)).length}</dd></div></>}
+         {admin && members.isSuccess && <div><dt>待审核成员</dt><dd>{pendingMembers.length}</dd></div>}
+-      </dl><p className="dashboard-footnote">仅统计本次已读取的授权记录。{staff ? '当前身份仅可查看。' : ''}</p><Link to="/orders">查看订单 <ConsoleIcon name="arrow" size={15} /></Link></section>
++      </dl>{orders.isSuccess && historicalTasks.length > 0 && <div className="dashboard-history-scope"><strong>本人历史 · 未关联公司</strong><p>{historicalTasks.length} 个进行中订单，已在任务中单独标注；不计入上方公司概况。</p></div>}<p className="dashboard-footnote">仅统计本次已读取的授权记录。{staff ? '当前身份仅可查看。' : ''}</p><Link to="/orders">查看订单 <ConsoleIcon name="arrow" size={15} /></Link></section>
+     {admin && <section className="dashboard-panel dashboard-notices" aria-label="公司管理员提醒">
+       {blockedAssignment && <p>待确认预约暂时无人可分配。客户仍可提交预约，请先开放管理员或摄影师的预约资格。<Link to={memberPath}>设置成员与预约资格 →</Link></p>}
+       {members.isSuccess && pendingMembers.length > 0 && <p>已加载成员中有 {pendingMembers.length} 位等待加入审核。<Link to={memberPath}>查看加入申请 →</Link></p>}
+@@ -76,19 +79,26 @@
+       {members.isError && <ErrorState title="成员申请信息读取失败" onRetry={() => { void members.refetch() }} />}
+       {directory.isError && pending.length > 0 && <ErrorState title="暂无法核验可分配摄影师" onRetry={() => { void directory.refetch() }} />}
+     </section>}
+-    {!staff && orders.isSuccess && (waiting.length > 0 || continuing.length > 0) && <section className="dashboard-panel dashboard-waiting" aria-label="等待与安排"><h2>等待与安排</h2><ul>{[...continuing, ...waiting].slice(0, 3).map(task => <li key={task.order.id}><div><span>订单 #{task.order.id}</span><small>{task.stage}</small></div><Link to={orderBusinessPath(task.order.id, `/orders/${task.order.id}`, '/dashboard')}>查看进度 →</Link></li>)}</ul><p className="dashboard-footnote">拍摄安排与客户等待事项，独立于立即待办。</p></section>}
++    {!staff && orders.isSuccess && (waiting.length > 0 || continuing.length > 0) && <section className="dashboard-panel dashboard-waiting" aria-label="等待与安排"><h2>等待与安排</h2><ul>{[...continuing, ...waiting].slice(0, 3).map(task => <li key={task.order.id}><div><span>订单 #{task.order.id}</span><small>{task.stage}{task.source === 'legacy' ? ' · 本人历史' : ''}</small></div><Link to={orderBusinessPath(task.order.id, `/orders/${task.order.id}`, '/dashboard')}>查看进度 →</Link></li>)}</ul><p className="dashboard-footnote">拍摄安排与客户等待事项，独立于立即待办。</p></section>}
+     </aside></div>
+     <section className="dashboard-resources" aria-label="业务资源"><div className="dashboard-section-head"><div><span className="material-overline">YOUR WORKSPACE</span><h2>业务资源</h2></div><span>从需求到成片，找到每一环工作。</span></div><div className="dashboard-resource-grid">
+-      <Resource icon="orders" title="订单与项目" description="按阶段推进拍摄、选片与交付。" summary={orders.isSuccess ? `已读取 ${tasks.action.length + tasks.waiting.length} 个进行中订单` : undefined} to="/orders" action="打开订单" featured />
+-      <Resource icon="calendar" title="预约与客户需求" description="核对拍摄需求，安排人员与时间。" summary={bookings.isSuccess ? `${pending.length} 个待确认预约` : undefined} to="/bookings" action="管理预约" />
+-      <Resource icon="image" title="影像与交付" description={staff ? '从订单中查看已授权的照片与进度。' : '从订单选择照片，进入修图或查看已保存的成品。'} to={staff ? '/orders' : '/delivery-library'} action={staff ? '查看订单照片' : '打开成品库'} />
+-      <Resource icon="team" title="团队与工作室" description={admin ? '管理成员、摄影师与接拍资格。' : '查看当前工作室与自己的成员状态。'} summary={`${business.data?.company?.name} · 已审核`} to={admin ? memberPath : '/company/status'} action={admin ? '管理团队' : '查看工作室'} />
++      <Resource icon="orders" title="订单与项目" description="拍摄、选片与交付，按阶段有序推进。" to="/orders" action="打开订单" secondary={{ to: '/orders?stage=active', label: '进行中项目' }} featured />
++      <Resource icon="calendar" title="预约与客户需求" description="核对拍摄需求，安排摄影师与拍摄时间。" to="/bookings" action={staff ? '查看预约' : '管理预约'} />
++      <Resource icon="image" title="影像与交付" description={staff ? '进入订单，查看授权照片与业务进度。' : '从订单进入图库与修图，集中管理保存的成品。'} to={staff ? '/orders' : '/delivery-library'} action={staff ? '查看订单照片' : '打开成品库'} secondary={!staff ? { to: '/orders', label: '选择订单与照片' } : undefined}>
++        {!staff && <RecentRenditionSummary compact />}
++      </Resource>
++      <Resource icon="team" title="团队与工作室" description={admin ? '成员协作、摄影师与接拍资格。' : '查看当前工作室与自己的成员身份。'} to={admin ? memberPath : '/company/status'} action={admin ? '管理团队' : '查看工作室'} secondary={admin ? { to: '/company/status', label: '公司状态' } : undefined} />
+     </div></section>
+-    {!staff && <RecentRenditionSummary />}
+     {orders.isSuccess ? <WorkActivity orders={orders.data} scope={scope} onForbidden={refreshBusiness} /> : <section className="dashboard-panel"><h2>工作轨迹</h2><p className="dashboard-quiet">{orders.isError ? '订单未读取成功，暂不统计活动。' : '正在核对活动范围。'}</p></section>}
+   </div></Layout>
+ }
+ 
+-function Resource({ icon, title, description, summary, to, action, featured }: { icon: 'orders' | 'calendar' | 'image' | 'team'; title: string; description: string; summary?: string; to: string; action: string; featured?: boolean }) {
+-  return <article className={`dashboard-resource${featured ? ' is-featured' : ''}`} data-cursor-card><span className="dashboard-resource-icon"><ConsoleIcon name={icon} size={22} /></span><h3>{title}</h3><p>{description}</p>{summary && <small>{summary}</small>}<Link to={to}>{action}<ConsoleIcon name="arrow" size={16} /></Link></article>
++function Resource({ icon, title, description, to, action, secondary, featured, children }: { icon: 'orders' | 'calendar' | 'image' | 'team'; title: string; description: string; to: string; action: string; secondary?: { to: string; label: string }; featured?: boolean; children?: ReactNode }) {
++  return <article className={'dashboard-resource' + (featured ? ' is-featured' : '')} data-cursor-card>
++    <span className="dashboard-resource-icon"><ConsoleIcon name={icon} size={21} /></span>
++    <div className="dashboard-resource-body"><h3>{title}</h3><p>{description}</p>
++      <div className="dashboard-resource-links"><Link to={to}>{action}<ConsoleIcon name="arrow" size={15} /></Link>{secondary && <Link className="is-secondary" to={secondary.to}>{secondary.label}</Link>}</div>
++      {children}
++    </div>
++  </article>
+ }

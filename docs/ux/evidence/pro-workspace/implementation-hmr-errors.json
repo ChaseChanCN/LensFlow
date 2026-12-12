@@ -1,0 +1,15 @@
+{
+  "observedDuringEditing": true,
+  "finalPageError": false,
+  "messages": [
+    {
+      "time": "2026-11-06T13:18:45.626Z",
+      "text": "[vite] Failed to reload /src/components/Layout.tsx. This could be due to syntax errors or importing non-existent modules."
+    },
+    {
+      "time": "2026-11-06T13:19:44.094Z",
+      "text": "[vite] Failed to reload /src/pages/photographer/OrdersPage.tsx. This could be due to syntax errors or importing non-existent modules."
+    }
+  ],
+  "finalFreshPageLog": "fresh-console.json"
+}

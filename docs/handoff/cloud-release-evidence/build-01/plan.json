@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "operation": "BUILD_API_ONLY",
+  "sshHost": "8.138.5.87",
+  "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "timeoutSeconds": 900,
+  "bindings": {
+    "scripts/cloud_release/build_image.py": "c97d4fe9464694658b8fbf10d1593d4c544759239ab719fd2cfa777f1fb9b5a6",
+    "deploy/cloud-release/remote_build.py": "6d5c810a81d169dfc4d8e30a4eb7af699f146869694a8f36d1d26388face7cdc",
+    "deploy/cloud-release/BUILD_SCOPE.md": "ac845ad40ec0a12fb3a122b5d11b7d40b0670020cfa2a1f984d1653d536c8164",
+    "scripts/cloud_release/preflight.py": "ceed3136792010bb11dfa55379fe22625816186088b7863e4044e737683a7045"
+  },
+  "scopeSHA256": "ac845ad40ec0a12fb3a122b5d11b7d40b0670020cfa2a1f984d1653d536c8164",
+  "artifact": "artifacts/cloud-release/api/20261110T122542537984Z-664da74c643c",
+  "artifactReceiptSHA256": "2ddfcdd43c87a8b88dcde68f8aa94692b9df3b1ca936346e3cf01c0a1af2a0fc",
+  "baselineSHA256": "da565eb539f9fa7d1f1cb9965e3493ebacddfca3fe8dc5c90aab0e42dff5e463",
+  "remote": {
+    "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+    "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+    "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+    "releaseSHA256": "664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+    "contextSHA256": "9def00bc0c5c2c2efc19383f2df56e166844e1ca802c7f9e46eb22122912a469",
+    "contextBytes": 1013760,
+    "host": "iZ7xvc6kgcbss4vkj304raZ",
+    "engineID": "12711407-d20e-43a0-817e-81d4f2a255e7",
+    "containerIDs": {
+      "api": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+      "proxy": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+      "db": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507"
+    },
+    "imageIDs": {
+      "api": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+      "proxy": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+      "db": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+    },
+    "units": {
+      "nginx.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "mysqld.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "postfix.service": {
+        "MainPID": "0",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "dovecot.service": {
+        "MainPID": "899",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "ssh.service": {
+        "MainPID": "1550330",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "docker.service": {
+        "MainPID": "20731",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      },
+      "containerd.service": {
+        "MainPID": "20682",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "running"
+      }
+    },
+    "tcpListeners": [
+      "*:1053",
+      "*:13389",
+      "*:25565",
+      "*:27735",
+      "*:3000",
+      "*:3001",
+      "*:3306",
+      "*:7000",
+      "*:7500",
+      "*:8765",
+      "*:8787",
+      "0.0.0.0:110",
+      "0.0.0.0:143",
+      "0.0.0.0:22",
+      "0.0.0.0:25",
+      "0.0.0.0:443",
+      "0.0.0.0:465",
+      "0.0.0.0:587",
+      "0.0.0.0:714",
+      "0.0.0.0:80",
+      "0.0.0.0:888",
+      "0.0.0.0:993",
+      "0.0.0.0:995",
+      "127.0.0.1:11332",
+      "127.0.0.1:11333",
+      "127.0.0.1:11334",
+      "127.0.0.1:16443",
+      "127.0.0.1:33723",
+      "127.0.0.1:47115",
+      "127.0.0.1:7890",
+      "127.0.0.1:7891",
+      "127.0.0.53%lo:53",
+      "127.0.0.54:53",
+      "[::]:110",
+      "[::]:143",
+      "[::]:22",
+      "[::]:25",
+      "[::]:465",
+      "[::]:587",
+      "[::]:993",
+      "[::]:995"
+    ],
+    "directory": "cloud-0727129dfe1b-9d3de3d7",
+    "inputsSHA256": "6b6cbd84c537848fc0739427740ae9ce820daf1be16bae6e912181341943a7bd"
+  }
+}

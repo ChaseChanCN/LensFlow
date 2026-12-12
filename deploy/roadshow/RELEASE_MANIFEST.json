@@ -1,0 +1,27 @@
+{
+  "status": "LOCAL_RELEASE_CANDIDATES_VERIFIED_REMOTE_AUTHORIZATION_REQUIRED",
+  "approved": false,
+  "remoteUsed": false,
+  "api": {
+    "sourceSHA256": "589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+    "imageTag": "lensflow-roadshow:589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+    "imageID": "sha256:5a9a6e5ec9b002efd1507d6c2e9927f4f0f91dc93e405cab140b59cbc618a1bd",
+    "configDigest": "sha256:8bf8182188ae89b314f957678610ae27a2a897c6625af82a98a032493d83882f",
+    "imageArchiveSHA256": "520d950fef89884ee00fdf911722980c3a7f64fd0352149f35b770197cdd0201",
+    "imageArchiveBytes": 165709824,
+    "revision": "f2b4c6d8e090"
+  },
+  "apiReleaseRecord": "artifacts\\roadshow\\20261103-030119-589647a43224\\release.json",
+  "web": {
+    "sourceSHA256": "2000fc7d036b917c533929fea27f6425fa335409e9ba3cb7fc84bc53156e829a",
+    "archiveSHA256": "db82fc10bf8bfe69e72326b0d13dcd5ceed8619408d1b8ed5e02f9fc7d4c7814",
+    "archiveBytes": 4792320
+  },
+  "webReleaseRecord": "artifacts\\roadshow\\web\\20261103-025850-2000fc7d036b\\release.json",
+  "approvalScopeSHA256": "f87d3b9a98aae537333ec235adb68b6860dc473c2de2a4d39d8a3880600820cc",
+  "remoteRoot": "/opt/lensflow-staging-v3/releases/roadshow-589647a43224-01",
+  "migration": "e1a3b5c7d989 -> f2b4c6d8e090",
+  "publicWebPublication": "NOT_AUTHORIZED_NOT_VERIFIED",
+  "liveRoadshowE2E": "NOT_VERIFIED",
+  "composeTemplateSHA256": "2170cf58a9cedebb1b52be9ef3ce8c53f928cf3f8874ecdb5e0882ecfcb11f4d"
+}

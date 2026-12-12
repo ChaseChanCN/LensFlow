@@ -1,0 +1,15 @@
+{
+  "approved": true,
+  "planSHA256": "3b6dfd6e38823c373d824d51100d2e7412b56b43dd11ce4e1417b8862d20b863",
+  "scopeSHA256": "bc6edf2365a773f8b6cde92f398737185ba586643141b39acb377d265ebc2dbc",
+  "issuedAt": "2026-11-11T11:40:42.731977+00:00",
+  "expiresAt": "2026-11-11T12:40:42.731977+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "sourceMigration": false,
+  "administratorGrant": false,
+  "apiReplacement": true,
+  "webPublish": true,
+  "userReference": "Original Cloud Release task section1.2 explicitly authorizes necessary own API/Web/config compatible application updates, plus latest continue. Verified cutover-04 sourcef3/admin; fresh single forward-completion connection, no repeated migration/grant/provider call, no old API rollback; preserve original authentication deadline and limits."
+}

@@ -1,0 +1,16 @@
+{
+  "recordedAtUTC": "2026-10-31T02:00:32.035448+00:00",
+  "source": "current-chat:user-reply:call_fd5318fb17104d538be67c89acc91fc3",
+  "projectDomain": "lensflow.icu",
+  "httpsTermination": "CDN_USER_CONFIRMED_NOT_TECHNICALLY_VERIFIED",
+  "otherProjectsContentChangesAllowed": false,
+  "mysqlRequest": "TRY_CREATE_ACCOUNT",
+  "mysqlAccountCreationStatus": "NOT_EXECUTED_EXISTING_ADMIN_AUTHENTICATION_UNAVAILABLE",
+  "mysqlPasswordResetPerformed": false,
+  "mysqlGrantChangesPerformed": false,
+  "lensflowDatabaseDependency": "POSTGRESQL_NOT_MYSQL",
+  "databaseChoiceClarification": "PENDING_USER_REPLY",
+  "remoteDeploymentAuthorized": false,
+  "freshSSHConnectionCreated": false,
+  "publicCDNCheck": "LOCAL_RESOLVER_SPECIAL_ADDRESS_AND_TLS_MISMATCH_NOT_CDN_FAILURE_PROOF"
+}

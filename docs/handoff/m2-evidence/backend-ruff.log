@@ -1,0 +1,12 @@
+E501 Line too long (102 > 100)
+   --> tests\test_unified_auth_m2.py:316:101
+    |
+314 |             c.execute(
+315 |                 text(
+316 |                     "INSERT INTO revoked_access_tokens VALUES(:digest,900,:expires,CURRENT_TIMESTAMP)"
+    |                                                                                                     ^^
+317 |                 ),
+318 |                 {"digest": "d" * 64, "expires": utcnow() + timedelta(hours=1)},
+    |
+
+Found 1 error.

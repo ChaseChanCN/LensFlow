@@ -1,0 +1,26 @@
+{
+  "status": "BOOKABILITY_API_PATCH_DEPLOYED",
+  "events": [
+    {
+      "event": "READY_FOR_PATCH_APPROVAL"
+    },
+    {
+      "event": "READY_FOR_PATCH_ARCHIVE",
+      "bytes": 165710336
+    },
+    {
+      "event": "BOOKABILITY_API_PATCH_DEPLOYED",
+      "status": "BOOKABILITY_API_PATCH_DEPLOYED",
+      "apiContainerID": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+      "sourceSHA256": "32e5191f538f06bff24a249acaaee7eea4675db9a0383962665c77898c4b5781",
+      "imageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+      "migrationExecuted": false,
+      "providerCalls": 0,
+      "memberSettingsWritten": false,
+      "authConfigurationChanged": false,
+      "originalServicesUnchanged": true
+    }
+  ],
+  "automaticRetry": false,
+  "connectionClosed": true
+}

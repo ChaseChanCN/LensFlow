@@ -1,0 +1,72 @@
+{
+  "status": "WECHAT_ONLY_WINDOW_VERIFIED",
+  "nonce": "69dad7667c073f67",
+  "providerCallsByOperator": 0,
+  "migrationExecuted": false,
+  "imageChanged": false,
+  "quotaReset": false,
+  "automaticRollback": false,
+  "apiContainerID": "df95db1bf6d6bd4b105d1ebca47c5ace4229d058b79f8e7add26fead862d0ba3",
+  "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+  "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+  "pilotId": "cloudrelease-5d741b0580506080",
+  "expiresAt": "2026-11-13T07:29:39+00:00",
+  "smsAdditionalBudget": 0,
+  "wechatPhoneBudget": 1,
+  "beforeUsed": {
+    "sms": 3,
+    "wechat-request": 0,
+    "wechat-phone": 0
+  },
+  "afterUsed": {
+    "sms": 3,
+    "wechat-request": 0,
+    "wechat-phone": 0
+  },
+  "limits": {
+    "sms": 3,
+    "wechat-request": 20,
+    "wechat-phone": 1
+  },
+  "originalServicesVerified": true,
+  "apiRecreated": true,
+  "containers": {
+    "api": {
+      "id": "df95db1bf6d6bd4b105d1ebca47c5ace4229d058b79f8e7add26fead862d0ba3",
+      "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+      "state": "running",
+      "health": "healthy",
+      "oom": false,
+      "restarts": 0,
+      "memory": 805306368,
+      "cpu": 1000000000,
+      "pids": 96
+    },
+    "proxy": {
+      "id": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+      "imageID": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+      "state": "running",
+      "health": "healthy",
+      "oom": false,
+      "restarts": 0,
+      "memory": 67108864,
+      "cpu": 250000000,
+      "pids": 48
+    },
+    "db": {
+      "id": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507",
+      "imageID": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+      "state": "running",
+      "health": "healthy",
+      "oom": false,
+      "restarts": 0,
+      "memory": 536870912,
+      "cpu": 500000000,
+      "pids": 96
+    }
+  },
+  "sshExitCode": 0,
+  "connectionClosed": true,
+  "at": "2026-11-13T03:31:13.191158+00:00",
+  "planSHA256": "f136eb8787d48754df70c3b9a53ba45d4f112cba7bac10c8a90571b28145a5e6"
+}

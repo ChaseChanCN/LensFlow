@@ -1,0 +1,37 @@
+{
+  "source": "Actual focused local native-SSH tool regression",
+  "records": [
+    {
+      "command": [
+        "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "pytest",
+        "scripts/staging_ssh/tests",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exitCode": 0,
+      "log": "native-tool-tests.log",
+      "seconds": 0.812,
+      "summary": "18 passed in 0.18s"
+    },
+    {
+      "command": [
+        "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/staging_ssh"
+      ],
+      "exitCode": 0,
+      "log": "native-tool-lint.log",
+      "seconds": 0.11,
+      "summary": "All checks passed!"
+    }
+  ],
+  "remoteNetworkCallsInUnitTests": false,
+  "liveLoopbackFixtureIsSeparateEvidence": "local-console-test.json",
+  "previous637SupplyChainTestsNotRepeated": true
+}

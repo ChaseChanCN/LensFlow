@@ -1,0 +1,38 @@
+/* LensFlow Unified Controls - Main Styles */
+
+@import './Select.css';
+@import './DropdownMenu.css';
+@import './Checkbox.css';
+@import './Radio.css';
+
+/* 全局控件容器 */
+.lf-controls {
+  --control-height: 40px;
+  --control-border-radius: var(--radius-card);
+  --control-font-size: 13px;
+  --control-padding: 8px 16px;
+}
+
+/* 确保所有控件在Portal中也能正常显示 */
+body {
+  position: relative;
+}
+
+/* z-index 层级管理 */
+.lf-select-dropdown,
+.lf-dropdown-menu {
+  z-index: 1000;
+}
+
+/* 移动端响应式基础 */
+@media (max-width: 480px) {
+  .lf-controls {
+    --control-height: 36px;
+    --control-font-size: 12px;
+    --control-padding: 6px 12px;
+  }
+}
+
+/* Keep the palette in the portal without adding a second page to document flow. */
+.lf-material.lf-control-portal { position:fixed; inset:0; min-height:0; background:transparent; pointer-events:none; z-index:1000; }
+.lf-control-portal > div { pointer-events:auto; }

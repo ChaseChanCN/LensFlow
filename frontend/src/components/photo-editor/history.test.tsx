@@ -6,8 +6,8 @@ import { DEFAULT_EDITS } from '@/utils/imageEdit'
 import { EditorAdjustments } from './EditorAdjustments'
 import { ParameterHistory } from './ParameterHistory'
 import { UnsavedChangesGuard } from './UnsavedChangesGuard'
-vi.mock('@/components/ui', () => ({
-  Button: ({ children, variant: _v, size: _s, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: string; size?: string }) => <button {...props}>{children}</button>,
+vi.mock('@/components/ui', async importOriginal => ({
+  ...await importOriginal<typeof import('@/components/ui')>(),
   Modal: ({ isOpen, children, footer }: { isOpen: boolean; children: React.ReactNode; footer: React.ReactNode }) => isOpen ? <div role='dialog'>{children}{footer}</div> : null,
 }))
 afterEach(() => vi.useRealTimers())

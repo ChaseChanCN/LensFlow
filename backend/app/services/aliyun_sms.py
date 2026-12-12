@@ -16,6 +16,7 @@ import httpx
 
 from app.core.config import settings
 from app.core.exceptions import AppException
+from app.services.sms_recipient import require_real_recipient
 
 HOST = "dysmsapi.aliyuncs.com"
 
@@ -47,6 +48,12 @@ def require_sms_config():
             )
         )
         or len(settings.sms_code_pepper) < 32
+        # The currently approved login template explicitly promises five minutes.
+        # A configurable TTL must never silently outlive that promise.
+        or (
+            settings.sms_login_template_code == "SMS_512641429"
+            and settings.sms_code_ttl_seconds > 300
+        )
     ):
         raise AppException("SMS_NOT_CONFIGURED", "短信服务尚未配置，请联系管理员", status_code=503)
 
@@ -90,6 +97,7 @@ def signed_request(phone, code, purpose, challenge_id):
 
 
 def send_code(phone, code, purpose, challenge_id):
+    require_real_recipient(phone)
     require_sms_config()
     url, headers = signed_request(phone, code, purpose, challenge_id)
     try:

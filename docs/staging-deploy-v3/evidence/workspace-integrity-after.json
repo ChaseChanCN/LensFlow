@@ -1,0 +1,13 @@
+{
+  "filesChecked": 707,
+  "changedExistingFiles": [
+    "backend/app/deps.py",
+    "backend/app/core/config.py",
+    "backend/app/core/staging.py",
+    "backend/app/api/v1/auth.py",
+    "backend/app/api/v1/photos.py"
+  ],
+  "missingExistingFiles": [],
+  "frontendUnchanged": true,
+  "clientRepositoriesTouched": false
+}

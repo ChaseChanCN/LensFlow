@@ -108,12 +108,16 @@ def upload_photo(
     db.commit()
     db.refresh(photo)
 
-    background_tasks.add_task(_run_analysis, photo.id, storage_key)
-
-    return PhotoUploadResponse(
+    response = PhotoUploadResponse(
         photo=PhotoResponse.model_validate(photo),
         analysis_triggered=analysis_triggered,
     )
+    background_tasks.add_task(_run_analysis, response.photo.id, storage_key)
+    # The upload is already committed. refresh() opened a read transaction;
+    # return that connection before response BackgroundTasks need their own.
+    # get_db's final close is idempotent; the response contains copied values.
+    db.close()
+    return response
 
 
 @router.get("/orders/{order_id}/photos", response_model=list[PhotoResponse])
@@ -126,8 +130,13 @@ def list_photos(
     rows = db.query(Photo).filter(Photo.order_id == order_id).all()
     if current_user.role == "client":
         from fastapi.responses import JSONResponse
+
         from app.services.customer_media import HEADERS
-        return JSONResponse([PhotoResponse.model_validate(p).model_dump(mode="json", exclude={"storage_key"}) for p in rows], headers=HEADERS)
+
+        return JSONResponse(
+            [PhotoResponse.model_validate(p).model_dump(mode="json", exclude={"storage_key"})
+             for p in rows], headers=HEADERS,
+        )
     return rows
 
 
@@ -149,6 +158,12 @@ def delete_photo(
     ):
         raise ConflictException(message="Cannot delete photo after analysis is complete")
 
+    from sqlalchemy import text
+
+    from app.models.photo_rendition import PhotoRendition
+    db.execute(text("UPDATE photos SET id=id WHERE id=:id"), {"id": photo_id})
+    if db.query(PhotoRendition.id).filter_by(photo_id=photo_id).first():
+        raise ConflictException(message="Photo has rendition history; source must be retained")
     storage = get_storage()
     storage.delete(photo.storage_key)
     db.query(AnalysisResult).filter(AnalysisResult.photo_id == photo_id).delete()

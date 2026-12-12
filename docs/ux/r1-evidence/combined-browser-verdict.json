@@ -1,0 +1,136 @@
+{
+  "status": "BROWSER_VERIFIED_BY_COMBINED_EVIDENCE",
+  "scope": "A-F actual isolated API paths + actual isolated responsive captures + independent synthetic-native keyboard",
+  "pathChecks": [
+    "E: real pending company returns to status without operating navigation",
+    "E: real platform administrator only sees independent company review and approves isolated company",
+    "B: enable own bookability in members, preserve company_admin, return same booking and refresh actual directory",
+    "A: dashboard → detail → explicit photographer → one real confirmed booking → distinct authoritative Order ID → orders list",
+    "Order list stage survives detail and stable return",
+    "C: photographer own task, own authorized order action, no company/platform review",
+    "D: staff sees readonly progress/detail, no write CTAs; direct upload tool and backend write refused",
+    "E: real pending employee lands at approval status with responsible reviewer",
+    "F: disabled company membership with own NULL-company history grants only that actual object; tenant order and global writes denied"
+  ],
+  "pathRawRun": "after-isolated-04/result.json",
+  "pathRawStatus": "NOT_VERIFIED",
+  "pathRawIssue": "CDP evaluation returned a DOM element instead of a boolean after all nine path checks completed",
+  "responsiveRawRun": "after-isolated-04/supplement.json",
+  "responsiveRawStatus": "NOT_VERIFIED",
+  "responsiveRawIssue": "Initial CDP Enter did not include carriage-return text; four responsive captures completed before this check",
+  "keyboardResolvedSeparately": "keyboard-browser.json",
+  "captures": [
+    {
+      "file": "01-pending-company-1440-light.png",
+      "path": "/company/status",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "02-platform-review-1440-light.png",
+      "path": "/platform/companies",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "03-admin-dashboard-1440-light.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "04-booking-no-photographer-1440-light.png",
+      "path": "/bookings/3?returnTo=%2Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "05-bookability-saved-1440-light.png",
+      "path": "/company/members?returnTo=%2Fbookings%2F3%3FreturnTo%3D%252Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "06-booking-confirmed-real-order-1440-light.png",
+      "path": "/bookings/3?returnTo=%2Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "07-photographer-own-dashboard-1440-light.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "08-staff-readonly-order-1440-light.png",
+      "path": "/orders/1",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "09-staff-write-tool-denied-1440-light.png",
+      "path": "/orders/1/upload",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "10-pending-member-status-1440-light.png",
+      "path": "/company/status",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "11-legacy-owned-upload-1440-light.png",
+      "path": "/orders/3/upload",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "12-legacy-global-write-denied-1440-light.png",
+      "path": "/delivery-library",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "13-live-admin-dashboard-1440-light.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "13-live-admin-dashboard-1440-dark.png",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "dark"
+    },
+    {
+      "file": "13-live-admin-dashboard-390-light.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": "light"
+    },
+    {
+      "file": "13-live-admin-dashboard-390-dark.png",
+      "width": 390,
+      "scrollWidth": 390,
+      "theme": "dark"
+    }
+  ],
+  "keyboardMode": "SYNTHETIC API responses; native trusted keyboard events",
+  "cloudUserAcceptance": "NOT_VERIFIED",
+  "remoteDeployed": false,
+  "rawFailureEvidencePreserved": true
+}

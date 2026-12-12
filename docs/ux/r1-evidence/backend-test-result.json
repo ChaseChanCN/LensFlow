@@ -1,0 +1,13 @@
+{
+  "command": "python -m pytest tests/test_company_tenancy.py -q",
+  "cwd": "C:\\Users\\Chase\\Desktop\\LensFlow\\backend",
+  "interpreter": "C:/Users/Chase/AppData/Local/Programs/Python/Python312/python.exe",
+  "passed": 35,
+  "failed": 0,
+  "warnings": 1,
+  "seconds": 48.56,
+  "warning": "StarletteDeprecationWarning: httpx TestClient dependency",
+  "isolation": "backend/tests/conftest.py: fail-closed temp SQLite before imports, per-test uploads, background SessionLocal bind check, notifications mocked, original storage fingerprint before/after, cleanup asserted",
+  "originalToolOutputWasObserved": true,
+  "notAFullBackendRegression": true
+}

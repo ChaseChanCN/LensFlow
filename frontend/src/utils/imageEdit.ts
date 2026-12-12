@@ -1,13 +1,33 @@
-/** Algorithm contract v1: backend/app/services/image_editor.py. */
+/** Pixel contracts shared with backend/app/services/image_editor.py. */
 import { identityGeometry, validateGeometry, type Geometry } from './imageGeometry'
+import { DEFAULT_ADVANCED, hasAdvancedEffect, hasAdvancedToneEffect, hasBrushEffect, validateAdvanced, type AdvancedEdits } from './advancedImageEdits'
+import { applyAdvancedPixels, type PixelAnalysis } from './advancedImagePixels'
+import { hasAutoBrushStrokes, makeBrushReference } from './brushAutoMask'
+import { applyHighlightGlow } from './highlightGlow'
 interface ColorEdits { exposure_ev: number; contrast: number; saturation: number }
 export interface ImageEditsV1 extends ColorEdits { schema_version: 1 }
 export interface ImageEditsV2 extends ColorEdits { schema_version: 2; geometry: Geometry }
-export type ImageEdits = ImageEditsV1 | ImageEditsV2
-export const geometryOf = (edit: ImageEdits): Geometry => edit.schema_version===2 ? edit.geometry : identityGeometry()
-export function normalizeEdits(edit: ImageEdits): ImageEditsV2 {
+export interface ImageEditsV3 extends ColorEdits { schema_version: 3; geometry: Geometry; advanced: AdvancedEdits }
+export type ImageEdits = ImageEditsV1 | ImageEditsV2 | ImageEditsV3
+export const geometryOf = (edit: ImageEdits): Geometry => edit.schema_version === 1 ? identityGeometry() : edit.geometry
+export const advancedOf = (edit: ImageEdits): Readonly<AdvancedEdits> => edit.schema_version === 3 ? edit.advanced : DEFAULT_ADVANCED
+export function withAdvanced(edit: ImageEdits, advanced: AdvancedEdits): ImageEditsV3 {
+  return { ...edit, schema_version: 3, geometry: geometryOf(edit), advanced }
+}
+export function normalizeEdits(edit: ImageEdits): ImageEditsV2 | ImageEditsV3 {
   const valid=validateEdits(edit)
-  return {schema_version:2,exposure_ev:valid.exposure_ev,contrast:valid.contrast,saturation:valid.saturation,geometry:geometryOf(valid)}
+  return valid.schema_version === 1 ? { ...valid, schema_version: 2, geometry: identityGeometry() } : valid
+}
+
+export function pasteGlobalEdits(source: ImageEdits, target: ImageEdits): ImageEdits {
+  const basic = { exposure_ev: source.exposure_ev, contrast: source.contrast, saturation: source.saturation }
+  if (source.schema_version !== 3 && target.schema_version !== 3) return { ...target, ...basic }
+  const { linear_mask, radial_mask, luminance_mask, color_range_mask, brush_masks } = advancedOf(target)
+  return withAdvanced({ ...target, ...basic }, { ...advancedOf(source), linear_mask, radial_mask, luminance_mask, color_range_mask, brush_masks })
+}
+
+export function globalEditSnapshot(edit: ImageEdits): ImageEdits {
+  return validateEdits(pasteGlobalEdits(edit, DEFAULT_EDITS))
 }
 
 export const DEFAULT_EDITS: Readonly<ImageEdits> = Object.freeze({
@@ -22,27 +42,38 @@ export const EDIT_LIMITS = {
 export type EditControl = keyof typeof EDIT_LIMITS
 
 export function validateEdits(value: ImageEdits): ImageEdits {
-  if (!value || typeof value !== 'object' || ![1,2].includes(value.schema_version) || Object.keys(value).some(key =>
-    !['schema_version', ...(value.schema_version===2 ? ['geometry'] : []), ...Object.keys(EDIT_LIMITS)].includes(key))) {
+  if (!value || typeof value !== 'object' || ![1, 2, 3].includes(value.schema_version)) {
     throw new Error('不支持的编辑参数版本或字段')
   }
+  const fields = ['schema_version', ...Object.keys(EDIT_LIMITS)]
+  if (value.schema_version !== 1) fields.push('geometry')
+  if (value.schema_version === 3) fields.push('advanced')
+  if (Object.keys(value).some(key => !fields.includes(key))) throw new Error('不支持的编辑参数版本或字段')
   for (const key of Object.keys(EDIT_LIMITS) as EditControl[]) {
     const number = value[key], limit = EDIT_LIMITS[key]
     if (typeof number !== 'number' || !Number.isFinite(number) || number < limit.min || number > limit.max) {
       throw new Error(`${limit.label}超出允许范围`)
     }
   }
-  return value.schema_version===2 ? { ...value, geometry:validateGeometry(value.geometry) } : { ...value }
+  if (value.schema_version === 3) return { ...value, geometry: validateGeometry(value.geometry), advanced: validateAdvanced(value.advanced) }
+  if (value.schema_version === 2) {
+    const geometry = validateGeometry(value.geometry)
+    if (geometry.straighten_degrees) throw new Error('细角度拉正需要新版参数')
+    return { ...value, geometry }
+  }
+  return { ...value }
 }
 
 export function editsKey(edit: ImageEdits): string {
   const g=geometryOf(edit)
-  return JSON.stringify([edit.schema_version, edit.exposure_ev, edit.contrast, edit.saturation,g.rotation_quadrants,g.flip_horizontal,g.flip_vertical,g.crop ? [g.crop.x,g.crop.y,g.crop.width,g.crop.height] : null])
+  return JSON.stringify([edit.schema_version, edit.exposure_ev, edit.contrast, edit.saturation,g.rotation_quadrants,g.flip_horizontal,g.flip_vertical,g.crop ? [g.crop.x,g.crop.y,g.crop.width,g.crop.height] : null,
+    edit.schema_version === 3 ? validateAdvanced(edit.advanced) : null, g.straighten_degrees ?? 0])
 }
 
 export function isZeroEdit(edit: ImageEdits): boolean {
   const g=geometryOf(edit)
   return edit.exposure_ev === 0 && edit.contrast === 0 && edit.saturation === 0 && !g.rotation_quadrants && !g.flip_horizontal && !g.flip_vertical && !g.crop
+    && !g.straighten_degrees && !hasAdvancedEffect(advancedOf(edit))
 }
 
 const linearLookup = Float64Array.from({ length: 256 }, (_, value) => {
@@ -62,8 +93,23 @@ function encode(linear: number): number {
 }
 
 /** Always reads an immutable baseline; never accumulates edits or changes input. */
-export function editPixels(source: Uint8ClampedArray, edits: ImageEdits): Uint8ClampedArray<ArrayBuffer> {
-  validateEdits(edits)
+export function editPixels(source: Uint8ClampedArray, edits: ImageEdits, width = source.length / 4,
+  analysis?: PixelAnalysis): Uint8ClampedArray<ArrayBuffer> {
+  const valid = validateEdits(edits)
+  const result = basicPixels(source, valid)
+  const advanced = advancedOf(valid)
+  const height = source.length / 4 / width
+  const frame = analysis?.brushGeometry ?? [width, height] as const
+  if (!analysis?.brushReference && hasAutoBrushStrokes(advanced.brush_masks.filter(hasBrushEffect))) {
+    analysis = { ...analysis, brushReference: makeBrushReference({ data: source, width, height }, frame) }
+  }
+  const rendered = analysis?.histogram || analysis?.pointInput || analysis?.localLuminance || hasAdvancedToneEffect(advanced)
+    ? applyAdvancedPixels(result, width, advanced, analysis) : result
+  if (advanced.glow && !analysis?.pointInput) applyHighlightGlow(rendered, width, height, frame, advanced)
+  return rendered
+}
+
+function basicPixels(source: Uint8ClampedArray, edits: ImageEdits): Uint8ClampedArray<ArrayBuffer> {
   const result = new Uint8ClampedArray(source)
   if (edits.exposure_ev === 0 && edits.contrast === 0 && edits.saturation === 0) return result
   const exposure = 2 ** edits.exposure_ev

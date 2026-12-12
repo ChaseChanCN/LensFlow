@@ -1,0 +1,200 @@
+{
+  "status": "VERIFIED_LOCAL_ELF_AND_ARCHIVE_METADATA_NOT_EXECUTED",
+  "observedAtUTC": "2026-10-30T17:18:02.397422+00:00",
+  "scope": "LOCAL_FILE_READ_ONLY_METADATA_INSPECTION",
+  "downloadEvidence": "docker-static-candidate-download.json",
+  "archive": {
+    "path": ".cache/staging-deploy-v3/docker-static-29.9.2-01/docker-29.9.2.tgz",
+    "bytes": 86374273,
+    "sha256": "9ac225999fd5e863f7694c728ef23d480616b1e5639328fa309befd4243d69eb",
+    "matchesDownloadedEvidence": true
+  },
+  "files": [
+    {
+      "name": "containerd",
+      "bytes": 39473314,
+      "sha256": "5e970f05f9feef7b89e6f38965ea1e91224644864e60bd6f5f3242d84e094228",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    },
+    {
+      "name": "runc",
+      "bytes": 14131248,
+      "sha256": "6043541aca928890ab8ad0630cafd2b272c3880779d8ada1b3fe81bc22e80d20",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    },
+    {
+      "name": "containerd-shim-runc-v2",
+      "bytes": 8138914,
+      "sha256": "7a0ed4065fc701913aabb26b73b7dd07d67b51b1cfe7721bd287161b3b26e865",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    },
+    {
+      "name": "docker",
+      "bytes": 44347864,
+      "sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    },
+    {
+      "name": "docker-proxy",
+      "bytes": 2696190,
+      "sha256": "e29981721256f9bde91cdffd23e1b5c6a50b9949e17a3aaa027d8112d0d97717",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    },
+    {
+      "name": "ctr",
+      "bytes": 23195810,
+      "sha256": "2ac4aa817c12480c3d53f639753540ffc3fc6fca8eef248d56f920aea07e4b33",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    },
+    {
+      "name": "dockerd",
+      "bytes": 102937400,
+      "sha256": "3a6132d4d99c1437e3422599f802207a3def9ba4de00ec1004a8e40d2740b9b0",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    },
+    {
+      "name": "docker-init",
+      "bytes": 743016,
+      "sha256": "5ccb076690ac3d060511c63d02194bd5cefaba8dbf225fd60b26283eb1055e4b",
+      "matchesDownloadedEvidence": true,
+      "symlink": false,
+      "elfClassBits": 64,
+      "byteOrder": "little",
+      "machine": 62,
+      "architecture": "x86_64",
+      "PT_INTERP": [],
+      "DT_NEEDED": [],
+      "versionNeeds": [],
+      "hasRuntimeSharedLibraryDependency": false
+    }
+  ],
+  "archiveMembers": [
+    {
+      "member": "docker/containerd",
+      "bytes": 39473314,
+      "sha256": "5e970f05f9feef7b89e6f38965ea1e91224644864e60bd6f5f3242d84e094228",
+      "matchesExtractedFile": true
+    },
+    {
+      "member": "docker/runc",
+      "bytes": 14131248,
+      "sha256": "6043541aca928890ab8ad0630cafd2b272c3880779d8ada1b3fe81bc22e80d20",
+      "matchesExtractedFile": true
+    },
+    {
+      "member": "docker/containerd-shim-runc-v2",
+      "bytes": 8138914,
+      "sha256": "7a0ed4065fc701913aabb26b73b7dd07d67b51b1cfe7721bd287161b3b26e865",
+      "matchesExtractedFile": true
+    },
+    {
+      "member": "docker/docker",
+      "bytes": 44347864,
+      "sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621",
+      "matchesExtractedFile": true
+    },
+    {
+      "member": "docker/docker-proxy",
+      "bytes": 2696190,
+      "sha256": "e29981721256f9bde91cdffd23e1b5c6a50b9949e17a3aaa027d8112d0d97717",
+      "matchesExtractedFile": true
+    },
+    {
+      "member": "docker/ctr",
+      "bytes": 23195810,
+      "sha256": "2ac4aa817c12480c3d53f639753540ffc3fc6fca8eef248d56f920aea07e4b33",
+      "matchesExtractedFile": true
+    },
+    {
+      "member": "docker/dockerd",
+      "bytes": 102937400,
+      "sha256": "3a6132d4d99c1437e3422599f802207a3def9ba4de00ec1004a8e40d2740b9b0",
+      "matchesExtractedFile": true
+    },
+    {
+      "member": "docker/docker-init",
+      "bytes": 743016,
+      "sha256": "5ccb076690ac3d060511c63d02194bd5cefaba8dbf225fd60b26283eb1055e4b",
+      "matchesExtractedFile": true
+    }
+  ],
+  "extractedBinaryBytes": 235663756,
+  "allELF64LittleEndianX86_64": true,
+  "allWithoutPT_INTERPAndDT_NEEDED": true,
+  "source": "https://download.docker.com/linux/static/stable/x86_64/docker-29.9.2.tgz",
+  "separatePublisherSignatureVerified": false,
+  "composeIncluded": false,
+  "binaryExecuted": false,
+  "daemonStarted": false,
+  "remoteConnected": false,
+  "remoteUploaded": false,
+  "hostKernelCgroupOverlayNetworkCompatibility": "NOT_VERIFIED",
+  "notes": [
+    "Static ELF linking metadata is verified; kernel, cgroup, seccomp, overlayfs and runtime behavior are not proven by ELF inspection.",
+    "The official tar archive contains Engine binaries, not the Docker Compose plugin.",
+    "HTTPS source evidence is inherited from the download record; no separate publisher signature was verified."
+  ]
+}

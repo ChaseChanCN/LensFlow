@@ -1,0 +1,81 @@
+{
+  "observed_at": "2026-11-10T02:09:38.879298+00:00",
+  "scope": "public unauthenticated baseline; not new-release acceptance",
+  "tls": {
+    "verified": true,
+    "version": "TLSv1.3",
+    "not_after": "Jan 31 00:51:49 2027 GMT",
+    "sans": [
+      [
+        "DNS",
+        "lensflow.icu"
+      ]
+    ]
+  },
+  "http": [
+    {
+      "path": "/",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html",
+        "etag": "\"6ae7e6b2-3c4\""
+      },
+      "title": [
+        "LensFlow"
+      ],
+      "module_scripts": [
+        "/assets/index-DGeIdzVy.js"
+      ]
+    },
+    {
+      "path": "/login",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html",
+        "etag": "\"6ae7e6b2-3c4\""
+      }
+    },
+    {
+      "path": "/register",
+      "status": 200,
+      "headers": {
+        "content-type": "text/html",
+        "etag": "\"6ae7e6b2-3c4\""
+      }
+    },
+    {
+      "path": "/health",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin"
+      },
+      "health_projection": {
+        "status": "ok",
+        "app": "LensFlow",
+        "env": "staging",
+        "version": "0.1.0"
+      }
+    },
+    {
+      "path": "/ready",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin"
+      },
+      "health_projection": {
+        "status": "ready"
+      }
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "headers": {
+        "content-type": "application/json",
+        "cache-control": "private, no-store, max-age=0",
+        "vary": "Authorization, Origin"
+      }
+    }
+  ]
+}

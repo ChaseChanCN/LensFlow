@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-11-13T03:48:02.076071+00:00",
+  "status": "REAL_DEVICE_CUSTOMER_BUSINESS_USER_CONFIRMED",
+  "previewGeneration": "USER_CONFIRMED_MANUAL_DEVTOOLS_PREVIEW",
+  "previewImage": {
+    "path": "user-manual-preview-20261113.png",
+    "sha256": "c3a297ae29fd25f9c1d8e7667e8e301a73654d8fd9e6ee7eaef15ad91ed4c6a4",
+    "bytes": 31985,
+    "visualExpiryCST": "2026-11-13T12:06:00+08:00",
+    "source": "USER_SUPPLIED_SCREENSHOT",
+    "qrPayloadDecoded": false
+  },
+  "configuredAppID": "wx17b8a71f38932e97",
+  "configuredAPI": "https://lensflow.icu/api/v1",
+  "mock": false,
+  "userConfirmation": "已进入客户订单页，看到自己的业务",
+  "questionReference": "call_f2e1dccd7f924d8f8a85561b3c7b501b",
+  "identityFlow": "EXISTING_BOUND_WECHAT_CUSTOMER",
+  "observationMethod": "USER_CONFIRMED_REAL_PHONE",
+  "phoneAuthorization": "PENDING_NOT_YET_CONFIRMED",
+  "nativePhoneCodeCaptured": false,
+  "jwtCaptured": false,
+  "rawHTTPResponseCaptured": false,
+  "freshProviderCountAfterDeviceUse": "NOT_REQUERIED",
+  "newSSHConnectionsByThisRecord": 0
+}

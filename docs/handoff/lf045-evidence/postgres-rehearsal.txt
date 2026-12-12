@@ -1,0 +1,61 @@
+Command: python scripts/test_postgres.py --require-postgres -- -k lf045 -vv -s -p no:cacheprovider
+Local test cluster, loopback only on 127.0.0.1:55046, SCRAM-authenticated
+pg_dump (PostgreSQL) 18.6
+pg_restore (PostgreSQL) 18.6
+The files belonging to this database system will be owned by user "Chase".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory C:/Users/Chase/Desktop/LensFlow/.agentwork/lf045-pg-final-23b0411b53034e96aac6850a22595869/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... Asia/Shanghai
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    ^"C^:^\Program^ Files^\PostgreSQL^\18^\bin^\pg^_ctl^" -D ^"C^:^\Users^\Chase^\Desktop^\LensFlow^\^.agentwork^\lf045^-pg^-final^-23b0411b53034e96aac6850a22595869^\data^" -l logfile start
+
+Verified task-owned PostgreSQL 18.6, matching process, data directory, port and role
+Owned disposable PostgreSQL: postgresql://127.0.0.1:55046/lensflow_test_80fbfaaedf4dad44a720e427645bc65d
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend\tests\postgres
+configfile: pytest.ini
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 243 items / 242 deselected / 1 selected
+
+tests\postgres\test_lf045_migration_rehearsal.py::test_lf045_synthetic_f3_restore_and_g1_reconciliation LF045 synthetic evidence {"backfill_ms": 250, "f3_nonempty_tables": 15, "f3_sequences_compared": 27, "f3_tables_compared": 39, "f3_to_g1_ms": 5625, "lock_timeout_sqlstate": "55P03", "native_dump_bytes": 163893, "native_dump_sha256": "030db5873832441ae28dfdaaa059dc679963663328b357a80bf97bd78635da7f", "server_version": "18.6", "uuid_anchors_migrated": 6, "uuid_anchors_reconciled": 8}
+PASSED
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+test_lf045_migration_rehearsal.py::test_lf045_synthetic_f3_restore_and_g1_reconciliation
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============== 1 passed, 242 deselected, 2 warnings in 43.11s ================
+Verifying ownership before disposable database cleanup
+Pytest launcher exit: 0
+Disposable databases remaining: 0
+waiting for server to shut down.... done
+server stopped
+Owned postmaster stopped: True
+Owned cluster directory removed
+Exit: 0

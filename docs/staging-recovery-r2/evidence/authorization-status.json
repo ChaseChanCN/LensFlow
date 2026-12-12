@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "allowed": false,
+  "reason": "REMOTE_AUTHORIZATION_MISSING",
+  "mode": "LOCAL_PREPARATION",
+  "remoteExecuted": false,
+  "actualLevel1Grants": [],
+  "sshConnections": 0,
+  "consoleAccesses": 0,
+  "remoteRequests": 0,
+  "remoteCommands": 0,
+  "reasonSource": "S1-R2 prompt explicitly retains default LOCAL_ONLY; no separate grant",
+  "level2": "NOT_AUTHORIZED",
+  "level3": "NOT_AUTHORIZED"
+}

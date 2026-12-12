@@ -1,0 +1,41 @@
+Command: jest --runInBand --no-cache --runTestsByPath tests/unit/unified-orders.test.ts
+PASS tests/unit/unified-orders.test.ts (7.048 s)
+  √ accepts a server-owned opaque identity and rejects display numbers or URLs (5 ms)
+  √ rejects unsafe or inconsistent DTO {"client_id":7} (31 ms)
+  √ rejects unsafe or inconsistent DTO {"actions":["delivery"]} (2 ms)
+  √ rejects unsafe or inconsistent DTO {"production_order_id":9,"status":"RETOUCHING","actions":["selection"]} (1 ms)
+  √ rejects unsafe or inconsistent DTO {"link_conflict":true,"can_cancel":true}
+  √ rejects unsafe or inconsistent DTO {"preferred_time":"25:10"}
+  √ pending and rejected bookings have customer-facing states without becoming production orders (71 ms)
+  √ drops a response if the account changes during the request (2 ms)
+  √ passes the server cursor unchanged and does not scan production pages (1 ms)
+  √ creates through the unified endpoint with the original idempotency key (2 ms)
+  √ validates optional intent time without changing the production state
+  √ uses first-letter branding when no real public logo exists and never fabricates a rating (2 ms)
+  √ accepts only an exact same-origin public logo bound to that studio
+  √ opens a studio as a public page before requesting authentication (1 ms)
+  √ keeps an invalid photographer explicit and requires the user to choose studio allocation (1 ms)
+  √ preserves a legal explicit photographer in the booking route (1 ms)
+  √ whitelists a service login target without accepting a return URL or private fields (1 ms)
+  √ login returns to the existing unified detail rather than growing the stack
+  √ media returns to its matching service context and repeat tab selection creates nothing (1 ms)
+  √ account change clears unified list contents and cursors immediately (1 ms)
+  √ account change while cancellation is awaiting confirmation cannot submit
+  √ login never resumes an ancestor booking belonging to a different studio (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       22 passed, 22 total
+Snapshots:   0 total
+Time:        8.772 s
+Ran all test suites within paths "tests/unit/unified-orders.test.ts".
+Exit: 0
+Command: tsc --noEmit --incremental false
+Exit: 0
+
+STATIC SOURCE CHECK
+- miniprogram/services/service-orders.ts:14,40 verifies the server-provided 32-character serviceId, the owning client, and an exact detail-ID match.
+- miniprogram/pages/orders/orders.ts:33,36 and miniprogram/pages/booking/booking.ts:139 navigate using serviceId.
+- miniprogram/pages/booking-detail/booking-detail.ts:14,23 accepts old numeric booking links in live mode through the canonical by-booking lookup, then replaces the page with the service detail. miniprogram/services/service-orders.ts:41 requires the returned booking_id to match. Live legacy-link compatibility depends on the canonical by-booking endpoint being present.
+- miniprogram/pages/service-order/service-order.ts:25,26 gates legacy production routes on the server action list and uses the separate numeric production_order_id. miniprogram/services/customer-orders.ts:55,58 retains the numeric customer-order detail endpoint.
+- miniprogram/services/customer-navigation.ts:13,19,41 keeps service UUIDs separate from numeric order IDs across login and media navigation.
+- Verification scope is local TypeScript source and Jest. A packaged WeChat release or live provider was outside this check.

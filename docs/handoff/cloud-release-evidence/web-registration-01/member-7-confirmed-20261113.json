@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-11-13T03:05:39.985935+00:00",
+  "observedDateLocal": "2026-11-13",
+  "timezone": "Asia/Shanghai",
+  "evidenceLayer": "ROOT_REAL_PUBLIC_BROWSER_OBSERVATIONS",
+  "observer": "root",
+  "recorder": "member7_status_update",
+  "page": "https://lensflow.icu/company/members?returnTo=%2Fdashboard",
+  "company": "\u65f6\u9699\u6444\u5f71\u5de5\u4f5c\u5ba4",
+  "target": {
+    "maskedPhone": "159****6554",
+    "memberUIDVisible": 7,
+    "nameVisible": "\u9648\u7acb\u667a"
+  },
+  "explicitUserConfirmation": {
+    "targetUserID": 7,
+    "role": "photographer",
+    "bookable": false,
+    "preserveAdministrator6": true,
+    "assignOrCreateOrders": false
+  },
+  "before": {
+    "member7": {
+      "status": "active",
+      "role": "photographer",
+      "bookable": true
+    },
+    "member6": {
+      "status": "active",
+      "role": "company_admin",
+      "photographerCapability": true,
+      "bookable": true
+    },
+    "activationAlreadyExisted": true,
+    "priorChangeSource": "UNKNOWN_NOT_QUERIED"
+  },
+  "performedByRootThisRound": {
+    "activation": false,
+    "duplicateActivation": false,
+    "bookabilityChange": {
+      "userID": 7,
+      "from": true,
+      "to": false
+    },
+    "uiSaveMemberSettingsCount": 1,
+    "successMessageObserved": "\u6210\u5458\u8bbe\u7f6e\u5df2\u4fdd\u5b58",
+    "wholePageReloadPerformed": true,
+    "member6Changed": false,
+    "ordersCreatedOrAssigned": false
+  },
+  "afterReload": {
+    "member7": {
+      "status": "active",
+      "role": "photographer",
+      "bookable": false
+    },
+    "member6": {
+      "status": "active",
+      "role": "company_admin",
+      "photographerCapability": true,
+      "bookable": true
+    },
+    "bookabilityPersistence": "VERIFIED_ADMIN_UI"
+  },
+  "notVerified": [
+    "159_STANDALONE_PASSWORD_LOGIN",
+    "159_OWN_PHOTOGRAPHER_WORKSPACE",
+    "159_ORDER_ISOLATION",
+    "159_PHOTO_WORKBENCH",
+    "PUBLIC_SAME_OLD_TOKEN_401_REPLAY"
+  ],
+  "scope": {
+    "sshConnections": 0,
+    "smsSent": 0,
+    "wechatCalls": 0,
+    "serverConfigurationChanges": false,
+    "authWindow": "EXPIRED_NOT_RENEWED",
+    "billingLimitsChanged": false
+  },
+  "screenshots": [
+    {
+      "path": "member-7-preexisting-state-20261113.png",
+      "bytes": 44840,
+      "sha256": "8c35367a7ea430e6dc91ed1f5298ba9c41ae7d646a9d28e4edffbab226118027"
+    },
+    {
+      "path": "member-7-saved-20261113.png",
+      "bytes": 49742,
+      "sha256": "ef08bed0f71820761e21c0d4c174b06d2d7f2bdb617361cc6e410b30d3a31163"
+    },
+    {
+      "path": "member-7-persisted-20261113.png",
+      "bytes": 45559,
+      "sha256": "ddceba18f2ab1b2ab19a494576b1185c8ba290aa80ad6cbd1194f51c23f7e45a"
+    }
+  ],
+  "credentialsIncluded": false,
+  "httpStatusCodesCaptured": false
+}

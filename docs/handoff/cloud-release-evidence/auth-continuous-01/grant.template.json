@@ -1,0 +1,21 @@
+{
+  "approved": false,
+  "planSHA256": "ffb5eef2feef66226894a811c5d15272c09311c1e27f9a9a65aaba10142a4191",
+  "scopeSHA256": "ad4f4efb5539e15fe6116f1a2bdc5b8a63031fa0cba3fb60f4fbf1bd8ff97ac8",
+  "issuedAt": "ABSOLUTE_UTC_AFTER_APPROVAL",
+  "expiresAt": "AT_MOST_FOUR_HOURS_LATER",
+  "humanReference": "FRESH_EXACT_DEPLOYMENT_AUTHORIZATION_REQUIRED",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "permissions": {
+    "continuousAudience": "public-cn",
+    "dailyFeeBudget": "unlimited",
+    "runtimeExpiry": null,
+    "operatorProviderCalls": 0,
+    "migrations": 0,
+    "operatorAccountWrites": 0,
+    "webPublish": false,
+    "automaticRollback": false
+  }
+}

@@ -1,0 +1,2 @@
+@echo off
+powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.Security; $p=Join-Path $env:LOCALAPPDATA 'LensFlow\M2-R1\L3-02\admin-credential.dpapi'; $b=[IO.File]::ReadAllBytes($p); $s=[Security.Cryptography.ProtectedData]::Unprotect($b,$null,[Security.Cryptography.DataProtectionScope]::CurrentUser); $v=[Text.Encoding]::UTF8.GetString($s) | ConvertFrom-Json; Write-Host ('Login email: '+$v.confirmEmail); Write-Host ('Password: '+$v.password); Read-Host 'Press Enter to close this private console'"

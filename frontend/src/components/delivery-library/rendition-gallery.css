@@ -1,0 +1,59 @@
+.workspace-renditions-page .rendition-workspace { margin-inline:var(--spacing-4); }
+.workspace-renditions-page .rendition-filter-toolbar { display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--spacing-4); padding-block:var(--spacing-3); border-bottom:1px solid var(--color-separator); }
+.workspace-renditions-page .rendition-filter-toolbar label { display:flex; align-items:center; gap:var(--spacing-2); color:var(--color-label-muted); font-size:var(--text-caption); }
+.workspace-renditions-page select { min-height:44px; border:1px solid var(--color-separator); border-radius:var(--radius-full); padding:6px 30px 6px 10px; background:var(--color-system-bg); color:var(--color-label); font-size:var(--text-caption); max-width:100%; }
+.workspace-renditions-page select:focus-visible { outline:2px solid var(--color-focus-ring); outline-offset:2px; }
+.workspace-renditions-page .rendition-view-switch { display:flex; gap:4px; margin-left:auto; }
+.workspace-renditions-page .rendition-view-switch [aria-pressed=true] { background:var(--color-info-bg); color:var(--color-info-label); outline:1px solid var(--color-info-border); }
+.workspace-renditions-page .rendition-collection-context { display:flex; align-items:center; justify-content:space-between; gap:var(--spacing-3); padding-block:var(--spacing-4); color:var(--color-label-muted); font-size:var(--text-caption); }
+.workspace-renditions-page .rendition-collection-context p { margin:0; }
+.workspace-renditions-page .rendition-collection-context > span { white-space:nowrap; }
+.workspace-renditions-page .rendition-photo-collection[data-view=grid] { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:var(--spacing-6); }
+.workspace-renditions-page .rendition-photo-card { min-width:0; border:0; border-bottom:1px solid var(--color-separator); padding-bottom:var(--spacing-4); }
+.workspace-renditions-page .rendition-photo-frame { display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:3/2; max-height:440px; min-width:0; overflow:hidden; background:#323232; border-radius:var(--radius-sm); color:#eee; }
+.workspace-renditions-page [data-view=grid][data-count=single] .rendition-photo-card { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(240px,1fr); align-items:center; gap:var(--spacing-8); border-bottom:0; }
+.workspace-renditions-page [data-view=grid][data-count=single] .rendition-photo-frame { max-height:none; }
+.workspace-renditions-page [data-view=grid][data-count=single] .rendition-card-body { padding:var(--spacing-4) 0; }
+.workspace-renditions-page [data-view=grid][data-count=single] .rendition-card-heading { align-items:flex-start; flex-direction:column; gap:var(--spacing-3); }
+.workspace-renditions-page [data-view=grid][data-count=single] .rendition-card-heading h2 { font-size:var(--text-heading-sm); }
+.workspace-renditions-page [data-view=grid][data-count=single] .rendition-card-actions { margin-top:var(--spacing-5); }
+.workspace-renditions-page .rendition-photo-open { display:flex; align-items:center; justify-content:center; width:100%; height:100%; cursor:zoom-in; border:0; padding:0; background:transparent; }
+.workspace-renditions-page .rendition-photo-open:hover { background:rgb(255 255 255 / 4%); }
+.workspace-renditions-page .rendition-photo-open:focus-visible { outline:2px solid var(--color-focus-ring); outline-offset:-4px; }
+.workspace-renditions-page .rendition-photo-open img { width:100%; height:100%; object-fit:contain; filter:none; }
+.workspace-renditions-page .rendition-photo-pending,.workspace-renditions-page .rendition-photo-failure { padding:var(--spacing-5); font-size:var(--text-caption); text-align:center; }
+.workspace-renditions-page .rendition-card-body { padding-top:var(--spacing-3); }
+.workspace-renditions-page .rendition-card-heading { display:flex; justify-content:space-between; align-items:baseline; gap:var(--spacing-3); }
+.workspace-renditions-page .rendition-card-heading h2 { display:flex; align-items:baseline; gap:var(--spacing-2); margin:0; font-size:var(--text-body); font-weight:600; }
+.workspace-renditions-page .rendition-card-heading h2 span { font-size:var(--text-caption); color:var(--color-label-muted); font-variant-numeric:tabular-nums; font-weight:400; }
+.workspace-renditions-page .rendition-card-state { font-size:var(--text-caption); color:var(--color-label-muted); }
+.workspace-renditions-page .rendition-card-state[data-state=failed],.workspace-renditions-page .rendition-card-error { color:var(--color-error-label); }
+.workspace-renditions-page .rendition-card-meta { display:flex; flex-wrap:wrap; align-items:center; gap:var(--spacing-3); margin:var(--spacing-2) 0; font-size:var(--text-caption); color:var(--color-label-muted); }
+.workspace-renditions-page .rendition-card-meta a { color:var(--color-action-primary-strong); }
+.workspace-renditions-page .rendition-card-actions { display:flex; flex-wrap:wrap; align-items:center; gap:var(--spacing-4); }
+.workspace-renditions-page .rendition-card-actions a,.workspace-renditions-page .rendition-version-details a { display:inline-flex; align-items:center; min-height:38px; font-size:var(--text-caption); color:var(--color-action-primary-strong); }
+.workspace-renditions-page .rendition-version-details { margin-top:var(--spacing-2); font-size:var(--text-caption); color:var(--color-label-muted); }
+.workspace-renditions-page .rendition-version-details summary { width:max-content; min-height:32px; padding-block:6px; cursor:pointer; }
+.workspace-renditions-page .rendition-version-details dl { display:grid; gap:6px; margin-block:var(--spacing-3); }
+.workspace-renditions-page .rendition-version-details dl > div { display:flex; gap:var(--spacing-3); justify-content:space-between; }
+.workspace-renditions-page .rendition-version-details dd { margin:0; text-align:right; }
+.workspace-renditions-page .rendition-version-details p { overflow-wrap:anywhere; }
+.workspace-renditions-page .rendition-photo-collection[data-view=list] { display:grid; gap:var(--spacing-5); }
+.workspace-renditions-page [data-view=list] .rendition-photo-card { display:grid; grid-template-columns:220px minmax(0,1fr); gap:var(--spacing-5); }
+.workspace-renditions-page [data-view=list] .rendition-card-body { padding-top:0; }
+.workspace-renditions-page .rendition-more { display:flex; justify-content:center; padding-block:var(--spacing-6); }
+.rendition-modal-caption { color:var(--color-label-muted); font-size:var(--text-caption); margin-top:var(--spacing-3); }
+.material-portal .rendition-preview { display:block; width:100%; max-height:65dvh; object-fit:contain; background:#323232; }
+@media(max-width:600px) {
+  .workspace-renditions-page [data-view=grid][data-count=single] .rendition-photo-card { display:block; }
+  .workspace-renditions-page .rendition-workspace { margin-inline:var(--spacing-3); }
+  .workspace-renditions-page .rendition-filter-toolbar { gap:var(--spacing-3); }
+  .workspace-renditions-page .rendition-filter-toolbar label { flex:1; flex-direction:column; align-items:stretch; }
+  .workspace-renditions-page select { min-height:44px; }
+  .workspace-renditions-page .rendition-view-switch { margin-left:0; width:100%; }
+  .workspace-renditions-page .rendition-collection-context { align-items:flex-start; font-size:11px; }
+  .workspace-renditions-page [data-view=list] .rendition-photo-card { grid-template-columns:112px minmax(0,1fr); gap:var(--spacing-3); }
+  .workspace-renditions-page .rendition-card-heading { flex-wrap:wrap; gap:4px; }
+  .workspace-renditions-page .rendition-card-actions { gap:var(--spacing-2); }
+  .workspace-renditions-page .rendition-card-actions a { min-height:44px; }
+}

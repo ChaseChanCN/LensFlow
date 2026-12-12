@@ -33,7 +33,7 @@ export function useCardCursorGlow<T extends HTMLElement>(includePortals = false)
       frame = 0
     }
     const move = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return
+      if (event.pointerType === 'touch') { clear(); return }
       const card = event.target instanceof Element ? event.target.closest<HTMLElement>(CARDS) : null
       if (!card || (!root.contains(card) && !(includePortals && card.closest('.material-portal')))) { clear(); return }
       if (current !== card) {
@@ -54,19 +54,26 @@ export function useCardCursorGlow<T extends HTMLElement>(includePortals = false)
         current.dataset.cursorGlow = 'active'
       })
     }
+    const down = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') clear()
+    }
     if (includePortals) {
       document.addEventListener('pointermove', move)
+      document.addEventListener('pointerdown', down)
       document.addEventListener('pointerleave', clear)
     } else {
       root.addEventListener('pointermove', move)
+      root.addEventListener('pointerdown', down)
       root.addEventListener('pointerleave', clear)
     }
     window.addEventListener('blur', clear)
     return () => {
       clear()
       root.removeEventListener('pointermove', move)
+      root.removeEventListener('pointerdown', down)
       root.removeEventListener('pointerleave', clear)
       document.removeEventListener('pointermove', move)
+      document.removeEventListener('pointerdown', down)
       document.removeEventListener('pointerleave', clear)
       window.removeEventListener('blur', clear)
       fading.forEach(timeout => clearTimeout(timeout))

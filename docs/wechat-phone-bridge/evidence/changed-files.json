@@ -1,0 +1,93 @@
+{
+  "sources": [
+    {
+      "file": "backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py",
+      "kind": "added",
+      "sha256": "9d40671b34ad06cd318300a86d6c72777c6fc62e68d60cb52cab7ca3df0bdc1a"
+    },
+    {
+      "file": "backend/app/api/v1/wechat_auth.py",
+      "kind": "added",
+      "sha256": "d8148a25896473df29761b03003b27119cc08b173578e96b1a0a791df735c655"
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "kind": "modified",
+      "sha256": "c1bbc7215cea258bfe28e3a2b8456e93cdf74c3b7b7411ed855c027a35c8cbfb"
+    },
+    {
+      "file": "backend/app/core/database.py",
+      "kind": "modified",
+      "sha256": "65b8b164da130dd4a915496df7b8b6288c2f763052e63e8515dadf0870596588"
+    },
+    {
+      "file": "backend/app/main.py",
+      "kind": "modified",
+      "sha256": "01221380bed829d23fbff56c119e65a90c47f758e2c664cf6bfef6e730fac931"
+    },
+    {
+      "file": "backend/app/models/__init__.py",
+      "kind": "modified",
+      "sha256": "ef989f5274ca4fe0046b38a4adbdf23786b1ceb802495b9ab0d0a821a8edf9c1"
+    },
+    {
+      "file": "backend/app/models/wechat_auth.py",
+      "kind": "added",
+      "sha256": "c4dc83276b8aed8e22e52eeef6273b3cc9b1178f8aa779fd44e5b00435a85ff5"
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "kind": "added",
+      "sha256": "277364564d7ae001674841a772a2c01d254703c8c8c4460a2675cc67bf7accbc"
+    },
+    {
+      "file": "backend/app/services/schema_readiness.py",
+      "kind": "modified",
+      "sha256": "9d2e65b4ad7f55135ef13b0b549ec30723212b63d6475a144259f31a0ea5b063"
+    },
+    {
+      "file": "backend/app/services/wechat_api.py",
+      "kind": "added",
+      "sha256": "bd4fbefb21ba8748a11e435480d4fd80e15e8c6abd55c936d96f60f0f22eb5d4"
+    },
+    {
+      "file": "backend/app/services/wechat_auth.py",
+      "kind": "added",
+      "sha256": "dcccd350ac0f8fe8b61a25861a6ea929b3ba3eb03c857d57f5b8dbd1f80a318c"
+    },
+    {
+      "file": "backend/tests/conftest.py",
+      "kind": "modified",
+      "sha256": "44e39dc264a14e890942945d64eafd044b0b3033ddd00d5bf2865b7a324d44e2"
+    },
+    {
+      "file": "backend/tests/test_wechat_auth.py",
+      "kind": "added",
+      "sha256": "5a8d3ec2754cc3ca467bf698ba154821408c502b579f51e0bf0a1cbd2ad710f0"
+    }
+  ],
+  "support": [
+    {
+      "file": "backend/.env.example",
+      "sha256": "aee460ecef022c068ae3275383934ff592a6b16ebacdd8a94499a1a37c4acbf8"
+    },
+    {
+      "file": "backend/scripts/audit_wechat_bridge.py",
+      "sha256": "c4cf41ef3b58d68563bfae55353b333c07ffaed5d25e760caa7b5b2835a43845"
+    },
+    {
+      "file": "backend/scripts/export_wechat_contract.py",
+      "sha256": "75e626db5c2e1aced1e0d3af9c7ce0bed90975ad272d518f3c62bfa14f042cd2"
+    },
+    {
+      "file": "backend/scripts/finalize_wechat_bridge.py",
+      "sha256": "57bd20a10901bb62b96821c82adc8caf1eafe345a550cd7f91c654d38c393fa2"
+    }
+  ],
+  "documentation": [
+    "docs/wechat-phone-bridge/client-contract.md",
+    "docs/wechat-phone-bridge/delivery-report.md",
+    "docs/wechat-phone-bridge/openapi.json",
+    "docs/wechat-phone-bridge/security-and-recovery.md"
+  ]
+}

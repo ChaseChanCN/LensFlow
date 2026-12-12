@@ -1,0 +1,65 @@
+INFO:     Uvicorn running on http://127.0.0.1:49702 (Press CTRL+C to quit)
+INFO:     Started parent process [2848]
+INFO:     Started server process [6304]
+INFO:     Waiting for application startup.
+INFO:     Started server process [6376]
+INFO:     Waiting for application startup.
+{"process_id": 6304, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+{"process_id": 6376, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+INFO:     Application startup complete.
+INFO:     Application startup complete.
+{"process_id": 6376, "request_id": "80b450d0b49944edad373895c2ba0103", "endpoint": "/ready", "status": 200, "duration_ms": 78.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "7816d3ec8f22c665682024cb5a544bd6", "endpoint": "/auth/me", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "dc3e1459a14fb64d883b19c0bfb7976f", "endpoint": "/auth/me", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "cec693adf951feee5ad38dcc728f7cee", "endpoint": "/auth/me", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "a78bc732105e980f672ef898bd067bca", "endpoint": "/health", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "47a05f70adfdf73c4c5dc421e2401a4e", "endpoint": "/ready", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "b8bbbd320fd15bcac214c1e334523e51", "endpoint": "unmatched", "status": 404, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "96671b6cba380ac3ebe2049548481e11", "endpoint": "unmatched", "status": 404, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "8ae3d35df654d17bf02c0b27469ce082", "endpoint": "/bookings", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "557a87fed17f71c30055feed7dc8797c", "endpoint": "/bookings", "status": 201, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "0f5b70fe28840aa79c3af641d3480af4", "endpoint": "/bookings", "status": 409, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "601384f32c4d23fd1dda5da81db8b0d4", "endpoint": "/bookings/{booking_id}/confirm", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "b67ec54d68478a536ad66d56c62bdc2b", "endpoint": "/customer/orders", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "68117b0916e9e064e0fba02d795491fc", "endpoint": "/customer/orders/{order_id}", "status": 403, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "a5fcf84ed2e41dcd652760073f490233", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "596ab69a0b65c2bbaa07da3a557fa44e", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "813889e5e35a7ea6915e8f63f41dd815", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "26b890af41904c81f9cd5fd3fb3c2108", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 156.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "6382755ab8d75e5ea6fc92112b3ec72f", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "14f83b39585dbf7c8b0d023d21902508", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "6a99a81d16b0331f287d28f5f4be8490", "endpoint": "/orders/{order_id}/selection-set", "status": 201, "duration_ms": 47.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "a203a5752573566e68d0c9a55b8c2c7e", "endpoint": "/customer/orders/{order_id}/photos", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "c442c507db708120cc3e6c6ff55c83d4", "endpoint": "/customer/media-grants", "status": 404, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "6e9b4b916f270bd7f8921097597116fd", "endpoint": "/customer/media-grants", "status": 403, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "fb73faeddea33a275b0524f756007a40", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "e289377f790dd7576713e74718a0dca6", "endpoint": "/customer/media", "status": 200, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "67e22c6233559aa1c56f229e40aaf3d7", "endpoint": "/customer/media", "status": 422, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "05ace576c1ee03323d2b774f2275ba86", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "c4fd2f79ced104a96d6b5fec1ec2de88", "endpoint": "/customer/media", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "dbd8103b4a07a2eeeeedc1dcbb539cf7", "endpoint": "/customer/media", "status": 422, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "5b6f84af190a26840197132117dcdd64", "endpoint": "/customer/media", "status": 401, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "3c5ede6536b047824c05a52e84f2b1ac", "endpoint": "/customer/media", "status": 401, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "043633c8e357f10a0d90e0be54762d17", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "c2b630f2a43858c78879b0334d749a16", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "d9cc224a06b61c679cc3a3c45eb15867", "endpoint": "/customer/orders/{order_id}/selection", "status": 409, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "82a23ccd33c83a7bad8ffd999e864dae", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "50ba7d4210a7b240eb6a1a937f757adf", "endpoint": "/customer/orders/{order_id}/selection", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "4ac740befba9909444cb2d4ff917a532", "endpoint": "/customer/orders/{order_id}/selection/submit", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "1b21e7a823bc322f154b50b04a74cc5f", "endpoint": "/customer/orders/{order_id}/selection/submit", "status": 200, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "4e3b117c7d2c773e1fff4541506f63bb", "endpoint": "/customer/orders/{order_id}", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "98fb6ccede5041e8024f5fd3eb4ee1df", "endpoint": "/orders/{order_id}/retouch-tasks", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "76824a855acc30765280c0055b266b97", "endpoint": "/retouch-tasks/{task_id}/versions", "status": 201, "duration_ms": 31.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "511d24345d243e1a1816740329c4341b", "endpoint": "/retouch-tasks/{task_id}/versions", "status": 201, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "1abba5e1b4e46674eb1069db6f540424", "endpoint": "/retouch-tasks/{task_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "1f95d32b72567db7ab249edabd3eb591", "endpoint": "/retouch-tasks/{task_id}/status", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "8925808debeb0db526c3f29dd0de271b", "endpoint": "/orders/{order_id}/confirm-retouch", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "70c36f029a43991b3d8b172614fea080", "endpoint": "/orders/{order_id}/delivery", "status": 201, "duration_ms": 109.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "6d1891030f6fcbe0dc625c3fe7c1bd53", "endpoint": "/customer/orders/{order_id}/deliveries", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "36fa1f729ca8e03daa452d9339e80c7d", "endpoint": "/customer/media-grants", "status": 201, "duration_ms": 15.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "b025ef691177035cc5e21687f271c5a7", "endpoint": "/customer/media", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "9ac24dc591ee00939b1b540939c97a5b", "endpoint": "/customer/media-grants", "status": 403, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "a0500142b0782a717f8a7ad488ea287b", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 16.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "b80894d8b8d974dae39a11d762e7f1a5", "endpoint": "/customer/orders/{order_id}", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "dc48826dae9427c9f16f98edea23c240", "endpoint": "/customer/media", "status": 200, "duration_ms": 0.0, "version": "0.1.0"}
+{"process_id": 6376, "request_id": "56af9b6047ca273d8ea93fc67f23b4f6", "endpoint": "/auth/me", "status": 401, "duration_ms": 0.0, "version": "0.1.0"}

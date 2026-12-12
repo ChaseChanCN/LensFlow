@@ -1,0 +1,16 @@
+{
+  "at": "2026-11-13T03:34:24.041917+00:00",
+  "method": "Official WeChat developer tools CLI preview",
+  "projectEntry": "C:/Users/Chase/Desktop/LensFlow-Wechat",
+  "appID": "wx17b8a71f38932e97",
+  "apiBaseURL": "https://lensflow.icu/api/v1",
+  "mock": false,
+  "processExitCode": 0,
+  "platformErrorCode": 10,
+  "platformErrorMessage": "Developer tools login required",
+  "previewGenerated": false,
+  "developerLoginQRGenerated": true,
+  "lensflowPhoneAuthorizationPerformed": false,
+  "deviceAcceptance": "NOT_VERIFIED",
+  "rawCredentialsOrTokensSaved": false
+}

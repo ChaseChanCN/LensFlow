@@ -1,0 +1,11 @@
+{
+  "approved": true,
+  "planSHA256": "f62bb96bed28fd7616a21788babfe115e449d8973369f018cac3ae0784abb314",
+  "issuedAt": "2026-11-10T12:40:23.2065735+00:00",
+  "expiresAt": "2026-11-10T16:40:23.2065735+00:00",
+  "userReference": "Current Cloud Release Phase 1.2 and latest continue authorize application build. Fresh corrected build-02 plan after reviewed public-template guard fix, same frozen archive, no reuse of build-01 ledger/connection. No DB/service/provider/legacy-admin changes.",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "operation": "BUILD_API_ONLY"
+}

@@ -1,0 +1,12 @@
+{
+  "sourceAndDriverStillFrozen": true,
+  "sshConnectionsUsed": 2,
+  "bothConnectionsClosed": true,
+  "sensitivePatternCounts": {
+    "accessKey": 0,
+    "jwt": 0
+  },
+  "scannedFiles": 14,
+  "actualBRegistrationVerified": false,
+  "actualCompanyBookingVerified": false
+}

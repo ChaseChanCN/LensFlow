@@ -1,0 +1,13 @@
+
+ RUN  v5.0.4 C:/Users/Chase/Desktop/LensFlow/frontend
+
+
+ Test Files  11 passed (11)
+      Tests  184 passed (184)
+   Start at  20:53:35
+   Duration  26.15s (environment 46%, tests 30%, import 12%, setup 10%, transform 2%)
+
+Environment  jsdom was created 11 times · 21.78s total, 46% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

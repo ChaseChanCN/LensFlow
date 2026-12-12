@@ -1,0 +1,76 @@
+{
+  "sshExitCode": 0,
+  "connectionClosed": true,
+  "events": [
+    {
+      "event": "PREWRITE_METADATA_COMPARISON",
+      "rawDifferenceFields": [
+        "api.networks",
+        "db.mounts"
+      ],
+      "normalizedDifferenceFields": [],
+      "allValuesPreserved": true
+    },
+    {
+      "event": "AUTHORIZED_OLD_API_RESTART_METADATA",
+      "runtimeFieldsRebased": [
+        "api.networks.lensflow_s1_de6826c95049bd23_isolated.EndpointID"
+      ],
+      "sameContainerImageOwnerNetworkRequired": true
+    },
+    {
+      "event": "REMOTE_IMAGE_REUSE_VERIFIED",
+      "imageID": "sha256:cb38a7e9e525754ecb07b09e0bf63690cc47f45c375055e5f6372152e08a64b2",
+      "sourceSHA256": "454afae5932b7da529c138672dacbbeb83b9946252b9ca964feccfc0ddccef33",
+      "reimported": false
+    },
+    {
+      "event": "REMOTE_BACKUP_RESTORE_VERIFIED",
+      "recoveryDatabase": "lf_m2r1_restore_454afae5932b_02",
+      "backupBytes": 133277,
+      "backupSHA256": "6f56eebb02a2eaf7df2391329db88cdd964f1f142ef3bae820813f776527a9ee",
+      "originalDataCompared": true
+    },
+    {
+      "event": "REMOTE_POSTGRES_VERIFIED",
+      "revision": "e1a3b5c7d989",
+      "existingRowsUnchanged": true
+    },
+    {
+      "event": "REMOTE_STAGING_ADMIN_CREATED",
+      "userID": 4,
+      "existingAccountsUnchanged": true
+    },
+    {
+      "event": "REMOTE_FASTAPI_VERIFIED",
+      "imageID": "sha256:cb38a7e9e525754ecb07b09e0bf63690cc47f45c375055e5f6372152e08a64b2",
+      "user": "10001:10001",
+      "sourceSHA256": "454afae5932b7da529c138672dacbbeb83b9946252b9ca964feccfc0ddccef33"
+    },
+    {
+      "event": "REMOTE_PROXY_VERIFIED",
+      "loopback": "127.0.0.1:47115",
+      "publicHTTPS": "https://lensflow.icu",
+      "login": 200,
+      "me": [
+        200,
+        200
+      ],
+      "logout": 200,
+      "revokedToken": 401,
+      "providersEnabled": false
+    },
+    {
+      "event": "SERVER_M2_AUTH_STAGING_VERIFIED",
+      "revision": "e1a3b5c7d989",
+      "adminUserID": 4,
+      "apiContainerID": "653ca5e1dc4f894cf9564a34bd03680d3cd41cedaa77fe9baa79fd146e4f032b",
+      "recoveryDatabase": "lf_m2r1_restore_454afae5932b_02",
+      "observationSeconds": 60,
+      "availableMemoryBytes": 13996232704,
+      "availableDiskBytes": 46167597056
+    }
+  ],
+  "sendErrors": [],
+  "automaticRetry": false
+}

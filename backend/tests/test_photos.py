@@ -9,6 +9,7 @@ from sqlalchemy.orm import sessionmaker
 from app.core.database import engine, get_db
 from app.main import app
 from app.models.base import Base
+from tests.tenant_fixtures import workflow_company_id, activate_workflow_photographer
 
 TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -36,11 +37,21 @@ def client():
 
 
 def register_user(client, email, role="client", name="Test"):
-    resp = client.post(
-        "/api/v1/auth/register",
-        json={"email": email, "password": "password123", "name": name, "role": role},
-    )
-    return resp.json()["access_token"], resp.json()["user"]
+    # Existing business roles are provisioned by an isolated test operator.
+    # Public registration must never grant photographer/admin permissions.
+    if role in {"client", "photographer", "admin"}:
+        from app.core.security import create_access_token, hash_password
+        from app.models.user import User
+        from app.schemas.auth import UserResponse
+        with TestSessionLocal() as db:
+            user = User(email=email, password_hash=hash_password("password123"), name=name, role=role)
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+            if role == "photographer":
+                activate_workflow_photographer(db, user)
+            return create_access_token(str(user.id)), UserResponse.model_validate(user).model_dump()
+    raise ValueError("Unsupported isolated workflow fixture role")
 
 
 def auth_headers(token):
@@ -67,7 +78,7 @@ def setup_order_at_waiting_upload(client):
 
     booking = client.post(
         "/api/v1/bookings",
-        json={"shoot_type": "wedding", "contact_info": "phone"},
+        json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
         headers=auth_headers(c_token),
     )
     client.patch(

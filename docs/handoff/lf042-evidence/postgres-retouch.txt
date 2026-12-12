@@ -1,0 +1,16 @@
+Local isolated PostgreSQL 18.6. Command: python scripts/test_postgres.py --require-postgres -- -k retouch_review -q -p no:cacheprovider
+Owned disposable PostgreSQL: postgresql://127.0.0.1:55042/lensflow_test_135c13cca158f961f1ba7cd43d89d6f2
+................                                                         [100%]
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+test_retouch_review.py: 32 warnings
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+16 passed, 173 deselected, 33 warnings in 32.27s
+Verifying ownership before disposable database cleanup
+Exit: 0

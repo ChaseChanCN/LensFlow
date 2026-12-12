@@ -1,0 +1,265 @@
+{
+  "scope": "OWNED_LOCAL_TEST_ONLY",
+  "phone_verification": "controlled_fixture; NOT PHONE_VERIFIED",
+  "company_id": 1,
+  "customer_fixture": "additional isolated C account",
+  "bookings": [
+    {
+      "id": 1,
+      "title": "人像拍摄 · 隔离验收",
+      "preferred_photographer": 3
+    },
+    {
+      "id": 2,
+      "title": "工作室形象 · 隔离验收",
+      "preferred_photographer": null
+    },
+    {
+      "id": 3,
+      "title": "待安排需求 · 隔离验收",
+      "preferred_photographer": null
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "booking_id": 1,
+      "photographer_id": 3,
+      "photo_id": 1,
+      "photo_source": "repository JPEG fixture",
+      "business_events": "actual API transitions only"
+    },
+    {
+      "id": 2,
+      "booking_id": 2,
+      "photographer_id": 2,
+      "photo_id": 2,
+      "photo_source": "repository JPEG fixture",
+      "business_events": "actual API transitions only"
+    }
+  ],
+  "optional_photographer": "TEST_VERIFIED",
+  "http_events": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/business/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/companies/1/photographers",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/bookings",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/bookings",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/bookings",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/business/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/company/members/1/bookability",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/companies/1/photographers",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/bookings/1/confirm",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/1/status",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/1/status",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders/1/photos",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders/1/timeline",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders/1",
+      "status": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/bookings/2/confirm",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/2/status",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/2/status",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/orders/2/photos",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/orders/2/timeline",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders/2",
+      "status": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/company/members/1/bookability",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/company/members",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/business/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/photos/1/analysis",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/1/status",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/photos/2/analysis",
+      "status": 200
+    },
+    {
+      "method": "PATCH",
+      "path": "/orders/2/status",
+      "status": 200
+    }
+  ],
+  "admin_dual_bookability_independent": "TEST_VERIFIED"
+}

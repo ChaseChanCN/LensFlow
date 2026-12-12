@@ -126,7 +126,9 @@ def test_constraints_and_batch_auth_query_bound(client,jpeg_case):
     event.listen(engine,'before_cursor_execute',capture)
     try:service.authorize_batch(db,ids,user)
     finally:event.remove(engine,'before_cursor_execute',capture)
-    assert len(count)<=2 # principal may expire after commit; exactly one ownership join
+    # Principal refresh + one current membership query + one ownership join;
+    # still constant query count for a 50-photo batch (never per-photo lookups).
+    assert len(count)<=3
     for fields in [dict(rating=6),dict(revision=-1),dict(color_label='orange'),dict(pick_status='wrong')]:
         with SessionLocal() as separate:
             separate.add(Annotation(photo_id=photo.id,user_id=user_id,**{**dict(rating=0,revision=1,pick_status='unmarked'),**fields}))

@@ -10,6 +10,7 @@ from app.models.order import Order
 from app.models.photo import Photo
 from app.models.photo_asset_annotation import PhotoAssetAnnotation as Annotation
 from app.schemas.photo_annotation import AnnotationResponse, BatchResponse, BatchResult
+from app.services.photo_access import photo_write_scope
 
 
 def annotation_query(photo_id, user_id):
@@ -31,7 +32,7 @@ def authorize_batch(db, ids, user):
         db.scalars(
             select(Photo.id)
             .join(Order, Photo.order_id == Order.id)
-            .where(Photo.id.in_(ids), Order.photographer_id == user.id)
+            .where(Photo.id.in_(ids), photo_write_scope(db, Order, user))
         )
     )
     if user.role != "photographer" or allowed != set(ids):

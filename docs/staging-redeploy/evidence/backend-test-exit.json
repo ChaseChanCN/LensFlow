@@ -1,0 +1,1 @@
+{"command":"python -m pytest tests -q --tb=short -p no:cacheprovider","completedAt":"2026-10-24T10:00:31.713635+00:00","cwd":"backend","environment":"Isolated temporary SQLite and synthetic storage; external providers disabled by conftest","exitCode":0}

@@ -1,0 +1,6 @@
+{
+  "prepare_exit": 0,
+  "logical_database_unchanged": true,
+  "method": "read-only SQLite logical dump hash, no secrets emitted",
+  "stdout": "保留受保护的手机号身份测试账户；不迁移、不重新初始化。"
+}

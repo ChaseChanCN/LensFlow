@@ -10,6 +10,7 @@ from app.core.config import settings
 engine = create_engine(
     settings.sync_database_url,
     echo=settings.app_debug,
+    hide_parameters=True,  # Auth SQL can contain phone numbers and opaque credential digests.
     connect_args={"check_same_thread": False}
     if settings.db_type == "sqlite"
     else {"connect_timeout": settings.db_connect_timeout_seconds},

@@ -1,0 +1,1237 @@
+{
+  "schemaVersion": 1,
+  "nonce": "180001b0ddb92d395e32cecb1e94c940",
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false,
+  "status": "READONLY_VERIFIED",
+  "observedAt": "2026-11-10T07:23:21.385644+00:00",
+  "sections": {
+    "hostBefore": {
+      "hostname": "iZ7xvc6kgcbss4vkj304raZ",
+      "units": {
+        "nginx.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "mysqld.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "postfix.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited"
+        },
+        "dovecot.service": {
+          "MainPID": "899",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "ssh.service": {
+          "MainPID": "1550330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "docker.service": {
+          "MainPID": "20731",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "containerd.service": {
+          "MainPID": "20682",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "tcpListeners": [
+        "*:1053",
+        "*:13389",
+        "*:25565",
+        "*:27735",
+        "*:3000",
+        "*:3001",
+        "*:3306",
+        "*:7000",
+        "*:7500",
+        "*:8765",
+        "*:8787",
+        "0.0.0.0:110",
+        "0.0.0.0:143",
+        "0.0.0.0:22",
+        "0.0.0.0:25",
+        "0.0.0.0:443",
+        "0.0.0.0:465",
+        "0.0.0.0:587",
+        "0.0.0.0:714",
+        "0.0.0.0:80",
+        "0.0.0.0:888",
+        "0.0.0.0:993",
+        "0.0.0.0:995",
+        "127.0.0.1:11332",
+        "127.0.0.1:11333",
+        "127.0.0.1:11334",
+        "127.0.0.1:16443",
+        "127.0.0.1:33723",
+        "127.0.0.1:47115",
+        "127.0.0.1:7890",
+        "127.0.0.1:7891",
+        "127.0.0.53%lo:53",
+        "127.0.0.54:53",
+        "[::]:110",
+        "[::]:143",
+        "[::]:22",
+        "[::]:25",
+        "[::]:465",
+        "[::]:587",
+        "[::]:993",
+        "[::]:995"
+      ],
+      "availableMemoryBytes": 13739745280,
+      "availableDiskBytes": 45394350080
+    },
+    "engine": {
+      "id": "12711407-d20e-43a0-817e-81d4f2a255e7",
+      "version": "26.1.4",
+      "architecture": "x86_64",
+      "os": "linux",
+      "dockerRootDir": "/var/lib/docker",
+      "driver": "overlay2",
+      "cgroupDriver": "systemd",
+      "cpus": 4,
+      "memoryBytes": 15802720256,
+      "containers": 3,
+      "images": 7,
+      "availableDiskBytes": 45394350080
+    },
+    "containers": {
+      "totalCount": 3,
+      "inventory": [
+        {
+          "id": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+          "name": "/lensflow_s1_de6826c95049bd23-api-1",
+          "imageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+          "state": "running",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33"
+        },
+        {
+          "id": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+          "name": "/lensflow_s1_de6826c95049bd23-proxy-1",
+          "imageID": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+          "state": "running",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33"
+        },
+        {
+          "id": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507",
+          "name": "/lensflow_s1_de6826c95049bd23-db-1",
+          "imageID": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+          "state": "running",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33"
+        }
+      ],
+      "project": {
+        "api": {
+          "id": "2178ad04a4f544fa2c535b72b96129f2f21206a3d4d5067fa107356e1693557a",
+          "name": "/lensflow_s1_de6826c95049bd23-api-1",
+          "service": "api",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+          "imageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+          "state": "running",
+          "health": "healthy",
+          "oom": false,
+          "restarts": 0,
+          "user": "10001:10001",
+          "memory": 805306368,
+          "swap": 805306368,
+          "cpu": 1000000000,
+          "pids": 96,
+          "ports": {
+            "8000/tcp": null
+          },
+          "mounts": [
+            {
+              "Destination": "/srv/lensflow/media",
+              "Driver": "local",
+              "Mode": "z",
+              "Name": "lensflow_s1_de6826c95049bd23_media",
+              "Propagation": "",
+              "RW": true,
+              "Source": "/var/lib/docker/volumes/lensflow_s1_de6826c95049bd23_media/_data",
+              "Type": "volume"
+            },
+            {
+              "Destination": "/srv/lensflow/media.lensflow-cache",
+              "Driver": "local",
+              "Mode": "z",
+              "Name": "lensflow_s1_de6826c95049bd23_thumbnail_cache",
+              "Propagation": "",
+              "RW": true,
+              "Source": "/var/lib/docker/volumes/lensflow_s1_de6826c95049bd23_thumbnail_cache/_data",
+              "Type": "volume"
+            }
+          ],
+          "networks": {
+            "lensflow_s1_de6826c95049bd23_edge": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api",
+                "2178ad04a4f5"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "67f75b689f6eee5790999a42d6c3adbb3fe1199b97ed5bdf5c38ec1e8ce7fb79",
+              "Gateway": "172.25.0.1",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.25.0.3",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:19:00:03",
+              "NetworkID": "5c107981f3a5554bec6a9e362ad811d4e2e162c5cca9816462fc3154d76c2182"
+            },
+            "lensflow_s1_de6826c95049bd23_isolated": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-api-1",
+                "api",
+                "2178ad04a4f5"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "7ed8e86042e590a07608e462a64535b8ee2399e9c964faa504e9a5396489d558",
+              "Gateway": "",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.24.0.3",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:18:00:03",
+              "NetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6"
+            }
+          },
+          "logging": {
+            "Config": {
+              "max-file": "3",
+              "max-size": "5m"
+            },
+            "Type": "json-file"
+          },
+          "composeFiles": "/opt/lensflow-staging-v3/docker-compose.yml,/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02/compose.m2-r1.override.json,/opt/lensflow-staging-v3/releases/m2-r2-933d83ab28e1-01/compose.private-pilot.json,/opt/lensflow-staging-v3/releases/roadshow-589647a43224-01/compose.roadshow.private.json,/opt/lensflow-staging-v3/releases/roadshow-auth-window-01/compose.auth-window.json,/opt/lensflow-staging-v3/releases/roadshow-bookability-32e5191f538f-01/compose.api-patch.json",
+          "revisionLabel": null,
+          "sourceLabel": null
+        },
+        "proxy": {
+          "id": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+          "name": "/lensflow_s1_de6826c95049bd23-proxy-1",
+          "service": "proxy",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+          "imageID": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+          "state": "running",
+          "health": "healthy",
+          "oom": false,
+          "restarts": 0,
+          "user": "10001:10001",
+          "memory": 67108864,
+          "swap": 67108864,
+          "cpu": 250000000,
+          "pids": 48,
+          "ports": {
+            "80/tcp": null,
+            "8080/tcp": [
+              {
+                "HostIp": "127.0.0.1",
+                "HostPort": "47115"
+              }
+            ]
+          },
+          "mounts": [
+            {
+              "Destination": "/etc/nginx/nginx.conf",
+              "Mode": "ro",
+              "Propagation": "rprivate",
+              "RW": false,
+              "Source": "/opt/lensflow-staging-v3/config/nginx.conf",
+              "Type": "bind"
+            }
+          ],
+          "networks": {
+            "lensflow_s1_de6826c95049bd23_edge": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy",
+                "8ea3ebdae164"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "fe809646e3981e17675d9b06e7a85a96888cd66edfc4a560609c496f9dd78359",
+              "Gateway": "172.25.0.1",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.25.0.2",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:19:00:02",
+              "NetworkID": "5c107981f3a5554bec6a9e362ad811d4e2e162c5cca9816462fc3154d76c2182"
+            },
+            "lensflow_s1_de6826c95049bd23_isolated": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-proxy-1",
+                "proxy",
+                "8ea3ebdae164"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "af67f2dcf8e9c1f9c29fca0b6804517aa56d8d0df7d3a839a5ff6c5f5339dd02",
+              "Gateway": "",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.24.0.4",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:18:00:04",
+              "NetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6"
+            }
+          },
+          "logging": {
+            "Config": {
+              "max-file": "3",
+              "max-size": "5m"
+            },
+            "Type": "json-file"
+          },
+          "composeFiles": "/opt/lensflow-staging-v3/docker-compose.yml",
+          "revisionLabel": null,
+          "sourceLabel": null
+        },
+        "db": {
+          "id": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507",
+          "name": "/lensflow_s1_de6826c95049bd23-db-1",
+          "service": "db",
+          "project": "lensflow_s1_de6826c95049bd23",
+          "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+          "imageID": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d",
+          "state": "running",
+          "health": "healthy",
+          "oom": false,
+          "restarts": 0,
+          "user": "70:70",
+          "memory": 536870912,
+          "swap": 536870912,
+          "cpu": 500000000,
+          "pids": 96,
+          "ports": {},
+          "mounts": [
+            {
+              "Destination": "/docker-entrypoint-initdb.d/10-s1.sh",
+              "Mode": "ro",
+              "Propagation": "rprivate",
+              "RW": false,
+              "Source": "/opt/lensflow-staging-v3/config/init-db.sh",
+              "Type": "bind"
+            },
+            {
+              "Destination": "/var/lib/postgresql/data",
+              "Driver": "local",
+              "Mode": "z",
+              "Name": "lensflow_s1_de6826c95049bd23_pgdata",
+              "Propagation": "",
+              "RW": true,
+              "Source": "/var/lib/docker/volumes/lensflow_s1_de6826c95049bd23_pgdata/_data",
+              "Type": "volume"
+            }
+          ],
+          "networks": {
+            "lensflow_s1_de6826c95049bd23_isolated": {
+              "Aliases": [
+                "lensflow_s1_de6826c95049bd23-db-1",
+                "db"
+              ],
+              "DNSNames": [
+                "lensflow_s1_de6826c95049bd23-db-1",
+                "db",
+                "ee9a29a39194"
+              ],
+              "DriverOpts": null,
+              "EndpointID": "785ab555e8409fc661babe77de95bacabd1e7e63e716392a695dbdc2bde86da4",
+              "Gateway": "",
+              "GlobalIPv6Address": "",
+              "GlobalIPv6PrefixLen": 0,
+              "IPAMConfig": null,
+              "IPAddress": "172.24.0.2",
+              "IPPrefixLen": 16,
+              "IPv6Gateway": "",
+              "Links": null,
+              "MacAddress": "02:42:ac:18:00:02",
+              "NetworkID": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6"
+            }
+          },
+          "logging": {
+            "Config": {
+              "max-file": "3",
+              "max-size": "5m"
+            },
+            "Type": "json-file"
+          },
+          "composeFiles": "/opt/lensflow-staging-v3/docker-compose.yml",
+          "revisionLabel": null,
+          "sourceLabel": null
+        }
+      }
+    },
+    "composeLayers": [
+      {
+        "path": "/opt/lensflow-staging-v3/docker-compose.yml",
+        "bytes": 5476,
+        "sha256": "73811c036c930968cf7a0d3d8f3cb308eabf0e41103be6ab2c90f25ca9e5e05f"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02/compose.m2-r1.override.json",
+        "bytes": 1030,
+        "sha256": "e97d32c4add43efa2b0e551238c2c5a76a6a5d4cd5587b78742183701af27197"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/m2-r2-933d83ab28e1-01/compose.private-pilot.json",
+        "bytes": 2546,
+        "sha256": "653e8c93a4d8558b17d25d7d8e9317e6320b7a8d9da227614078aec44855d935"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/roadshow-589647a43224-01/compose.roadshow.private.json",
+        "bytes": 1186,
+        "sha256": "fb69e4e24aea98e7f231f2b41c19afcbe9674fc991f10e9f84f5e3178dba94e9"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/roadshow-auth-window-01/compose.auth-window.json",
+        "bytes": 212,
+        "sha256": "50e7e176e81299ee0e31c4f760356eaceb2a611a665cfbfca6e96e41d5e0d9c6"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/roadshow-bookability-32e5191f538f-01/compose.api-patch.json",
+        "bytes": 381,
+        "sha256": "8eafa0b7be40f60d6c332467e27a9514cd0dac4d2c527835cb9de7ae12177b04"
+      }
+    ],
+    "database": {
+      "metadata": {
+        "version": "16.15",
+        "versionNumber": "160015",
+        "database": "lensflow_s1_de6826c95049bd23_app",
+        "role": "lensflow_s1_de6826c95049bd23_admin",
+        "encoding": "UTF8",
+        "collation": "C",
+        "ctype": "C",
+        "bytes": 10656791,
+        "connections": 3,
+        "columns": {
+          "alembic_version": [
+            "version_num"
+          ],
+          "analysis_results": [
+            "brightness_mean",
+            "created_at",
+            "final_decision",
+            "highlight_ratio",
+            "id",
+            "photo_id",
+            "reviewed",
+            "reviewed_at",
+            "reviewer_id",
+            "risk_level",
+            "shadow_ratio",
+            "sharpness_score",
+            "suggestion"
+          ],
+          "audit_logs": [
+            "action",
+            "created_at",
+            "entity_id",
+            "entity_type",
+            "id",
+            "payload",
+            "user_id"
+          ],
+          "booking_request_keys": [
+            "booking_id",
+            "expires_at",
+            "id",
+            "key_hash",
+            "payload_hash",
+            "user_id"
+          ],
+          "bookings": [
+            "client_id",
+            "company_id",
+            "contact_info",
+            "created_at",
+            "duration_hours",
+            "id",
+            "location",
+            "note",
+            "photographer_id",
+            "preferred_date",
+            "shoot_type",
+            "status",
+            "updated_at"
+          ],
+          "companies": [
+            "contact_phone",
+            "created_at",
+            "description",
+            "founder_user_id",
+            "id",
+            "name",
+            "normalized_name",
+            "review_reason",
+            "reviewed_at",
+            "reviewed_by",
+            "status",
+            "updated_at"
+          ],
+          "company_memberships": [
+            "approved_at",
+            "company_id",
+            "created_at",
+            "id",
+            "is_bookable",
+            "role",
+            "status",
+            "updated_at",
+            "user_id"
+          ],
+          "company_reviews": [
+            "actor_id",
+            "company_id",
+            "created_at",
+            "from_status",
+            "id",
+            "reason",
+            "to_status"
+          ],
+          "customer_selection_drafts": [
+            "revision",
+            "selected_photo_ids",
+            "selection_set_id",
+            "updated_at",
+            "user_id"
+          ],
+          "deliveries": [
+            "delivered_at",
+            "filename",
+            "id",
+            "order_id",
+            "storage_key"
+          ],
+          "notification_logs": [
+            "channel",
+            "created_at",
+            "error_message",
+            "id",
+            "payload",
+            "related_order_id",
+            "retry_count",
+            "sent_at",
+            "status",
+            "target",
+            "template"
+          ],
+          "order_timelines": [
+            "action",
+            "actor_id",
+            "created_at",
+            "from_status",
+            "id",
+            "note",
+            "order_id",
+            "to_status"
+          ],
+          "orders": [
+            "archived_at",
+            "booking_id",
+            "client_id",
+            "company_id",
+            "created_at",
+            "id",
+            "photographer_id",
+            "status",
+            "updated_at"
+          ],
+          "phone_identities": [
+            "phone",
+            "user_id",
+            "verified_at"
+          ],
+          "photo_asset_annotations": [
+            "color_label",
+            "created_at",
+            "id",
+            "photo_id",
+            "pick_status",
+            "rating",
+            "revision",
+            "updated_at",
+            "user_id"
+          ],
+          "photo_edit_drafts": [
+            "created_at",
+            "id",
+            "parameters_json",
+            "photo_id",
+            "revision",
+            "source_sha256",
+            "updated_at",
+            "user_id"
+          ],
+          "photo_effective_keywords": [
+            "display",
+            "id",
+            "keyword_key",
+            "position",
+            "state_id"
+          ],
+          "photo_keyword_states": [
+            "created_at",
+            "id",
+            "overlay_revision",
+            "parser_version",
+            "photo_id",
+            "source_sha256",
+            "updated_at",
+            "user_id"
+          ],
+          "photo_metadata_indexes": [
+            "camera_make",
+            "camera_model",
+            "capture_date",
+            "capture_datetime_local",
+            "capture_timezone_known",
+            "capture_timezone_offset_minutes",
+            "created_at",
+            "error_code",
+            "exposure_seconds",
+            "f_number",
+            "focal_length_mm",
+            "id",
+            "indexed_at",
+            "iso",
+            "lease_expires_at",
+            "lease_token",
+            "lens_make",
+            "lens_model",
+            "parser_version",
+            "photo_id",
+            "revision",
+            "source_sha256",
+            "status",
+            "updated_at",
+            "warning_count"
+          ],
+          "photo_metadata_overlays": [
+            "caption_mode",
+            "caption_value",
+            "copyright_mode",
+            "copyright_value",
+            "created_at",
+            "creator_mode",
+            "creator_value",
+            "id",
+            "keywords_mode",
+            "keywords_value",
+            "photo_id",
+            "revision",
+            "source_sha256",
+            "title_mode",
+            "title_value",
+            "updated_at",
+            "user_id"
+          ],
+          "photo_renditions": [
+            "created_at",
+            "draft_revision",
+            "failure_code",
+            "height",
+            "id",
+            "lease_expires_at",
+            "lease_token",
+            "mime",
+            "order_id",
+            "parameters_json",
+            "photo_id",
+            "request_id",
+            "sha256",
+            "size_bytes",
+            "source_sha256",
+            "state",
+            "storage_key",
+            "updated_at",
+            "user_id",
+            "version_no",
+            "width"
+          ],
+          "photos": [
+            "created_at",
+            "filename",
+            "height",
+            "id",
+            "mime",
+            "order_id",
+            "size_bytes",
+            "storage_key",
+            "updated_at",
+            "width"
+          ],
+          "retouch_feedbacks": [
+            "author_id",
+            "content",
+            "created_at",
+            "id",
+            "retouch_task_id",
+            "version_id"
+          ],
+          "retouch_tasks": [
+            "created_at",
+            "due_date",
+            "id",
+            "order_id",
+            "photo_id",
+            "status"
+          ],
+          "retouch_versions": [
+            "id",
+            "retouch_task_id",
+            "storage_key",
+            "uploaded_at",
+            "version_no"
+          ],
+          "revoked_access_tokens": [
+            "expires_at",
+            "revoked_at",
+            "token_digest",
+            "user_id"
+          ],
+          "selection_items": [
+            "id",
+            "photo_id",
+            "selection_set_id"
+          ],
+          "selection_sets": [
+            "created_at",
+            "expires_at",
+            "id",
+            "max_select",
+            "order_id",
+            "published_at"
+          ],
+          "selection_submissions": [
+            "id",
+            "selected_photo_ids",
+            "selection_set_id",
+            "submitted_at"
+          ],
+          "sms_challenges": [
+            "attempts",
+            "code_digest",
+            "consumed_at",
+            "created_at",
+            "expires_at",
+            "id",
+            "phone",
+            "purpose",
+            "state"
+          ],
+          "sms_rate_buckets": [
+            "count",
+            "expires_at",
+            "key"
+          ],
+          "todo_items": [
+            "assignee_id",
+            "created_at",
+            "done",
+            "due_date",
+            "id",
+            "order_id",
+            "title",
+            "type"
+          ],
+          "users": [
+            "created_at",
+            "email",
+            "id",
+            "is_active",
+            "name",
+            "password_hash",
+            "phone",
+            "role",
+            "updated_at"
+          ],
+          "wechat_code_uses": [
+            "code_digest",
+            "created_at",
+            "expires_at",
+            "kind",
+            "state"
+          ],
+          "wechat_identities": [
+            "appid",
+            "consent_version",
+            "consented_at",
+            "created_at",
+            "openid_digest",
+            "user_id"
+          ],
+          "wechat_phone_proofs": [
+            "appid",
+            "attempts",
+            "consumed_at",
+            "created_at",
+            "expires_at",
+            "openid_digest",
+            "phone",
+            "purpose",
+            "token_digest"
+          ],
+          "wechat_rate_buckets": [
+            "count",
+            "expires_at",
+            "key"
+          ]
+        },
+        "invalidConstraints": 0
+      },
+      "identityProjection": {
+        "revision": [
+          "f2b4c6d8e090"
+        ],
+        "tableCounts": {
+          "alembic_version": 1,
+          "analysis_results": 2,
+          "audit_logs": 0,
+          "booking_request_keys": 5,
+          "bookings": 5,
+          "companies": 1,
+          "company_memberships": 1,
+          "company_reviews": 1,
+          "customer_selection_drafts": 1,
+          "deliveries": 1,
+          "notification_logs": 0,
+          "order_timelines": 11,
+          "orders": 3,
+          "phone_identities": 2,
+          "photo_asset_annotations": 0,
+          "photo_edit_drafts": 1,
+          "photo_effective_keywords": 0,
+          "photo_keyword_states": 0,
+          "photo_metadata_indexes": 0,
+          "photo_metadata_overlays": 0,
+          "photo_renditions": 0,
+          "photos": 2,
+          "retouch_feedbacks": 0,
+          "retouch_tasks": 1,
+          "retouch_versions": 1,
+          "revoked_access_tokens": 8,
+          "selection_items": 1,
+          "selection_sets": 1,
+          "selection_submissions": 1,
+          "sms_challenges": 2,
+          "sms_rate_buckets": 14,
+          "todo_items": 3,
+          "users": 6,
+          "wechat_code_uses": 8,
+          "wechat_identities": 1,
+          "wechat_phone_proofs": 0,
+          "wechat_rate_buckets": 9
+        },
+        "targets": [
+          {
+            "maskedLabel": "134****2836",
+            "matches": [
+              {
+                "userID": 6,
+                "role": "photographer",
+                "active": true,
+                "hasPassword": false,
+                "phoneIdentityVerified": true,
+                "phoneIdentityTrusted": null,
+                "source": "pre_f3_unclassified",
+                "memberships": [
+                  {
+                    "companyID": 1,
+                    "role": "company_admin",
+                    "status": "active",
+                    "isPhotographer": null,
+                    "isBookable": true
+                  }
+                ],
+                "wechatBound": false,
+                "customerBookingCount": 0,
+                "customerOrderCount": 0
+              }
+            ]
+          },
+          {
+            "maskedLabel": "158****2836",
+            "matches": [
+              {
+                "userID": 5,
+                "role": "client",
+                "active": true,
+                "hasPassword": false,
+                "phoneIdentityVerified": true,
+                "phoneIdentityTrusted": null,
+                "source": "pre_f3_unclassified",
+                "memberships": [],
+                "wechatBound": true,
+                "customerBookingCount": 4,
+                "customerOrderCount": 2
+              }
+            ]
+          },
+          {
+            "maskedLabel": "159****6554",
+            "matches": []
+          }
+        ],
+        "legacyAdmins": [
+          {
+            "userID": 4,
+            "newPhonePasswordLoginCandidate": null,
+            "newEmailPasswordLoginCandidate": false
+          }
+        ]
+      },
+      "orphanCounts": {
+        "photos.order_id": 0,
+        "orders.client_id": 0,
+        "bookings.client_id": 0,
+        "company_memberships.user_id": 0,
+        "company_memberships.company_id": 0
+      }
+    },
+    "resources": {
+      "network": {
+        "totalCount": 6,
+        "items": [
+          {
+            "name": "baota_net",
+            "driver": "bridge",
+            "project": null,
+            "owner": null,
+            "id": "17e96223c2a87cdac11d7cfbd7bdd3de32c84eb2a2ebd3fbb68abd6bebad1e38",
+            "internal": false,
+            "ipam": [
+              {
+                "Gateway": "172.19.0.1",
+                "Subnet": "172.19.0.0/16"
+              }
+            ],
+            "protectedExistingResource": true
+          },
+          {
+            "name": "bridge",
+            "driver": "bridge",
+            "project": null,
+            "owner": null,
+            "id": "f27748a90dd94cdab0ea4fc5c8da3d166c4ee70a029fdb71c29c498e25630156",
+            "internal": false,
+            "ipam": [
+              {
+                "Gateway": "172.17.0.1",
+                "Subnet": "172.17.0.0/16"
+              }
+            ],
+            "protectedExistingResource": false
+          },
+          {
+            "name": "host",
+            "driver": "host",
+            "project": null,
+            "owner": null,
+            "id": "4ea0608ea814f9c60d1ecb78657b0835829e9de9d5392ab9c28b871914b36019",
+            "internal": false,
+            "ipam": null,
+            "protectedExistingResource": false
+          },
+          {
+            "name": "lensflow_s1_de6826c95049bd23_edge",
+            "driver": "bridge",
+            "project": "lensflow_s1_de6826c95049bd23",
+            "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+            "id": "5c107981f3a5554bec6a9e362ad811d4e2e162c5cca9816462fc3154d76c2182",
+            "internal": false,
+            "ipam": [
+              {
+                "Gateway": "172.25.0.1",
+                "Subnet": "172.25.0.0/16"
+              }
+            ],
+            "protectedExistingResource": false
+          },
+          {
+            "name": "lensflow_s1_de6826c95049bd23_isolated",
+            "driver": "bridge",
+            "project": "lensflow_s1_de6826c95049bd23",
+            "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+            "id": "11733c30c261c96449df2e01c52adbdae57a5f446066fd84bd7e5acd61424de6",
+            "internal": true,
+            "ipam": [
+              {
+                "Gateway": "172.24.0.1",
+                "Subnet": "172.24.0.0/16"
+              }
+            ],
+            "protectedExistingResource": false
+          },
+          {
+            "name": "none",
+            "driver": "null",
+            "project": null,
+            "owner": null,
+            "id": "db4f1293fbdd99f2d4206d197db8e7ea8f91596e20b6d6e1533214c28e604586",
+            "internal": false,
+            "ipam": null,
+            "protectedExistingResource": false
+          }
+        ]
+      },
+      "volume": {
+        "totalCount": 3,
+        "items": [
+          {
+            "name": "lensflow_s1_de6826c95049bd23_media",
+            "driver": "local",
+            "project": "lensflow_s1_de6826c95049bd23",
+            "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+            "protectedExistingResource": false
+          },
+          {
+            "name": "lensflow_s1_de6826c95049bd23_pgdata",
+            "driver": "local",
+            "project": "lensflow_s1_de6826c95049bd23",
+            "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+            "protectedExistingResource": false
+          },
+          {
+            "name": "lensflow_s1_de6826c95049bd23_thumbnail_cache",
+            "driver": "local",
+            "project": "lensflow_s1_de6826c95049bd23",
+            "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+            "protectedExistingResource": false
+          }
+        ]
+      }
+    },
+    "http": [
+      {
+        "url": "http://127.0.0.1:47115/health",
+        "method": "GET",
+        "status": 200,
+        "tlsVerified": false
+      },
+      {
+        "url": "http://127.0.0.1:47115/ready",
+        "method": "GET",
+        "status": 200,
+        "tlsVerified": false
+      },
+      {
+        "url": "http://127.0.0.1:47115/api/v1/auth/me",
+        "method": "GET",
+        "status": 401,
+        "tlsVerified": false
+      },
+      {
+        "url": "https://lensflow.icu/",
+        "method": "HEAD",
+        "status": 200,
+        "tlsVerified": true
+      },
+      {
+        "url": "https://lensflow.icu/health",
+        "method": "GET",
+        "status": 200,
+        "tlsVerified": true
+      }
+    ],
+    "siteRoutes": {
+      "status": "ROUTE_PROJECTION_ONLY",
+      "items": [
+        {
+          "path": "/www/server/panel/vhost/nginx/lensflow.icu.conf",
+          "sha256": "d28ca7198a59ccbbc4844180ac191bcd7129b4fd39eccf7931ad4e15f66a5d6e",
+          "directives": [
+            {
+              "name": "listen",
+              "value": "80"
+            },
+            {
+              "name": "listen",
+              "value": "443 ssl"
+            },
+            {
+              "name": "listen",
+              "value": "443 quic"
+            },
+            {
+              "name": "server_name",
+              "value": "lensflow.icu"
+            },
+            {
+              "name": "root",
+              "value": "/www/wwwroot/lensflow.icu"
+            },
+            {
+              "name": "expires",
+              "value": "30d"
+            },
+            {
+              "name": "expires",
+              "value": "12h"
+            }
+          ],
+          "staticRoots": [
+            {
+              "path": "/www/wwwroot/lensflow.icu",
+              "ownerUID": 1002,
+              "mode": "0o755",
+              "index": {
+                "bytes": 964,
+                "sha256": "aca962941876cf475883356ad27e9c7ab38056b86a4ec7a01f9174c74b189314"
+              }
+            }
+          ]
+        }
+      ],
+      "includesFollowed": false,
+      "otherProjectsRead": false
+    },
+    "hostAfter": {
+      "hostname": "iZ7xvc6kgcbss4vkj304raZ",
+      "units": {
+        "nginx.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "mysqld.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "postfix.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited"
+        },
+        "dovecot.service": {
+          "MainPID": "899",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "ssh.service": {
+          "MainPID": "1550330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "docker.service": {
+          "MainPID": "20731",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "containerd.service": {
+          "MainPID": "20682",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "tcpListeners": [
+        "*:1053",
+        "*:13389",
+        "*:25565",
+        "*:27735",
+        "*:3000",
+        "*:3001",
+        "*:3306",
+        "*:7000",
+        "*:7500",
+        "*:8765",
+        "*:8787",
+        "0.0.0.0:110",
+        "0.0.0.0:143",
+        "0.0.0.0:22",
+        "0.0.0.0:25",
+        "0.0.0.0:443",
+        "0.0.0.0:465",
+        "0.0.0.0:587",
+        "0.0.0.0:714",
+        "0.0.0.0:80",
+        "0.0.0.0:888",
+        "0.0.0.0:993",
+        "0.0.0.0:995",
+        "127.0.0.1:11332",
+        "127.0.0.1:11333",
+        "127.0.0.1:11334",
+        "127.0.0.1:16443",
+        "127.0.0.1:33723",
+        "127.0.0.1:47115",
+        "127.0.0.1:7890",
+        "127.0.0.1:7891",
+        "127.0.0.53%lo:53",
+        "127.0.0.54:53",
+        "[::]:110",
+        "[::]:143",
+        "[::]:22",
+        "[::]:25",
+        "[::]:465",
+        "[::]:587",
+        "[::]:993",
+        "[::]:995"
+      ],
+      "availableMemoryBytes": 13753368576,
+      "availableDiskBytes": 45394345984
+    }
+  },
+  "exitCode": 0,
+  "connectionClosed": true,
+  "seconds": 3.687,
+  "completedAt": "2026-11-10T07:23:23.713451+00:00",
+  "planSHA256": "20337886c6292840f4f9ff24f9032ebe0bd365a393befc490af88c053e5f2e51",
+  "grantSHA256": "7c1411be80d8f346c593516bea5db6da97c3c2502364e94887fc13dea87f9081"
+}

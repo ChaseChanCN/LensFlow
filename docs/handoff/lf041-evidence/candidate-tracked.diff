@@ -1,0 +1,303 @@
+diff --git a/README.md b/README.md
+index 54d35fc..2a2c0f1 100644
+--- a/README.md
++++ b/README.md
+@@ -96,3 +96,11 @@ lensflow/
+ ## 设计系统
+ 
+ 参见 [设计系统文档入口](docs/design-system.md) 与 [P5 验收报告及待办](docs/design-system-phase-5.md)。当前全系统门禁未通过。
++
++## 微信原生客户端（当前检出）
++
++`miniprogram/` 为 LensFlow Mini 原生 TypeScript/WXML/WXSS 实现。M5已在M4图库/CAS基础上加入正式成片交付目录、独立交付预览、有界私有文件下载与用户主动相册导出；当前为 **PARTIAL_ACCEPTANCE**，默认Mock，正式HTTPS和真机尚未验收，DevTools安全私有媒体传输仍被实测兼容问题阻塞。
++
++参见 [微信里程碑](docs/wechat-milestones.md)、[M5交付报告](docs/m5/14-m5-delivery-report.md)、[正式交付契约](contracts/customer-delivery-v1.json)及[M4媒体/选片契约](contracts/customer-gallery-v1.json)。`npm test -- --runInBand`、`npm run typecheck`、`npm run lint`、`npm run build`、`npm run verify:ui`为客户端检查入口；M5最终759项测试、27原生模板编译及18组M5隔离HTTP通过。375px双主题各32步有实际Mock截图；实际相册调用仍为UNKNOWN_RESULT，用户允许后临时源文件已清理，不能称系统写入成功。原始失败及M1–M4未解决记录保留。
++
++M6已完成本轮工程验收，目标为内部 **DEVELOPMENT_RC**，发布仍 **BLOCKED_FOR_RELEASE**。新增未验收平台媒体门禁和生产/Live调试入口限制，最终780项/34套、27模板、75份JS一致性与72组实际隔离HTTP通过。375px双主题有当前版本原生Mock矩阵；320/414、首帧、系统路由错误、Live和真机仍有待验项。使用`npm run m6:preflight`检查安全配置，`npm run m6:rc`重新执行候选门禁；[完整报告](docs/m6/18-m6-final-report.md)、[阻断矩阵](docs/m6/02-release-blocker-matrix.md)和[真机手册](docs/m6/17-device-test-playbook.md)明确各层证据。主项目与HarmonyOS只读，到M6停止，不自动上传或发布。
+diff --git a/backend/app/api/v1/customer.py b/backend/app/api/v1/customer.py
+index 9d3a4f8..4ea1854 100644
+--- a/backend/app/api/v1/customer.py
++++ b/backend/app/api/v1/customer.py
+@@ -275,3 +275,9 @@ def media(
+ 
+         raise UnauthorizedException("MediaGrant authorization required")
+     return redeem_grant(db, authorization.removeprefix("MediaGrant "))
++
++
++# Reuses this customer prefix and private-response policy.
++from app.api.v1.customer_retouch import router as retouch_review_router  # noqa: E402
++
++router.include_router(retouch_review_router)
+diff --git a/backend/app/api/v1/retouch.py b/backend/app/api/v1/retouch.py
+index 32f40fa..13a93b1 100644
+--- a/backend/app/api/v1/retouch.py
++++ b/backend/app/api/v1/retouch.py
+@@ -66,7 +66,11 @@ async def upload_retouch_version(
+     task = db.query(RetouchTask).filter(RetouchTask.id == task_id).first()
+     if not task:
+         raise NotFoundException("RetouchTask")
+-    order_access(db, task.order_id, current_user, lock=True)
++    order = order_access(db, task.order_id, current_user, lock=True)
++    # The same order lock serializes publication with customer review. Once
++    # review has advanced the order, a late upload must not replace that result.
++    if order.status not in ("WAITING_RETOUCH", "RETOUCHING", "WAITING_CLIENT_CONFIRM"):
++        raise ConflictException("Retouch publication is closed for this order stage")
+ 
+     if file.content_type not in ALLOWED_MIME:
+         raise ValidationException(detail="Only JPEG/PNG images are supported")
+@@ -94,7 +98,6 @@ async def upload_retouch_version(
+ 
+     task.status = "preview_uploaded"
+ 
+-    order = db.query(Order).filter(Order.id == task.order_id).first()
+     if order and order.status == OrderStatus.WAITING_RETOUCH.value:
+         old_status = order.status
+         new_status = OrderStateMachine.transition(
+diff --git a/backend/app/main.py b/backend/app/main.py
+index 21984a6..89e1a58 100644
+--- a/backend/app/main.py
++++ b/backend/app/main.py
+@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
+ from app.api.v1 import auth as auth_router
+ from app.api.v1 import bookings as bookings_router
+ from app.api.v1 import customer as customer_router
++from app.api.v1 import customer_services as customer_services_router
+ from app.api.v1 import deliveries as deliveries_router
+ from app.api.v1 import image_edit as image_edit_router
+ from app.api.v1 import metadata_index as metadata_index_router
+@@ -91,6 +92,7 @@ async def private_customer_responses(request, call_next):
+ app.include_router(auth_router.router, prefix="/api/v1")
+ app.include_router(bookings_router.router, prefix="/api/v1")
+ app.include_router(customer_router.router, prefix="/api/v1")
++app.include_router(customer_services_router.router, prefix="/api/v1")
+ app.include_router(orders_router.router, prefix="/api/v1")
+ app.include_router(photos_router.router, prefix="/api/v1")
+ app.include_router(photo_catalog_router.router, prefix="/api/v1")
+diff --git a/backend/app/models/__init__.py b/backend/app/models/__init__.py
+index a4a9a35..1083b6a 100644
+--- a/backend/app/models/__init__.py
++++ b/backend/app/models/__init__.py
+@@ -5,6 +5,7 @@ from app.models.audit import AuditLog
+ from app.models.base import Base
+ from app.models.booking import Booking
+ from app.models.customer_bridge import BookingRequestKey, CustomerSelectionDraft
++from app.models.customer_service import CustomerServiceOrder, StudioPublicLogo
+ from app.models.delivery import Delivery
+ from app.models.notification import NotificationLog
+ from app.models.order import Order, OrderTimeline
+diff --git a/backend/app/schemas/customer.py b/backend/app/schemas/customer.py
+index 6f211ff..b6896e5 100644
+--- a/backend/app/schemas/customer.py
++++ b/backend/app/schemas/customer.py
+@@ -90,7 +90,7 @@ class CustomerDelivery(BaseModel):
+ 
+ class MediaGrantRequest(BaseModel):
+     model_config = ConfigDict(extra="forbid")
+-    kind: Literal["photo", "delivery"]
++    kind: Literal["photo", "delivery", "retouch"]
+     media_id: StrictInt = Field(gt=0, le=2**31 - 1)
+     variant: Literal["thumbnail", "preview", "download"]
+     size: Literal[128, 256, 512, 1024] | None = None
+diff --git a/backend/app/services/customer_media.py b/backend/app/services/customer_media.py
+index 18002a4..e237ff2 100644
+--- a/backend/app/services/customer_media.py
++++ b/backend/app/services/customer_media.py
+@@ -6,6 +6,7 @@ from collections import OrderedDict
+ from contextlib import contextmanager
+ from datetime import datetime, timezone
+ from threading import BoundedSemaphore, Lock
++from types import SimpleNamespace
+ from urllib.parse import quote
+ 
+ from fastapi.responses import Response, StreamingResponse
+@@ -119,13 +120,41 @@ def delivery_info(delivery):
+     return mime, length
+ 
+ 
++def published_retouch(db, user, version_id):
++    from app.models.retouch import RetouchTask, RetouchVersion
++
++    version = db.get(RetouchVersion, version_id)
++    task = db.get(RetouchTask, version.retouch_task_id) if version else None
++    if not task:
++        raise NotFoundException("Published retouch version")
++    order = order_access(db, task.order_id, user)
++    latest = (
++        db.query(RetouchVersion)
++        .filter_by(retouch_task_id=task.id)
++        .order_by(RetouchVersion.version_no.desc(), RetouchVersion.id.desc())
++        .first()
++    )
++    if (
++        order.status != "WAITING_CLIENT_CONFIRM"
++        or task.status not in ("preview_uploaded", "confirmed")
++        or not latest
++        or latest.id != version.id
++    ):
++        raise NotFoundException("Published retouch version")
++    return SimpleNamespace(id=version.id, order_id=order.id, storage_key=version.storage_key)
++
++
++def published_asset(db, user, kind, media_id):
++    if kind == "photo":
++        return published_photo(db, user, media_id)
++    if kind == "retouch":
++        return published_retouch(db, user, media_id)
++    return published_delivery(db, user, media_id)
++
++
+ def issue_grant(db, user, request):
+     admission(user.id)
+-    asset = (
+-        published_photo(db, user, request.media_id)
+-        if request.kind == "photo"
+-        else published_delivery(db, user, request.media_id)
+-    )
++    asset = published_asset(db, user, request.kind, request.media_id)
+     if request.kind == "delivery":
+         mime, _ = delivery_info(asset)
+         if mime is None or (request.variant == "preview" and mime != "image/jpeg"):
+@@ -164,11 +193,7 @@ def redeem_grant(db, token):
+     user = db.get(User, user_id)
+     if not user or not user.is_active or user.role != "client":
+         raise UnauthorizedException("Customer session unavailable")
+-    asset = (
+-        published_photo(db, user, scope.media_id)
+-        if scope.kind == "photo"
+-        else published_delivery(db, user, scope.media_id)
+-    )
++    asset = published_asset(db, user, scope.kind, scope.media_id)
+     if asset.order_id != claims.get("order") or hashlib.sha256(
+         asset.storage_key.encode()
+     ).hexdigest() != claims.get("source"):
+diff --git a/backend/app/services/customer_workflow.py b/backend/app/services/customer_workflow.py
+index 1c2b969..eafd893 100644
+--- a/backend/app/services/customer_workflow.py
++++ b/backend/app/services/customer_workflow.py
+@@ -76,14 +76,19 @@ def booking_access(db, booking_id, user, *, lock=False):
+     return booking
+ 
+ 
+-def create_booking(db, user, request, key=None):
++def create_booking(db, user, request, key=None, *, preferred_time=None):
+     if key is not None and not re.fullmatch(r"[A-Za-z0-9_.:-]{8,128}", key):
+         raise ValidationException("Idempotency-Key must contain 8–128 ASCII safe characters")
+     if request.photographer_id is not None:
+         target = db.get(User, request.photographer_id)
+         if not target or target.role != "photographer" or not target.is_active:
+             raise ValidationException("Photographer is unavailable")
+-    payload = hashlib.sha256(request.model_dump_json().encode()).hexdigest()
++    fingerprint = request.model_dump_json()
++    if preferred_time is not None:
++        if not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", preferred_time):
++            raise ValidationException("Invalid preferred time")
++        fingerprint += "\npreferred_time=" + preferred_time
++    payload = hashlib.sha256(fingerprint.encode()).hexdigest()
+     lock_user(db, user)
+     now = utcnow()
+     # Retention is bounded by 100 live retry keys/customer and bounded expiry cleanup.
+@@ -104,12 +109,20 @@ def create_booking(db, user, request, key=None):
+         if old:
+             if old.payload_hash != payload:
+                 raise ConflictException("Idempotency key belongs to a different request")
+-            return db.get(Booking, old.booking_id)
++            from app.services.customer_service_orders import ensure_booking_service
++
++            booking = db.get(Booking, old.booking_id)
++            ensure_booking_service(db, booking, preferred_time)
++            db.commit()
++            return booking
+         if db.query(BookingRequestKey).filter_by(user_id=user.id).count() >= 100:
+             raise AppException("BOOKING_RETRY_LIMIT", "Too many active retry keys", status_code=429)
+     booking = Booking(client_id=user.id, status="pending", **request.model_dump())
+     db.add(booking)
+     db.flush()
++    from app.services.customer_service_orders import ensure_booking_service
++
++    ensure_booking_service(db, booking, preferred_time)
+     if key_hash:
+         db.add(
+             BookingRequestKey(
+diff --git a/backend/app/services/schema_readiness.py b/backend/app/services/schema_readiness.py
+index 400ef8e..e39c012 100644
+--- a/backend/app/services/schema_readiness.py
++++ b/backend/app/services/schema_readiness.py
+@@ -3,12 +3,43 @@
+ from sqlalchemy import inspect, text
+ from sqlalchemy.exc import SQLAlchemyError
+ 
+-REQUIRED_REVISION = "f7b9d1e3a545"
++REQUIRED_REVISION = "g1d5e8b2c901"
+ REQUIRED_TABLES = {
++    "customer_service_orders": {
++        "id",
++        "booking_id",
++        "legacy_order_id",
++        "client_id",
++        "company_id",
++        "resolution",
++        "resolution_reason",
++        "preferred_time",
++        "created_at",
++    },
++    "studio_public_logos": {
++        "company_id",
++        "storage_key",
++        "digest",
++        "mime",
++        "size_bytes",
++        "updated_at",
++    },
+     "booking_request_keys": {"user_id", "key_hash", "booking_id", "expires_at"},
+     "customer_selection_drafts": {"selection_set_id", "user_id", "revision", "selected_photo_ids"},
+-    "photo_metadata_overlays": {"photo_id", "user_id", "revision", "source_sha256", "keywords_mode"},
+-    "photo_keyword_states": {"photo_id", "user_id", "overlay_revision", "parser_version", "source_sha256"},
++    "photo_metadata_overlays": {
++        "photo_id",
++        "user_id",
++        "revision",
++        "source_sha256",
++        "keywords_mode",
++    },
++    "photo_keyword_states": {
++        "photo_id",
++        "user_id",
++        "overlay_revision",
++        "parser_version",
++        "source_sha256",
++    },
+     "photo_effective_keywords": {"state_id", "keyword_key", "position"},
+     "photo_metadata_indexes": {
+         "photo_id",
+diff --git a/backend/tests/postgres/conftest.py b/backend/tests/postgres/conftest.py
+index 8b859f0..fb6bac5 100644
+--- a/backend/tests/postgres/conftest.py
++++ b/backend/tests/postgres/conftest.py
+@@ -66,6 +66,27 @@ def pg_database(pg_sandbox):
+         session.commit()
+         yield session, config
+         session.rollback()
++        # Production migrations refuse to discard company/identity/service data.
++        # Cleanup is confined to the current connection's nonce/OID/owner-verified
++        # disposable database; never weaken those production downgrade guards.
++        identity.verify(session.connection())
++        from sqlalchemy import inspect, text
++
++        tables = [
++            n
++            for n in inspect(session.connection()).get_table_names(schema="public")
++            if n != "alembic_version"
++        ]
++        quote = session.bind.dialect.identifier_preparer.quote
++        if tables:
++            session.execute(
++                text(
++                    "TRUNCATE TABLE "
++                    + ", ".join("public." + quote(n) for n in tables)
++                    + " RESTART IDENTITY CASCADE"
++                )
++            )
++        session.commit()
+     engine.dispose()
+ 
+ 

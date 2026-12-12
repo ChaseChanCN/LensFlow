@@ -1,0 +1,79 @@
+{
+  "status": "NOT_VERIFIED",
+  "apiDeployed": false,
+  "webPublished": false,
+  "sourceMigrated": true,
+  "sourcePromoted": true,
+  "automaticRollback": false,
+  "migration": {
+    "status": "SOURCE_F3_ADMIN_PREPARED_OLD_API_QUIESCED",
+    "sourceMigrationAttempted": true,
+    "sourceF3": true,
+    "adminPrepared": true,
+    "oldApiQuiesced": true,
+    "servicesReplaced": false,
+    "providerCalls": 0,
+    "sourceDDLPrivilegesVerified": true,
+    "backup": {
+      "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/private-backup/pg-5d741b0580506080/source.dump",
+      "bytes": 155678,
+      "sha256": "a3fc244f67819382c4ee3cd0a322ca28d8463e745e9c424ef545b9615e399c25"
+    },
+    "restoreDatabase": "lf_cr_restore_5d741b0580506080",
+    "freshRestoreVerified": true,
+    "originalTableCount": 36,
+    "foreignKeysChecked": 30,
+    "administratorUserID": 5,
+    "cloneGateResultSHA256": "ae2a6cba7dbd3e063334be546beb79ce6764708089f042a2810f615f6c211b92",
+    "proofSHA256": "b265d65ef6335b15c70b095087ebd72bac9aac96f9875ef7e8e2a67c3028457e",
+    "stages": {
+      "sourceQuiesced": true,
+      "backup": {
+        "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/private-backup/pg-5d741b0580506080/source.dump",
+        "bytes": 155678,
+        "sha256": "a3fc244f67819382c4ee3cd0a322ca28d8463e745e9c424ef545b9615e399c25"
+      },
+      "restoreDatabaseCreated": "lf_cr_restore_5d741b0580506080",
+      "restoreCompleted": true,
+      "migration": {
+        "database": "lf_cr_restore_5d741b0580506080",
+        "role": "lensflow_s1_de6826c95049bd23_app",
+        "source_sha256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+        "image_id": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+        "before_revision": "f2b4c6d8e090",
+        "after_revision": "f3c4a7b9d10e",
+        "schema_ready": true
+      },
+      "constraintProbes": {
+        "database": "lf_cr_restore_5d741b0580506080",
+        "rolled_back": true,
+        "sqlstates": {
+          "non_photographer_bookable": "23514",
+          "staff_photographer": "23514",
+          "unknown_phone_source": "23514",
+          "duplicate_phone": "23505",
+          "duplicate_email": "23505",
+          "duplicate_email_user": "23505",
+          "email_challenge_invalid_state": "23514",
+          "email_challenge_attempts": "23514",
+          "negative_email_rate": "23514"
+        }
+      }
+    }
+  },
+  "sourceMigrationAttempted": true,
+  "api": {
+    "status": "API_SWITCH_NOT_VERIFIED",
+    "sourceMigrationPerformed": false,
+    "providerCalls": 0,
+    "automaticRollback": false,
+    "oldAPIResumed": false,
+    "reason": "SWITCH_PRESERVED_SERVICE_UNHEALTHY",
+    "manualRecoveryRequired": true
+  },
+  "reason": "CUTOVER_NEW_API_NOT_VERIFIED",
+  "recoveryRequired": "FORWARD_REPAIR_NO_AUTOMATIC_OLD_AUTH_ROLLBACK",
+  "connectionClosed": true,
+  "at": "2026-11-11T11:33:38.877031+00:00",
+  "planSHA256": "30f6d87a8739cbc620c0ff52a60adf867ace6e361c61fa8c3c35d5954a29baff"
+}

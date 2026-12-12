@@ -23,9 +23,9 @@ class SmsCodeRequest(BaseModel):
 
 class SmsCodeResponse(BaseModel):
     challenge_id: str
-    expires_in: Literal[300] = 300
-    resend_after: Literal[60] = 60
-    delivery_status: Literal["accepted"] = "accepted"
+    expires_in: int = Field(default=300, ge=60, le=600)
+    resend_after: int = Field(default=60, ge=30, le=300)
+    delivery_status: Literal["accepted", "mock"] = "accepted"
 
 
 class SmsLoginRequest(BaseModel):
@@ -37,7 +37,16 @@ class SmsLoginRequest(BaseModel):
 
 class SmsRegisterRequest(SmsLoginRequest):
     name: str = Field(min_length=1, max_length=100)
-    role: Literal["client", "photographer"] = "client"
+    # C clients keep their existing phone-only payload; Web requires a password.
+    password: str | None = Field(default=None, min_length=8, max_length=128)
+    role: Literal["client"] = "client"
+
+
+class BusinessAccountRegisterRequest(SmsLoginRequest):
+    """A verified phone account; company membership remains a separate workflow."""
+
+    name: str = Field(min_length=1, max_length=100)
+    password: str = Field(min_length=8, max_length=128)
 
 
 class SmsLinkLoginRequest(SmsLoginRequest):

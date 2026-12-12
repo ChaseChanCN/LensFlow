@@ -221,10 +221,28 @@ async def test_cpu_work_does_not_block_async_health(jpeg_case, monkeypatch):
 def test_real_jpeg_full_http_workflow(client):
     photographer, _, order_id = setup_order_at_waiting_upload(client)
     headers = auth_headers(photographer)
-    # Token obtained via the real login endpoint as well as registration.
-    login = client.post(
-        "/api/v1/auth/login", json={"email": "p@test.com", "password": "password123"}
-    )
+    # An isolated operator fixture has a trusted phone identity; public email
+    # registration and historical unverified email login remain disabled.
+    import secrets
+
+    from app.core.security import hash_password
+    from app.models.sms_auth import PhoneIdentity
+    from app.models.user import User
+    from app.services.customer_workflow import utcnow
+
+    password = secrets.token_urlsafe(24)
+    with SessionLocal() as db:
+        user = db.query(User).filter_by(email="p@test.com").one()
+        phone = "+8613800001234"
+        user.phone = phone
+        user.password_hash = hash_password(password)
+        db.add(
+            PhoneIdentity(
+                phone=phone, user_id=user.id, verified_at=utcnow(), verification_method="sms"
+            )
+        )
+        db.commit()
+    login = client.post("/api/v1/auth/login", json={"identifier": phone, "password": password})
     assert login.status_code == 200
     headers = auth_headers(login.json()["access_token"])
     response = client.post(

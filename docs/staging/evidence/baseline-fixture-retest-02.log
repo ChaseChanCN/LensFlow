@@ -1,0 +1,25 @@
+.........................................................F.              [100%]
+================================== FAILURES ===================================
+_____________________ test_probe_is_local_and_cleans_file _____________________
+
+tmp_path = WindowsPath('C:/Users/Chase/AppData/Local/Temp/lensflow-pytest-7oqgp4y5/cases/test_probe_is_local_and_cleans0')
+
+    def test_probe_is_local_and_cleans_file(tmp_path):
+        values = config(storage_local_path=str(tmp_path))
+        assert storage_ready(values)
+>       assert list(tmp_path.iterdir()) == []
+E       AssertionError: assert [WindowsPath(...ds-rtj6i0y5')] == []
+E         
+E         Left contains one more item: WindowsPath('C:/Users/Chase/AppData/Local/Temp/lensflow-pytest-7oqgp4y5/cases/test_probe_is_local_and_cleans0/uploads-rtj6i0y5')
+E         Use -v to get more diff
+
+tests\test_staging_security.py:55: AssertionError
+============================== warnings summary ===============================
+..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_staging_security.py::test_probe_is_local_and_cleans_file - ...
+1 failed, 58 passed, 1 warning in 63.10s (0:01:03)

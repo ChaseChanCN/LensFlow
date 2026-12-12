@@ -1,0 +1,64 @@
+{
+  "status": "PARTIAL_ACCEPTANCE",
+  "deployedSource": {
+    "file": "artifacts/staging/lensflow-staging-source-b700feeb5453.tar.gz",
+    "bytes": 336266,
+    "sha256": "56247033e28f7d4e18e2cf7de2ad2e439d357aae154bb541b1c33eb174024ce0",
+    "sourceSHA": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+    "contains": "Allowlisted backend and S1 source/test/config templates only; no env, passwords, private keys, DB or media",
+    "offlineDependencies": "49-wheel manifest in docs/staging/evidence/offline-wheels.json; transferred bundle retained in ignored cache and owned server directory"
+  },
+  "sourceOnlyCandidate": {
+    "sourceSHA": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5",
+    "file": "artifacts/staging/lensflow-staging-candidate-97d8bbc3b45c.tar.gz",
+    "bytes": 336706,
+    "sha256": "a5baf5bd85c155301064dda858e6bd5edf0aeee2767166f06b743ed8447249b4",
+    "status": "VERIFIED_SOURCE_AND_UNIT_ONLY",
+    "operatorTests": 18,
+    "change": "Exclude actual env/private key/database files before source hashing and context packing; copy only attested wheels",
+    "proofBefore": "operator-private-files-before-fix.log",
+    "proofAfter": "operator-private-files-after-fix.log",
+    "backendAppAndTestsUnchanged": true,
+    "built": false,
+    "deployed": false,
+    "blockedBy": "SSH_BANNER_TIMEOUT",
+    "deployedSourceSHA": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305"
+  },
+  "fullBackend": {
+    "status": "PASS",
+    "total": 857,
+    "passed": 698,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 159
+  },
+  "sourceBinding": "full backend app/tests byte-identical to final tested copy",
+  "liveClientIntegration": "BLOCKED",
+  "remoteFinalStatus": {
+    "status": "BLOCKED",
+    "code": "SSH_BANNER_TIMEOUT",
+    "lastProbe": {
+      "host": "8.138.5.87",
+      "port": 22,
+      "credentialsSent": false,
+      "timeUTC": "2026-10-23T18:38:34.512040+00:00",
+      "status": "NOT_VERIFIED",
+      "errorType": "TimeoutError",
+      "seconds": 20.02
+    },
+    "lastVerifiedRuntime": "local-tls-edge-retest.json",
+    "lastVerifiedWorkflow": "server-workflow-tls-final.json",
+    "pendingOwnedContainer": "lensflow_s1_7559cb5ce249331c-pg16-audit-01",
+    "pendingTestResult": "NOT_VERIFIED",
+    "existingPublicServicesFinalAvailability": "NOT_VERIFIED",
+    "rootCause": "NOT_VERIFIED",
+    "noAdditionalRemoteLoadSubmittedAfterFailure": true,
+    "required": "Management-console check of only the owned S1 test container and host health"
+  },
+  "readOnlyClients": "PASS",
+  "workspaceHeadsAndBranches": "UNCHANGED",
+  "localFailureDbCleanup": "PASS",
+  "openapi": "docs/staging/openapi.json",
+  "mainReport": "docs/staging/18-staging-delivery-report.md",
+  "noUploadOrProductionDeployment": true
+}

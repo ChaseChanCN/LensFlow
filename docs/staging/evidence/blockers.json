@@ -1,0 +1,61 @@
+{
+  "finalStatus": "PARTIAL_ACCEPTANCE",
+  "items": [
+    {
+      "id": "S1-REMOTE-CONTROL",
+      "status": "BLOCKED",
+      "level": "P0",
+      "requirement": "Re-establish SSH/control-console visibility; inspect and safely stop only the owned PG16 audit container if still running; collect final posture and logs"
+    },
+    {
+      "id": "S1-PUBLIC-HTTPS",
+      "status": "BLOCKED",
+      "level": "P0",
+      "requirement": "Authorized test domain/DNS, public certificate plan, source network range, secret/data retention requirements"
+    },
+    {
+      "id": "S1-LIVE-AUTH",
+      "status": "BLOCKED",
+      "level": "P0",
+      "requirement": "Authorized WeChat/SMS test channels, legal AppID match and approved client-account-v1 text; disabled by default"
+    },
+    {
+      "id": "S1-CLIENT-DEVICES",
+      "status": "NOT_VERIFIED",
+      "level": "P0",
+      "requirement": "Actual WeChat iOS/Android and HarmonyOS devices; no private-media gate bypass"
+    },
+    {
+      "id": "S1-PG16-AUDIT",
+      "status": "NOT_VERIFIED",
+      "level": "P1",
+      "requirement": "Retrieve actual Docker PostgreSQL 16 concurrent-test exit and verify catalog cleanup"
+    },
+    {
+      "id": "S1-OPERATIONS",
+      "status": "NOT_VERIFIED",
+      "level": "P1",
+      "requirement": "Host reboot recovery/service supervision, capacity beyond bounded probes, synthetic row/file cleanup command in shared long-lived environment"
+    },
+    {
+      "id": "S1-CANDIDATE-DEPLOY",
+      "level": "P1",
+      "status": "BLOCKED",
+      "requirement": "After SSH recovery, explicitly stage-source/build/deploy the context-secret exclusion fix and rerun affected checks",
+      "sourceSHA": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5"
+    }
+  ],
+  "completedEvidenceLevels": [
+    "VERIFIED_SOURCE",
+    "VERIFIED_BUILD",
+    "VERIFIED_POSTGRES",
+    "VERIFIED_MIGRATION",
+    "VERIFIED_CONCURRENCY (local PG18)",
+    "VERIFIED_BACKEND_HTTP",
+    "VERIFIED_PROXY_HTTP",
+    "VERIFIED_LOCAL_TLS",
+    "VERIFIED_STAGING_E2E"
+  ],
+  "release": "BLOCKED",
+  "liveClientIntegration": "BLOCKED"
+}

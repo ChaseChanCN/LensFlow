@@ -1,0 +1,25 @@
+{
+  "git_head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+  "files": [
+    {
+      "path": "backend/tests/postgres/test_lf045_migration_rehearsal.py",
+      "sha256": "6c9060784e6a79d996e8edefbf4d5a705606801baf8e48f9d66b452dcf98fd21"
+    },
+    {
+      "path": "backend/alembic/versions/f3c4a7b9d10e_identity_foundation.py",
+      "sha256": "588a434bb16deee5c608e10928c81a66ff776079c57a301b5bd5925bcf5cb81c"
+    },
+    {
+      "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+      "sha256": "9c95323816914bb41425c7faf52826641fb724cc31920b1c7f5507bd02ec32e9"
+    },
+    {
+      "path": "backend/app/services/schema_readiness.py",
+      "sha256": "6e54f672f6f086d938eaf94549ce1b24834823366dd9f1006cf30be4d5a96fe1"
+    },
+    {
+      "path": ".agentwork/run-lf045-postgres-rehearsal.ps1",
+      "sha256": "8cb8c7fa3107a3d63f3366695c0f73d65cceca69baabeccb8c4033d0a33cf22a"
+    }
+  ]
+}

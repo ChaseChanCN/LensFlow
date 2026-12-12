@@ -1,0 +1,23 @@
+{
+  "status": "EXACT_NEW_OPERATOR_REAL_PG_REHEARSED",
+  "remoteUsed": false,
+  "providerCalls": 0,
+  "resources": {
+    "pg": "lf_roadshow_rehearsal_5d61e4ad19c8fbd7_pg",
+    "net": "lf_roadshow_rehearsal_5d61e4ad19c8fbd7_net",
+    "data": "lf_roadshow_rehearsal_5d61e4ad19c8fbd7_data"
+  },
+  "checks": [
+    "Exact operator snapshot on actual e1 data, including existing revocations",
+    "Actual custom pg_dump/restore, exact operator schema/row comparison",
+    "Exact approved migration string runs as non-superuser application role in frozen API image",
+    "All old rows/schema/phone/WeChat/revocations remain, only nullable tenant additions",
+    "No company seeding or automatic historical assignment"
+  ],
+  "cleanup": {
+    "pg": true,
+    "data": true,
+    "net": true
+  },
+  "backupBytes": 133889
+}

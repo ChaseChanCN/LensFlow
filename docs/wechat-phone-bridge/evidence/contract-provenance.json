@@ -1,0 +1,36 @@
+{
+  "captured_at": "2026-10-21T13:25:38.256490+00:00",
+  "scope": "Actual FastAPI OpenAPI; no lifespan, DB connection or live API request",
+  "python": "3.12.10",
+  "packages": {
+    "fastapi": "0.146.0",
+    "httpx": "0.28.1",
+    "sqlalchemy": "2.1.5",
+    "alembic": "1.20.0"
+  },
+  "openapi_sha256": "45f32873ba31727902261357bb875dfea38554d62be40a83bd5652b94c56c5ed",
+  "official_sources": [
+    {
+      "file": "official-getPhoneNumber.html",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/framework/open-ability/getPhoneNumber.html",
+      "sha256": "0df625157e082ccd5baf5499cc89398b2001239a096a8fcdbef3d256b97a6530"
+    },
+    {
+      "file": "official-getuserphonenumber.html",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/server/API/user-info/phone-number/api_getphonenumber.html",
+      "sha256": "68fe9f4d0f5e9b19bb9493aa5b058c88b44a3a4fcead1170b073db35cf2c96cc"
+    },
+    {
+      "file": "official-code2session.html",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/server/API/user-login/api_code2session.html",
+      "sha256": "01376138f89650ec92bacbd51ed88a1db1de56c2eae8d4cee95a2cc3c09e0889"
+    },
+    {
+      "file": "official-stable-token.html",
+      "url": "https://developers.weixin.qq.com/miniprogram/dev/server/API/mp-access-token/api_getstableaccesstoken.html",
+      "sha256": "5522ab8b9d6712b3898499bc43cbd4816e05fc3e9e78d6124ccb2a9a6bae67a6"
+    }
+  ],
+  "real_wechat_exchange": "NOT_VERIFIED",
+  "deployed_https": "NOT_VERIFIED"
+}

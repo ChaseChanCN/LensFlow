@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 1,
+  "stdout": "",
+  "stderr": " Container lensflow_s1_7559cb5ce249331c-db-1  Running\n Container lensflow_s1_7559cb5ce249331c-db-1  Waiting\n Container lensflow_s1_7559cb5ce249331c-db-1  Healthy\n Volume lensflow_s1_7559cb5ce249331c_media  Creating\n Volume lensflow_s1_7559cb5ce249331c_media  Created\nError response from daemon: invalid mount path: 'size=64m' mount path must be absolute\n\n"
+}

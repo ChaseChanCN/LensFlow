@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-11-03T12:52:00.119747+00:00",
+  "mode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+  "realLogin": false,
+  "observations": [
+    {
+      "case": "order-list-filter-return",
+      "before": "/orders?stage=active",
+      "after": "/orders",
+      "stageFilterPreserved": false,
+      "businessWritesForwarded": 0
+    },
+    {
+      "case": "staff-dashboard-write-link",
+      "label": "查看分析↗",
+      "destination": "/orders/37/analysis",
+      "result": "READ_ONLY_DENIAL_PAGE",
+      "businessWritesForwarded": 0
+    }
+  ]
+}

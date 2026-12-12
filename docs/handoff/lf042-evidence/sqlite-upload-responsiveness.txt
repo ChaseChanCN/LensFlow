@@ -1,0 +1,12 @@
+python -m pytest -q -ra tests/test_customer_retouch_review.py -k "version_upload_keeps_asgi_loop_responsive or stale_or_incomplete_set or confirm_transitions_real_state or feedback_invalidates_grants" -p no:cacheprovider
+Initial redundant grouped run interrupted before results. Focused rerun command follows.
+python -u -m pytest -v tests/test_customer_retouch_review.py::test_version_upload_keeps_asgi_loop_responsive -p no:cacheprovider
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+ISOLATED SQLite: C:/Users/Chase/Desktop/LensFlow/.agentwork/lf042-runtime/lensflow-pytest-jofs5yh7/test.sqlite; storage sandbox: C:\Users\Chase\Desktop\LensFlow\.agentwork\lf042-runtime\lensflow-pytest-jofs5yh7
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend
+configfile: pyproject.toml
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+

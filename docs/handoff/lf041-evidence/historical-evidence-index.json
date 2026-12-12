@@ -1,0 +1,66 @@
+{
+  "canonical": [
+    {
+      "path": "docs/handoff/LENSFLOW_CLOUD_RELEASE_WECHAT_AUTH.md",
+      "bytes": 41413,
+      "sha256": "3b241af111c7e1570481f51087a7c674bd3a0d638dbf8f2799c11d0a344514dd"
+    },
+    {
+      "path": "docs/handoff/AUTH_CONTINUOUS_RELEASE.md",
+      "bytes": 5886,
+      "sha256": "a7ad74ba311f352bfd7a2de113b7353d02dbaf35731a588a61d0aa87e4fa5f7d"
+    },
+    {
+      "path": "docs/handoff/LENSFLOW_NEXT_SPRINT_HANDOFF.md",
+      "bytes": 18460,
+      "sha256": "43e43ba2b6e3e603b7a4bd7346ee0f690ee6ce81947f9284c263c5f0731b874b"
+    },
+    {
+      "path": "docs/handoff/cloud-release-evidence/auth-continuous-02/result.json",
+      "bytes": 2415,
+      "sha256": "63ae1257a30ee906964fa6e464d6765f1420b8b7e7cb78a6c9ab337b6d41a762"
+    },
+    {
+      "path": "docs/handoff/cloud-release-evidence/auth-continuous-02/post-deployment-wechat.json",
+      "bytes": 1181,
+      "sha256": "77840a75b779144a9bc04e8547c172a978111faf412b91bfe736300d955f6626"
+    }
+  ],
+  "candidate": [
+    {
+      "path": "docs/handoff/LENSFLOW_WECHAT_UNIFIED_ORDER.md",
+      "bytes": 25266,
+      "sha256": "c27c87e99868db921af1623a27626feab8ce49838beff6d74dbca11a8e329c8e"
+    },
+    {
+      "path": "docs/handoff/LENSFLOW_WECHAT_UNIFIED_LOGIN.md",
+      "bytes": 18662,
+      "sha256": "96e52c08bde2efeb8b45d926e9dc2aa0597c4288d5f80a85265554087aebea18"
+    },
+    {
+      "path": "docs/handoff/LENSFLOW_WECHAT_LOGIN_FINAL_POLISH.md",
+      "bytes": 4436,
+      "sha256": "7300853cd898cd5d1b408d219a8e0405d4a14287694c749852f2392cf2b38d5b"
+    },
+    {
+      "path": "docs/handoff/LENSFLOW_WECHAT_MEDIA_RELEASE_READINESS.md",
+      "bytes": 24574,
+      "sha256": "b9d1507e721557e53a7ca570d9fc5487db338a8cb10b9fce083b39b2ca57981d"
+    },
+    {
+      "path": "docs/handoff/unified-login-evidence/release-candidate/receipt.json",
+      "bytes": 1550,
+      "sha256": "572520588fb72daaf786f506c94fac153f3c911f76ce573771534f5f9e94aeec"
+    },
+    {
+      "path": "docs/handoff/unified-order-evidence/release-candidate/receipt.json",
+      "bytes": 1531,
+      "sha256": "c44e07576598627d26d7a78b67f454ae4ae0a3202b8bf1e391d7e4ba71f756c6"
+    },
+    {
+      "path": "docs/handoff/unified-login-evidence/jest-baseline-comparison.json",
+      "bytes": 4355,
+      "sha256": "dd3b428c440100d47f686b899f272119987e1889ecc713363a895a7db416800e"
+    }
+  ]
+}

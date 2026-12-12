@@ -1,0 +1,28 @@
+{
+  "status": "TOOL_PREPARED_NOT_AUTHORIZED_NOT_CONNECTED",
+  "tests": {
+    "newNativeDiagnostic": 50,
+    "fixedDiagnostic": 27,
+    "oldPreflightRegression": 34,
+    "totalPassed": 111,
+    "skipped": 0,
+    "seconds": 2.04
+  },
+  "ruff": "All checks passed",
+  "programSHA256": "dcbff35fc477ad8c38b486540ed1b016cdeec0d40be7eaae010761353cd1aa4f",
+  "wrapperSHA256": "87832260514271948f2b498657249654d913e6891ba57e5cfb9a83695331a4d9",
+  "scopeDocumentSHA256": "fa0f0a94e130e252be8d6ae66535de6d7736a3fc5d35adefa42606e58f09fc91",
+  "launcherSHA256": "3ea878eef3b54111ca31a031522adf99e070ce1a1f7286c9a76cc1494ab9ed20",
+  "programBytes": 16248,
+  "windowsCommandCharacters": 22533,
+  "newOut": "C:\\Users\\Chase\\Desktop\\LensFlow\\docs\\staging-deploy-v3\\evidence\\service-diagnostics-01",
+  "actualPrepareExecuted": false,
+  "actualGrantCreated": false,
+  "actualConnectionStartCreated": false,
+  "actualResultCreated": false,
+  "newSSHConnections": 0,
+  "oldProgramStillOriginal": true,
+  "oldWrapperStillMatchesConsumedPlan": true,
+  "oldOUTGrantBudgetModifiedByThisTask": false,
+  "backendOrSourceManifestModifiedByThisTask": false
+}

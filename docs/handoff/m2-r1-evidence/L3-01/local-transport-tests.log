@@ -1,0 +1,14 @@
+.........F..                                                             [100%]
+================================== FAILURES ===================================
+_______________ test_unpack_rejects_unsafe_members[/absolute-0] _______________
+scripts\m2_r1_ops\tests\test_transport.py:84: in test_unpack_rejects_unsafe_members
+    namespace["extract_regular_files"](path)
+execute.py:25: in extract_regular_files
+    ???
+..\..\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   PermissionError: [Errno 13] Permission denied: 'C:\\absolute'
+=========================== short test summary info ===========================
+FAILED scripts/m2_r1_ops/tests/test_transport.py::test_unpack_rejects_unsafe_members[/absolute-0]
+1 failed, 11 passed in 2.67s

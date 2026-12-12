@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
 import { getPreviewSourceHash, getPreviewSourceSize, imageErrorMessage, loadPhotoPreview } from '@/api/imageEdit'
 import { decodePhoto, type PhotoResource } from './imageResource'
+import { previewWhenAvailable } from './previewRetry'
 
 type LoadState = { photoId: number; attempt: number; resource?: PhotoResource; error?: string }
 
-export function usePhotoResource(photoId: number) {
+export function usePhotoResource(photoId: number, enabled = true) {
   const [attempt, setAttempt] = useState(0)
   const [state, setState] = useState<LoadState>({ photoId, attempt })
   useEffect(() => {
+    if (!enabled) return
     const controller = new AbortController()
     let active = true, owned: PhotoResource | undefined
     void (async () => {
       try {
-        const blob = await loadPhotoPreview(photoId, controller.signal)
+        const blob = await previewWhenAvailable(() => loadPhotoPreview(photoId, controller.signal), controller.signal)
         if (!active) return
         const resource = await decodePhoto(blob)
         resource.sourceSha256 = getPreviewSourceHash(blob)
@@ -28,7 +30,7 @@ export function usePhotoResource(photoId: number) {
       }
     })()
     return () => { active = false; controller.abort(); owned?.dispose() }
-  }, [photoId, attempt])
-  const current = state.photoId === photoId && state.attempt === attempt ? state : { photoId, attempt }
+  }, [photoId, attempt, enabled])
+  const current = enabled && state.photoId === photoId && state.attempt === attempt ? state : { photoId, attempt }
   return { ...current, retry: () => setAttempt(value => value + 1) }
 }

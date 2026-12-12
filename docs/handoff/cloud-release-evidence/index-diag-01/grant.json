@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "planSHA256": "a1edba7f5b2c1d22bf2d1dbbeecd50472a747b0b26724f297852a19cfd02d099",
+  "scopeSHA256": "183862755c271a2a01fdd3b888c137432695ab23a408bd1c26b3e14ee9e75847",
+  "issuedAt": "2026-11-10T13:14:20.5922711+00:00",
+  "expiresAt": "2026-11-10T17:14:20.5922711+00:00",
+  "humanReference": "Current Cloud Release Phase B and continued diagnosis. User specifically declined legacy-admin exception: no exception or cutover. Fresh strictly read-only index catalog comparison of source and already-owned restore DB; no retry of consumed PG connection.",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false
+}

@@ -1,0 +1,7158 @@
+{
+  "canonical": [
+    {
+      "file": "backend/app/schemas/analysis.py",
+      "line": 8,
+      "class": "AnalysisResultResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "sharpness_score",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "brightness_mean",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "highlight_ratio",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "shadow_ratio",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "suggestion",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "risk_level",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reviewed",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reviewer_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "reviewed_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "final_decision",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/analysis.py",
+      "line": 26,
+      "class": "ReviewRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "final_decision",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 9,
+      "class": "UserRegisterRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "email",
+          "type": "EmailStr | None",
+          "default": "None"
+        },
+        {
+          "field": "password",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=8, max_length=128)"
+        },
+        {
+          "field": "name",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=1, max_length=100)"
+        },
+        {
+          "field": "role",
+          "type": "Literal['client']",
+          "default": "'client'"
+        },
+        {
+          "field": "phone",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=20)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 18,
+      "class": "UserLoginRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "identifier",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=3, max_length=255)"
+        },
+        {
+          "field": "email",
+          "type": "EmailStr | None",
+          "default": "None"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=128)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 35,
+      "class": "UserResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "email",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "name",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "role",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "phone",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 46,
+      "class": "TokenResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "access_token",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "token_type",
+          "type": "str",
+          "default": "'bearer'"
+        },
+        {
+          "field": "user",
+          "type": "UserResponse",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 52,
+      "class": "AuthErrorResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "code",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "message",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "detail",
+          "type": "str | dict[str, Any]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 17,
+      "class": "BookingCreateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "company_id",
+          "type": "int",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "shoot_type",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=50)"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "contact_info",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=500)"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=2000)"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=200)"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "Field(default=None, gt=0, le=24, allow_inf_nan=False)"
+        },
+        {
+          "field": "photographer_id",
+          "type": "int | None",
+          "default": "Field(default=None, gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 30,
+      "class": "BookingUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "shoot_type",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=1, max_length=50)"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "contact_info",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=1, max_length=500)"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=2000)"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=200)"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "Field(default=None, gt=0, le=24, allow_inf_nan=False)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 41,
+      "class": "BookingResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "client_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "company_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "photographer_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "shoot_type",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "contact_info",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 59,
+      "class": "BookingConfirmRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photographer_id",
+          "type": "int",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/catalog_filters.py",
+      "line": 24,
+      "class": "CatalogFilters",
+      "bases": [],
+      "fields": [
+        {
+          "field": "rating",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "rating_min",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "colors",
+          "type": "tuple[str, ...]",
+          "default": "()"
+        },
+        {
+          "field": "pick",
+          "type": "tuple[str, ...]",
+          "default": "()"
+        },
+        {
+          "field": "sort",
+          "type": "str",
+          "default": "'id_asc'"
+        },
+        {
+          "field": "metadata",
+          "type": "MetadataFilters",
+          "default": "field(default_factory=MetadataFilters)"
+        },
+        {
+          "field": "keywords",
+          "type": "tuple[str, ...]",
+          "default": "()"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 18,
+      "class": "CompanyCreate",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "name",
+          "type": "str",
+          "default": "Field(min_length=2, max_length=100)"
+        },
+        {
+          "field": "description",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=2000)"
+        },
+        {
+          "field": "contact_phone",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=20, pattern='^[+0-9 ()-]{5,20}$')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 33,
+      "class": "BusinessRegister",
+      "bases": [
+        "SmsLoginRequest"
+      ],
+      "fields": [
+        {
+          "field": "name",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=8, max_length=128)"
+        },
+        {
+          "field": "mode",
+          "type": "Literal['create', 'join']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "company",
+          "type": "CompanyCreate | None",
+          "default": "None"
+        },
+        {
+          "field": "company_id",
+          "type": "int | None",
+          "default": "Field(default=None, gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 51,
+      "class": "JoinCompany",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "company_id",
+          "type": "int",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 56,
+      "class": "CompanyPublic",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "name",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "description",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "contact_phone",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 64,
+      "class": "CompanyResponse",
+      "bases": [
+        "CompanyPublic"
+      ],
+      "fields": [
+        {
+          "field": "status",
+          "type": "CompanyStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "founder_user_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reviewed_by",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "reviewed_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "review_reason",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 74,
+      "class": "MemberResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "company_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "user_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "role",
+          "type": "MemberRole",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "MemberStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "is_photographer",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "is_bookable",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "name",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "approved_at",
+          "type": "datetime | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 88,
+      "class": "BusinessSession",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "user",
+          "type": "UserResponse",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "company",
+          "type": "CompanyResponse | None",
+          "default": "None"
+        },
+        {
+          "field": "membership",
+          "type": "MemberResponse | None",
+          "default": "None"
+        },
+        {
+          "field": "legacy_access_available",
+          "type": "bool",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 95,
+      "class": "ReviewCompany",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "status",
+          "type": "Literal['approved', 'rejected', 'suspended']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_status",
+          "type": "CompanyStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reason",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=1000)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 108,
+      "class": "ReviewMember",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "status",
+          "type": "Literal['active', 'rejected', 'disabled']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "role",
+          "type": "Literal['photographer', 'staff']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "is_bookable",
+          "type": "bool",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 121,
+      "class": "PhotographerPublic",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "name",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 126,
+      "class": "UpdateBookability",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "is_bookable",
+          "type": "StrictBool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/company.py",
+      "line": 133,
+      "class": "UpdatePhotographerCapability",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "is_photographer",
+          "type": "StrictBool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 13,
+      "class": "Page",
+      "bases": [
+        "BaseModel",
+        "Generic[T]"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[T]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_after",
+          "type": "int | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 18,
+      "class": "AppointmentSummary",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "shoot_type",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 27,
+      "class": "CustomerOrder",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "OrderStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "booking",
+          "type": "AppointmentSummary | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selection_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "delivery_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 37,
+      "class": "CustomerPhoto",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selected",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "thumbnail_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preview_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 47,
+      "class": "SelectionState",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selected_photo_ids",
+          "type": "list[int]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "max_select",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "Literal['draft', 'submitted']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "editable",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "can_submit",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "published_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 60,
+      "class": "SelectionWrite",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "StrictInt",
+          "default": "Field(ge=0, le=2 ** 31 - 2)"
+        },
+        {
+          "field": "selected_photo_ids",
+          "type": "list[StrictInt]",
+          "default": "Field(max_length=100)"
+        },
+        {
+          "field": "operation",
+          "type": "Literal['replace', 'add', 'remove']",
+          "default": "'replace'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 75,
+      "class": "SelectionFinalize",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "StrictInt",
+          "default": "Field(ge=0, le=2 ** 31 - 2)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 80,
+      "class": "CustomerDelivery",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "delivered_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "media_type",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size_bytes",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "download_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preview_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 91,
+      "class": "MediaGrantRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "kind",
+          "type": "Literal['photo', 'delivery', 'retouch']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "media_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "variant",
+          "type": "Literal['thumbnail', 'preview', 'download']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size",
+          "type": "Literal[128, 256, 512, 1024] | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 111,
+      "class": "MediaGrantResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "token",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "download_path",
+          "type": "Literal['/api/v1/customer/media']",
+          "default": "'/api/v1/customer/media'"
+        },
+        {
+          "field": "authorization_scheme",
+          "type": "Literal['MediaGrant']",
+          "default": "'MediaGrant'"
+        },
+        {
+          "field": "reusable",
+          "type": "Literal[True]",
+          "default": "True"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/delivery.py",
+      "line": 8,
+      "class": "DeliveryResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "storage_key",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "delivered_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/email_identity.py",
+      "line": 9,
+      "class": "EmailBindingRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "email",
+          "type": "EmailStr",
+          "default": "Field(max_length=255)"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=128)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/email_identity.py",
+      "line": 20,
+      "class": "EmailBindingVerifyRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "challenge_id",
+          "type": "str",
+          "default": "Field(pattern='^[a-f0-9]{32}$', strict=True)"
+        },
+        {
+          "field": "code",
+          "type": "str",
+          "default": "Field(pattern='^[0-9]{6}$', strict=True)"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=128)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/email_identity.py",
+      "line": 27,
+      "class": "EmailUnbindRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=128)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/email_identity.py",
+      "line": 32,
+      "class": "EmailBindingStatus",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "email",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "verified",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "verified_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "delivery_available",
+          "type": "bool",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/email_identity.py",
+      "line": 39,
+      "class": "EmailBindingChallengeResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "challenge_id",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_in",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "resend_after",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "delivery_status",
+          "type": "Literal['accepted', 'mock']",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 16,
+      "class": "EditParameters",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "schema_version",
+          "type": "Literal[1]",
+          "default": "1"
+        },
+        {
+          "field": "exposure_ev",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-2, le=2)]",
+          "default": "0"
+        },
+        {
+          "field": "contrast",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-100, le=100)]",
+          "default": "0"
+        },
+        {
+          "field": "saturation",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-100, le=100)]",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 35,
+      "class": "CropRectangle",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "x",
+          "type": "UnitFloat",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "y",
+          "type": "UnitFloat",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, gt=0, le=1)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, gt=0, le=1)]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 49,
+      "class": "GeometryParameters",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "rotation_quadrants",
+          "type": "Annotated[int, Field(strict=True, ge=0, le=3)]",
+          "default": "0"
+        },
+        {
+          "field": "flip_horizontal",
+          "type": "Annotated[bool, Field(strict=True)]",
+          "default": "False"
+        },
+        {
+          "field": "flip_vertical",
+          "type": "Annotated[bool, Field(strict=True)]",
+          "default": "False"
+        },
+        {
+          "field": "crop",
+          "type": "CropRectangle | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 57,
+      "class": "EditParametersV2",
+      "bases": [
+        "EditParameters"
+      ],
+      "fields": [
+        {
+          "field": "schema_version",
+          "type": "Literal[2]",
+          "default": "2"
+        },
+        {
+          "field": "geometry",
+          "type": "GeometryParameters",
+          "default": "Field(default_factory=GeometryParameters)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 76,
+      "class": "ImageEditRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "edit",
+          "type": "AnyEditParameters",
+          "default": "Field(default_factory=EditParameters)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_filters.py",
+      "line": 34,
+      "class": "MetadataFilters",
+      "bases": [],
+      "fields": [
+        {
+          "field": "camera_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "camera_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "iso_min",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "iso_max",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_min",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_max",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "aperture_min",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "aperture_max",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "captured_from",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "captured_to",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_unknown",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "metadata_status",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 11,
+      "class": "IndexRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": []
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 15,
+      "class": "IndexBatchRequest",
+      "bases": [
+        "IndexRequest"
+      ],
+      "fields": [
+        {
+          "field": "mode",
+          "type": "Literal['missing', 'retry', 'refresh']",
+          "default": "'missing'"
+        },
+        {
+          "field": "limit",
+          "type": "int",
+          "default": "Field(default=5, strict=True, ge=1, le=10)"
+        },
+        {
+          "field": "cursor",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=320, min_length=1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 21,
+      "class": "IndexResult",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "IndexStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_sha256",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "parser_version",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reused",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "busy",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "error_code",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "camera_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "camera_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "iso",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_length_mm",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "f_number",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "exposure_seconds",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_datetime_local",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_timezone_known",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "capture_timezone_offset_minutes",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "indexed_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "warning_count",
+          "type": "int",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 56,
+      "class": "IndexCounts",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "total",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "indexed",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "pending",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "failed",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "unsupported",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "unindexed",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "active",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "generation",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "parser_version",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 68,
+      "class": "IndexBatchResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "results",
+          "type": "list[IndexResult]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_cursor",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "counts",
+          "type": "IndexCounts",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "continuation",
+          "type": "Literal['client_driven']",
+          "default": "'client_driven'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 75,
+      "class": "FacetValue",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "value",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "count",
+          "type": "int",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 80,
+      "class": "MetadataFacets",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "camera_make",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "camera_model",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "lens_make",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "lens_model",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "truncated",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "counts",
+          "type": "IndexCounts",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 89,
+      "class": "TimelineBucket",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "date",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "count",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "captured_from",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "captured_to",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 96,
+      "class": "MetadataTimeline",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "level",
+          "type": "Literal['year', 'month', 'day']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "buckets",
+          "type": "list[TimelineBucket]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "unknown",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "matched",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "counts",
+          "type": "IndexCounts",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "truncated",
+          "type": "bool",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 105,
+      "class": "IndexIssue",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "index_status",
+          "type": "IndexStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "error_code",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "warning_count",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "indexed_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "retryable",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "current_parser_version",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "parser_version",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "identity_state",
+          "type": "Literal['current_parser', 'stale_parser', 'unindexed']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_verified",
+          "type": "Literal[False]",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 121,
+      "class": "IndexIssues",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[IndexIssue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_cursor",
+          "type": "str | None",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 45,
+      "class": "Contract",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": []
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 49,
+      "class": "FieldState",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "mode",
+          "type": "Literal['inherit', 'override', 'clear']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "value",
+          "type": "str | list[str] | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 62,
+      "class": "OverlayFields",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "title",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "caption",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "creator",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "copyright",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "keywords",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 94,
+      "class": "OverlayWrite",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "fields",
+          "type": "OverlayFields",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 99,
+      "class": "ResetOverlay",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 103,
+      "class": "BatchItem",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "PhotoId",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 108,
+      "class": "Operation",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "type",
+          "type": "Literal['keywords_add', 'keywords_remove', 'keywords_replace', 'keywords_clear', 'keywords_inherit', 'fields']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "keywords",
+          "type": "list[str] | None",
+          "default": "None"
+        },
+        {
+          "field": "fields",
+          "type": "dict[Literal['title', 'caption', 'creator', 'copyright'], FieldState] | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 139,
+      "class": "OverlayBatch",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[BatchItem]",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "operation",
+          "type": "Operation",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 151,
+      "class": "RevisionRead",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "photo_ids",
+          "type": "list[PhotoId]",
+          "default": "Field(min_length=1, max_length=100)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 162,
+      "class": "RebuildRequest",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "after_id",
+          "type": "Annotated[StrictInt, Field(ge=0)]",
+          "default": "0"
+        },
+        {
+          "field": "limit",
+          "type": "Annotated[StrictInt, Field(ge=1, le=10)]",
+          "default": "10"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/order.py",
+      "line": 10,
+      "class": "OrderResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "booking_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "client_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "company_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "photographer_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "archived_at",
+          "type": "datetime | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/order.py",
+      "line": 24,
+      "class": "OrderStatusUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "target_status",
+          "type": "OrderStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "action",
+          "type": "str",
+          "default": "'status_change'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/order.py",
+      "line": 29,
+      "class": "OrderTimelineResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "from_status",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "to_status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "actor_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "action",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/password_initialization.py",
+      "line": 10,
+      "class": "PasswordInitializationStatus",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "has_password",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "can_initialize",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "sms_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "masked_phone",
+          "type": "str | None",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/password_initialization.py",
+      "line": 17,
+      "class": "InitializationCodeRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": []
+    },
+    {
+      "file": "backend/app/schemas/password_initialization.py",
+      "line": 21,
+      "class": "InitializationCodeResponse",
+      "bases": [
+        "SmsCodeResponse"
+      ],
+      "fields": [
+        {
+          "field": "action_proof",
+          "type": "str",
+          "default": "Field(pattern='^[a-f0-9]{64}$')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/password_initialization.py",
+      "line": 25,
+      "class": "PasswordInitializationRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "challenge_id",
+          "type": "ChallengeId",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "code",
+          "type": "Code",
+          "default": "Field(repr=False)"
+        },
+        {
+          "field": "action_proof",
+          "type": "Annotated[str, Field(strict=True, pattern='^[a-f0-9]{64}$', repr=False)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "new_password",
+          "type": "str",
+          "default": "Field(strict=True, min_length=8, max_length=72, repr=False)"
+        },
+        {
+          "field": "confirm_password",
+          "type": "str",
+          "default": "Field(strict=True, min_length=8, max_length=72, repr=False)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/password_initialization.py",
+      "line": 48,
+      "class": "PasswordInitializationResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "initialized",
+          "type": "Literal[True]",
+          "default": "True"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo.py",
+      "line": 8,
+      "class": "PhotoResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "storage_key",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "mime",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size_bytes",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "height",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo.py",
+      "line": 23,
+      "class": "PhotoUploadResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo",
+          "type": "PhotoResponse",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "analysis_triggered",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 11,
+      "class": "AnnotationResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "rating",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "field": "color_label",
+          "type": "Color | None",
+          "default": "None"
+        },
+        {
+          "field": "pick_status",
+          "type": "Pick",
+          "default": "'unmarked'"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "field": "exists",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 27,
+      "class": "SaveAnnotation",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "rating",
+          "type": "Rating",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "color_label",
+          "type": "Color | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "pick_status",
+          "type": "Pick",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 35,
+      "class": "AnnotationChanges",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "rating",
+          "type": "Rating | None",
+          "default": "None"
+        },
+        {
+          "field": "color_label",
+          "type": "Color | None",
+          "default": "None"
+        },
+        {
+          "field": "pick_status",
+          "type": "Pick | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 48,
+      "class": "BatchItem",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "Annotated[int, Field(strict=True, ge=1, le=2 ** 63 - 1)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 54,
+      "class": "BatchAnnotations",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "Annotated[list[BatchItem], Field(min_length=1, max_length=100)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "changes",
+          "type": "AnnotationChanges",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 66,
+      "class": "BatchResult",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "Literal['success', 'conflict']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "annotation",
+          "type": "AnnotationResponse",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 72,
+      "class": "BatchResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "results",
+          "type": "list[BatchResult]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "succeeded",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "conflicted",
+          "type": "int",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_catalog.py",
+      "line": 9,
+      "class": "PhotoAssetResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "mime",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size_bytes",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "annotation",
+          "type": "AnnotationResponse | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_catalog.py",
+      "line": 27,
+      "class": "PhotoCatalogResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[PhotoAssetResponse]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_cursor",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "has_more",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_edit_draft.py",
+      "line": 9,
+      "class": "SavePhotoEditDraft",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "parameters",
+          "type": "AnyEditParameters",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Annotated[int, Field(strict=True, ge=0, le=2147483646)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_source_sha256",
+          "type": "Annotated[str, Field(strict=True, pattern='^[0-9a-f]{64}$')]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_edit_draft.py",
+      "line": 16,
+      "class": "PhotoEditDraftResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "exists",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "parameters",
+          "type": "AnyEditParameters",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_sha256",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 8,
+      "class": "MetadataModel",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": []
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 12,
+      "class": "CameraMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "serial_number",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 20,
+      "class": "MetadataDate",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "source",
+          "type": "Literal['exif', 'xmp.photoshop', 'xmp.create', 'iptc']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "value",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "timezone_known",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "precision",
+          "type": "Literal['date', 'second', 'fractional']",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 27,
+      "class": "CaptureMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "date_time_original",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "timezone_known",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "date_candidates",
+          "type": "list[MetadataDate]",
+          "default": "Field(default_factory=list)"
+        },
+        {
+          "field": "exposure_seconds",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "f_number",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "iso",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_length_mm",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_length_35mm_mm",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "exposure_bias_ev",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "flash_fired",
+          "type": "bool | None",
+          "default": "None"
+        },
+        {
+          "field": "orientation",
+          "type": "int | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 41,
+      "class": "DescriptionMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "title",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "caption",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "creator",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "copyright",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "keywords",
+          "type": "list[str]",
+          "default": "Field(default_factory=list)"
+        },
+        {
+          "field": "localized",
+          "type": "dict[str, dict[str, str]]",
+          "default": "Field(default_factory=dict)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 51,
+      "class": "ImageMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "width",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "oriented_width",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "oriented_height",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "color_space",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "icc_profile_name",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "icc_profile_sha256",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 61,
+      "class": "GPSMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "latitude",
+          "type": "float",
+          "default": "Field(ge=-90, le=90)"
+        },
+        {
+          "field": "longitude",
+          "type": "float",
+          "default": "Field(ge=-180, le=180)"
+        },
+        {
+          "field": "altitude_m",
+          "type": "float | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 67,
+      "class": "PhotoMetadataResponse",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "metadata_version",
+          "type": "Literal[1]",
+          "default": "1"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_sha256",
+          "type": "str",
+          "default": "Field(pattern='^[0-9a-f]{64}$')"
+        },
+        {
+          "field": "camera",
+          "type": "CameraMetadata",
+          "default": "Field(default_factory=CameraMetadata)"
+        },
+        {
+          "field": "capture",
+          "type": "CaptureMetadata",
+          "default": "Field(default_factory=CaptureMetadata)"
+        },
+        {
+          "field": "description",
+          "type": "DescriptionMetadata",
+          "default": "Field(default_factory=DescriptionMetadata)"
+        },
+        {
+          "field": "image",
+          "type": "ImageMetadata",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "gps",
+          "type": "GPSMetadata | None",
+          "default": "None"
+        },
+        {
+          "field": "provenance",
+          "type": "dict[str, str]",
+          "default": "Field(default_factory=dict)"
+        },
+        {
+          "field": "warnings",
+          "type": "list[str]",
+          "default": "Field(default_factory=list)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_rendition.py",
+      "line": 9,
+      "class": "RetryRendition",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "Annotated[int, Field(strict=True, ge=1, le=2147483646)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_source_sha256",
+          "type": "Annotated[str, Field(strict=True, pattern='^[0-9a-f]{64}$')]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_rendition.py",
+      "line": 15,
+      "class": "SaveRendition",
+      "bases": [
+        "RetryRendition"
+      ],
+      "fields": [
+        {
+          "field": "request_id",
+          "type": "Annotated[str, Field(strict=True, pattern='^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$')]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_rendition.py",
+      "line": 26,
+      "class": "RenditionResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "version_no",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "draft_revision",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "parameters",
+          "type": "AnyEditParameters",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_sha256",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "state",
+          "type": "Literal['queued', 'generating', 'storing', 'ready', 'failed']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "sha256",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size_bytes",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "mime",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "failure_code",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 8,
+      "class": "RetouchVersionRef",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "task_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "version_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 14,
+      "class": "RetouchConfirmationRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_versions",
+          "type": "list[RetouchVersionRef]",
+          "default": "Field(min_length=1, max_length=100)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 25,
+      "class": "RetouchTaskResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "due_date",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 36,
+      "class": "RetouchVersionResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "retouch_task_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "storage_key",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "version_no",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "uploaded_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 46,
+      "class": "RetouchFeedbackCreateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "content",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 50,
+      "class": "RetouchFeedbackResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "retouch_task_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "version_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "content",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "author_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 61,
+      "class": "RetouchTaskStatusUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 8,
+      "class": "SelectionSetCreateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_ids",
+          "type": "list[StrictInt]",
+          "default": "Field(min_length=1, max_length=10000)"
+        },
+        {
+          "field": "max_select",
+          "type": "int",
+          "default": "Field(default=3, ge=1, le=100)"
+        },
+        {
+          "field": "expires_at",
+          "type": "AwareDatetime | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 14,
+      "class": "SelectionItemResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selection_set_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 22,
+      "class": "SelectionSetResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "max_select",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "published_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "items",
+          "type": "list[SelectionItemResponse]",
+          "default": "[]"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "field": "draft_selected_photo_ids",
+          "type": "list[int]",
+          "default": "[]"
+        },
+        {
+          "field": "submitted",
+          "type": "bool",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 37,
+      "class": "SelectionSubmitRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "selected_photo_ids",
+          "type": "list[StrictInt]",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "expected_revision",
+          "type": "StrictInt",
+          "default": "Field(default=0, ge=0, le=2 ** 31 - 2)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 42,
+      "class": "SelectionSubmissionResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selection_set_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selected_photo_ids",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "submitted_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/sms_auth.py",
+      "line": 18,
+      "class": "SmsCodeRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "phone",
+          "type": "Phone",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "purpose",
+          "type": "Literal['register', 'login']",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/sms_auth.py",
+      "line": 24,
+      "class": "SmsCodeResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "challenge_id",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_in",
+          "type": "int",
+          "default": "Field(default=300, ge=60, le=600)"
+        },
+        {
+          "field": "resend_after",
+          "type": "int",
+          "default": "Field(default=60, ge=30, le=300)"
+        },
+        {
+          "field": "delivery_status",
+          "type": "Literal['accepted', 'mock']",
+          "default": "'accepted'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/sms_auth.py",
+      "line": 31,
+      "class": "SmsLoginRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "phone",
+          "type": "Phone",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "challenge_id",
+          "type": "ChallengeId",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "code",
+          "type": "Code",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/sms_auth.py",
+      "line": 38,
+      "class": "SmsRegisterRequest",
+      "bases": [
+        "SmsLoginRequest"
+      ],
+      "fields": [
+        {
+          "field": "name",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "password",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=8, max_length=128)"
+        },
+        {
+          "field": "role",
+          "type": "Literal['client']",
+          "default": "'client'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/sms_auth.py",
+      "line": 45,
+      "class": "BusinessAccountRegisterRequest",
+      "bases": [
+        "SmsLoginRequest"
+      ],
+      "fields": [
+        {
+          "field": "name",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=8, max_length=128)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/sms_auth.py",
+      "line": 52,
+      "class": "SmsLinkLoginRequest",
+      "bases": [
+        "SmsLoginRequest"
+      ],
+      "fields": [
+        {
+          "field": "email",
+          "type": "EmailStr",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=128)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/todo.py",
+      "line": 8,
+      "class": "TodoResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "assignee_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "type",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "title",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "due_date",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "done",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/todo.py",
+      "line": 21,
+      "class": "TodoUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "done",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "line": 15,
+      "class": "WechatErrorResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "code",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "message",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "detail",
+          "type": "str | dict[str, Any]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "line": 21,
+      "class": "WechatPhoneLoginRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "phone_code",
+          "type": "PlatformCode",
+          "default": "Field(description='getPhoneNumber callback code; not wx.login code')"
+        },
+        {
+          "field": "login_code",
+          "type": "PlatformCode",
+          "default": "Field(description='A separate, fresh wx.login code')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "line": 33,
+      "class": "WechatLoginRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "login_code",
+          "type": "PlatformCode",
+          "default": "Field(description='A fresh wx.login code; never a phone authorization code')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "line": 40,
+      "class": "WechatConfirmationRequired",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "next_step",
+          "type": "Literal['registration_required', 'link_required']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "proof_token",
+          "type": "ProofToken",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_in",
+          "type": "Literal[300]",
+          "default": "300"
+        },
+        {
+          "field": "consent_version",
+          "type": "Literal['client-account-v1']",
+          "default": "CONSENT_VERSION"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "line": 47,
+      "class": "WechatRegisterRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "proof_token",
+          "type": "ProofToken",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "name",
+          "type": "str",
+          "default": "Field(strict=True, min_length=1, max_length=100)"
+        },
+        {
+          "field": "accept_terms",
+          "type": "Literal[True]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "consent_version",
+          "type": "Literal['client-account-v1']",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "line": 69,
+      "class": "WechatLinkRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "proof_token",
+          "type": "ProofToken",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "identifier",
+          "type": "str | None",
+          "default": "Field(default=None, strict=True, min_length=3, max_length=255, repr=False)"
+        },
+        {
+          "field": "email",
+          "type": "EmailStr | None",
+          "default": "Field(default=None, description='Legacy explicit-link compatibility only')"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(strict=True, min_length=1, max_length=128, repr=False)"
+        },
+        {
+          "field": "accept_link",
+          "type": "Literal[True]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "consent_version",
+          "type": "Literal['client-account-v1']",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/wechat_auth.py",
+      "line": 94,
+      "class": "WechatBindRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "proof_token",
+          "type": "ProofToken",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "accept_link",
+          "type": "Literal[True]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "consent_version",
+          "type": "Literal['client-account-v1']",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_retouch.py",
+      "line": 23,
+      "class": "VersionRef",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "task_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "version_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_retouch.py",
+      "line": 29,
+      "class": "ReviewDecision",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_versions",
+          "type": "list[VersionRef]",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "action",
+          "type": "Literal['confirm', 'feedback']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "task_id",
+          "type": "StrictInt | None",
+          "default": "Field(default=None, gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "content",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=1, max_length=2000)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 35,
+      "class": "ServiceCreate",
+      "bases": [
+        "BookingCreateRequest"
+      ],
+      "fields": [
+        {
+          "field": "preferred_time",
+          "type": "str | None",
+          "default": "Field(default=None, pattern='^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 39,
+      "class": "ScheduleChange",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preferred_time",
+          "type": "str | None",
+          "default": "Field(default=None, pattern='^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 121,
+      "class": "Rejection",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "reason",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=500)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_sms_auth.py",
+      "line": 34,
+      "class": "CodeRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "phone",
+          "type": "Phone",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_sms_auth.py",
+      "line": 40,
+      "class": "SessionRequest",
+      "bases": [
+        "SmsLoginRequest"
+      ],
+      "fields": [
+        {
+          "field": "accept_terms",
+          "type": "Literal[True]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "consent_version",
+          "type": "Literal['client-account-v1']",
+          "default": "REQUIRED"
+        }
+      ]
+    }
+  ],
+  "candidate": [
+    {
+      "file": "backend/app/schemas/analysis.py",
+      "line": 8,
+      "class": "AnalysisResultResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "sharpness_score",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "brightness_mean",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "highlight_ratio",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "shadow_ratio",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "suggestion",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "risk_level",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reviewed",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reviewer_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "reviewed_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "final_decision",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/analysis.py",
+      "line": 26,
+      "class": "ReviewRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "final_decision",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 9,
+      "class": "UserRegisterRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "email",
+          "type": "EmailStr",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "Field(min_length=6, max_length=128)"
+        },
+        {
+          "field": "name",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "role",
+          "type": "Literal['client', 'photographer']",
+          "default": "Field(default='client')"
+        },
+        {
+          "field": "phone",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=20)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 18,
+      "class": "UserLoginRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "email",
+          "type": "EmailStr",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "password",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 23,
+      "class": "UserResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "email",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "name",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "role",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "phone",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/auth.py",
+      "line": 34,
+      "class": "TokenResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "access_token",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "token_type",
+          "type": "str",
+          "default": "'bearer'"
+        },
+        {
+          "field": "user",
+          "type": "UserResponse",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 17,
+      "class": "BookingCreateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "shoot_type",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=50)"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "contact_info",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=500)"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=2000)"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=200)"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "Field(default=None, gt=0, le=24, allow_inf_nan=False)"
+        },
+        {
+          "field": "photographer_id",
+          "type": "int | None",
+          "default": "Field(default=None, gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 29,
+      "class": "BookingUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "shoot_type",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=1, max_length=50)"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "contact_info",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=1, max_length=500)"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=2000)"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=200)"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "Field(default=None, gt=0, le=24, allow_inf_nan=False)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 40,
+      "class": "BookingResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "client_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photographer_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "shoot_type",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "contact_info",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/booking.py",
+      "line": 57,
+      "class": "BookingConfirmRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photographer_id",
+          "type": "int",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/catalog_filters.py",
+      "line": 24,
+      "class": "CatalogFilters",
+      "bases": [],
+      "fields": [
+        {
+          "field": "rating",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "rating_min",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "colors",
+          "type": "tuple[str, ...]",
+          "default": "()"
+        },
+        {
+          "field": "pick",
+          "type": "tuple[str, ...]",
+          "default": "()"
+        },
+        {
+          "field": "sort",
+          "type": "str",
+          "default": "'id_asc'"
+        },
+        {
+          "field": "metadata",
+          "type": "MetadataFilters",
+          "default": "field(default_factory=MetadataFilters)"
+        },
+        {
+          "field": "keywords",
+          "type": "tuple[str, ...]",
+          "default": "()"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 13,
+      "class": "Page",
+      "bases": [
+        "BaseModel",
+        "Generic[T]"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[T]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_after",
+          "type": "int | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 18,
+      "class": "AppointmentSummary",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "shoot_type",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "location",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "duration_hours",
+          "type": "float | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 27,
+      "class": "CustomerOrder",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "OrderStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "booking",
+          "type": "AppointmentSummary | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selection_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "delivery_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 37,
+      "class": "CustomerPhoto",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selected",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "thumbnail_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preview_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 47,
+      "class": "SelectionState",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selected_photo_ids",
+          "type": "list[int]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "max_select",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "Literal['draft', 'submitted']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "editable",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "can_submit",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "published_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 60,
+      "class": "SelectionWrite",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "StrictInt",
+          "default": "Field(ge=0, le=2 ** 31 - 2)"
+        },
+        {
+          "field": "selected_photo_ids",
+          "type": "list[StrictInt]",
+          "default": "Field(max_length=100)"
+        },
+        {
+          "field": "operation",
+          "type": "Literal['replace', 'add', 'remove']",
+          "default": "'replace'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 75,
+      "class": "SelectionFinalize",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "StrictInt",
+          "default": "Field(ge=0, le=2 ** 31 - 2)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 80,
+      "class": "CustomerDelivery",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "delivered_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "media_type",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size_bytes",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "download_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preview_available",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 91,
+      "class": "MediaGrantRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "kind",
+          "type": "Literal['photo', 'delivery', 'retouch']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "media_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "variant",
+          "type": "Literal['thumbnail', 'preview', 'download']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size",
+          "type": "Literal[128, 256, 512, 1024] | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/customer.py",
+      "line": 111,
+      "class": "MediaGrantResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "token",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "download_path",
+          "type": "Literal['/api/v1/customer/media']",
+          "default": "'/api/v1/customer/media'"
+        },
+        {
+          "field": "authorization_scheme",
+          "type": "Literal['MediaGrant']",
+          "default": "'MediaGrant'"
+        },
+        {
+          "field": "reusable",
+          "type": "Literal[True]",
+          "default": "True"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/delivery.py",
+      "line": 8,
+      "class": "DeliveryResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "storage_key",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "delivered_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 16,
+      "class": "EditParameters",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "schema_version",
+          "type": "Literal[1]",
+          "default": "1"
+        },
+        {
+          "field": "exposure_ev",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-2, le=2)]",
+          "default": "0"
+        },
+        {
+          "field": "contrast",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-100, le=100)]",
+          "default": "0"
+        },
+        {
+          "field": "saturation",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, ge=-100, le=100)]",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 35,
+      "class": "CropRectangle",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "x",
+          "type": "UnitFloat",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "y",
+          "type": "UnitFloat",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, gt=0, le=1)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "Annotated[float, Field(strict=True, allow_inf_nan=False, gt=0, le=1)]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 49,
+      "class": "GeometryParameters",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "rotation_quadrants",
+          "type": "Annotated[int, Field(strict=True, ge=0, le=3)]",
+          "default": "0"
+        },
+        {
+          "field": "flip_horizontal",
+          "type": "Annotated[bool, Field(strict=True)]",
+          "default": "False"
+        },
+        {
+          "field": "flip_vertical",
+          "type": "Annotated[bool, Field(strict=True)]",
+          "default": "False"
+        },
+        {
+          "field": "crop",
+          "type": "CropRectangle | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 57,
+      "class": "EditParametersV2",
+      "bases": [
+        "EditParameters"
+      ],
+      "fields": [
+        {
+          "field": "schema_version",
+          "type": "Literal[2]",
+          "default": "2"
+        },
+        {
+          "field": "geometry",
+          "type": "GeometryParameters",
+          "default": "Field(default_factory=GeometryParameters)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/image_edit.py",
+      "line": 76,
+      "class": "ImageEditRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "edit",
+          "type": "AnyEditParameters",
+          "default": "Field(default_factory=EditParameters)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_filters.py",
+      "line": 34,
+      "class": "MetadataFilters",
+      "bases": [],
+      "fields": [
+        {
+          "field": "camera_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "camera_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "iso_min",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "iso_max",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_min",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_max",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "aperture_min",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "aperture_max",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "captured_from",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "captured_to",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_unknown",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "metadata_status",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 11,
+      "class": "IndexRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": []
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 15,
+      "class": "IndexBatchRequest",
+      "bases": [
+        "IndexRequest"
+      ],
+      "fields": [
+        {
+          "field": "mode",
+          "type": "Literal['missing', 'retry', 'refresh']",
+          "default": "'missing'"
+        },
+        {
+          "field": "limit",
+          "type": "int",
+          "default": "Field(default=5, strict=True, ge=1, le=10)"
+        },
+        {
+          "field": "cursor",
+          "type": "str | None",
+          "default": "Field(default=None, max_length=320, min_length=1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 21,
+      "class": "IndexResult",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "IndexStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_sha256",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "parser_version",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "reused",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "busy",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "error_code",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "camera_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "camera_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "iso",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_length_mm",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "f_number",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "exposure_seconds",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_datetime_local",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_date",
+          "type": "date | None",
+          "default": "None"
+        },
+        {
+          "field": "capture_timezone_known",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "capture_timezone_offset_minutes",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "indexed_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "warning_count",
+          "type": "int",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 56,
+      "class": "IndexCounts",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "total",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "indexed",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "pending",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "failed",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "unsupported",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "unindexed",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "active",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "generation",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "parser_version",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 68,
+      "class": "IndexBatchResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "results",
+          "type": "list[IndexResult]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_cursor",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "counts",
+          "type": "IndexCounts",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "continuation",
+          "type": "Literal['client_driven']",
+          "default": "'client_driven'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 75,
+      "class": "FacetValue",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "value",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "count",
+          "type": "int",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 80,
+      "class": "MetadataFacets",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "camera_make",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "camera_model",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "lens_make",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "lens_model",
+          "type": "list[FacetValue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "truncated",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "counts",
+          "type": "IndexCounts",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 89,
+      "class": "TimelineBucket",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "date",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "count",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "captured_from",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "captured_to",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 96,
+      "class": "MetadataTimeline",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "level",
+          "type": "Literal['year', 'month', 'day']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "buckets",
+          "type": "list[TimelineBucket]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "unknown",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "matched",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "counts",
+          "type": "IndexCounts",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "truncated",
+          "type": "bool",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 105,
+      "class": "IndexIssue",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "index_status",
+          "type": "IndexStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "error_code",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "warning_count",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "indexed_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "retryable",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "current_parser_version",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "parser_version",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "identity_state",
+          "type": "Literal['current_parser', 'stale_parser', 'unindexed']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_verified",
+          "type": "Literal[False]",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_index.py",
+      "line": 121,
+      "class": "IndexIssues",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[IndexIssue]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_cursor",
+          "type": "str | None",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 45,
+      "class": "Contract",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": []
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 49,
+      "class": "FieldState",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "mode",
+          "type": "Literal['inherit', 'override', 'clear']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "value",
+          "type": "str | list[str] | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 62,
+      "class": "OverlayFields",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "title",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "caption",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "creator",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "copyright",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "keywords",
+          "type": "FieldState",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 94,
+      "class": "OverlayWrite",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "fields",
+          "type": "OverlayFields",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 99,
+      "class": "ResetOverlay",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 103,
+      "class": "BatchItem",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "PhotoId",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 108,
+      "class": "Operation",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "type",
+          "type": "Literal['keywords_add', 'keywords_remove', 'keywords_replace', 'keywords_clear', 'keywords_inherit', 'fields']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "keywords",
+          "type": "list[str] | None",
+          "default": "None"
+        },
+        {
+          "field": "fields",
+          "type": "dict[Literal['title', 'caption', 'creator', 'copyright'], FieldState] | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 139,
+      "class": "OverlayBatch",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[BatchItem]",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "operation",
+          "type": "Operation",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 151,
+      "class": "RevisionRead",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "photo_ids",
+          "type": "list[PhotoId]",
+          "default": "Field(min_length=1, max_length=100)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/metadata_overlay.py",
+      "line": 162,
+      "class": "RebuildRequest",
+      "bases": [
+        "Contract"
+      ],
+      "fields": [
+        {
+          "field": "after_id",
+          "type": "Annotated[StrictInt, Field(ge=0)]",
+          "default": "0"
+        },
+        {
+          "field": "limit",
+          "type": "Annotated[StrictInt, Field(ge=1, le=10)]",
+          "default": "10"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/order.py",
+      "line": 10,
+      "class": "OrderResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "booking_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "client_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photographer_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "archived_at",
+          "type": "datetime | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/order.py",
+      "line": 23,
+      "class": "OrderStatusUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "target_status",
+          "type": "OrderStatus",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "action",
+          "type": "str",
+          "default": "'status_change'"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/order.py",
+      "line": 28,
+      "class": "OrderTimelineResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "from_status",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "to_status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "actor_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "action",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "note",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo.py",
+      "line": 8,
+      "class": "PhotoResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "storage_key",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "mime",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size_bytes",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "height",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo.py",
+      "line": 23,
+      "class": "PhotoUploadResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo",
+          "type": "PhotoResponse",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "analysis_triggered",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 11,
+      "class": "AnnotationResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "rating",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "field": "color_label",
+          "type": "Color | None",
+          "default": "None"
+        },
+        {
+          "field": "pick_status",
+          "type": "Pick",
+          "default": "'unmarked'"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "field": "exists",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 27,
+      "class": "SaveAnnotation",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "rating",
+          "type": "Rating",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "color_label",
+          "type": "Color | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "pick_status",
+          "type": "Pick",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 35,
+      "class": "AnnotationChanges",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "rating",
+          "type": "Rating | None",
+          "default": "None"
+        },
+        {
+          "field": "color_label",
+          "type": "Color | None",
+          "default": "None"
+        },
+        {
+          "field": "pick_status",
+          "type": "Pick | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 48,
+      "class": "BatchItem",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "Annotated[int, Field(strict=True, ge=1, le=2 ** 63 - 1)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Revision",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 54,
+      "class": "BatchAnnotations",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "Annotated[list[BatchItem], Field(min_length=1, max_length=100)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "changes",
+          "type": "AnnotationChanges",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 66,
+      "class": "BatchResult",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "Literal['success', 'conflict']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "annotation",
+          "type": "AnnotationResponse",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_annotation.py",
+      "line": 72,
+      "class": "BatchResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "results",
+          "type": "list[BatchResult]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "succeeded",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "conflicted",
+          "type": "int",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_catalog.py",
+      "line": 9,
+      "class": "PhotoAssetResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "filename",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "mime",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "size_bytes",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "width",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "int | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "annotation",
+          "type": "AnnotationResponse | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_catalog.py",
+      "line": 27,
+      "class": "PhotoCatalogResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "items",
+          "type": "list[PhotoAssetResponse]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "next_cursor",
+          "type": "str | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "has_more",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_edit_draft.py",
+      "line": 9,
+      "class": "SavePhotoEditDraft",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "parameters",
+          "type": "AnyEditParameters",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_revision",
+          "type": "Annotated[int, Field(strict=True, ge=0, le=2147483646)]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expected_source_sha256",
+          "type": "Annotated[str, Field(strict=True, pattern='^[0-9a-f]{64}$')]",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_edit_draft.py",
+      "line": 16,
+      "class": "PhotoEditDraftResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "exists",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "parameters",
+          "type": "AnyEditParameters",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_sha256",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "updated_at",
+          "type": "datetime | None",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 8,
+      "class": "MetadataModel",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": []
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 12,
+      "class": "CameraMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_make",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "lens_model",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "serial_number",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 20,
+      "class": "MetadataDate",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "source",
+          "type": "Literal['exif', 'xmp.photoshop', 'xmp.create', 'iptc']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "value",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "timezone_known",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "precision",
+          "type": "Literal['date', 'second', 'fractional']",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 27,
+      "class": "CaptureMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "date_time_original",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "timezone_known",
+          "type": "bool",
+          "default": "False"
+        },
+        {
+          "field": "date_candidates",
+          "type": "list[MetadataDate]",
+          "default": "Field(default_factory=list)"
+        },
+        {
+          "field": "exposure_seconds",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "f_number",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "iso",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_length_mm",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "focal_length_35mm_mm",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "exposure_bias_ev",
+          "type": "float | None",
+          "default": "None"
+        },
+        {
+          "field": "flash_fired",
+          "type": "bool | None",
+          "default": "None"
+        },
+        {
+          "field": "orientation",
+          "type": "int | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 41,
+      "class": "DescriptionMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "title",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "caption",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "creator",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "copyright",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "keywords",
+          "type": "list[str]",
+          "default": "Field(default_factory=list)"
+        },
+        {
+          "field": "localized",
+          "type": "dict[str, dict[str, str]]",
+          "default": "Field(default_factory=dict)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 51,
+      "class": "ImageMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "width",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "height",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "oriented_width",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "oriented_height",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "color_space",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "icc_profile_name",
+          "type": "str | None",
+          "default": "None"
+        },
+        {
+          "field": "icc_profile_sha256",
+          "type": "str | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 61,
+      "class": "GPSMetadata",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "latitude",
+          "type": "float",
+          "default": "Field(ge=-90, le=90)"
+        },
+        {
+          "field": "longitude",
+          "type": "float",
+          "default": "Field(ge=-180, le=180)"
+        },
+        {
+          "field": "altitude_m",
+          "type": "float | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/photo_metadata.py",
+      "line": 67,
+      "class": "PhotoMetadataResponse",
+      "bases": [
+        "MetadataModel"
+      ],
+      "fields": [
+        {
+          "field": "metadata_version",
+          "type": "Literal[1]",
+          "default": "1"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "source_sha256",
+          "type": "str",
+          "default": "Field(pattern='^[0-9a-f]{64}$')"
+        },
+        {
+          "field": "camera",
+          "type": "CameraMetadata",
+          "default": "Field(default_factory=CameraMetadata)"
+        },
+        {
+          "field": "capture",
+          "type": "CaptureMetadata",
+          "default": "Field(default_factory=CaptureMetadata)"
+        },
+        {
+          "field": "description",
+          "type": "DescriptionMetadata",
+          "default": "Field(default_factory=DescriptionMetadata)"
+        },
+        {
+          "field": "image",
+          "type": "ImageMetadata",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "gps",
+          "type": "GPSMetadata | None",
+          "default": "None"
+        },
+        {
+          "field": "provenance",
+          "type": "dict[str, str]",
+          "default": "Field(default_factory=dict)"
+        },
+        {
+          "field": "warnings",
+          "type": "list[str]",
+          "default": "Field(default_factory=list)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 8,
+      "class": "RetouchTaskResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "due_date",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 19,
+      "class": "RetouchVersionResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "retouch_task_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "storage_key",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "version_no",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "uploaded_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 29,
+      "class": "RetouchFeedbackCreateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "content",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 33,
+      "class": "RetouchFeedbackResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "retouch_task_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "version_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "content",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "author_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/retouch.py",
+      "line": 44,
+      "class": "RetouchTaskStatusUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "status",
+          "type": "str",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 8,
+      "class": "SelectionSetCreateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "photo_ids",
+          "type": "list[StrictInt]",
+          "default": "Field(min_length=1, max_length=10000)"
+        },
+        {
+          "field": "max_select",
+          "type": "int",
+          "default": "Field(default=3, ge=1, le=100)"
+        },
+        {
+          "field": "expires_at",
+          "type": "AwareDatetime | None",
+          "default": "None"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 14,
+      "class": "SelectionItemResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selection_set_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "photo_id",
+          "type": "int",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 22,
+      "class": "SelectionSetResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "max_select",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "expires_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "published_at",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "items",
+          "type": "list[SelectionItemResponse]",
+          "default": "[]"
+        },
+        {
+          "field": "revision",
+          "type": "int",
+          "default": "0"
+        },
+        {
+          "field": "draft_selected_photo_ids",
+          "type": "list[int]",
+          "default": "[]"
+        },
+        {
+          "field": "submitted",
+          "type": "bool",
+          "default": "False"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 37,
+      "class": "SelectionSubmitRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "selected_photo_ids",
+          "type": "list[StrictInt]",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "expected_revision",
+          "type": "StrictInt",
+          "default": "Field(default=0, ge=0, le=2 ** 31 - 2)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/selection.py",
+      "line": 42,
+      "class": "SelectionSubmissionResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selection_set_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "selected_photo_ids",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "submitted_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/todo.py",
+      "line": 8,
+      "class": "TodoResponse",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "assignee_id",
+          "type": "int",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "order_id",
+          "type": "int | None",
+          "default": "None"
+        },
+        {
+          "field": "type",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "title",
+          "type": "str",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "due_date",
+          "type": "datetime | None",
+          "default": "None"
+        },
+        {
+          "field": "done",
+          "type": "bool",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "created_at",
+          "type": "datetime",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/schemas/todo.py",
+      "line": 21,
+      "class": "TodoUpdateRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "done",
+          "type": "bool",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_retouch.py",
+      "line": 23,
+      "class": "VersionRef",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "task_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "version_id",
+          "type": "StrictInt",
+          "default": "Field(gt=0, le=2 ** 31 - 1)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_retouch.py",
+      "line": 29,
+      "class": "ReviewDecision",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "expected_versions",
+          "type": "list[VersionRef]",
+          "default": "Field(min_length=1, max_length=100)"
+        },
+        {
+          "field": "action",
+          "type": "Literal['confirm', 'feedback']",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "task_id",
+          "type": "StrictInt | None",
+          "default": "Field(default=None, gt=0, le=2 ** 31 - 1)"
+        },
+        {
+          "field": "content",
+          "type": "str | None",
+          "default": "Field(default=None, min_length=1, max_length=2000)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 35,
+      "class": "ServiceCreate",
+      "bases": [
+        "BookingCreateRequest"
+      ],
+      "fields": [
+        {
+          "field": "preferred_time",
+          "type": "str | None",
+          "default": "Field(default=None, pattern='^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 39,
+      "class": "ScheduleChange",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "preferred_date",
+          "type": "date | None",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "preferred_time",
+          "type": "str | None",
+          "default": "Field(default=None, pattern='^(?:[01]\\\\d|2[0-3]):[0-5]\\\\d$')"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_services.py",
+      "line": 121,
+      "class": "Rejection",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "reason",
+          "type": "str",
+          "default": "Field(min_length=1, max_length=500)"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_sms_auth.py",
+      "line": 34,
+      "class": "CodeRequest",
+      "bases": [
+        "BaseModel"
+      ],
+      "fields": [
+        {
+          "field": "phone",
+          "type": "Phone",
+          "default": "REQUIRED"
+        }
+      ]
+    },
+    {
+      "file": "backend/app/api/v1/customer_sms_auth.py",
+      "line": 40,
+      "class": "SessionRequest",
+      "bases": [
+        "SmsLoginRequest"
+      ],
+      "fields": [
+        {
+          "field": "accept_terms",
+          "type": "Literal[True]",
+          "default": "REQUIRED"
+        },
+        {
+          "field": "consent_version",
+          "type": "Literal['client-account-v1']",
+          "default": "REQUIRED"
+        }
+      ]
+    }
+  ]
+}

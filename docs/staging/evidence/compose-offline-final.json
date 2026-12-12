@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "a6a88100cebc6ee3ad9239b75df9e846cf6213297666d0ac2c194f4fc942e41d  /opt/lensflow-staging-s1-20261024/wheels.tar\n{\"status\": \"VERIFIED_SOURCE\", \"namespace\": \"lensflow_s1_7559cb5ce249331c\", \"binding\": \"127.0.0.1\", \"dbPublished\": false, \"externalChannels\": \"disabled\", \"publicHTTPS\": \"BLOCKED\", \"sourceSHA\": \"b0ecf1ae52c65adf7759e6a30436920a99983a1942935a0584e1e48c91a97556\"}\n",
+  "stderr": ""
+}

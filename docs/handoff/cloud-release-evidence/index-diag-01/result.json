@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "nonce": "8dac186985fd7ab6bff37e0cd358f404",
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false,
+  "status": "READONLY_VERIFIED",
+  "observedAt": "2026-11-10T13:14:48.120482+00:00",
+  "sourceIndexCount": 105,
+  "restoredIndexCount": 105,
+  "differences": [
+    {
+      "table": "company_memberships",
+      "name": "uq_membership_live_user",
+      "source": {
+        "table_name": "company_memberships",
+        "name": "uq_membership_live_user",
+        "definition": "CREATE UNIQUE INDEX uq_membership_live_user ON public.company_memberships USING btree (user_id) WHERE ((status)::text = ANY ((ARRAY['pending'::character varying, 'active'::character varying])::text[]))",
+        "is_unique": true,
+        "valid": true,
+        "ready": true
+      },
+      "restored": {
+        "table_name": "company_memberships",
+        "name": "uq_membership_live_user",
+        "definition": "CREATE UNIQUE INDEX uq_membership_live_user ON public.company_memberships USING btree (user_id) WHERE ((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('active'::character varying)::text]))",
+        "is_unique": true,
+        "valid": true,
+        "ready": true
+      }
+    }
+  ],
+  "sourceMigrated": false,
+  "restoreMigrated": false,
+  "acceptancePassed": false,
+  "exitCode": 0,
+  "connectionClosed": true,
+  "seconds": 1.375,
+  "completedAt": "2026-11-10T13:14:48.268250+00:00",
+  "planSHA256": "a1edba7f5b2c1d22bf2d1dbbeecd50472a747b0b26724f297852a19cfd02d099",
+  "grantSHA256": "d1049be7499d1d55548a59d560d19ca4515c9c12dba6dddb57f386bffbeddd6d"
+}

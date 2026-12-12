@@ -1,0 +1,12 @@
+{
+  "status": "STOPPED_AT_PREWRITE_METADATA_COMPARISON",
+  "connectionsUsed": 2,
+  "automaticRetry": false,
+  "apiStopped": false,
+  "migrationAttempted": false,
+  "adminCreated": false,
+  "imagesImported": false,
+  "uploadedArchivesVerified": true,
+  "actualChangedFields": "NOT_REPORTED_BY_PREVIOUS_PROGRAM",
+  "rootCause": "NOT_CONFIRMED_REMOTE_FIELD_DIFF_UNAVAILABLE"
+}

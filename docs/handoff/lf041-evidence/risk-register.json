@@ -1,0 +1,337 @@
+[
+  {
+    "id": "LF041-R01",
+    "severity": "P0 BLOCKER",
+    "module": "修图确认",
+    "trigger": "普通未限scope的client JWT调用PATCH /orders/{id}/status，WAITING_CLIENT_CONFIRM→WAITING_DELIVERY",
+    "impact": "绕过expected_versions；提前交付；此前旧确认入口修补未覆盖此路径",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "backend/app/api/v1/orders.py",
+        "line": 70,
+        "needle": "if current_user.role == \"client\" and req.target_status",
+        "sha256": "044bf278f4907c7e755685b58eef9cc73849024b1c995f39ff9d53477c1d0a4c"
+      },
+      {
+        "repository": "canonical",
+        "path": "backend/app/services/order_state.py",
+        "line": 64,
+        "needle": "OrderStatus.WAITING_DELIVERY: frozenset({\"client\"})",
+        "sha256": "9699e1189b66bef01794fff0429f8a3826999295a6fcc18c7326e6d3a3c532c5"
+      }
+    ],
+    "existingTestEvidence": "前置183项SQLite回归通过不覆盖该负向断言；LF-041未运行复现。新customer-scope令牌另有白名单拒绝，不可泛化为全部令牌受保护。",
+    "recommendation": "LF-042将所有客户修图决定收口同一版本集合事务；通用状态入口拒绝相关绕行；补普通JWT与customer-scope两组负向回归。",
+    "task": "LF-042",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R02",
+    "severity": "P0 BLOCKER",
+    "module": "候选认证/权限",
+    "trigger": "整树发布微信backend或采用其deps/security/config替代canonical",
+    "impact": "丢失JWT撤销、租户、可信手机号、持续认证及显式管理员客户投影；候选还有未满足的内部依赖",
+    "evidence": [
+      {
+        "repository": "candidate",
+        "path": "backend/app/deps.py",
+        "line": 15,
+        "needle": "def get_current_user(",
+        "sha256": "2da61ac52ee2142d441ddd9e7298f7954b2f1a1f815817b80df6412ee31ba54c"
+      },
+      {
+        "repository": "canonical",
+        "path": "backend/app/deps.py",
+        "line": 46,
+        "needle": "not_revoked_predicate(token)",
+        "sha256": "28dc335b3ec99c537313722657d4ede97f4f1c5fb6575ee862f91bc5405d651d"
+      },
+      {
+        "repository": "candidate",
+        "path": "backend/app/api/v1/customer_sms_auth.py",
+        "line": 18,
+        "needle": "from app.api.private_auth",
+        "sha256": "2cd71407f4f70bdd49899e4ce85f5becb85bd75b14aa18fba43dfc31a41aa23e"
+      }
+    ],
+    "existingTestEvidence": "missing-internal-imports.json记录candidate 11个导入位置；不是运行时导入测试。",
+    "recommendation": "保留canonical；只按冻结文件移植增量，逐项核对新路由/身份依赖及反滥用策略。",
+    "task": "LF-043/LF-044",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R03",
+    "severity": "P0 BLOCKER",
+    "module": "迁移/回退",
+    "trigger": "迁移至g1后直接回滚历史f3镜像或直接使用微信g1迁移",
+    "impact": "同名revision不同parent；历史readiness只接受f3；有服务标识时downgrade拒绝，不能无损删表恢复",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+        "line": 14,
+        "needle": "down_revision =",
+        "sha256": "9c95323816914bb41425c7faf52826641fb724cc31920b1c7f5507bd02ec32e9"
+      },
+      {
+        "repository": "candidate",
+        "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+        "line": 14,
+        "needle": "down_revision =",
+        "sha256": "95c67e671aa69fd722878076349fb0981643afdfb9476bf6e612e8c55e3b9081"
+      },
+      {
+        "repository": "canonical",
+        "path": "backend/app/services/schema_readiness.py",
+        "line": 89,
+        "needle": "return revisions == [REQUIRED_REVISION]",
+        "sha256": "6e54f672f6f086d938eaf94549ce1b24834823366dd9f1006cf30be4d5a96fe1"
+      }
+    ],
+    "existingTestEvidence": "历史PG14.24通过不是PG16.15生产备份预演；LF-041无迁移执行。",
+    "recommendation": "LF-045使用canonical完整图与PG16.15恢复副本；预构兼容g1的回退镜像，保留UUID/新表/原卷。",
+    "task": "LF-045",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R04",
+    "severity": "P0 BLOCKER",
+    "module": "客户端媒体",
+    "trigger": "新小程序进入选片/修图预览/下载并尝试批准平台",
+    "impact": "approvedProfiles为空，微信私有传输失败关闭；没有真机媒体验收就无法形成发布业务闭环",
+    "evidence": [
+      {
+        "repository": "candidate",
+        "path": "miniprogram/services/private-media-acceptance.ts",
+        "line": 5,
+        "needle": "approvedProfiles:",
+        "sha256": "9631a592262b0438e144f470038092f6d1f7f2cb1349ad428be84397047a5c86"
+      },
+      {
+        "repository": "candidate",
+        "path": "miniprogram/services/retouch-runtime.ts",
+        "line": 55,
+        "needle": "verifiedPrivateTransport()?",
+        "sha256": "aa0dcb9bddeb71f8c02f5e837faac5c1e73a36a4f79151c1611f57a70a121220"
+      }
+    ],
+    "existingTestEvidence": "历史iPhone公开目录PASS不覆盖有效授权、重定向、相册；Node回环HTTP同样不是wx设备证据。",
+    "recommendation": "后续专门验收确切设备/SDK、重定向/授权头/大小/MIME/临时文件/相册，证据绑定后才审查profile。",
+    "task": "后续真机/预发布",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R05",
+    "severity": "P1 HIGH",
+    "module": "旧确认契约",
+    "trigger": "旧客户端或外部集成对confirm-retouch发送空body",
+    "impact": "当前canonical返回409，raw candidate仍会自动发布并确认；严格XFAIL仍在微信候选，无法直接沿用其预期",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "backend/app/api/v1/retouch.py",
+        "line": 318,
+        "needle": "if req is None:",
+        "sha256": "76543f17428464fcd84f215babfe0f0e21ed2615124c66a09dfceb3ca77e4148"
+      },
+      {
+        "repository": "candidate",
+        "path": "backend/app/api/v1/retouch.py",
+        "line": 312,
+        "needle": "if order.status == OrderStatus.RETOUCHING.value:",
+        "sha256": "69d6c69e5b007a0c229a7e0f00ccdaaf32085792f362e1381a44242c1e15d1c4"
+      },
+      {
+        "repository": "candidate",
+        "path": "backend/tests/postgres/test_retouch_cloud_scope.py",
+        "line": 127,
+        "needle": "@pytest.mark.xfail(",
+        "sha256": "d7ac38884d47a1e53f418cdf8ce5b3a6d593def56e9e35b3d3d7fe34aa6837d4"
+      }
+    ],
+    "existingTestEvidence": "现存XFAIL strict=True，test_retouch_cloud_scope_legacy_unversioned_confirmation_is_denied断言409。当前canonical已不同；未重跑该PG测试，不能宣称XFAIL已转绿。",
+    "recommendation": "确认已发布旧包版本与调用位置；安全拒绝并引导升级，不能由服务端替旧请求补最新版本；明确是否移除strict XFAIL及加红绿测试。",
+    "task": "LF-042",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R06",
+    "severity": "P1 HIGH",
+    "module": "旧反馈/任务状态",
+    "trigger": "普通客户经feedback或PATCH task/status直接写入，不提交version_id集合",
+    "impact": "反馈绑定的是服务器最新版本；已交付阶段仍可改task状态；存在与新版本审阅语义不一致的侧入口",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "backend/app/api/v1/retouch.py",
+        "line": 169,
+        "needle": "def create_feedback(",
+        "sha256": "76543f17428464fcd84f215babfe0f0e21ed2615124c66a09dfceb3ca77e4148"
+      },
+      {
+        "repository": "canonical",
+        "path": "backend/app/api/v1/retouch.py",
+        "line": 226,
+        "needle": "def update_task_status(",
+        "sha256": "76543f17428464fcd84f215babfe0f0e21ed2615124c66a09dfceb3ca77e4148"
+      }
+    ],
+    "existingTestEvidence": "已有测试覆盖归属和旧任务确认兼容；未证明这些路径具有版本CAS；本轮只读。",
+    "recommendation": "LF-042做mutation入口清单；旧反馈/确认须版本化或安全拒绝；限制终态写入并覆盖并发、重复、反馈与确认竞争。",
+    "task": "LF-042",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R07",
+    "severity": "P1 HIGH",
+    "module": "订单回填/切换",
+    "trigger": "旧API在迁移backfill完成后仍创建预约，或一预约关联多个生产订单",
+    "impact": "新登记可能缺失；多关联仅返回LINK_REVIEW_REQUIRED，不能猜测生产ID；上线前必须对账",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "backend/alembic/versions/g1d5e8b2c901_customer_service_orders.py",
+        "line": 19,
+        "needle": "def backfill(",
+        "sha256": "9c95323816914bb41425c7faf52826641fb724cc31920b1c7f5507bd02ec32e9"
+      },
+      {
+        "repository": "canonical",
+        "path": "backend/app/services/customer_service_orders.py",
+        "line": 197,
+        "needle": "conflict = bool(",
+        "sha256": "3abf852cbd509c8107b646de1a53ea6212f54b079c7dbfb401a9d0aacde133cb"
+      }
+    ],
+    "existingTestEvidence": "历史PG有并发创建/补录及歧义用例；无生产备份/当前数据证据。",
+    "recommendation": "限定停写/切换窗口；新API前后insert-missing对账，验证Booking/可信Order/孤立Order映射、UUID不变、异常归属不泄露。",
+    "task": "LF-043/LF-045",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R08",
+    "severity": "P1 HIGH",
+    "module": "认证source绑定",
+    "trigger": "新代码SHA变化但复用旧持续认证/管理员客户投影配置",
+    "impact": "旧source绑定会拒绝运行或认证；不可关校验、换Pepper或回退旧试点解决",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "backend/app/core/auth_continuous.py",
+        "line": 29,
+        "needle": "env.get(\"LENSFLOW_SOURCE_SHA256\") != source",
+        "sha256": "de2157fb30f0fa7737c40f602e3fdcc10252cafa0cce73fd771c5a72802735ff"
+      },
+      {
+        "repository": "canonical",
+        "path": "backend/app/services/customer_principal.py",
+        "line": 46,
+        "needle": "os.environ.get(\"LENSFLOW_SOURCE_SHA256\") != source",
+        "sha256": "3c399099aa284d5cc13be29b737e443c90f39781bd47243c8cb6d7221ef8603f"
+      }
+    ],
+    "existingTestEvidence": "11/13回执证明旧source配置；当前新source部署NOT_VERIFIED。",
+    "recommendation": "后续发布独立计划中绑定新source，保留public-cn/unlimited与反滥用；不静默改变身份、密钥、会话规则。",
+    "task": "LF-044/后续发布",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R09",
+    "severity": "P1 HIGH",
+    "module": "基线/范围",
+    "trigger": "将LF-041前已提前合流的工作树误称未修改f3，或自动重复移植",
+    "impact": "审计来源混淆，重复注册或覆盖现有成果；当前代码不是已批准发布候选",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "scripts/integrate_wechat_live_candidate.py",
+        "line": 21,
+        "needle": "def main():",
+        "sha256": "ada5d9a976533dddc348d01a6a0a3de7843e1ca982ace8fc07c9e9d1c8e6cbd4"
+      },
+      {
+        "repository": "canonical",
+        "path": "scripts/update_wechat_live_sources.py",
+        "line": 17,
+        "needle": "def main():",
+        "sha256": "40235f26167081e98938c249a9c52816ed35064bb33cfcac4f754d9117fd5d22"
+      }
+    ],
+    "existingTestEvidence": "pre-audit-development-provenance.json记录15文件import及7个客户端TS改动；此前183/67/1项测试是前置记录，非LF-041执行。",
+    "recommendation": "当前工作树作为真实基线；保留before证据，不回退、不重跑整合脚本；LF-042先评审已有patch，后续逐任务边界处理。",
+    "task": "LF-041/LF-042",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R10",
+    "severity": "P1 HIGH",
+    "module": "发布可验证性",
+    "trigger": "把预览/历史记录当作已发布旧包或当前在线状态",
+    "impact": "无法给旧小程序兼容作确定结论，无法认定当前服务器schema/image",
+    "evidence": [],
+    "existingTestEvidence": "旧M2-R2报告明确开发预览不是正式审核发布；LF-041未访问平台后台或线上。",
+    "recommendation": "后续提供实际已发布版本/包摘要与调用清单；上线前新授权核实云端基线，不消耗历史SSH额度。",
+    "task": "后续发布",
+    "releaseBlocker": true,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R11",
+    "severity": "P2 MEDIUM",
+    "module": "测试/维护",
+    "trigger": "将定向通过或旧Mock假设失败忽略成全量全绿",
+    "impact": "历史27项Jest失败仍待分组处理；类型/编译与真机不等价",
+    "evidence": [
+      {
+        "repository": "candidate",
+        "path": "tests/unit/auth-adapter.test.ts",
+        "line": 13,
+        "needle": "describe(",
+        "sha256": "5773e00862535e3a6afc3a671807950205ee6295acda948a824d78619e07ed2f"
+      }
+    ],
+    "existingTestEvidence": "11/15 unified-login基线比较933 passed/27 failed/960，同名旧失败；LF-041未改测试。前置11/19定向67通过不取代全量。",
+    "recommendation": "后续单独修正明确测试配置和Live夹具，不降低生产安全默认；保留失败名对照。",
+    "task": "后续测试治理",
+    "releaseBlocker": false,
+    "status": "VERIFIED_SOURCE"
+  },
+  {
+    "id": "LF041-R12",
+    "severity": "P2 MEDIUM",
+    "module": "数据库约束",
+    "trigger": "数据库层绕过API写入retouch或service owner快照",
+    "impact": "RetouchTask/Version多为整数引用，无ORM外键/版本序号唯一约束；service client/company快照无FK，应用校验是主要边界",
+    "evidence": [
+      {
+        "repository": "canonical",
+        "path": "backend/app/models/retouch.py",
+        "line": 26,
+        "needle": "class RetouchVersion",
+        "sha256": "cf3a3adf19f33da051f47682986371f00ed4eac96ab9f694d29b88492ccb52ed"
+      },
+      {
+        "repository": "canonical",
+        "path": "backend/app/models/customer_service.py",
+        "line": 31,
+        "needle": "client_id: Mapped[int]",
+        "sha256": "d03d59bf1943d9c7edbb6ad188a4ffeb941630dc886f397c9ef2adf911f2c1af"
+      }
+    ],
+    "existingTestEvidence": "仅静态模型与迁移审计；未读取数据库实际约束。",
+    "recommendation": "LF-045清点实际约束及孤儿，版本上传保持订单锁；任何约束强化另定迁移，不在LF-042顺手改schema。",
+    "task": "LF-045",
+    "releaseBlocker": false,
+    "status": "VERIFIED_SOURCE"
+  }
+]

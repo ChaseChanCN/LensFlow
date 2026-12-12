@@ -1,0 +1,870 @@
+PASS tests/unit/customer-orders.test.ts
+FAIL tests/unit/wechat-bridge.test.ts
+  ● 一次性证明和真实同意边界 › 发布默认协议未获审核且无伪称正式协议正文
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "approved": false,
+    -   "text": "",
+    +   "approved": true,
+    +   "text": "本轮为 LensFlow 受控客户联调。你主动授权的微信身份标识和中国大陆手机号将用于创建或关联客户账号、验证登录和访问本人预约、订单及交付资料。平台不会按历史联系信息自动合并账户。短信验证码和微信一次性凭据仅用于身份核验，不作为公开资料。创建或关联账户需要你再次确认；你可以取消并继续浏览。已有账号身份争议请联系支持。",
+        "version": "client-account-v1",
+      }
+
+      53 |   it.each([{name:'',accepted:true},{name:'  ',accepted:true},{name:'名'.repeat(101),accepted:true},{name:'客户',accepted:false}])('注册拒绝无效称呼/未主动同意 %j',async input=>{const r=rig();await pending(r);await expect(r.bridge.confirm('register',input)).rejects.toMatchObject({code:'CONSENT_REQUIRED'});expect(r.post).toHaveBeenCalledTimes(1);});
+      54 |   it.each(['unapproved','empty','version'])('协议 %s 时禁止正式确认',async reason=>{const r=rig();await pending(r);if(reason==='unapproved')r.consent.approved=false;if(reason==='empty')r.consent.text='';if(reason==='version')r.consent.version='future';await expect(r.bridge.confirm('register',{name:'客户',accepted:true})).rejects.toMatchObject({code:'CONSENT_NOT_APPROVED'});expect(r.post).toHaveBeenCalledTimes(1);});
+    > 55 |   it('发布默认协议未获审核且无伪称正式协议正文',()=>{expect(accountConsent).toEqual({version:'client-account-v1',approved:false,text:''});});
+         |                                                         ^
+      56 |   it('link_required 不能注册绕过',async()=>{const r=rig();await pending(r,'link_required');await expect(r.bridge.confirm('register',{name:'客户',accepted:true})).rejects.toMatchObject({code:'CONSENT_REQUIRED'});expect(r.post).toHaveBeenCalledTimes(1);});
+      57 |   it.each(['registration_required','link_required'])('%s 可以显式证明旧账户邮箱/密码并保持原 User',async next=>{const r=rig();await pending(r,next);await r.bridge.confirm('link',{email:' old@example.invalid ',password:'independent-password',accepted:true});expect(r.post).toHaveBeenLastCalledWith('/auth/wechat/link',{proof_token:proof.proof_token,email:'old@example.invalid',password:'independent-password',accept_link:true,consent_version:'client-account-v1'},{bearer:null});expect(r.auth.current()?.id).toBe(17);});
+      58 |   it.each([{email:'',password:'secret',accepted:true},{email:'old@example.invalid',password:'',accepted:true},{email:'old@example.invalid',password:'secret',accepted:false}])('缺独立证明或同意不发 link %j',async input=>{const r=rig();await pending(r,'link_required');await expect(r.bridge.confirm('link',input)).rejects.toThrow();expect(r.post).toHaveBeenCalledTimes(1);});
+
+      at Object.<anonymous> (tests/unit/wechat-bridge.test.ts:55:57)
+
+  ● 服务端错误、冷却、凭据隐私与跨会话旧响应 › 默认无部署不调用 wx.login、HTTP 或伪造 JWT
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "code": "LIVE_NOT_CONFIGURED",
+    +   "code": "WECHAT_LOGIN_FAILED",
+      }
+
+      71 |   it('取消 wx.login 等待不发手机号请求',async()=>{const r=rig();let resolve!:(v:string)=>void;r.login.mockImplementation(()=>new Promise(res=>{resolve=res;}));const work=r.bridge.exchange(phoneCode);r.bridge.cancel();resolve(loginCode);await expect(work).rejects.toMatchObject({code:'STALE_RESPONSE'});expect(r.post).not.toHaveBeenCalled();});
+      72 |   it('另一会话 generation 使旧证明无效',async()=>{const r=rig();await pending(r);r.auth.clearToken();await expect(r.bridge.confirm('register',{name:'客户',accepted:true})).rejects.toMatchObject({code:'WECHAT_PROOF_INVALID'});expect(r.post).toHaveBeenCalledTimes(1);});
+    > 73 |   it('默认无部署不调用 wx.login、HTTP 或伪造 JWT',async()=>{const request=jest.spyOn(wx,'request');const bridge=new WechatPhoneBridge();await expect(bridge.exchange(phoneCode)).rejects.toMatchObject({code:'LIVE_NOT_CONFIGURED'});expect(request).not.toHaveBeenCalled();});
+         |                                                                                                                                                                              ^
+      74 |   it('不记录 code/proof/password/JWT、不写普通 storage；未知错误脱敏',async()=>{const r=rig();const logs=[jest.spyOn(console,'log'),jest.spyOn(console,'warn'),jest.spyOn(console,'error')],storage=jest.spyOn(wx,'setStorageSync');await pending(r);r.post.mockRejectedValue(new Error('private secret code '+phoneCode));await expect(r.bridge.confirm('link',{email:'old@example.invalid',password:'independent-password',accepted:true})).rejects.toThrow();logs.forEach(log=>expect(log).not.toHaveBeenCalled());expect(storage).not.toHaveBeenCalled();expect(JSON.stringify(r.bridge.snapshot())).not.toContain(phoneCode);expect(wechatMessage(new HttpError(503,'UNRECOGNIZED','private'))).not.toContain('private');});
+      75 | });
+      76 |
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:218:22)
+      at Object.<anonymous> (tests/unit/wechat-bridge.test.ts:73:174)
+
+PASS tests/unit/private-media.test.ts
+PASS tests/unit/unified-login.test.ts
+PASS tests/unit/selection-controller.test.ts
+PASS tests/unit/m2-bookings.test.ts
+PASS tests/unit/unified-orders.test.ts
+PASS tests/unit/delivery-download.test.ts
+PASS tests/unit/interaction-refinement.test.ts
+FAIL tests/unit/m2-auth.test.ts
+  ● M2 微信授权分类与未配置环境阻断 › 桥接未配置时不请求、不产生身份或记录凭据
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "code": "LIVE_NOT_CONFIGURED",
+    +   "code": "WECHAT_LOGIN_FAILED",
+      }
+
+      22 |   it('桥接未配置时不请求、不产生身份或记录凭据',async()=>{
+      23 |     const request=jest.spyOn(wx,'request'),log=jest.spyOn(console,'log'),warn=jest.spyOn(console,'warn');
+    > 24 |     await expect(new WechatPhoneBridge().exchange('sensitive-onetime-code')).rejects.toMatchObject({code:'LIVE_NOT_CONFIGURED'});
+         |                                                                                      ^
+      25 |     expect(request).not.toHaveBeenCalled();expect(log).not.toHaveBeenCalled();expect(warn).not.toHaveBeenCalled();
+      26 |   });
+      27 | });
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:218:22)
+      at Object.<anonymous> (tests/unit/m2-auth.test.ts:24:86)
+
+  ● 统一短信客户身份 › Mock 不生成 JWT 或向 HTTP 传送 Bearer
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/m2-auth.test.ts:53:65)
+
+FAIL tests/component/wechat-auth-pages.test.ts
+  ● 真实原生授权入口与确认页面状态 › 首次加载和显示页面不自动认证
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 | describe('真实原生授权入口与确认页面状态',()=>{
+      21 |   it.each(['deny','cancel'])('授权 %s 不调用 wx.login/兑换且不启动短信',async reason=>{const p=host(login);p.onLoad({next:'records'});p.data.phoneRequired=p.data.accepted=p.data.platformAvailable=true;p.__authorizing=true;const exchange=jest.spyOn(wechatPhoneBridge,'exchange');await p.onGetPhoneNumber({detail:{errMsg:'getPhoneNumber:fail user '+reason}});expect(exchange).not.toHaveBeenCalled();expect(p.data.sms).toBeUndefined();expect(p.data.message).not.toContain('短信登录');expect(p.data.next).toBe('records');p.onUnload();});
+    > 22 |   it('首次加载和显示页面不自动认证',()=>{const p=host(login),exchange=jest.spyOn(wechatPhoneBridge,'exchange');p.onLoad({next:'booking'});p.onShow();expect(exchange).not.toHaveBeenCalled();expect(p.data.platformAvailable).toBe(false);expect(p.data.bridgeAvailable).toBe(false);p.onUnload();});
+         |                                                                                                                                                                                                                                                            ^
+      23 |   it('页面卸载后的迟到授权回调不能启动新认证',async()=>{const p=host(login);p.onLoad({});p.onUnload();const exchange=jest.spyOn(wechatPhoneBridge,'exchange');await p.onGetPhoneNumber({detail:{errMsg:'getPhoneNumber:ok',code:'late-private-code'}});expect(exchange).not.toHaveBeenCalled();});
+      24 |   it('原生授权触发的页面隐藏不提前废弃流程',()=>{const p=host(login);p.onLoad({});p.data.platformAvailable=true;p.data.bridgeAvailable=true;p.data.phoneRequired=true;p.data.accepted=true;void p.onMain();const discard=jest.spyOn(authAdapter,'discardProof');p.onHide();expect(discard).not.toHaveBeenCalled();expect(p.data.authorizing).toBe(true);p.onUnload();});
+      25 |   it.each(['registration_required','link_required'] as const)('202 %s 导航仅传目的地，proof 不进入页面 data/URL',async next=>{
+
+      at Object.<anonymous> (tests/component/wechat-auth-pages.test.ts:22:252)
+
+  ● 真实原生授权入口与确认页面状态 › 未审核协议不能通过虚拟 checkbox 伪装同意
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      50 |   });
+      51 |   it('确认页没有有效证明时禁止从查询参数伪造注册',()=>{const p=host(confirm);p.onLoad({proof_token:'forged',next:'booking'});expect(p.data.hasProof).toBe(false);expect(p.data.accepted).toBe(false);expect(JSON.stringify(p.data)).not.toContain('forged');p.onUnload();});
+    > 52 |   it('未审核协议不能通过虚拟 checkbox 伪装同意',()=>{jest.spyOn(wechatPhoneBridge,'snapshot').mockReturnValue({state:'registration_required',hasProof:true,proofSeconds:200,seconds:0,busy:false,message:'',consentVersion:'client-account-v1'});const p=host(confirm);p.onLoad({});p.onConsent({detail:{value:['confirm']}});expect(p.data.policyApproved).toBe(false);expect(p.data.accepted).toBe(false);expect(p.data.policyText).toBe('');p.onUnload();});
+         |                                                                                                                                                                                                                                                                                                                                              ^
+      53 |   it('旧账户无密码明确要求支持，不触发后端调用',()=>{const p=host(confirm);p.onLoad({});const post=jest.spyOn(wechatPhoneBridge,'confirm');p.data.password='private-password';p.onSupport();expect(p.data.support).toBe(true);expect(p.data.message).toContain('不会自动合并或换绑');expect(p.data.password).toBe('');expect(post).not.toHaveBeenCalled();p.onUnload();});
+      54 |   it('密码提交前清空页面绑定，隐藏与卸载也清空',async()=>{const p=host(confirm);p.onLoad({});p.data.kind='link';p.data.identifier='13800138000';p.data.password='private-password';p.data.accepted=true;const check=jest.spyOn(wechatPhoneBridge,'confirm').mockImplementation(async()=>{expect(p.data.password).toBe('');});await p.onConfirm();expect(check).toHaveBeenCalledWith('link',expect.objectContaining({identifier:'13800138000',password:'private-password',accepted:true}));p.data.password='later-private';p.onHide();expect(p.data.password).toBe('');expect(p.data.accepted).toBe(false);p.onUnload();});
+      55 |   it('原生授权/密码与显式同意 WXML 事件均存在',()=>{const base=path.resolve(__dirname,'../../miniprogram/pages');const a=fs.readFileSync(path.join(base,'login/login.wxml'),'utf8'),b=fs.readFileSync(path.join(base,'wechat-confirm/wechat-confirm.wxml'),'utf8');expect(a).toContain("'getPhoneNumber'");expect(a).toContain('phoneRequired && accepted');expect(a).toContain('bindgetphonenumber="onGetPhoneNumber"');expect(a).not.toContain('id="sms-login-entry"');expect(a).toContain('bindtap="onMain"');expect(a).toContain('一键注册/登录');expect(a).toContain('短信验证码登录');expect(b).toContain('password value="{{password}}"');expect(b).toContain('checked="{{accepted}}"');expect(b).toContain('!policyApproved');});
+
+      at Object.<anonymous> (tests/component/wechat-auth-pages.test.ts:52:334)
+
+PASS tests/component/recovery-booking-context.test.ts
+PASS tests/unit/customer-gallery.test.ts
+PASS tests/component/customer-gallery-pages.test.ts
+PASS tests/unit/delivery-files.test.ts
+PASS tests/unit/retouch-review-page.test.ts
+PASS tests/component/roadshow-booking-directory.test.ts
+PASS tests/unit/customer-delivery.test.ts
+PASS tests/unit/wechat-session.test.ts
+PASS tests/unit/order-status-mapper.test.ts
+PASS tests/unit/theme-manager.test.ts
+PASS tests/component/studio-usability.test.ts
+PASS tests/unit/roadshow-companies.test.ts
+PASS tests/unit/retouch-review.test.ts
+PASS tests/unit/http-client.test.ts
+FAIL tests/component/customer-delivery-pages.test.ts
+  ● M5原生页面与发布入口 › 显示名清洗，页面不传播storage_key或原始文件路径
+
+    TypeError: Cannot read properties of undefined (reading 'name')
+
+       8 |   it('权限失败结束加载且不生成交付目录',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.__visible=true;host.data.id=103;jest.spyOn(runtime,'verifyDeliveryOrder').mockResolvedValue(false);const open=jest.spyOn(runtime.deliveryList,'open');await host.onRefresh();expect(open).not.toHaveBeenCalled();expect(host.data.ready).toBe(true);expect(host.data.notice).toContain('不会生成');runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+       9 |   it('离开后迟到核实不能打开旧订单',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.__visible=true;host.data.id=103;let resolve!:(v:boolean)=>void;jest.spyOn(runtime,'verifyDeliveryOrder').mockReturnValue(new Promise<boolean>(r=>resolve=r));const open=jest.spyOn(runtime.deliveryList,'open'),pending=host.onRefresh();host.onHide();resolve(true);await pending;expect(open).not.toHaveBeenCalled();runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+    > 10 |   it('显示名清洗，页面不传播storage_key或原始文件路径',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.data.id=103;await runtime.deliveryList.open(103);host.renderDelivery();expect(host.data.rows[0].name).toContain('MOCK');expect(Object.keys(host.data.rows[0])).not.toContain('filename');expect(JSON.stringify(host.data.rows)).not.toMatch(/storage_key|wxfile|Authorization/);runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+         |                                                                                                                                                                                                                     ^
+      11 |   it('相册主动保存、未知结果二次确认与不伪造百分比',()=>{const ui=read('pages/customer-delivery/customer-delivery.wxml');for(const id of ['delivery-download','delivery-save','delivery-clear','delivery-repeat','delivery-more'])expect(ui).toContain(`id="${id}"`);expect(ui).toContain('校验完成前不报告百分比');expect(read('pages/customer-delivery/customer-delivery.ts')).toContain('先检查系统相册');});
+      12 |   it('正式下载与交付预览scope明确分离，不从Photo创建下载',()=>{const source=read('services/delivery-runtime.ts');expect(source).toContain("{kind:'delivery',media_id:file.id,variant:'download'}");expect(source).toContain("{kind:'delivery',media_id:id,variant:'preview',size:1024}");expect(source).not.toContain("kind:'photo'");});
+      13 |   it('没有下载回执、Range、公开URL或任意downloadFile回退',()=>{const source=read('services/delivery-download.ts')+read('services/delivery-runtime.ts');expect(source).not.toMatch(/downloadFile\(|Range:|download-all|record-download|token=|console\.|setStorage/);expect(source).toContain('PRIVATE_DELIVERY_TRANSPORT_BLOCKED');});
+
+      at Object.<anonymous> (tests/component/customer-delivery-pages.test.ts:10:213)
+
+PASS tests/component/recovery-task-pages.test.ts
+PASS tests/component/interaction-pages.test.ts
+FAIL tests/unit/auth-adapter.test.ts
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › setToken 后 getToken 返回 token
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:26:12)
+
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › clearToken 后 getToken 返回 null
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:32:12)
+
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › M2 暂存 token 不持久化到普通 storage
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:39:12)
+
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › clearToken 从 storage 移除
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:45:12)
+
+  ● AuthAdapter - 鉴权适配器 › isLoggedIn › M2 仅持有 token 不代表 /auth/me 已验证
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:65:12)
+
+  ● AuthAdapter - 鉴权适配器 › isLoggedIn › clearToken 后 isLoggedIn false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:71:12)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › M2 Mock 标记不建立已验证客户会话
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:80:12)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › loginWithMock 返回 token 与 isMock 标记
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:86:27)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › isMockSession 在 mock 登录后 true
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:94:12)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › isMockSession 在普通 token 登录后 false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:100:12)
+
+  ● AuthAdapter - 鉴权适配器 › logout › logout 后 isLoggedIn false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:113:12)
+
+  ● AuthAdapter - 鉴权适配器 › logout › logout 后 getToken 为 null
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:120:12)
+
+  ● AuthAdapter - 鉴权适配器 › logout › logout 后 isMockSession false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:127:12)
+
+PASS tests/unit/tokens.test.ts
+PASS tests/component/customer-orders-pages.test.ts
+PASS tests/unit/m6-release-security.test.ts
+PASS tests/component/home-booking-behavior.test.ts
+FAIL tests/unit/mock-provider.test.ts
+  ● MockProvider - Mock 数据提供者 › isAvailable › isAvailable() 在 mock 模式下 true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       6 |     it('isAvailable() 在 mock 模式下 true', () => {
+       7 |       // env.ts 默认 mode='mock'，useMock=true，IS_PRODUCTION=false
+    >  8 |       expect(MockProvider.isAvailable()).toBe(true);
+         |                                          ^
+       9 |     });
+      10 |   });
+      11 |
+
+      at Object.<anonymous> (tests/unit/mock-provider.test.ts:8:42)
+
+  ● MockProvider - Mock 数据提供者 › handleRequest › handleRequest 对 orders 端点返回 OrderListResponse
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      76 |     it('handleRequest 对 orders 端点返回 OrderListResponse', () => {
+      77 |       const result = MockProvider.handleRequest(API_ENDPOINTS.orders.list, 'GET');
+    > 78 |       expect(result).not.toBeNull();
+         |                          ^
+      79 |       expect(result).toHaveProperty('orders');
+      80 |     });
+      81 |
+
+      at Object.<anonymous> (tests/unit/mock-provider.test.ts:78:26)
+
+  ● MockProvider - Mock 数据提供者 › handleRequest › handleRequest 对 profile 端点返回 MockProfile
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      82 |     it('handleRequest 对 profile 端点返回 MockProfile', () => {
+      83 |       const result = MockProvider.handleRequest(API_ENDPOINTS.auth.profile, 'GET');
+    > 84 |       expect(result).not.toBeNull();
+         |                          ^
+      85 |     });
+      86 |   });
+      87 | });
+
+      at Object.<anonymous> (tests/unit/mock-provider.test.ts:84:26)
+
+PASS tests/component/lf-status-badge.test.ts
+PASS tests/component/order-card-behavior.test.ts
+PASS tests/component/gallery-ux-availability.test.ts
+PASS tests/component/lf-order-card.test.ts
+PASS tests/component/theme-switch.test.ts
+PASS tests/component/lf-button.test.ts
+PASS tests/unit/m2-navigation.test.ts
+FAIL tests/unit/order-visual-cases.test.ts
+  ● Mock 订单视觉压力样例 › 只在明确的 Mock 环境启用压力样例
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "MOCK-VISUAL-"
+    Received string:    "mock-order-001"
+
+      28 |
+      29 |   it('只在明确的 Mock 环境启用压力样例', () => {
+    > 30 |     expect(MockProvider.getOrders('long-text').orders[0].id).toContain('MOCK-VISUAL-');
+         |                                                              ^
+      31 |     const original = { mode: env.mode, useMock: env.useMock };
+      32 |     try {
+      33 |       env.mode = 'production'; env.useMock = false;
+
+      at Object.<anonymous> (tests/unit/order-visual-cases.test.ts:30:62)
+
+PASS tests/component/navigation.test.ts
+PASS tests/component/lf-photo-card.test.ts
+PASS tests/component/profile-behavior.test.ts
+PASS tests/unit/session-start.test.ts
+PASS tests/unit/production-data-source.test.ts
+PASS tests/unit/safe-area.test.ts
+PASS tests/unit/m2-network-errors.test.ts
+PASS tests/unit/order-presentation.test.ts
+
+Summary of all failing tests
+FAIL tests/unit/wechat-bridge.test.ts
+  ● 一次性证明和真实同意边界 › 发布默认协议未获审核且无伪称正式协议正文
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "approved": false,
+    -   "text": "",
+    +   "approved": true,
+    +   "text": "本轮为 LensFlow 受控客户联调。你主动授权的微信身份标识和中国大陆手机号将用于创建或关联客户账号、验证登录和访问本人预约、订单及交付资料。平台不会按历史联系信息自动合并账户。短信验证码和微信一次性凭据仅用于身份核验，不作为公开资料。创建或关联账户需要你再次确认；你可以取消并继续浏览。已有账号身份争议请联系支持。",
+        "version": "client-account-v1",
+      }
+
+      53 |   it.each([{name:'',accepted:true},{name:'  ',accepted:true},{name:'名'.repeat(101),accepted:true},{name:'客户',accepted:false}])('注册拒绝无效称呼/未主动同意 %j',async input=>{const r=rig();await pending(r);await expect(r.bridge.confirm('register',input)).rejects.toMatchObject({code:'CONSENT_REQUIRED'});expect(r.post).toHaveBeenCalledTimes(1);});
+      54 |   it.each(['unapproved','empty','version'])('协议 %s 时禁止正式确认',async reason=>{const r=rig();await pending(r);if(reason==='unapproved')r.consent.approved=false;if(reason==='empty')r.consent.text='';if(reason==='version')r.consent.version='future';await expect(r.bridge.confirm('register',{name:'客户',accepted:true})).rejects.toMatchObject({code:'CONSENT_NOT_APPROVED'});expect(r.post).toHaveBeenCalledTimes(1);});
+    > 55 |   it('发布默认协议未获审核且无伪称正式协议正文',()=>{expect(accountConsent).toEqual({version:'client-account-v1',approved:false,text:''});});
+         |                                                         ^
+      56 |   it('link_required 不能注册绕过',async()=>{const r=rig();await pending(r,'link_required');await expect(r.bridge.confirm('register',{name:'客户',accepted:true})).rejects.toMatchObject({code:'CONSENT_REQUIRED'});expect(r.post).toHaveBeenCalledTimes(1);});
+      57 |   it.each(['registration_required','link_required'])('%s 可以显式证明旧账户邮箱/密码并保持原 User',async next=>{const r=rig();await pending(r,next);await r.bridge.confirm('link',{email:' old@example.invalid ',password:'independent-password',accepted:true});expect(r.post).toHaveBeenLastCalledWith('/auth/wechat/link',{proof_token:proof.proof_token,email:'old@example.invalid',password:'independent-password',accept_link:true,consent_version:'client-account-v1'},{bearer:null});expect(r.auth.current()?.id).toBe(17);});
+      58 |   it.each([{email:'',password:'secret',accepted:true},{email:'old@example.invalid',password:'',accepted:true},{email:'old@example.invalid',password:'secret',accepted:false}])('缺独立证明或同意不发 link %j',async input=>{const r=rig();await pending(r,'link_required');await expect(r.bridge.confirm('link',input)).rejects.toThrow();expect(r.post).toHaveBeenCalledTimes(1);});
+
+      at Object.<anonymous> (tests/unit/wechat-bridge.test.ts:55:57)
+
+  ● 服务端错误、冷却、凭据隐私与跨会话旧响应 › 默认无部署不调用 wx.login、HTTP 或伪造 JWT
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "code": "LIVE_NOT_CONFIGURED",
+    +   "code": "WECHAT_LOGIN_FAILED",
+      }
+
+      71 |   it('取消 wx.login 等待不发手机号请求',async()=>{const r=rig();let resolve!:(v:string)=>void;r.login.mockImplementation(()=>new Promise(res=>{resolve=res;}));const work=r.bridge.exchange(phoneCode);r.bridge.cancel();resolve(loginCode);await expect(work).rejects.toMatchObject({code:'STALE_RESPONSE'});expect(r.post).not.toHaveBeenCalled();});
+      72 |   it('另一会话 generation 使旧证明无效',async()=>{const r=rig();await pending(r);r.auth.clearToken();await expect(r.bridge.confirm('register',{name:'客户',accepted:true})).rejects.toMatchObject({code:'WECHAT_PROOF_INVALID'});expect(r.post).toHaveBeenCalledTimes(1);});
+    > 73 |   it('默认无部署不调用 wx.login、HTTP 或伪造 JWT',async()=>{const request=jest.spyOn(wx,'request');const bridge=new WechatPhoneBridge();await expect(bridge.exchange(phoneCode)).rejects.toMatchObject({code:'LIVE_NOT_CONFIGURED'});expect(request).not.toHaveBeenCalled();});
+         |                                                                                                                                                                              ^
+      74 |   it('不记录 code/proof/password/JWT、不写普通 storage；未知错误脱敏',async()=>{const r=rig();const logs=[jest.spyOn(console,'log'),jest.spyOn(console,'warn'),jest.spyOn(console,'error')],storage=jest.spyOn(wx,'setStorageSync');await pending(r);r.post.mockRejectedValue(new Error('private secret code '+phoneCode));await expect(r.bridge.confirm('link',{email:'old@example.invalid',password:'independent-password',accepted:true})).rejects.toThrow();logs.forEach(log=>expect(log).not.toHaveBeenCalled());expect(storage).not.toHaveBeenCalled();expect(JSON.stringify(r.bridge.snapshot())).not.toContain(phoneCode);expect(wechatMessage(new HttpError(503,'UNRECOGNIZED','private'))).not.toContain('private');});
+      75 | });
+      76 |
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:218:22)
+      at Object.<anonymous> (tests/unit/wechat-bridge.test.ts:73:174)
+
+FAIL tests/unit/m2-auth.test.ts
+  ● M2 微信授权分类与未配置环境阻断 › 桥接未配置时不请求、不产生身份或记录凭据
+
+    expect(received).rejects.toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "code": "LIVE_NOT_CONFIGURED",
+    +   "code": "WECHAT_LOGIN_FAILED",
+      }
+
+      22 |   it('桥接未配置时不请求、不产生身份或记录凭据',async()=>{
+      23 |     const request=jest.spyOn(wx,'request'),log=jest.spyOn(console,'log'),warn=jest.spyOn(console,'warn');
+    > 24 |     await expect(new WechatPhoneBridge().exchange('sensitive-onetime-code')).rejects.toMatchObject({code:'LIVE_NOT_CONFIGURED'});
+         |                                                                                      ^
+      25 |     expect(request).not.toHaveBeenCalled();expect(log).not.toHaveBeenCalled();expect(warn).not.toHaveBeenCalled();
+      26 |   });
+      27 | });
+
+      at Object.toMatchObject (node_modules/expect/build/index.js:218:22)
+      at Object.<anonymous> (tests/unit/m2-auth.test.ts:24:86)
+
+  ● 统一短信客户身份 › Mock 不生成 JWT 或向 HTTP 传送 Bearer
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/m2-auth.test.ts:53:65)
+
+FAIL tests/component/wechat-auth-pages.test.ts
+  ● 真实原生授权入口与确认页面状态 › 首次加载和显示页面不自动认证
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      20 | describe('真实原生授权入口与确认页面状态',()=>{
+      21 |   it.each(['deny','cancel'])('授权 %s 不调用 wx.login/兑换且不启动短信',async reason=>{const p=host(login);p.onLoad({next:'records'});p.data.phoneRequired=p.data.accepted=p.data.platformAvailable=true;p.__authorizing=true;const exchange=jest.spyOn(wechatPhoneBridge,'exchange');await p.onGetPhoneNumber({detail:{errMsg:'getPhoneNumber:fail user '+reason}});expect(exchange).not.toHaveBeenCalled();expect(p.data.sms).toBeUndefined();expect(p.data.message).not.toContain('短信登录');expect(p.data.next).toBe('records');p.onUnload();});
+    > 22 |   it('首次加载和显示页面不自动认证',()=>{const p=host(login),exchange=jest.spyOn(wechatPhoneBridge,'exchange');p.onLoad({next:'booking'});p.onShow();expect(exchange).not.toHaveBeenCalled();expect(p.data.platformAvailable).toBe(false);expect(p.data.bridgeAvailable).toBe(false);p.onUnload();});
+         |                                                                                                                                                                                                                                                            ^
+      23 |   it('页面卸载后的迟到授权回调不能启动新认证',async()=>{const p=host(login);p.onLoad({});p.onUnload();const exchange=jest.spyOn(wechatPhoneBridge,'exchange');await p.onGetPhoneNumber({detail:{errMsg:'getPhoneNumber:ok',code:'late-private-code'}});expect(exchange).not.toHaveBeenCalled();});
+      24 |   it('原生授权触发的页面隐藏不提前废弃流程',()=>{const p=host(login);p.onLoad({});p.data.platformAvailable=true;p.data.bridgeAvailable=true;p.data.phoneRequired=true;p.data.accepted=true;void p.onMain();const discard=jest.spyOn(authAdapter,'discardProof');p.onHide();expect(discard).not.toHaveBeenCalled();expect(p.data.authorizing).toBe(true);p.onUnload();});
+      25 |   it.each(['registration_required','link_required'] as const)('202 %s 导航仅传目的地，proof 不进入页面 data/URL',async next=>{
+
+      at Object.<anonymous> (tests/component/wechat-auth-pages.test.ts:22:252)
+
+  ● 真实原生授权入口与确认页面状态 › 未审核协议不能通过虚拟 checkbox 伪装同意
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      50 |   });
+      51 |   it('确认页没有有效证明时禁止从查询参数伪造注册',()=>{const p=host(confirm);p.onLoad({proof_token:'forged',next:'booking'});expect(p.data.hasProof).toBe(false);expect(p.data.accepted).toBe(false);expect(JSON.stringify(p.data)).not.toContain('forged');p.onUnload();});
+    > 52 |   it('未审核协议不能通过虚拟 checkbox 伪装同意',()=>{jest.spyOn(wechatPhoneBridge,'snapshot').mockReturnValue({state:'registration_required',hasProof:true,proofSeconds:200,seconds:0,busy:false,message:'',consentVersion:'client-account-v1'});const p=host(confirm);p.onLoad({});p.onConsent({detail:{value:['confirm']}});expect(p.data.policyApproved).toBe(false);expect(p.data.accepted).toBe(false);expect(p.data.policyText).toBe('');p.onUnload();});
+         |                                                                                                                                                                                                                                                                                                                                              ^
+      53 |   it('旧账户无密码明确要求支持，不触发后端调用',()=>{const p=host(confirm);p.onLoad({});const post=jest.spyOn(wechatPhoneBridge,'confirm');p.data.password='private-password';p.onSupport();expect(p.data.support).toBe(true);expect(p.data.message).toContain('不会自动合并或换绑');expect(p.data.password).toBe('');expect(post).not.toHaveBeenCalled();p.onUnload();});
+      54 |   it('密码提交前清空页面绑定，隐藏与卸载也清空',async()=>{const p=host(confirm);p.onLoad({});p.data.kind='link';p.data.identifier='13800138000';p.data.password='private-password';p.data.accepted=true;const check=jest.spyOn(wechatPhoneBridge,'confirm').mockImplementation(async()=>{expect(p.data.password).toBe('');});await p.onConfirm();expect(check).toHaveBeenCalledWith('link',expect.objectContaining({identifier:'13800138000',password:'private-password',accepted:true}));p.data.password='later-private';p.onHide();expect(p.data.password).toBe('');expect(p.data.accepted).toBe(false);p.onUnload();});
+      55 |   it('原生授权/密码与显式同意 WXML 事件均存在',()=>{const base=path.resolve(__dirname,'../../miniprogram/pages');const a=fs.readFileSync(path.join(base,'login/login.wxml'),'utf8'),b=fs.readFileSync(path.join(base,'wechat-confirm/wechat-confirm.wxml'),'utf8');expect(a).toContain("'getPhoneNumber'");expect(a).toContain('phoneRequired && accepted');expect(a).toContain('bindgetphonenumber="onGetPhoneNumber"');expect(a).not.toContain('id="sms-login-entry"');expect(a).toContain('bindtap="onMain"');expect(a).toContain('一键注册/登录');expect(a).toContain('短信验证码登录');expect(b).toContain('password value="{{password}}"');expect(b).toContain('checked="{{accepted}}"');expect(b).toContain('!policyApproved');});
+
+      at Object.<anonymous> (tests/component/wechat-auth-pages.test.ts:52:334)
+
+FAIL tests/component/customer-delivery-pages.test.ts
+  ● M5原生页面与发布入口 › 显示名清洗，页面不传播storage_key或原始文件路径
+
+    TypeError: Cannot read properties of undefined (reading 'name')
+
+       8 |   it('权限失败结束加载且不生成交付目录',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.__visible=true;host.data.id=103;jest.spyOn(runtime,'verifyDeliveryOrder').mockResolvedValue(false);const open=jest.spyOn(runtime.deliveryList,'open');await host.onRefresh();expect(open).not.toHaveBeenCalled();expect(host.data.ready).toBe(true);expect(host.data.notice).toContain('不会生成');runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+       9 |   it('离开后迟到核实不能打开旧订单',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.__visible=true;host.data.id=103;let resolve!:(v:boolean)=>void;jest.spyOn(runtime,'verifyDeliveryOrder').mockReturnValue(new Promise<boolean>(r=>resolve=r));const open=jest.spyOn(runtime.deliveryList,'open'),pending=host.onRefresh();host.onHide();resolve(true);await pending;expect(open).not.toHaveBeenCalled();runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+    > 10 |   it('显示名清洗，页面不传播storage_key或原始文件路径',async()=>{const{host,runtime}=page('customer-delivery');host.__alive=true;host.data.id=103;await runtime.deliveryList.open(103);host.renderDelivery();expect(host.data.rows[0].name).toContain('MOCK');expect(Object.keys(host.data.rows[0])).not.toContain('filename');expect(JSON.stringify(host.data.rows)).not.toMatch(/storage_key|wxfile|Authorization/);runtime.deliveryList.dispose();runtime.deliveryDownloads.dispose();});
+         |                                                                                                                                                                                                                     ^
+      11 |   it('相册主动保存、未知结果二次确认与不伪造百分比',()=>{const ui=read('pages/customer-delivery/customer-delivery.wxml');for(const id of ['delivery-download','delivery-save','delivery-clear','delivery-repeat','delivery-more'])expect(ui).toContain(`id="${id}"`);expect(ui).toContain('校验完成前不报告百分比');expect(read('pages/customer-delivery/customer-delivery.ts')).toContain('先检查系统相册');});
+      12 |   it('正式下载与交付预览scope明确分离，不从Photo创建下载',()=>{const source=read('services/delivery-runtime.ts');expect(source).toContain("{kind:'delivery',media_id:file.id,variant:'download'}");expect(source).toContain("{kind:'delivery',media_id:id,variant:'preview',size:1024}");expect(source).not.toContain("kind:'photo'");});
+      13 |   it('没有下载回执、Range、公开URL或任意downloadFile回退',()=>{const source=read('services/delivery-download.ts')+read('services/delivery-runtime.ts');expect(source).not.toMatch(/downloadFile\(|Range:|download-all|record-download|token=|console\.|setStorage/);expect(source).toContain('PRIVATE_DELIVERY_TRANSPORT_BLOCKED');});
+
+      at Object.<anonymous> (tests/component/customer-delivery-pages.test.ts:10:213)
+
+FAIL tests/unit/auth-adapter.test.ts
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › setToken 后 getToken 返回 token
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:26:12)
+
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › clearToken 后 getToken 返回 null
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:32:12)
+
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › M2 暂存 token 不持久化到普通 storage
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:39:12)
+
+  ● AuthAdapter - 鉴权适配器 › getToken / setToken / clearToken › clearToken 从 storage 移除
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:45:12)
+
+  ● AuthAdapter - 鉴权适配器 › isLoggedIn › M2 仅持有 token 不代表 /auth/me 已验证
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:65:12)
+
+  ● AuthAdapter - 鉴权适配器 › isLoggedIn › clearToken 后 isLoggedIn false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:71:12)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › M2 Mock 标记不建立已验证客户会话
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:80:12)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › loginWithMock 返回 token 与 isMock 标记
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:86:27)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › isMockSession 在 mock 登录后 true
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:94:12)
+
+  ● AuthAdapter - 鉴权适配器 › loginWithMock / isMockSession › isMockSession 在普通 token 登录后 false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:100:12)
+
+  ● AuthAdapter - 鉴权适配器 › logout › logout 后 isLoggedIn false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:113:12)
+
+  ● AuthAdapter - 鉴权适配器 › logout › logout 后 getToken 为 null
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:120:12)
+
+  ● AuthAdapter - 鉴权适配器 › logout › logout 后 isMockSession false
+
+    HttpError: 当前构建禁用调试会话入口
+
+      58 |     setToken(token) {
+      59 |         if (!env_1.env.useMock || env_1.env.mode === 'production')
+    > 60 |             throw new http_1.HttpError(0, 'DEBUG_SESSION_DISABLED', '当前构建禁用调试会话入口');
+         |                   ^
+      61 |         this.clearToken();
+      62 |         this.token = token;
+      63 |     }
+
+      at AuthAdapter.setToken (miniprogram/services/auth.js:60:19)
+      at AuthAdapter.loginWithMock (miniprogram/services/auth.js:81:28)
+      at Object.<anonymous> (tests/unit/auth-adapter.test.ts:127:12)
+
+FAIL tests/unit/mock-provider.test.ts
+  ● MockProvider - Mock 数据提供者 › isAvailable › isAvailable() 在 mock 模式下 true
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       6 |     it('isAvailable() 在 mock 模式下 true', () => {
+       7 |       // env.ts 默认 mode='mock'，useMock=true，IS_PRODUCTION=false
+    >  8 |       expect(MockProvider.isAvailable()).toBe(true);
+         |                                          ^
+       9 |     });
+      10 |   });
+      11 |
+
+      at Object.<anonymous> (tests/unit/mock-provider.test.ts:8:42)
+
+  ● MockProvider - Mock 数据提供者 › handleRequest › handleRequest 对 orders 端点返回 OrderListResponse
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      76 |     it('handleRequest 对 orders 端点返回 OrderListResponse', () => {
+      77 |       const result = MockProvider.handleRequest(API_ENDPOINTS.orders.list, 'GET');
+    > 78 |       expect(result).not.toBeNull();
+         |                          ^
+      79 |       expect(result).toHaveProperty('orders');
+      80 |     });
+      81 |
+
+      at Object.<anonymous> (tests/unit/mock-provider.test.ts:78:26)
+
+  ● MockProvider - Mock 数据提供者 › handleRequest › handleRequest 对 profile 端点返回 MockProfile
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      82 |     it('handleRequest 对 profile 端点返回 MockProfile', () => {
+      83 |       const result = MockProvider.handleRequest(API_ENDPOINTS.auth.profile, 'GET');
+    > 84 |       expect(result).not.toBeNull();
+         |                          ^
+      85 |     });
+      86 |   });
+      87 | });
+
+      at Object.<anonymous> (tests/unit/mock-provider.test.ts:84:26)
+
+FAIL tests/unit/order-visual-cases.test.ts
+  ● Mock 订单视觉压力样例 › 只在明确的 Mock 环境启用压力样例
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "MOCK-VISUAL-"
+    Received string:    "mock-order-001"
+
+      28 |
+      29 |   it('只在明确的 Mock 环境启用压力样例', () => {
+    > 30 |     expect(MockProvider.getOrders('long-text').orders[0].id).toContain('MOCK-VISUAL-');
+         |                                                              ^
+      31 |     const original = { mode: env.mode, useMock: env.useMock };
+      32 |     try {
+      33 |       env.mode = 'production'; env.useMock = false;
+
+      at Object.<anonymous> (tests/unit/order-visual-cases.test.ts:30:62)
+
+
+Test Suites: 7 failed, 43 passed, 50 total
+Tests:       24 failed, 966 passed, 990 total
+Snapshots:   0 total
+Time:        14.466 s
+Ran all test suites.
+Test results written to: ..\LensFlow\docs\handoff\wechat-usability-second-round-evidence\full-before-js.json

@@ -17,6 +17,8 @@ from app.schemas.order import (
 )
 from app.services.customer_workflow import order_access
 from app.services.order_state import OrderStateMachine, OrderStatus
+from app.services.retouch_review import CUSTOMER_REVIEW_ACTIONS, RetouchReviewRequired
+from app.services.tenancy import business_scope, require_photographer_capability
 
 router = APIRouter(prefix="/orders", tags=["orders"])
 
@@ -25,7 +27,6 @@ TODO_TEMPLATES = {
     OrderStatus.WAITING_REVIEW: ("review_analysis", "复核 AI 初筛结果"),
     OrderStatus.WAITING_SELECTION: ("publish_selection", "发布客户选片集"),
     OrderStatus.WAITING_RETOUCH: ("start_retouch", "开始修图处理"),
-    OrderStatus.WAITING_DELIVERY: ("upload_delivery", "上传最终成片"),
 }
 
 
@@ -35,10 +36,7 @@ def list_orders(
     db: Session = Depends(get_db),
 ):
     query = db.query(Order)
-    if current_user.role == "client":
-        query = query.filter(Order.client_id == current_user.id)
-    elif current_user.role == "photographer":
-        query = query.filter(Order.photographer_id == current_user.id)
+    query = query.filter(business_scope(db, Order, current_user))
     return query.order_by(Order.created_at.desc()).all()
 
 
@@ -60,6 +58,24 @@ def update_order_status(
     db: Session = Depends(get_db),
 ):
     order = order_access(db, order_id, current_user, lock=True)
+    if (
+        req.action in CUSTOMER_REVIEW_ACTIONS
+        or req.target_status == OrderStatus.WAITING_DELIVERY
+        or (
+            order.status == OrderStatus.WAITING_CLIENT_CONFIRM
+            and req.target_status == OrderStatus.RETOUCHING
+        )
+    ):
+        raise RetouchReviewRequired()
+
+    if current_user.role == "photographer" and req.target_status in (
+        OrderStatus.WAITING_REVIEW,
+        OrderStatus.WAITING_SELECTION,
+        OrderStatus.RETOUCHING,
+        OrderStatus.WAITING_CLIENT_CONFIRM,
+        OrderStatus.DELIVERED,
+    ):
+        require_photographer_capability(db, current_user, order.company_id)
     # Selection submission must validate membership/quota and create domain tasks.
     if current_user.role == "client" and req.target_status == OrderStatus.WAITING_RETOUCH:
         raise ConflictException("Use the selection submission endpoint")
@@ -119,7 +135,7 @@ def get_order_timeline(
     timelines = (
         db.query(OrderTimeline)
         .filter(OrderTimeline.order_id == order_id)
-        .order_by(OrderTimeline.created_at.desc())
+        .order_by(OrderTimeline.created_at.desc(), OrderTimeline.id.desc())
         .all()
     )
     return timelines

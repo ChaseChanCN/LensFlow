@@ -1,0 +1,7 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "6fc2119c428f\n",
+  "stderr": "",
+  "reason": "Replacing slow network download with verified offline wheels; original failure preserved"
+}

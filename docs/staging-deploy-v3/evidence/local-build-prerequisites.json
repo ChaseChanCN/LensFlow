@@ -1,0 +1,17 @@
+{
+  "docker_available": true,
+  "source_before_auth_patch": "a06d0efb9e92e95bc8ddc831996023132779f737d11544c803d6376578a8c647",
+  "source_files": 159,
+  "dockerfile_sha256": "b26b3d06fa44369b2b77f5610f885c289832ed6569c403be7ebd27cf5101ff4f",
+  "requirements_sha256": "a377220bb9bd969f36ee1008525831e0bd0b780027de674303f5fae911a700bb",
+  "wheel_count": 53,
+  "memory": {
+    "total": 16992018432,
+    "available": 2773737472
+  },
+  "disk": {
+    "total": 254688026624,
+    "used": 213623418880,
+    "free": 41064607744
+  }
+}

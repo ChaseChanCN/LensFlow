@@ -1,0 +1,16 @@
+{
+  "A": {
+    "recorded": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+    "recomputed": {
+      "POSIX_PATH_ORDER": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+      "WINDOWS_PATH_ORDER": "101d5970fc4efbb51d57b9226ca7e98026b87952da57a6f556a60699e6a13fc7"
+    }
+  },
+  "B": {
+    "recorded": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5",
+    "recomputed": {
+      "POSIX_PATH_ORDER": "c133644158e5b157e9477bafd8dc71355f9473a3c218b0187dcf032f0b42c266",
+      "WINDOWS_PATH_ORDER": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5"
+    }
+  }
+}

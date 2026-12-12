@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Chase\Desktop\LensFlow\backend\scripts\m2_r1_postgres.py", line 533, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "C:\Users\Chase\Desktop\LensFlow\backend\scripts\m2_r1_postgres.py", line 27, in main
+    import psycopg2
+ModuleNotFoundError: No module named 'psycopg2'

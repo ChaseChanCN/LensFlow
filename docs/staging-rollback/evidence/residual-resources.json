@@ -1,0 +1,13 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_AUTHORIZATION_REQUIRED",
+  "source": null,
+  "collectedAt": null,
+  "liveVerification": false,
+  "residueStatus": "ROLLBACK_RESIDUE_UNKNOWN",
+  "observations": null,
+  "legacyDirectoryLocatorOnly": "/opt/lensflow-staging-s1-20261024",
+  "globalAbsenceProven": false,
+  "cleanupNeed": "NOT_VERIFIED",
+  "cleanupAuthorized": false
+}

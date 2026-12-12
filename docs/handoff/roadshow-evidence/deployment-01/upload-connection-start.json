@@ -1,0 +1,7 @@
+{
+  "startedAt": "2026-11-03T04:04:53.450521+00:00",
+  "connectionNumber": 1,
+  "timeoutSeconds": 900,
+  "scopeSHA256": "f87d3b9a98aae537333ec235adb68b6860dc473c2de2a4d39d8a3880600820cc",
+  "automaticRetry": false
+}

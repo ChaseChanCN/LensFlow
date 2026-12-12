@@ -1,0 +1,392 @@
+E501 Line too long (101 > 100)
+  --> app\api\private_auth.py:45:101
+   |
+43 |                     headers["WWW-Authenticate"] = "Bearer"
+44 |                 return JSONResponse(status_code=caught.status_code, headers=headers, content={
+45 |                     "code": "UNAUTHORIZED" if caught.status_code == 401 else "AUTH_REQUEST_REJECTED",
+   |                                                                                                     ^
+46 |                     "message": "Authentication required" if caught.status_code == 401 else "Authentication request rejected",
+47 |                     "detail": "",
+   |
+
+E501 Line too long (125 > 100)
+  --> app\api\private_auth.py:46:101
+   |
+44 |                 return JSONResponse(status_code=caught.status_code, headers=headers, content={
+45 |                     "code": "UNAUTHORIZED" if caught.status_code == 401 else "AUTH_REQUEST_REJECTED",
+46 |                     "message": "Authentication required" if caught.status_code == 401 else "Authentication request rejected",
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+47 |                     "detail": "",
+48 |                 })
+   |
+
+E501 Line too long (108 > 100)
+  --> app\api\private_auth.py:50:87
+   |
+48 |                 })
+49 |             except Exception:
+50 |                 error = AppException(self.unavailable_code, "认证结果未能确认，请安全重试", status_code=503)
+   |                                                                                                     ^^^^^^^^
+51 |             headers = {"Cache-Control": "private, no-store", "Vary": "Authorization"}
+52 |             if error.status_code == 429 and isinstance(error.detail, dict):
+   |
+
+E501 Line too long (103 > 100)
+   --> app\api\v1\auth.py:110:101
+    |
+108 | def request_sms_code(
+109 |     req: SmsCodeRequest, request: Request, db: Session = Depends(get_db),
+110 |     device: str | None = Header(default=None, alias="X-Device-ID", pattern=r"^[A-Za-z0-9._-]{8,128}$"),
+    |                                                                                                     ^^^
+111 | ):
+112 |     # Use the ASGI peer; never trust a caller's arbitrary X-Forwarded-For/body IP.
+    |
+
+E501 Line too long (103 > 100)
+   --> app\api\v1\auth.py:114:101
+    |
+112 |     # Use the ASGI peer; never trust a caller's arbitrary X-Forwarded-For/body IP.
+113 |     return sms_auth.request_code(
+114 |         db, req.phone, req.purpose, request.client.host if request.client else "unknown", device=device
+    |                                                                                                     ^^^
+115 |     )
+    |
+
+E501 Line too long (105 > 100)
+  --> app\api\v1\wechat_auth.py:60:101
+   |
+58 |                 return JSONResponse(status_code=caught.status_code,
+59 |                     headers={"Cache-Control": "private, no-store", "Vary": "Authorization"},
+60 |                     content={"code": "UNAUTHORIZED", "message": "Authentication required", "detail": ""})
+   |                                                                                                     ^^^^^
+61 |             except Exception:
+62 |                 # Debug mode must not reflect SQL, request credentials, or provider exceptions.
+   |
+
+E501 Line too long (101 > 100)
+   --> app\api\v1\wechat_auth.py:120:91
+    |
+118 |     issued = decode_access_token(token).get("iat")
+119 |     if type(issued) is not int or not 0 <= time.time() - issued <= 300:
+120 |         raise AppException("AUTH_REAUTHENTICATION_REQUIRED", "请重新登录后确认关联", status_code=401)
+    |                                                                                                     ^
+121 |     return token_response(wechat_auth.link_authenticated(db, req, current_user, peer(request)))
+    |
+
+E501 Line too long (107 > 100)
+  --> app\schemas\wechat_auth.py:35:101
+   |
+33 | class WechatLoginRequest(BaseModel):
+34 |     model_config = ConfigDict(extra="forbid")
+35 |     login_code: PlatformCode = Field(description="A fresh wx.login code; never a phone authorization code")
+   |                                                                                                     ^^^^^^^
+
+E501 Line too long (124 > 100)
+  --> app\services\sms_auth.py:93:101
+   |
+91 |     if (
+92 |         db.query(SmsChallenge.id)
+93 |         .filter(SmsChallenge.phone == phone, SmsChallenge.created_at > now - timedelta(seconds=settings.sms_resend_seconds))
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+94 |         .first()
+95 |     ):
+   |
+
+E501 Line too long (129 > 100)
+   --> app\services\sms_auth.py:125:101
+    |
+123 |             "SMS_SEND_UNCERTAIN" if exc.uncertain else "SMS_SEND_FAILED",
+124 |             "短信发送结果尚未确认，请勿重复点击" if exc.uncertain else "短信发送失败，请稍后重试",
+125 |             detail={"challenge_id": cid, "expires_in": settings.sms_code_ttl_seconds, "retry_after": settings.sms_resend_seconds}
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+126 |             if exc.uncertain
+127 |             else {"retry_after": settings.sms_resend_seconds},
+    |
+
+E501 Line too long (101 > 100)
+   --> app\services\sms_auth.py:133:101
+    |
+131 |         update(SmsChallenge)
+132 |         .where(SmsChallenge.id == cid)
+133 |         .values(state="sent", expires_at=utcnow() + timedelta(seconds=settings.sms_code_ttl_seconds))
+    |                                                                                                     ^
+134 |     )
+135 |     db.commit()
+    |
+
+E501 Line too long (104 > 100)
+  --> app\services\sms_provider.py:56:101
+   |
+54 | def require_config():
+55 |     if settings.sms_provider == "mock":
+56 |         if settings.app_env != "test" or not settings.sms_enabled or len(settings.sms_code_pepper) < 32:
+   |                                                                                                     ^^^^
+57 |             raise AppException("SMS_NOT_CONFIGURED", "短信服务尚未配置", status_code=503)
+58 |     else:
+   |
+
+E501 Line too long (103 > 100)
+  --> scripts\m2_integration_server.py:59:101
+   |
+57 |         from app.services.customer_workflow import utcnow
+58 |
+59 |         if Path(engine.url.database).resolve() != folder / "test.sqlite" or settings.app_env != "test":
+   |                                                                                                     ^^^
+60 |             raise RuntimeError("Harness isolation failed before DDL")
+61 |         command.upgrade(Config(str(root / "backend/alembic.ini")), "head")
+   |
+
+E501 Line too long (104 > 100)
+  --> scripts\m2_integration_server.py:62:101
+   |
+60 |             raise RuntimeError("Harness isolation failed before DDL")
+61 |         command.upgrade(Config(str(root / "backend/alembic.ini")), "head")
+62 |         codes = {name: secrets.token_hex(24) for name in ("existingCode", "restoreCode", "unknownCode")}
+   |                                                                                                     ^^^^
+63 |         used, lock = set(), threading.Lock()
+64 |         class WechatFixture:
+   |
+
+E501 Line too long (108 > 100)
+  --> scripts\m2_integration_server.py:69:101
+   |
+67 |                 with lock:
+68 |                     if code in used or code not in codes.values():
+69 |                         raise AppException("WECHAT_CODE_INVALID", "Invalid synthetic code", status_code=401)
+   |                                                                                                     ^^^^^^^^
+70 |                     used.add(code)
+71 |                 return "openid-m2-controlled-unknown" if code == codes["unknownCode"] else "openid-m2-controlled-client"
+   |
+
+E501 Line too long (120 > 100)
+  --> scripts\m2_integration_server.py:71:101
+   |
+69 |                         raise AppException("WECHAT_CODE_INVALID", "Invalid synthetic code", status_code=401)
+70 |                     used.add(code)
+71 |                 return "openid-m2-controlled-unknown" if code == codes["unknownCode"] else "openid-m2-controlled-client"
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+72 |         wechat_api.provider = WechatFixture()
+73 |         password = secrets.token_hex(18)
+   |
+
+E501 Line too long (160 > 100)
+  --> scripts\m2_integration_server.py:75:101
+   |
+73 | …
+74 | …
+75 | …ient@example.com", password_hash=hash_password(password), role="client", phone="+8613800138000")
+   |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+76 | …
+77 | …
+   |
+
+E501 Line too long (114 > 100)
+  --> scripts\m2_integration_server.py:81:101
+   |
+79 |             db.add(WechatIdentity(appid=settings.wechat_app_id,
+80 |                 openid_digest=wechat_auth.digest("openid", "openid-m2-controlled-client"),
+81 |                 user_id=user.id, created_at=utcnow(), consented_at=utcnow(), consent_version="client-account-v1"))
+   |                                                                                                     ^^^^^^^^^^^^^^
+82 |             db.commit()
+83 |         sock = socket.socket()
+   |
+
+E501 Line too long (105 > 100)
+  --> scripts\m2_integration_server.py:96:101
+   |
+94 |                 super().send_code(phone, code, purpose, challenge_id)
+95 |                 with state_lock:
+96 |                     state["latestMockSms"] = {"phone": phone, "code": code, "challenge_id": challenge_id,
+   |                                                                                                     ^^^^^
+97 |                                               "purpose": purpose, "expires_at": time.time() + settings.sms_code_ttl_seconds}
+98 |                     write_control()
+   |
+
+E501 Line too long (124 > 100)
+  --> scripts\m2_integration_server.py:97:101
+   |
+95 |                 with state_lock:
+96 |                     state["latestMockSms"] = {"phone": phone, "code": code, "challenge_id": challenge_id,
+97 |                                               "purpose": purpose, "expires_at": time.time() + settings.sms_code_ttl_seconds}
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^
+98 |                     write_control()
+99 |         sms_provider.mock = CapturingMock()
+   |
+
+E501 Line too long (120 > 100)
+   --> scripts\m2_integration_server.py:100:101
+    |
+ 98 |                     write_control()
+ 99 |         sms_provider.mock = CapturingMock()
+100 |         server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning", access_log=False))
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+101 |         timer = threading.Timer(900, lambda: setattr(server, "should_exit", True))
+102 |         timer.daemon = True
+    |
+
+E501 Line too long (110 > 100)
+  --> tests\test_unified_auth_m2.py:62:101
+   |
+60 |     for environment in ("production", "staging", "development"):
+61 |         monkeypatch.setattr(settings, "app_env", environment)
+62 |         response = client.post("/api/v1/auth/sms/codes", json={"phone": "+8613900139000", "purpose": "login"})
+   |                                                                                                     ^^^^^^^^^^
+63 |         assert response.status_code == 503 and response.json()["code"] == "SMS_NOT_CONFIGURED"
+   |
+
+E501 Line too long (107 > 100)
+  --> tests\test_unified_auth_m2.py:69:101
+   |
+67 | def test_sms_cannot_grant_privileged_role(client, mock_sms, role):
+68 |     request, _ = issue(client, mock_sms)
+69 |     response = client.post("/api/v1/auth/register", json={**request, "name": "not promoted", "role": role})
+   |                                                                                                     ^^^^^^^
+70 |     assert response.status_code == 422
+71 |     assert request["code"] not in response.text
+   |
+
+E501 Line too long (102 > 100)
+  --> tests\test_unified_auth_m2.py:89:101
+   |
+87 |         results = list(pool.map(lambda _: consume(), range(2)))
+88 |     assert sorted(r.status_code for r in results) == [200, 401]
+89 |     assert next(r for r in results if r.status_code == 200).json()["user"]["id"] == data["user"]["id"]
+   |                                                                                                     ^^
+90 |     # A new connection pool/process-local provider instance does not reset the DB tombstone.
+91 |     from app.core.database import engine
+   |
+
+E501 Line too long (119 > 100)
+   --> tests\test_unified_auth_m2.py:104:101
+    |
+102 |     wrong = "000001" if request["code"] != "000001" else "000002"
+103 |     for _ in range(2):
+104 |         assert client.post("/api/v1/auth/register", json={**request, "code": wrong, "name": "test"}).status_code == 401
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^
+105 |     assert client.post("/api/v1/auth/register", json={**request, "name": "test"}).status_code == 401
+106 |     assert client.post("/api/v1/auth/sms/codes", json={"phone": PHONE, "purpose": "register"}).status_code == 429
+    |
+
+E501 Line too long (113 > 100)
+   --> tests\test_unified_auth_m2.py:106:101
+    |
+104 |         assert client.post("/api/v1/auth/register", json={**request, "code": wrong, "name": "test"}).status_code == 401
+105 |     assert client.post("/api/v1/auth/register", json={**request, "name": "test"}).status_code == 401
+106 |     assert client.post("/api/v1/auth/sms/codes", json={"phone": PHONE, "purpose": "register"}).status_code == 429
+    |                                                                                                     ^^^^^^^^^^^^^
+
+E501 Line too long (101 > 100)
+   --> tests\test_unified_auth_m2.py:177:101
+    |
+175 |         db.get(User, registered.json()["user"]["id"]).role = "photographer"
+176 |         db.commit()
+177 |     response = client.post("/api/v1/auth/wechat/login", json={"login_code": wx.pair()["login_code"]})
+    |                                                                                                     ^
+178 |     assert response.status_code == 403
+    |
+
+E501 Line too long (107 > 100)
+   --> tests\test_unified_auth_m2.py:190:101
+    |
+188 |     # Old JWTs remain usable normally, but identity binding needs recent reauthentication.
+189 |     stale = create_access_token(str(data["user"]["id"]), extra={"iat": 1})
+190 |     assert client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(stale)).status_code == 401
+    |                                                                                                     ^^^^^^^
+191 |     bound = client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(data["access_token"]))
+192 |     assert bound.status_code == 200 and bound.json()["user"]["id"] == data["user"]["id"]
+    |
+
+E501 Line too long (104 > 100)
+   --> tests\test_unified_auth_m2.py:191:101
+    |
+189 |     stale = create_access_token(str(data["user"]["id"]), extra={"iat": 1})
+190 |     assert client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(stale)).status_code == 401
+191 |     bound = client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(data["access_token"]))
+    |                                                                                                     ^^^^
+192 |     assert bound.status_code == 200 and bound.json()["user"]["id"] == data["user"]["id"]
+193 |     assert client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(data["access_token"])).status_code == 401
+    |
+
+E501 Line too long (122 > 100)
+   --> tests\test_unified_auth_m2.py:193:101
+    |
+191 |     bound = client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(data["access_token"]))
+192 |     assert bound.status_code == 200 and bound.json()["user"]["id"] == data["user"]["id"]
+193 |     assert client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(data["access_token"])).status_code == 401
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^
+194 |     recovered = client.post("/api/v1/auth/wechat/login", json={"login_code": wx.pair()["login_code"]})
+195 |     assert recovered.status_code == 200 and recovered.json()["user"]["id"] == data["user"]["id"]
+    |
+
+E501 Line too long (102 > 100)
+   --> tests\test_unified_auth_m2.py:194:101
+    |
+192 |     assert bound.status_code == 200 and bound.json()["user"]["id"] == data["user"]["id"]
+193 |     assert client.post("/api/v1/auth/wechat/bind", json=payload, headers=headers(data["access_token"])).status_code == 401
+194 |     recovered = client.post("/api/v1/auth/wechat/login", json={"login_code": wx.pair()["login_code"]})
+    |                                                                                                     ^^
+195 |     assert recovered.status_code == 200 and recovered.json()["user"]["id"] == data["user"]["id"]
+    |
+
+E501 Line too long (101 > 100)
+   --> tests\test_unified_auth_m2.py:202:101
+    |
+200 |     other, _, _ = register(client, mock_sms, phone="+8613900139000")
+201 |     pending = exchange(client, wx)
+202 |     response = client.post("/api/v1/auth/wechat/bind", headers=headers(other["access_token"]), json={
+    |                                                                                                     ^
+203 |         "proof_token": pending.json()["proof_token"], "accept_link": True,
+204 |         "consent_version": "client-account-v1",
+    |
+
+E501 Line too long (112 > 100)
+   --> tests\test_unified_auth_m2.py:221:101
+    |
+219 |         with pytest.raises(ConflictException):
+220 |             grant(db, data["user"]["id"])
+221 |     assert client.get("/api/v1/auth/me", headers=headers(data["access_token"])).json()["role"] == "photographer"
+    |                                                                                                     ^^^^^^^^^^^^
+
+E501 Line too long (114 > 100)
+   --> tests\test_unified_auth_m2.py:226:101
+    |
+224 | def test_auth_validation_never_echoes_secrets(client, mock_sms):
+225 |     secret = "private-synthetic-auth-value"
+226 |     response = client.post("/api/v1/auth/login", json={"phone": PHONE, "code": secret, "challenge_id": "invalid"})
+    |                                                                                                     ^^^^^^^^^^^^^^
+227 |     assert response.status_code == 422 and secret not in response.text
+228 |     assert response.json()["code"] == "AUTH_INVALID_INPUT"
+    |
+
+E501 Line too long (103 > 100)
+   --> tests\test_unified_auth_m2.py:232:101
+    |
+232 | def test_migration_preserves_old_users_and_refuses_to_restore_logged_out_tokens(tmp_path, monkeypatch):
+    |                                                                                                     ^^^
+233 |     from alembic.config import Config
+234 |     from sqlalchemy import create_engine, inspect
+    |
+
+E501 Line too long (108 > 100)
+   --> tests\test_unified_auth_m2.py:244:101
+    |
+242 |     try:
+243 |         with db_engine.begin() as c:
+244 |             c.execute(text("INSERT INTO users(id,name,role,is_active) VALUES(900,'kept','photographer',1)"))
+    |                                                                                                     ^^^^^^^^
+245 |         command.upgrade(config, "head")
+246 |         db_engine.dispose()
+    |
+
+E501 Line too long (111 > 100)
+   --> tests\test_unified_auth_m2.py:250:101
+    |
+248 |         with db_engine.begin() as c:
+249 |             assert c.scalar(text("SELECT role FROM users WHERE id=900")) == "photographer"
+250 |             c.execute(text("INSERT INTO revoked_access_tokens VALUES(:digest,900,:expires,CURRENT_TIMESTAMP)"),
+    |                                                                                                     ^^^^^^^^^^^
+251 |                       {"digest": "d" * 64, "expires": utcnow() + timedelta(hours=1)})
+252 |         with pytest.raises(RuntimeError, match="refusing unsafe downgrade"):
+    |
+
+Found 43 errors (6 fixed, 37 remaining).

@@ -1,0 +1,49 @@
+LF-042–LF-045 exact-version synthetic PostgreSQL repeat
+Local test cluster, loopback only on 127.0.0.1:55047, SCRAM-authenticated
+postgres (PostgreSQL) 16.15 SHA256=8192A1B2E02F9546B4FC775519C5CA719F2BFA1D6A4A7AC6F3258C5E4DA39E5D
+initdb (PostgreSQL) 16.15 SHA256=98B243B81A86747112BC1D314BCC5775300623B91E4E243D71D945E3F857EA5A
+psql (PostgreSQL) 16.15 SHA256=53B009551F935194B98F2C53E490693B39B765FF59AEAE0CD0080281B1E55465
+pg_ctl (PostgreSQL) 16.15 SHA256=43146839D9AF8C1EDDF05A05D451D502AF5BD0FB93DB604B6691B5A22F6331F8
+pg_isready (PostgreSQL) 16.15 SHA256=6903D613D37B2A973D7D719386EDC2B59FF5737029D106065759FAD303551942
+pg_dump (PostgreSQL) 16.15 SHA256=85443FE2ED9184DC899E81D33AE36D7D9A012AF81CF9F8BADBF6E20BAFD016D2
+pg_restore (PostgreSQL) 16.15 SHA256=F89672637AF3FCF01F85B3C8B88CDC5876BEACA58E9B0A9F45038CFEFA3C9C5D
+The files belonging to this database system will be owned by user "Chase".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory C:/Users/Chase/Desktop/LensFlow/.agentwork/lf045-pg1615-145ae41b9604413598fd3e7b9497ee9a/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... windows
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Asia/Shanghai
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+
+Sync to disk skipped.
+The data directory might become corrupt if the operating system crashes.
+
+Success. You can now start the database server using:
+
+    ^"C^:^\Users^\Chase^\Desktop^\LensFlow^\^.agentwork^\pg1615^-runtime^\pgsql^\bin^\pg^_ctl^" -D ^"C^:^\Users^\Chase^\Desktop^\LensFlow^\^.agentwork^\lf045^-pg1615^-145ae41b9604413598fd3e7b9497ee9a^\data^" -l logfile start
+
+Verified task-owned PostgreSQL 16.15, server_version_num=160015, matching process, data directory, port and role
+LF042 exit=0 selected=16 passed=16 expected=16 selectionMatches=True evidence=pg1615-lf042.txt
+LF042 disposable databases remaining: 0
+LF043 same passed node IDs as the prior 20-case suite: False
+LF043 exit=0 selected=20 passed=20 expected=20 selectionMatches=False evidence=pg1615-lf043.txt
+LF043 disposable databases remaining: 0
+LF044 exit=0 selected=33 passed=33 expected=33 selectionMatches=True evidence=pg1615-lf044.txt
+LF044 disposable databases remaining: 0
+LF045 exit=0 selected=1 passed=1 expected=1 selectionMatches=True evidence=pg1615-lf045.txt
+LF045 disposable databases remaining: 0
+waiting for server to shut down.... done
+server stopped
+Owned postmaster stopped: True
+Owned cluster directory removed
+Exit: 1

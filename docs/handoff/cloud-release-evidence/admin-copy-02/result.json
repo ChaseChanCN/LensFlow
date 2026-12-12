@@ -1,0 +1,12 @@
+{
+  "status": "NOT_VERIFIED",
+  "sourcePromoted": false,
+  "sourceMigrated": false,
+  "servicesReplaced": false,
+  "connectionClosed": true,
+  "calls": {
+    "status": 2,
+    "authenticate": 0
+  },
+  "at": "2026-11-11T05:10:54.270313+00:00"
+}

@@ -1,0 +1,15 @@
+backend\app\core\staging.py:73:101: E501 Line too long (102 > 100)
+backend\scripts\m2_r1_postgres.py:86:101: E501 Line too long (165 > 100)
+backend\scripts\m2_r1_postgres.py:183:101: E501 Line too long (108 > 100)
+backend\scripts\m2_r1_postgres.py:189:101: E501 Line too long (116 > 100)
+backend\scripts\m2_r1_postgres.py:194:101: E501 Line too long (116 > 100)
+backend\scripts\m2_r1_postgres.py:234:9: I001 [*] Import block is un-sorted or un-formatted
+backend\scripts\m2_r1_postgres.py:363:101: E501 Line too long (170 > 100)
+backend\scripts\m2_r1_postgres.py:368:101: E501 Line too long (119 > 100)
+scripts\m2_r1_release.py:12:21: F401 [*] `pathlib.Path` imported but unused
+scripts\m2_r1_release.py:43:21: PLW1510 `subprocess.run` without explicit `check` argument
+scripts\m2_r1_release.py:50:17: PLW1510 `subprocess.run` without explicit `check` argument
+scripts\m2_r1_release.py:96:22: PLW1510 `subprocess.run` without explicit `check` argument
+scripts\m2_r1_release.py:197:12: BLE001 Do not catch blind exception: `Exception`
+Found 13 errors.
+[*] 2 fixable with `--fix`.

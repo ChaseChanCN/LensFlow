@@ -1,0 +1,17 @@
+{
+  "id": "ROADSHOW-L3-01",
+  "approved": true,
+  "recordedAt": "2026-11-03T03:48:12+00:00",
+  "issuedAt": "2026-11-03T03:48:12+00:00",
+  "expiresAt": "2026-11-03T07:43:12+00:00",
+  "scopeSHA256": "f87d3b9a98aae537333ec235adb68b6860dc473c2de2a4d39d8a3880600820cc",
+  "maxSSHConnections": 2,
+  "uploadTimeoutSeconds": 900,
+  "executeTimeoutSeconds": 1800,
+  "automaticRetry": false,
+  "pilotId": "roadshow-35ba45d1b87ff3b6",
+  "smsLimit": 2,
+  "wechatRequestLimit": 20,
+  "wechatPhoneLimit": 0,
+  "webPublicationApproved": false
+}

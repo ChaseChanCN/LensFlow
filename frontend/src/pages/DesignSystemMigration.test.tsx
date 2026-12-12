@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { AxiosError } from 'axios'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
@@ -21,6 +22,7 @@ import * as selections from '@/api/selections'
 import * as deliveries from '@/api/deliveries'
 import * as retouch from '@/api/retouch'
 
+vi.mock('@/components/business/useBusinessSession', () => ({ useBusinessSession: () => ({ data: { company: { id: 3, status: 'approved' }, membership: { role: 'photographer', status: 'active' }, legacy_access_available: false } }) }))
 vi.mock('@/api/bookings', () => ({ createBooking: vi.fn(), getBooking: vi.fn(), listBookings: vi.fn(), updateBooking: vi.fn(), cancelBooking: vi.fn(), confirmBooking: vi.fn() }))
 vi.mock('@/api/orders', () => ({ getOrder: vi.fn(), listOrders: vi.fn(), getOrderTimeline: vi.fn(), updateOrderStatus: vi.fn() }))
 vi.mock('@/api/photos', () => ({ listPhotos: vi.fn(), uploadPhoto: vi.fn(), deletePhoto: vi.fn(), getAnalysis: vi.fn(), reviewAnalysis: vi.fn() }))
@@ -91,11 +93,11 @@ describe('P4 booking migration', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('预约加载失败')
     await user.click(screen.getByRole('button',{name:'重试'})); expect(await screen.findByRole('button',{name:'修改详情'})).toBeInTheDocument()
   })
-  it.each(['client','photographer'] as const)('guards the %s booking action while pending', async role=>{
-    setRole(role); const pending=deferred<typeof booking>()
+  it('guards the business booking confirmation while pending', async ()=>{
+    setRole('photographer'); const pending=deferred<typeof booking>()
     vi.mocked(bookings.cancelBooking).mockReturnValue(pending.promise); vi.mocked(bookings.confirmBooking).mockReturnValue(pending.promise)
     const {user}=setup(<BookingDetailPage/>,'/bookings/5','/bookings/:id')
-    const action=await screen.findByRole('button',{name:role==='client'?'取消预约':'确认预约'}); await user.click(action)
+    const action=await screen.findByRole('button',{name:'确认预约 #5'}); await user.click(action)
     expect(action).toBeDisabled(); expect(action).toHaveAttribute('aria-busy','true')
     await act(async()=>pending.reject(new Error('操作失败')))
     expect(await screen.findByRole('alert')).toHaveTextContent('操作失败')
@@ -103,6 +105,31 @@ describe('P4 booking migration', () => {
 })
 
 describe('P4 photographer migration',()=>{
+  it('routes formal delivery through its page rather than directly marking the order delivered', async()=>{
+    setRole('photographer')
+    vi.mocked(orders.getOrder).mockResolvedValue({...order,status:'WAITING_DELIVERY'})
+    const {user}=setup(<OrderDetailPage/>,'/orders/1','/orders/:id')
+    expect(await screen.findByText('待交付')).toBeInTheDocument()
+    await user.click(screen.getByRole('button',{name:'前往正式交付'}))
+    expect(screen.getByRole('heading',{name:'导航目标'})).toBeInTheDocument()
+    expect(orders.updateOrderStatus).not.toHaveBeenCalled()
+  })
+  it('embeds the photographer photo manager outside the upload lifecycle stage',async()=>{
+    setRole('photographer')
+    vi.mocked(orders.getOrder).mockResolvedValue({...order,status:'CONFIRMED'})
+    setup(<OrderDetailPage/>,'/orders/1','/orders/:id')
+    expect(await screen.findByRole('heading',{name:'照片管理'})).toBeInTheDocument()
+    const upload=screen.getByRole('button',{name:/点击选择 JPEG 照片/})
+    const edit=screen.getByRole('button',{name:'进入修图'})
+    expect(upload.compareDocumentPosition(edit)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.getByRole('heading',{name:'订单图库'})).toBeInTheDocument()
+  })
+  it.each([[403,'没有权限访问此订单'],[404,'订单不存在']])('explains order access status %i before mounting photo management',async(status,title)=>{
+    vi.mocked(orders.getOrder).mockRejectedValue(Object.assign(new AxiosError('failed'),{response:{status}}))
+    setup(<OrderDetailPage/>,'/orders/1','/orders/:id')
+    expect(await screen.findByRole('alert')).toHaveTextContent(title)
+    expect(screen.queryByRole('button',{name:'进入修图'})).not.toBeInTheDocument()
+  })
   it('protects order status transitions and invalidates related queries',async()=>{
     vi.mocked(orders.getOrder).mockResolvedValue({...order,status:'CONFIRMED'})
     const pending=deferred<typeof order>(); vi.mocked(orders.updateOrderStatus).mockReturnValue(pending.promise)
@@ -205,15 +232,13 @@ describe('P4 client and collaboration migration',()=>{
     vi.mocked(deliveries.getDelivery).mockResolvedValue(delivery); await act(async()=>pending.resolve(delivery))
     expect(await screen.findByRole('button',{name:'下载成片'})).toBeInTheDocument(); expect(invalidate).toHaveBeenCalledWith({queryKey:['order','1']})
   })
-  it('submits nonempty client feedback and confirms all retouch tasks',async()=>{
-    vi.mocked(retouch.listRetouchTasks).mockResolvedValue([task]); const feedback=deferred<Awaited<ReturnType<typeof retouch.createFeedback>>>(); vi.mocked(retouch.createFeedback).mockReturnValue(feedback.promise)
-    vi.mocked(retouch.confirmAllRetouch).mockResolvedValue(task)
-    const {user}=setup(<RetouchPage/>,'/orders/1/retouch','/orders/:id/retouch')
-    const text=await screen.findByLabelText('任务 #6 反馈意见'); const submit=screen.getByRole('button',{name:'提交反馈'}); expect(submit).toBeDisabled()
-    await user.type(text,'请调亮'); await user.click(submit); expect(submit).toHaveAttribute('aria-busy','true')
-    expect(retouch.createFeedback).toHaveBeenCalledExactlyOnceWith(6,'请调亮'); await act(async()=>feedback.reject(new Error('反馈失败')))
-    expect(await screen.findByRole('alert')).toHaveTextContent('反馈失败')
-    await user.click(screen.getByRole('button',{name:'确认全部修图'})); expect(retouch.confirmAllRetouch).toHaveBeenCalledExactlyOnceWith(1)
+  it('keeps customer retouch feedback and confirmation in native clients', async()=>{
+    setRole('photographer'); vi.mocked(retouch.listRetouchTasks).mockResolvedValue([task])
+    setup(<RetouchPage/>,'/orders/1/retouch','/orders/:id/retouch')
+    expect(await screen.findByLabelText('选择任务 #6 预览图')).toBeInTheDocument()
+    expect(screen.queryByRole('button',{name:'提交反馈'})).not.toBeInTheDocument()
+    expect(screen.queryByRole('button',{name:'确认全部修图'})).not.toBeInTheDocument()
+    expect(retouch.createFeedback).not.toHaveBeenCalled(); expect(retouch.confirmAllRetouch).not.toHaveBeenCalled()
   })
   it('provides photographer preview uploading and independent versions error',async()=>{
     setRole('photographer'); vi.mocked(retouch.listRetouchTasks).mockResolvedValue([task]); vi.mocked(retouch.listRetouchVersions).mockRejectedValue(new Error('offline'))

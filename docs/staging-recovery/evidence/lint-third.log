@@ -1,0 +1,20 @@
+E501 Line too long (101 > 100)
+   --> scripts\staging_recovery\finalize_local.py:126:101
+    |
+124 |         raise Refused("WORKSPACE_SCOPE_VIOLATION")
+125 |     files = []
+126 |     for directory in ("docs/staging-recovery", "scripts/staging_recovery", "deploy/staging-recovery",
+    |                                                                                                     ^
+127 |                       "artifacts/staging-recovery"):
+128 |         for path in sorted((ROOT / directory).rglob("*")):
+    |
+
+E501 Line too long (102 > 100)
+   --> scripts\staging_recovery\finalize_local.py:140:101
+    |
+138 |     })
+139 |     return {"status": "RECOVERY_PLAN_COMPLETED", "protectedRoots": len(protected),
+140 |             "scopeViolations": 0, "manifestEntries": len(files), "remoteStatus": "NOT_CHECKED_FROZEN"}
+    |                                                                                                     ^^
+
+Found 2 errors.

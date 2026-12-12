@@ -1,0 +1,310 @@
+E501 Line too long (103 > 100)
+  --> scripts\staging_rollback\assess_database_consistency.py:17:101
+   |
+15 |     result = pg(data.get("catalog", {}))
+16 |     return {"ok": result.get("ok", False), "status": result["status"],
+17 |             "catalogInput": result, "backupStatus": "INPUT_REFERENCE_ONLY" if data.get("backupPresent")
+   |                                                                                                     ^^^
+18 |             is True else "BACKUP_NOT_VERIFIED", "restoreAllowed": False,
+19 |             "migrationAllowed": False, "liveVerification": False,
+   |
+
+E501 Line too long (103 > 100)
+  --> scripts\staging_rollback\assess_staging_placement.py:29:101
+   |
+27 |             "nextAction": choice, "architectureCommitted": False,
+28 |             "options": {
+29 |                 "A": {"name": "LOCAL_DEVELOPMENT_STAGING", "fit": "PREFERRED_FOR_BUILD_AND_REGRESSION",
+   |                                                                                                     ^^^
+30 |                       "runtimeValidated": False, "publicDeviceHTTPS": "REQUIRES_SEPARATE_SOLUTION"},
+31 |                 "B": {"name": "DEDICATED_TEST_STAGING", "fit": "PREFERRED_FOR_PERSISTENT_DEVICE_TESTING",
+   |
+
+E501 Line too long (105 > 100)
+  --> scripts\staging_rollback\assess_staging_placement.py:31:101
+   |
+29 |                 "A": {"name": "LOCAL_DEVELOPMENT_STAGING", "fit": "PREFERRED_FOR_BUILD_AND_REGRESSION",
+30 |                       "runtimeValidated": False, "publicDeviceHTTPS": "REQUIRES_SEPARATE_SOLUTION"},
+31 |                 "B": {"name": "DEDICATED_TEST_STAGING", "fit": "PREFERRED_FOR_PERSISTENT_DEVICE_TESTING",
+   |                                                                                                     ^^^^^
+32 |                       "available": False, "cost": "NOT_QUOTED", "purchaseAuthorized": False},
+33 |                 "C": {"name": "SHARED_LOW_RESOURCE_STAGING", "fit": "NOT_DEFAULT",
+   |
+
+E501 Line too long (103 > 100)
+  --> scripts\staging_rollback\assess_staging_placement.py:35:101
+   |
+33 |                 "C": {"name": "SHARED_LOW_RESOURCE_STAGING", "fit": "NOT_DEFAULT",
+34 |                       "inputPrerequisitesForReview": bool(shared_review), "deployAllowed": False}},
+35 |             "buildOnSharedHostAllowed": False, "remoteLoadTests": "REMOTE_STAGING_LOAD_TESTS_DISABLED",
+   |                                                                                                     ^^^
+36 |             "cloudCreationAllowed": False, "dnsOrAcmeAllowed": False,
+37 |             "deploymentAuthorized": False, "currentRemoteSource": "UNKNOWN_AFTER_ROLLBACK",
+   |
+
+E501 Line too long (104 > 100)
+  --> scripts\staging_rollback\common.py:43:101
+   |
+41 |         return False
+42 |     try:
+43 |         collected, rollback = (instant(info.get(key)) for key in ("collectedAt", "rollbackCompletedAt"))
+   |                                                                                                     ^^^^
+44 |     except ValueError:
+45 |         return False
+   |
+
+E501 Line too long (104 > 100)
+  --> scripts\staging_rollback\common.py:91:101
+   |
+89 |         if not args.input.startswith(OUT + "/") or not args.input.endswith(".json"):
+90 |             raise Refused("RB_PROJECTED_INPUT_PATH_REQUIRED")
+91 |         if args.output and (not args.output.startswith(OUT + "/") or not args.output.endswith(".json")):
+   |                                                                                                     ^^^^
+92 |             raise Refused("RB_OUTPUT_PATH_REQUIRED")
+93 |         if args.output and public_path(ROOT, args.output).exists():
+   |
+
+E501 Line too long (116 > 100)
+  --> scripts\staging_rollback\inspect_expected_residue.py:36:101
+   |
+34 |             if item.get("owner") != OWNER:
+35 |                 return {**unknown, "status": "RESIDUE_IDENTITY_MISMATCH", "stop": True}
+36 |             if item["target"] in CONTAINERS and item.get("state") not in {"running", "exited", "created", "paused"}:
+   |                                                                                                     ^^^^^^^^^^^^^^^^
+37 |                 return unknown
+38 |             if item["target"].startswith(NAMESPACE + "_"):
+   |
+
+E501 Line too long (103 > 100)
+  --> scripts\staging_rollback\inspect_expected_residue.py:42:101
+   |
+40 |                 if item.get("mountpoint") != expected or item.get("composeProject") != NAMESPACE:
+41 |                     return {**unknown, "status": "RESIDUE_IDENTITY_MISMATCH", "stop": True}
+42 |     return {"ok": True, "status": "PARTIAL_ROLLBACK_RESIDUE" if present else "CLEAN_ROLLBACK_OBSERVED",
+   |                                                                                                     ^^^
+43 |             "classificationScope": "OFFLINE_INPUT_ONLY_LIMITED_TO_CHECKED_SCOPE",
+44 |             "checkedScope": approved, "presentInInput": present,
+   |
+
+E501 Line too long (109 > 100)
+  --> scripts\staging_rollback\tests\test_rollback_safety.py:44:101
+   |
+42 |     point = (NOW - timedelta(days=1)).isoformat()
+43 |     result.update(userReportedRollback=True, postSnapshotWritesPreserved=True,
+44 |         scope={"type": "all_disks_snapshot", "receiptId": "synthetic-receipt", "diskInventoryComplete": True,
+   |                                                                                                     ^^^^^^^^^
+45 |                "snapshotCreatedAt": point, "instanceBefore": "i-synthetic-new", "instanceAfter": "i-synthetic-new",
+46 |                "publicIpBefore": "192.0.2.1", "publicIpAfter": "192.0.2.1",
+   |
+
+E501 Line too long (115 > 100)
+  --> scripts\staging_rollback\tests\test_rollback_safety.py:45:101
+   |
+43 |     result.update(userReportedRollback=True, postSnapshotWritesPreserved=True,
+44 |         scope={"type": "all_disks_snapshot", "receiptId": "synthetic-receipt", "diskInventoryComplete": True,
+45 |                "snapshotCreatedAt": point, "instanceBefore": "i-synthetic-new", "instanceAfter": "i-synthetic-new",
+   |                                                                                                     ^^^^^^^^^^^^^^^
+46 |                "publicIpBefore": "192.0.2.1", "publicIpAfter": "192.0.2.1",
+47 |                "hostKeyBefore": "SYNTHETIC_KEY_A", "hostKeyAfter": "SYNTHETIC_KEY_A",
+   |
+
+E501 Line too long (102 > 100)
+  --> scripts\staging_rollback\tests\test_rollback_safety.py:49:101
+   |
+47 |                "hostKeyBefore": "SYNTHETIC_KEY_A", "hostKeyAfter": "SYNTHETIC_KEY_A",
+48 |                "hostKeyIndependentlyVerified": True,
+49 |                "disks": [{"id": "d-system", "role": "system", "rolledBack": True, "stateAsOf": point},
+   |                                                                                                     ^^
+50 |                          {"id": "d-data", "role": "data", "rolledBack": True, "stateAsOf": point}]},
+51 |         serviceRecoveryPoints={"website": point, "mysql": point, "mail": point})
+   |
+
+E501 Line too long (106 > 100)
+  --> scripts\staging_rollback\tests\test_rollback_safety.py:59:101
+   |
+57 |     result["services"] = {name: {"identity": "synthetic-" + name, "health": "VERIFIED_HEALTHY",
+58 |                           "userConfirmed": True} for name in ("website", "mysql", "mail", "ssh")}
+59 |     result["services"]["website"].update(httpsChecked=True, responseChecked=True, keyFunctionChecked=True)
+   |                                                                                                     ^^^^^^
+60 |     return result
+   |
+
+E501 Line too long (103 > 100)
+   --> scripts\staging_rollback\tests\test_rollback_safety.py:135:101
+    |
+133 |     assert "SERVICE_DATA_RECOVERY_POINT_MISMATCH" in result["risks"]
+134 |     assert result["stopDeploymentPreparation"] and not result["actualDataLossConfirmed"]
+135 |     assert placement({"rollbackEvidence": data}, NOW)["nextAction"] == "COMPLETE_REMOTE_BASELINE_FIRST"
+    |                                                                                                     ^^^
+
+E501 Line too long (108 > 100)
+   --> scripts\staging_rollback\tests\test_rollback_safety.py:150:101
+    |
+148 |     result = services(data, NOW)
+149 |     assert result["status"] == "EXISTING_SERVICES_RECOVERY_PRIORITY"
+150 |     assert placement({"serviceEvidence": data}, NOW)["nextAction"] == "PRIORITIZE_EXISTING_SERVICE_RECOVERY"
+    |                                                                                                     ^^^^^^^^
+
+E501 Line too long (108 > 100)
+   --> scripts\staging_rollback\tests\test_rollback_safety.py:153:101
+    |
+153 | @pytest.mark.parametrize("field,value", [("identity", ""), ("health", "unknown"), ("userConfirmed", False)])
+    |                                                                                                     ^^^^^^^^
+154 | def test_service_identity_and_confirmation_required(field, value):
+155 |     data = healthy()
+    |
+
+E501 Line too long (103 > 100)
+   --> scripts\staging_rollback\tests\test_rollback_safety.py:227:101
+    |
+225 |     assert not database({}, NOW)["ok"]
+226 |     data = record()
+227 |     data.update(serviceRecoveryPointsMatched=True, catalog=pg_record()["payload"], backupPresent=False)
+    |                                                                                                     ^^^
+228 |     result = database(data, NOW)
+229 |     assert result["ok"] and result["backupStatus"] == "BACKUP_NOT_VERIFIED"
+    |
+
+E501 Line too long (129 > 100)
+   --> scripts\staging_rollback\tests\test_rollback_safety.py:280:101
+    |
+278 |     windows = source_hash(contents, "LEGACY_S1_FOUR_DIRECTORIES", "WINDOWS_PATH_ORDER")
+279 |     assert posix != windows
+280 |     assert source_hash(contents, "S1R_CAPSULE_SOURCE_V1") == source_hash(contents, "S1R_CAPSULE_SOURCE_V1", "WINDOWS_PATH_ORDER")
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+281 |     with pytest.raises(ValueError):
+282 |         source_hash(contents, "unknown")
+    |
+
+E501 Line too long (102 > 100)
+  --> scripts\staging_rollback\validate_build_separation.py:22:101
+   |
+20 |             or not SHA.fullmatch(str(data.get("archiveSHA256", "")))):
+21 |         return {"ok": False, "status": "ARTIFACT_LINEAGE_REQUIRED"}
+22 |     if data["sourceAlgorithm"] == "LEGACY_S1_FOUR_DIRECTORIES" and data.get("legacyOrdering") not in {
+   |                                                                                                     ^^
+23 |             "POSIX_PATH_ORDER", "WINDOWS_PATH_ORDER"}:
+24 |         return {"ok": False, "status": "LEGACY_ORDERING_REQUIRED"}
+   |
+
+E501 Line too long (110 > 100)
+  --> scripts\staging_rollback\validate_legacy_services.py:19:101
+   |
+17 |         if (not isinstance(item, dict)
+18 |                 or not re.fullmatch(r"[A-Za-z0-9_.:-]{1,128}", str(item.get("identity", "")))
+19 |                 or item.get("health") not in {"VERIFIED_HEALTHY", "DEGRADED", "UNAVAILABLE", "NOT_VERIFIED"}):
+   |                                                                                                     ^^^^^^^^^^
+20 |             return {"ok": False, "status": "EXISTING_SERVICE_IDENTITIES_REQUIRED"}
+21 |         if item["health"] in {"DEGRADED", "UNAVAILABLE"}:
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:17:101
+   |
+15 |     path = PurePosixPath(name)
+16 |     return (not path.is_absolute() and ".." not in path.parts and ":" not in name
+17 |             and "\\" not in name and not {".runtime", "__pycache__", ".git"}.intersection(path.parts)
+   |                                                                                                     ^
+18 |             and not any(part.startswith(".env") and not part.endswith(".example") for part in path.parts)
+19 |             and path.suffix != ".pyc" and public_source(path))
+   |
+
+E501 Line too long (105 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:18:101
+   |
+16 |     return (not path.is_absolute() and ".." not in path.parts and ":" not in name
+17 |             and "\\" not in name and not {".runtime", "__pycache__", ".git"}.intersection(path.parts)
+18 |             and not any(part.startswith(".env") and not part.endswith(".example") for part in path.parts)
+   |                                                                                                     ^^^^^
+19 |             and path.suffix != ".pyc" and public_source(path))
+   |
+
+E501 Line too long (103 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:27:101
+   |
+25 |         if ordering not in classes:
+26 |             raise ValueError("LEGACY_ORDERING_REQUIRED")
+27 |         names = [name for directory in LEGACY_ROOTS for name in sorted(contents, key=classes[ordering])
+   |                                                                                                     ^^^
+28 |                  if name.startswith(directory + "/")]
+29 |     elif algorithm == "S1R_CAPSULE_SOURCE_V1":
+   |
+
+E501 Line too long (109 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:55:101
+   |
+53 |                 contents[member.name] = stream.read()
+54 |     hashes = {name: source_hash(contents, algorithm, name) for name in
+55 |               ("POSIX_PATH_ORDER", "WINDOWS_PATH_ORDER")} if algorithm == "LEGACY_S1_FOUR_DIRECTORIES" else {
+   |                                                                                                     ^^^^^^^^^
+56 |                   "PORTABLE_SORTED_MEMBER_PATHS": source_hash(contents, algorithm)}
+57 |     matches = [name for name, value in hashes.items() if value == record["sourceSHA"]]
+   |
+
+E501 Line too long (102 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:59:101
+   |
+57 |     matches = [name for name, value in hashes.items() if value == record["sourceSHA"]]
+58 |     return {"ok": bool(matches), "sourceSHA": record["sourceSHA"], "recomputedHashes": hashes,
+59 |             "matchingOrdering": matches, "platformDependentLegacyHash": len(set(hashes.values())) > 1,
+   |                                                                                                     ^^
+60 |             "sourceAlgorithm": algorithm, "archiveSHA256": record["sha256"],
+61 |             "entries": len(contents), "privatePathsPresent": False,
+   |
+
+E501 Line too long (105 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:76:101
+   |
+74 |         versions[name] = inspect_archive(root, record, algorithm)
+75 |         versions[name]["ok"] = versions[name]["ok"] and record["sourceSHA"] == expected
+76 |         versions[name]["historicalStatus"] = "PRE_ROLLBACK_DEPLOYMENT_HISTORY_ONLY" if name == "A" else (
+   |                                                                                                     ^^^^^
+77 |             "LOCAL_PATCH_CANDIDATE_NOT_DEPLOYED")
+78 |     bindings = load(root, "docs/staging-recovery-r2/evidence/local-tool-source-bindings.json")["sourceFiles"]
+   |
+
+E501 Line too long (109 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:78:101
+   |
+76 |         versions[name]["historicalStatus"] = "PRE_ROLLBACK_DEPLOYMENT_HISTORY_ONLY" if name == "A" else (
+77 |             "LOCAL_PATCH_CANDIDATE_NOT_DEPLOYED")
+78 |     bindings = load(root, "docs/staging-recovery-r2/evidence/local-tool-source-bindings.json")["sourceFiles"]
+   |                                                                                                     ^^^^^^^^^
+79 |     changed_tools = [item["file"] for item in bindings
+80 |                      if digest(public_path(root, item["file"])) != item["sha256"]]
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:82:101
+   |
+80 |                      if digest(public_path(root, item["file"])) != item["sha256"]]
+81 |     current = source_sha(root)
+82 |     ok = all(item["ok"] for item in versions.values()) and not changed_tools and current == CANDIDATE
+   |                                                                                                     ^
+83 |     return {"ok": ok,
+84 |             "status": "VERIFIED_LOCAL_SOURCE" if ok else "LOCAL_SOURCE_DRIFT_DETECTED", "versions": versions,
+   |
+
+E501 Line too long (109 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:84:101
+   |
+82 |     ok = all(item["ok"] for item in versions.values()) and not changed_tools and current == CANDIDATE
+83 |     return {"ok": ok,
+84 |             "status": "VERIFIED_LOCAL_SOURCE" if ok else "LOCAL_SOURCE_DRIFT_DETECTED", "versions": versions,
+   |                                                                                                     ^^^^^^^^^
+85 |             "currentLegacyFourDirectorySHA": current,
+86 |             "currentLegacyMatchesB": current == CANDIDATE, "currentToolBindingChanges": changed_tools,
+   |
+
+E501 Line too long (102 > 100)
+  --> scripts\staging_rollback\verify_source_lineage.py:86:101
+   |
+84 |             "status": "VERIFIED_LOCAL_SOURCE" if ok else "LOCAL_SOURCE_DRIFT_DETECTED", "versions": versions,
+85 |             "currentLegacyFourDirectorySHA": current,
+86 |             "currentLegacyMatchesB": current == CANDIDATE, "currentToolBindingChanges": changed_tools,
+   |                                                                                                     ^^
+87 |             "remoteVersion": "UNKNOWN_AFTER_ROLLBACK", "newDeploymentPerformed": False,
+88 |             "currentFilesRestoredOrOverwritten": False,
+   |
+
+Found 31 errors (2 fixed, 29 remaining).

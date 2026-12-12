@@ -1,0 +1,15 @@
+{
+  "approved": true,
+  "planSHA256": "dc27d2451b6dbe314005b6b074134eb01610b4e6829f039ff4af3c29edd9fe05",
+  "scopeSHA256": "444f868bbf8859643660d02d8e03314d478d7a219c526d8f7d751ac4564d2686",
+  "issuedAt": "2026-11-11T11:09:33.278196+00:00",
+  "expiresAt": "2026-11-11T15:09:33.278196+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "sourceMigration": true,
+  "sourceAdministratorGrant": true,
+  "apiReplacement": true,
+  "webPublish": true,
+  "userReference": "User Cloud Release task section1.2 explicitly authorizes necessary ownECS API/Web/config update and compatible source migration after strictbackup/restore. User required realadmin first, rejectedlegacyexception, and personally completed admin-copy03 verified password/permission/logout/relogin. Latest continue requests proceed; new exact oneSSH budget only."
+}

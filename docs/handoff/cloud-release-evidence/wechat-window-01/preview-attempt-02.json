@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUTC": "2026-11-13T03:40:10.169029+00:00",
+  "evidenceLayer": "ROOT_LOCAL_OFFICIAL_WECHAT_CLI_OBSERVATIONS",
+  "observer": "root",
+  "recorder": "member7_status_update",
+  "attemptNumber": 2,
+  "status": "PREVIEW_NOT_GENERATED_CLI_CODE10",
+  "officialCLIPreview": {
+    "attemptCount": 2,
+    "bothResultCodes": 10,
+    "requiresLoginMessageObserved": true,
+    "processExitZeroDoesNotProvePreviewSuccess": true,
+    "previewArtifactGenerated": false
+  },
+  "intermediateLogin": {
+    "userScannedLogin": true,
+    "cliReportedLoginSuccess": true,
+    "isloginReported": true,
+    "subsequentPreviewStillResultCode": 10
+  },
+  "uiCapture": {
+    "reliable": false,
+    "clickPerformedBasedOnUnreliableCapture": false
+  },
+  "nextStep": "AWAIT_USER_MANUAL_DEVTOOLS_PREVIEW_RESULT",
+  "verification": {
+    "wechatLogin": "NOT_VERIFIED",
+    "wechatPhone": "NOT_VERIFIED",
+    "wechatDevice": "NOT_VERIFIED",
+    "miniProgramPublished": "NOT_VERIFIED"
+  },
+  "scope": {
+    "remoteWritesByThisRecorder": 0,
+    "providerCallsByOperator": 0,
+    "credentialsIncluded": false,
+    "qrContentsIncluded": false,
+    "tokensIncluded": false
+  },
+  "windowResult": {
+    "path": "result.json",
+    "sha256": "03878c6ed3719d61699a05be750e4024a890c9d54095159ae788142e954169b4"
+  }
+}

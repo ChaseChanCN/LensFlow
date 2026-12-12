@@ -1,0 +1,12 @@
+{
+  "approved": true,
+  "planSHA256": "d8ad4c24a6d7df2434163e4943f33a97a2e24e59a470e638f261a155003dca87",
+  "issuedAt": "2026-11-10T13:56:47.634244+00:00",
+  "expiresAt": "2026-11-10T15:56:47.634244+00:00",
+  "userReference": "Current Cloud release PhaseB backup/restore authorized; refreshed after holder realSMS first-password completion. No source migration or service replacement in this connection.",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "operation": "PG_RESTORE_SCHEMA_ONLY",
+  "sourceDatabaseMigration": false
+}

@@ -1,0 +1,27 @@
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> scripts\m2_r1_ops\local_pg.py:251:17
+    |
+249 |               [
+250 |                   "-c",
+251 | /                 "from app.core.database import SessionLocal;from app.models.user import User;"
+252 | |                 "db=SessionLocal();db.add_all([User(email='synthetic@example.test',name='Synthetic\\nUser',role='client'),"
+253 | |                 "User(email='photographer@example.test',name='Synthetic Photographer',role='photographer')]);db.commit();db.close()",
+    | |____________________________________________________________________________________________________________________________________^
+254 |               ]
+255 |           )
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+250 |                 "-c",
+    -                 "from app.core.database import SessionLocal;from app.models.user import User;"
+251 +                 ("from app.core.database import SessionLocal;from app.models.user import User;"
+252 |                 "db=SessionLocal();db.add_all([User(email='synthetic@example.test',name='Synthetic\\nUser',role='client'),"
+    -                 "User(email='photographer@example.test',name='Synthetic Photographer',role='photographer')]);db.commit();db.close()",
+253 +                 "User(email='photographer@example.test',name='Synthetic Photographer',role='photographer')]);db.commit();db.close()"),
+254 |             ]
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 1 error.
+1 unsafe fix available with `--fix --unsafe-fixes`.

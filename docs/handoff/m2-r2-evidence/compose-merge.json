@@ -1,0 +1,9 @@
+{
+  "status": "DOCKER_COMPOSE_API_ONLY_DELTA_VERIFIED",
+  "containersStarted": 0,
+  "realCredentialsUsed": false,
+  "dbProxyMigrateUnchanged": true,
+  "networksAndVolumesUnchanged": true,
+  "apiAddedToExistingEdge": true,
+  "temporaryFilesRemoved": true
+}

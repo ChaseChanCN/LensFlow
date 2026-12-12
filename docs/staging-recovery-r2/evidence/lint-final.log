@@ -1,0 +1,23 @@
+E501 Line too long (104 > 100)
+   --> scripts\staging_recovery\r2\build_remote_readonly_report.py:201:101
+    |
+199 |             "remoteStagesSkipped": list(range(1, 9)),
+200 |             "serverProcessesStopped": 0,
+201 |             "meaning": "No remote observations; absence of observed events does not imply healthy host",
+    |                                                                                                     ^^^^
+202 |         },
+203 |     )
+    |
+
+E501 Line too long (106 > 100)
+   --> scripts\staging_recovery\r2\build_remote_readonly_report.py:215:101
+    |
+213 |             "existingBusinessConfirmed": False,
+214 |             "currentHostSafeForReadOnly": "NOT_VERIFIED",
+215 |             "independentServer": "CONDITIONAL_RECOMMENDATION_IF_MEASURED_SHARED_HOST_BUDGET_INSUFFICIENT",
+    |                                                                                                     ^^^^^^
+216 |             "remoteRecovery": "NOT_PERFORMED",
+217 |             "deployment": "NOT_AUTHORIZED",
+    |
+
+Found 2 errors.

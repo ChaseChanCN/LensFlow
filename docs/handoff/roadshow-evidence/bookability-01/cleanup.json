@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-11-03T11:43:31.426870+00:00",
+  "isolatedServerStopped": true,
+  "controlRemoved": true,
+  "temporaryDatabaseAndUploadsRemovedByHarness": true,
+  "live5188Untouched": true,
+  "realProviderCalls": 0
+}

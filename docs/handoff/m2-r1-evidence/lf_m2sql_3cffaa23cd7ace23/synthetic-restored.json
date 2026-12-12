@@ -1,0 +1,984 @@
+{
+  "constraints": [
+    {
+      "table_name": "alembic_version",
+      "conname": "alembic_version_pkc",
+      "def": "PRIMARY KEY (version_num)"
+    },
+    {
+      "table_name": "analysis_results",
+      "conname": "analysis_results_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "booking_request_keys_booking_id_fkey",
+      "def": "FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "booking_request_keys_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "booking_request_keys_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "uq_booking_request_user_key",
+      "def": "UNIQUE (user_id, key_hash)"
+    },
+    {
+      "table_name": "bookings",
+      "conname": "bookings_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "ck_customer_selection_revision",
+      "def": "CHECK ((revision > 0))"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "customer_selection_drafts_pkey",
+      "def": "PRIMARY KEY (selection_set_id)"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "customer_selection_drafts_selection_set_id_fkey",
+      "def": "FOREIGN KEY (selection_set_id) REFERENCES selection_sets(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "customer_selection_drafts_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "deliveries",
+      "conname": "deliveries_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "notification_logs",
+      "conname": "notification_logs_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "order_timelines",
+      "conname": "order_timelines_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "phone_identities",
+      "conname": "phone_identities_pkey",
+      "def": "PRIMARY KEY (phone)"
+    },
+    {
+      "table_name": "phone_identities",
+      "conname": "phone_identities_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "phone_identities",
+      "conname": "phone_identities_user_id_key",
+      "def": "UNIQUE (user_id)"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_color",
+      "def": "CHECK (((color_label IS NULL) OR ((color_label)::text = ANY (ARRAY[('red'::character varying)::text, ('yellow'::character varying)::text, ('green'::character varying)::text, ('blue'::character varying)::text, ('purple'::character varying)::text]))))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_pick",
+      "def": "CHECK (((pick_status)::text = ANY (ARRAY[('unmarked'::character varying)::text, ('pick'::character varying)::text, ('reject'::character varying)::text])))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_rating",
+      "def": "CHECK (((rating >= 0) AND (rating <= 5)))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_revision",
+      "def": "CHECK ((revision >= 0))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "photo_asset_annotations_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "photo_asset_annotations_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "photo_asset_annotations_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "uq_photo_annotation_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "ck_photo_edit_draft_revision",
+      "def": "CHECK ((revision >= 0))"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "photo_edit_drafts_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "photo_edit_drafts_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "photo_edit_drafts_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "uq_photo_edit_draft_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "ck_effective_position",
+      "def": "CHECK (((\"position\" >= 0) AND (\"position\" <= 63)))"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "ck_keyword_display",
+      "def": "CHECK (((length((display)::text) >= 1) AND (length((display)::text) <= 128)))"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "ck_keyword_key",
+      "def": "CHECK (((length((keyword_key)::text) >= 1) AND (length((keyword_key)::text) <= 256)))"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "photo_effective_keywords_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "photo_effective_keywords_state_id_fkey",
+      "def": "FOREIGN KEY (state_id) REFERENCES photo_keyword_states(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "uq_effective_keyword",
+      "def": "UNIQUE (state_id, keyword_key)"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "uq_effective_position",
+      "def": "UNIQUE (state_id, \"position\")"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "ck_keyword_parser",
+      "def": "CHECK (((length((parser_version)::text) >= 1) AND (length((parser_version)::text) <= 32)))"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "ck_keyword_revision",
+      "def": "CHECK ((overlay_revision >= 0))"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "ck_keyword_sha",
+      "def": "CHECK ((length((source_sha256)::text) = 64))"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "photo_keyword_states_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "photo_keyword_states_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "photo_keyword_states_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "uq_keyword_state_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_aperture",
+      "def": "CHECK (((f_number IS NULL) OR ((f_number >= (0.1)::double precision) AND (f_number <= (1024)::double precision))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_complete",
+      "def": "CHECK ((((status)::text <> 'indexed'::text) OR ((source_sha256 IS NOT NULL) AND (indexed_at IS NOT NULL))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_exposure",
+      "def": "CHECK (((exposure_seconds IS NULL) OR ((exposure_seconds >= (0.0000001)::double precision) AND (exposure_seconds <= (86400)::double precision))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_focal",
+      "def": "CHECK (((focal_length_mm IS NULL) OR ((focal_length_mm >= (0.1)::double precision) AND (focal_length_mm <= (100000)::double precision))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_iso",
+      "def": "CHECK (((iso IS NULL) OR ((iso >= 1) AND (iso <= 10000000))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_offset",
+      "def": "CHECK (((capture_timezone_offset_minutes IS NULL) OR ((capture_timezone_offset_minutes >= '-840'::integer) AND (capture_timezone_offset_minutes <= 840))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_parser",
+      "def": "CHECK (((length((parser_version)::text) >= 1) AND (length((parser_version)::text) <= 32)))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_revision",
+      "def": "CHECK ((revision >= 0))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_sha",
+      "def": "CHECK (((source_sha256 IS NULL) OR ((length((source_sha256)::text) = 64) AND (length(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace((source_sha256)::text, '0'::text, ''::text), '1'::text, ''::text), '2'::text, ''::text), '3'::text, ''::text), '4'::text, ''::text), '5'::text, ''::text), '6'::text, ''::text), '7'::text, ''::text), '8'::text, ''::text), '9'::text, ''::text), 'a'::text, ''::text), 'b'::text, ''::text), 'c'::text, ''::text), 'd'::text, ''::text), 'e'::text, ''::text), 'f'::text, ''::text)) = 0))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_status",
+      "def": "CHECK (((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('indexed'::character varying)::text, ('unsupported'::character varying)::text, ('failed'::character varying)::text])))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_timezone",
+      "def": "CHECK ((((capture_timezone_known = false) AND (capture_timezone_offset_minutes IS NULL)) OR ((capture_timezone_known = true) AND (capture_timezone_offset_minutes IS NOT NULL))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "photo_metadata_indexes_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "photo_metadata_indexes_photo_id_key",
+      "def": "UNIQUE (photo_id)"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "photo_metadata_indexes_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_caption",
+      "def": "CHECK (((((caption_mode)::text = ANY (ARRAY[('inherit'::character varying)::text, ('clear'::character varying)::text])) AND (caption_value IS NULL)) OR (((caption_mode)::text = 'override'::text) AND (caption_value IS NOT NULL) AND ((length((caption_value)::text) >= 1) AND (length((caption_value)::text) <= 8192)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_copyright",
+      "def": "CHECK (((((copyright_mode)::text = ANY (ARRAY[('inherit'::character varying)::text, ('clear'::character varying)::text])) AND (copyright_value IS NULL)) OR (((copyright_mode)::text = 'override'::text) AND (copyright_value IS NOT NULL) AND ((length((copyright_value)::text) >= 1) AND (length((copyright_value)::text) <= 1024)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_creator",
+      "def": "CHECK (((((creator_mode)::text = ANY (ARRAY[('inherit'::character varying)::text, ('clear'::character varying)::text])) AND (creator_value IS NULL)) OR (((creator_mode)::text = 'override'::text) AND (creator_value IS NOT NULL) AND ((length((creator_value)::text) >= 1) AND (length((creator_value)::text) <= 512)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_0",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 0) OR ((length((COALESCE(((keywords_value ->> 0))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 0))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_1",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 1) OR ((length((COALESCE(((keywords_value ->> 1))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 1))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_10",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 10) OR ((length((COALESCE(((keywords_value ->> 10))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 10))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_11",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 11) OR ((length((COALESCE(((keywords_value ->> 11))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 11))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_12",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 12) OR ((length((COALESCE(((keywords_value ->> 12))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 12))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_13",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 13) OR ((length((COALESCE(((keywords_value ->> 13))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 13))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_14",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 14) OR ((length((COALESCE(((keywords_value ->> 14))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 14))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_15",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 15) OR ((length((COALESCE(((keywords_value ->> 15))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 15))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_16",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 16) OR ((length((COALESCE(((keywords_value ->> 16))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 16))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_17",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 17) OR ((length((COALESCE(((keywords_value ->> 17))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 17))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_18",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 18) OR ((length((COALESCE(((keywords_value ->> 18))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 18))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_19",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 19) OR ((length((COALESCE(((keywords_value ->> 19))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 19))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_2",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 2) OR ((length((COALESCE(((keywords_value ->> 2))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 2))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_20",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 20) OR ((length((COALESCE(((keywords_value ->> 20))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 20))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_21",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 21) OR ((length((COALESCE(((keywords_value ->> 21))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 21))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_22",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 22) OR ((length((COALESCE(((keywords_value ->> 22))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 22))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_23",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 23) OR ((length((COALESCE(((keywords_value ->> 23))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 23))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_24",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 24) OR ((length((COALESCE(((keywords_value ->> 24))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 24))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_25",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 25) OR ((length((COALESCE(((keywords_value ->> 25))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 25))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_26",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 26) OR ((length((COALESCE(((keywords_value ->> 26))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 26))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_27",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 27) OR ((length((COALESCE(((keywords_value ->> 27))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 27))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_28",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 28) OR ((length((COALESCE(((keywords_value ->> 28))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 28))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_29",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 29) OR ((length((COALESCE(((keywords_value ->> 29))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 29))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_3",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 3) OR ((length((COALESCE(((keywords_value ->> 3))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 3))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_30",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 30) OR ((length((COALESCE(((keywords_value ->> 30))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 30))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_31",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 31) OR ((length((COALESCE(((keywords_value ->> 31))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 31))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_32",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 32) OR ((length((COALESCE(((keywords_value ->> 32))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 32))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_33",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 33) OR ((length((COALESCE(((keywords_value ->> 33))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 33))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_34",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 34) OR ((length((COALESCE(((keywords_value ->> 34))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 34))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_35",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 35) OR ((length((COALESCE(((keywords_value ->> 35))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 35))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_36",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 36) OR ((length((COALESCE(((keywords_value ->> 36))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 36))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_37",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 37) OR ((length((COALESCE(((keywords_value ->> 37))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 37))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_38",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 38) OR ((length((COALESCE(((keywords_value ->> 38))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 38))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_39",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 39) OR ((length((COALESCE(((keywords_value ->> 39))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 39))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_4",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 4) OR ((length((COALESCE(((keywords_value ->> 4))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 4))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_40",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 40) OR ((length((COALESCE(((keywords_value ->> 40))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 40))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_41",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 41) OR ((length((COALESCE(((keywords_value ->> 41))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 41))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_42",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 42) OR ((length((COALESCE(((keywords_value ->> 42))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 42))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_43",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 43) OR ((length((COALESCE(((keywords_value ->> 43))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 43))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_44",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 44) OR ((length((COALESCE(((keywords_value ->> 44))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 44))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_45",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 45) OR ((length((COALESCE(((keywords_value ->> 45))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 45))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_46",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 46) OR ((length((COALESCE(((keywords_value ->> 46))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 46))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_47",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 47) OR ((length((COALESCE(((keywords_value ->> 47))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 47))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_48",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 48) OR ((length((COALESCE(((keywords_value ->> 48))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 48))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_49",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 49) OR ((length((COALESCE(((keywords_value ->> 49))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 49))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_5",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 5) OR ((length((COALESCE(((keywords_value ->> 5))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 5))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_50",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 50) OR ((length((COALESCE(((keywords_value ->> 50))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 50))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_51",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 51) OR ((length((COALESCE(((keywords_value ->> 51))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 51))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_52",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 52) OR ((length((COALESCE(((keywords_value ->> 52))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 52))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_53",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 53) OR ((length((COALESCE(((keywords_value ->> 53))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 53))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_54",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 54) OR ((length((COALESCE(((keywords_value ->> 54))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 54))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_55",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 55) OR ((length((COALESCE(((keywords_value ->> 55))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 55))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_56",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 56) OR ((length((COALESCE(((keywords_value ->> 56))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 56))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_57",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 57) OR ((length((COALESCE(((keywords_value ->> 57))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 57))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_58",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 58) OR ((length((COALESCE(((keywords_value ->> 58))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 58))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_59",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 59) OR ((length((COALESCE(((keywords_value ->> 59))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 59))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_6",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 6) OR ((length((COALESCE(((keywords_value ->> 6))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 6))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_60",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 60) OR ((length((COALESCE(((keywords_value ->> 60))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 60))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_61",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 61) OR ((length((COALESCE(((keywords_value ->> 61))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 61))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_62",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 62) OR ((length((COALESCE(((keywords_value ->> 62))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 62))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_63",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 63) OR ((length((COALESCE(((keywords_value ->> 63))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 63))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_7",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 7) OR ((length((COALESCE(((keywords_value ->> 7))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 7))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_8",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 8) OR ((length((COALESCE(((keywords_value ->> 8))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 8))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_9",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 9) OR ((length((COALESCE(((keywords_value ->> 9))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 9))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keywords",
+      "def": "CHECK (((((keywords_mode)::text = ANY (ARRAY[('inherit'::character varying)::text, ('clear'::character varying)::text])) AND (keywords_value IS NULL)) OR (((keywords_mode)::text = 'override'::text) AND (keywords_value IS NOT NULL) AND ((json_array_length(keywords_value) >= 0) AND (json_array_length(keywords_value) <= 64)) AND (length((keywords_value)::text) <= 65536))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_revision",
+      "def": "CHECK ((revision >= 1))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_sha",
+      "def": "CHECK ((length((source_sha256)::text) = 64))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_title",
+      "def": "CHECK (((((title_mode)::text = ANY (ARRAY[('inherit'::character varying)::text, ('clear'::character varying)::text])) AND (title_value IS NULL)) OR (((title_mode)::text = 'override'::text) AND (title_value IS NOT NULL) AND ((length((title_value)::text) >= 1) AND (length((title_value)::text) <= 512)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "photo_metadata_overlays_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "photo_metadata_overlays_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "photo_metadata_overlays_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "uq_metadata_overlay_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "ck_rendition_state",
+      "def": "CHECK (((state)::text = ANY (ARRAY[('queued'::character varying)::text, ('generating'::character varying)::text, ('storing'::character varying)::text, ('ready'::character varying)::text, ('failed'::character varying)::text])))"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "ck_rendition_versions",
+      "def": "CHECK (((version_no > 0) AND (draft_revision > 0)))"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_order_id_fkey",
+      "def": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "uq_rendition_draft",
+      "def": "UNIQUE (photo_id, user_id, draft_revision, source_sha256)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "uq_rendition_request",
+      "def": "UNIQUE (user_id, request_id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "uq_rendition_version",
+      "def": "UNIQUE (photo_id, version_no)"
+    },
+    {
+      "table_name": "photos",
+      "conname": "photos_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "conname": "retouch_feedbacks_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "retouch_tasks",
+      "conname": "retouch_tasks_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "retouch_versions",
+      "conname": "retouch_versions_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "selection_items",
+      "conname": "selection_items_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "selection_sets",
+      "conname": "selection_sets_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "selection_submissions",
+      "conname": "selection_submissions_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "ck_sms_attempts",
+      "def": "CHECK (((attempts >= 0) AND (attempts <= 5)))"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "ck_sms_purpose",
+      "def": "CHECK (((purpose)::text = ANY (ARRAY[('register'::character varying)::text, ('login'::character varying)::text])))"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "ck_sms_state",
+      "def": "CHECK (((state)::text = ANY (ARRAY[('sending'::character varying)::text, ('sent'::character varying)::text, ('failed'::character varying)::text, ('unknown'::character varying)::text])))"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "sms_challenges_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "sms_rate_buckets",
+      "conname": "ck_sms_rate_count",
+      "def": "CHECK ((count >= 0))"
+    },
+    {
+      "table_name": "sms_rate_buckets",
+      "conname": "sms_rate_buckets_pkey",
+      "def": "PRIMARY KEY (key)"
+    },
+    {
+      "table_name": "todo_items",
+      "conname": "todo_items_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "users",
+      "conname": "users_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "conname": "ck_wechat_code_kind",
+      "def": "CHECK (((kind)::text = ANY (ARRAY[('phone'::character varying)::text, ('login'::character varying)::text])))"
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "conname": "ck_wechat_code_state",
+      "def": "CHECK (((state)::text = ANY (ARRAY[('pending'::character varying)::text, ('succeeded'::character varying)::text, ('rejected'::character varying)::text, ('unknown'::character varying)::text])))"
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "conname": "wechat_code_uses_pkey",
+      "def": "PRIMARY KEY (code_digest)"
+    },
+    {
+      "table_name": "wechat_identities",
+      "conname": "uq_wechat_app_user",
+      "def": "UNIQUE (appid, user_id)"
+    },
+    {
+      "table_name": "wechat_identities",
+      "conname": "wechat_identities_pkey",
+      "def": "PRIMARY KEY (appid, openid_digest)"
+    },
+    {
+      "table_name": "wechat_identities",
+      "conname": "wechat_identities_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "conname": "ck_wechat_proof_attempts",
+      "def": "CHECK (((attempts >= 0) AND (attempts <= 5)))"
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "conname": "ck_wechat_proof_purpose",
+      "def": "CHECK (((purpose)::text = ANY (ARRAY[('enroll'::character varying)::text, ('link'::character varying)::text])))"
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "conname": "wechat_phone_proofs_pkey",
+      "def": "PRIMARY KEY (token_digest)"
+    },
+    {
+      "table_name": "wechat_rate_buckets",
+      "conname": "ck_wechat_rate_count",
+      "def": "CHECK ((count >= 0))"
+    },
+    {
+      "table_name": "wechat_rate_buckets",
+      "conname": "wechat_rate_buckets_pkey",
+      "def": "PRIMARY KEY (key)"
+    }
+  ],
+  "tables": {
+    "analysis_results": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "audit_logs": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "booking_request_keys": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bookings": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "customer_selection_drafts": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "deliveries": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "notification_logs": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "order_timelines": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "orders": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "phone_identities": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_asset_annotations": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_edit_drafts": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_effective_keywords": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_keyword_states": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_metadata_indexes": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_metadata_overlays": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_renditions": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photos": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "retouch_feedbacks": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "retouch_tasks": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "retouch_versions": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "selection_items": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "selection_sets": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "selection_submissions": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "sms_challenges": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "sms_rate_buckets": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "todo_items": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "users": {
+      "count": 2,
+      "digest": "4bbfd535c651cca63c11a9cb2d182ff0"
+    },
+    "wechat_code_uses": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "wechat_identities": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "wechat_phone_proofs": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "wechat_rate_buckets": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  }
+}

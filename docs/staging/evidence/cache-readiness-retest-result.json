@@ -1,0 +1,1 @@
+{"command": ["python", "-m", "pytest", "-q", "tests/test_staging_security.py", "tests/test_health.py"], "exit": 0, "isolatedCopy": true}

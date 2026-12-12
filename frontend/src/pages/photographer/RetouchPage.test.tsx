@@ -61,7 +61,14 @@ describe('RetouchPage', () => {
 
   it('renders file input for photographer', async () => {
     renderWithProviders(<RetouchPage />)
-    expect(await screen.findByText('待确认')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '← 返回' })).toBeInTheDocument()
+    expect(await screen.findByLabelText('选择任务 #1 预览图')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '← 返回订单' })).toBeInTheDocument()
+  })
+  it('retains preview upload but exposes no customer confirmation or feedback submission in Web', async () => {
+    renderWithProviders(<RetouchPage />)
+    expect(await screen.findByText('点击选择预览图')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '确认全部修图' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: '提交反馈' })).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('任务 #1 反馈意见')).not.toBeInTheDocument()
   })
 })

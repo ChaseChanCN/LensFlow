@@ -1,0 +1,8 @@
+{
+  "file": "artifacts/staging/lensflow-staging-source-b700feeb5453.tar.gz",
+  "bytes": 336266,
+  "sha256": "56247033e28f7d4e18e2cf7de2ad2e439d357aae154bb541b1c33eb174024ce0",
+  "sourceSHA": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+  "contains": "Allowlisted backend and S1 source/test/config templates only; no env, passwords, private keys, DB or media",
+  "offlineDependencies": "49-wheel manifest in docs/staging/evidence/offline-wheels.json; transferred bundle retained in ignored cache and owned server directory"
+}

@@ -1,38 +1,49 @@
-"""Operator-only admin provisioning. No HTTP route and no automatic promotion.
+"""Operator-only promotion of an existing phone-verified base account.
 
-Run from backend: python -m scripts.create_admin --email ... --name ...
-The password is entered twice without echo; never put it in argv or logs.
-The operator must already have trusted shell/database access. No schema changes.
+Run from backend: python -m scripts.create_admin --phone ...
+No account creation, password reset, phone-specific privilege or HTTP route.
 """
 
 import argparse
-from getpass import getpass
 
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.core.database import SessionLocal
 from app.core.exceptions import ConflictException
-from app.core.security import hash_password
+from app.models.audit import AuditLog
+from app.models.company import CompanyMembership
+from app.models.sms_auth import PhoneIdentity
 from app.models.user import User
+from app.schemas.sms_auth import Phone
+from app.services.phone_identity_trust import phone_identity_trusted
 
 
 class AdminInput(BaseModel):
-    email: EmailStr
-    name: str = Field(min_length=1, max_length=100)
-    password: str = Field(min_length=12, max_length=72)
+    model_config = {"extra": "forbid"}
+    phone: Phone
 
 
 def provision_admin(db: Session, request: AdminInput) -> User:
-    if db.query(User).filter(User.email == request.email).first():
-        raise ConflictException(message="Account already exists; no role was changed")
-    user = User(
-        email=request.email,
-        name=request.name,
-        password_hash=hash_password(request.password),
-        role="admin",
+    identity = db.get(PhoneIdentity, request.phone)
+    user = db.get(User, identity.user_id) if identity else None
+    if (
+        not phone_identity_trusted(identity)
+        or not user
+        or not user.is_active
+        or user.role != "client"
+        or db.query(CompanyMembership.id).filter_by(user_id=user.id).first()
+    ):
+        raise ConflictException("需要无公司成员身份的可信手机号基础账户；未修改身份")
+    user.role = "admin"
+    db.add(
+        AuditLog(
+            user_id=user.id,
+            action="operator.platform_admin_granted",
+            entity_type="user",
+            entity_id=user.id,
+        )
     )
-    db.add(user)
     db.commit()
     db.refresh(user)
     return user
@@ -40,13 +51,9 @@ def provision_admin(db: Session, request: AdminInput) -> User:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--email", required=True)
-    parser.add_argument("--name", required=True)
+    parser.add_argument("--phone", required=True)
     args = parser.parse_args()
-    password = getpass("New administrator password (12+ characters): ")
-    if password != getpass("Repeat password: "):
-        parser.error("Passwords do not match")
-    request = AdminInput(email=args.email, name=args.name, password=password)
+    request = AdminInput(phone=args.phone)
     with SessionLocal() as db:
         user = provision_admin(db, request)
         print(f"Administrator created: id={user.id}")

@@ -1,0 +1,46 @@
+# LOCAL_PATCH_CANDIDATE_NOT_DEPLOYED. Review-only override; no automatic runner.
+# Future use requires original-service/ownership/baseline and deployment approval.
+services:
+  api:
+    environment:
+      S1_WORKERS: '1'
+      DB_POOL_SIZE: '1'
+      DB_MAX_OVERFLOW: '0'
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.50
+    pids_limit: 64
+    restart: 'no'
+    healthcheck:
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    logging: {driver: json-file, options: {max-size: 2m, max-file: '2'}}
+  db:
+    # No global defaults or constraints changed; per-query memory becomes explicit.
+    command: [postgres, -c, max_connections=12, -c, shared_buffers=32MB,
+              -c, work_mem=1MB, -c, maintenance_work_mem=16MB,
+              -c, max_parallel_workers=0, -c, log_statement=none,
+              -c, log_min_error_statement=panic]
+    mem_limit: 160m
+    memswap_limit: 160m
+    cpus: 0.50
+    restart: 'no'
+    healthcheck:
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    logging: {driver: json-file, options: {max-size: 2m, max-file: '2'}}
+  proxy:
+    mem_limit: 32m
+    memswap_limit: 32m
+    cpus: 0.25
+    restart: 'no'
+    healthcheck:
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 30s
+    logging: {driver: json-file, options: {max-size: 2m, max-file: '2'}}

@@ -1,0 +1,95 @@
+Command: python -m pytest -q -ra tests/test_customer_retouch_review.py tests/test_customer_bridge.py tests/test_selections.py tests/test_orders.py tests/test_deliveries.py tests/test_photo_capability.py tests/test_state_machine.py -p no:cacheprovider
+........................................................................ [ 37%]
+.......................................................................F [ 74%]
+..................................................                       [100%]
+================================== FAILURES ===================================
+____ test_every_photo_write_boundary_rejects_missing_capability[platform] _____
+
+client = <starlette.testclient.TestClient object at 0x000002AF548F5E20>
+capability_case = namespace(db=<sqlalchemy.orm.session.Session object at 0x000002AF54A2DDF0>, manager=<app.models.user.User object at 0x...\x02\x0c\xcc\xc0\xed\x87\xa0\x0c\x96&\x1c\xbcL\xb1\xe3\nH\x13\x19\xf0XiN\xc8\x06%\xfa?\xb6\x14:k\x87\x84(\x00\xff\xd9')
+actor = 'platform'
+
+    @pytest.mark.parametrize("actor", ["manager", "staff", "platform", "outsider"])
+    def test_every_photo_write_boundary_rejects_missing_capability(client, capability_case, actor):
+        case = capability_case
+        headers = auth(getattr(case, actor))
+        oid, pid = case.order.id, case.photo.id
+        operations = [
+            ("post", f"/orders/{oid}/photos", {"files": {"file": ("x.jpg", b"x", "image/jpeg")}}),
+            ("delete", f"/orders/{oid}/photos/{pid}", {}),
+            ("patch", f"/analysis/{case.analysis.id}/review", {"json": {"final_decision": "keep"}}),
+            ("post", f"/photos/{pid}/export", {"json": {"edit": {"schema_version": 1}}}),
+            (
+                "put",
+                f"/photos/{pid}/edit-draft",
+                {
+                    "json": {
+                        "parameters": {"schema_version": 1},
+                        "expected_revision": 0,
+                        "expected_source_sha256": "0" * 64,
+                    }
+                },
+            ),
+            (
+                "post",
+                "/photos/annotations/batch",
+                {
+                    "json": {
+                        "items": [{"photo_id": pid, "expected_revision": 0}],
+                        "changes": {"rating": 3},
+                    }
+                },
+            ),
+            ("post", f"/orders/{oid}/selection-set", {"json": {"photo_ids": [pid], "max_select": 1}}),
+            (
+                "post",
+                f"/retouch-tasks/{case.task.id}/versions",
+                {"files": {"file": ("x.jpg", b"x", "image/jpeg")}},
+            ),
+            ("patch", f"/retouch-tasks/{case.task.id}/status", {"json": {"status": "in_progress"}}),
+            ("post", f"/orders/{oid}/delivery", {"files": {"file": ("x.jpg", b"x", "image/jpeg")}}),
+            (
+                "post",
+                f"/orders/{oid}/photos/{pid}/renditions",
+                {
+                    "json": {
+                        "request_id": "00000000-0000-4000-8000-000000000001",
+                        "expected_revision": 1,
+                        "expected_source_sha256": "0" * 64,
+                    }
+                },
+            ),
+            ("patch", f"/orders/{oid}/status", {"json": {"target_status": "WAITING_SELECTION"}}),
+        ]
+        for method, path, payload in operations:
+            response = getattr(client, method)("/api/v1" + path, headers=headers, **payload)
+>           assert response.status_code == 403, (method, path, response.text)
+E           AssertionError: ('post', '/orders/1/photos', '{"code":"UNAUTHORIZED","message":"Authentication required","detail":"Sign in again for the current identity"}')
+E           assert 401 == 403
+E            +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\test_photo_capability.py:163: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+2026-11-19 22:42:10 | INFO     | LensFlow | Starting LensFlow in development mode
+2026-11-19 22:42:10 | WARNING  | LensFlow | DAM schema not ready; review Alembic migrations to g1d5e8b2c901 before serving DAM traffic
+----------------------------- Captured log setup ------------------------------
+INFO     LensFlow:main.py:51 Starting LensFlow in development mode
+WARNING  LensFlow:main.py:53 DAM schema not ready; review Alembic migrations to g1d5e8b2c901 before serving DAM traffic
+---------------------------- Captured stdout call -----------------------------
+2026-11-19 22:42:10 | INFO     | httpx | HTTP Request: POST http://testserver/api/v1/orders/1/photos "HTTP/1.1 401 Unauthorized"
+------------------------------ Captured log call ------------------------------
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/api/v1/orders/1/photos "HTTP/1.1 401 Unauthorized"
+-------------------------- Captured stdout teardown ---------------------------
+2026-11-19 22:42:11 | INFO     | LensFlow | Shutting down LensFlow
+---------------------------- Captured log teardown ----------------------------
+INFO     LensFlow:main.py:58 Shutting down LensFlow
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_photo_capability.py::test_every_photo_write_boundary_rejects_missing_capability[platform]
+1 failed, 193 passed, 1 warning in 327.46s (0:05:27)
+Exit: 1

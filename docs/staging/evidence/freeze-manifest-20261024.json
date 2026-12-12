@@ -1,0 +1,34 @@
+{
+  "recordedAt": "2026-10-24T11:46:47.4196857+08:00",
+  "status": "FROZEN",
+  "originalManifestVerifiedEntries": 165,
+  "originalManifestMismatches": 0,
+  "method": "SHA256; existing manifest retained unchanged; referenced archives checked against existing release record",
+  "files": [
+    {
+      "file": "docs/staging/evidence/evidence-sha256.json",
+      "bytes": 29038,
+      "sha256": "79a31a7b2625ff9b1266185d220001e82d4991baba63323289451b5e366803cc"
+    },
+    {
+      "file": "docs/staging/19-freeze-and-server-incident-20261024.md",
+      "bytes": 3648,
+      "sha256": "b5fbac916dea1a836986f97ffe2c69e049bdeb37dd57dd6244c0c0571ab98b16"
+    },
+    {
+      "file": "docs/staging/evidence/freeze-20261024-after-user-reboot.json",
+      "bytes": 2044,
+      "sha256": "01f3b1abae0fcc00ae2c673c58b7a17204f2c013a0b5e5311a519829bac16cb1"
+    },
+    {
+      "file": "artifacts/staging/lensflow-staging-source-b700feeb5453.tar.gz",
+      "bytes": 336266,
+      "sha256": "56247033e28f7d4e18e2cf7de2ad2e439d357aae154bb541b1c33eb174024ce0"
+    },
+    {
+      "file": "artifacts/staging/lensflow-staging-candidate-97d8bbc3b45c.tar.gz",
+      "bytes": 336706,
+      "sha256": "a5baf5bd85c155301064dda858e6bd5edf0aeee2767166f06b743ed8447249b4"
+    }
+  ]
+}

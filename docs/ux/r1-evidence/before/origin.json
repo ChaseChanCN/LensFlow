@@ -1,0 +1,17 @@
+{
+  "origin": "Previous actual Edge screenshots of pre-R1 components with explicit synthetic API replay",
+  "manifest": "docs/ux/evidence/browser-manifest.json",
+  "files": [
+    "14-dashboard-admin-1440-dark.png",
+    "15-dashboard-admin-390-light.png",
+    "21-bookings-1440-light.png",
+    "22-bookings-390-dark.png",
+    "23-booking-detail-1440-light.png",
+    "24-orders-1440-dark.png",
+    "25-orders-390-light.png",
+    "28-team-1440-light.png",
+    "29-team-390-dark.png"
+  ],
+  "copiedWithoutEditing": true,
+  "realUserValidation": false
+}

@@ -31,7 +31,7 @@ export function ListItem({
   const Tag = onClick ? 'button' : 'div'
   const row = <Tag
         {...(onClick ? { onClick, type: 'button' as const, disabled } : {})}
-        className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-[var(--duration-fast)] ${onClick ? 'enabled:hover:bg-system-bg-grouped enabled:active:bg-system-bg-grouped disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action-primary-strong' : ''} ${className}`}
+        className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors duration-[var(--duration-fast)] ${onClick ? 'rounded-full enabled:hover:bg-system-bg-grouped enabled:active:bg-system-bg-grouped disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-action-primary-strong' : ''} ${className}`}
         {...props}
       >
         {leading && <div className="shrink-0">{leading}</div>}
@@ -52,7 +52,7 @@ export function ListItem({
       </Tag>
   return (
     <>
-      {effect ? <BeamSurface radius={16} enabled={!disabled}>{row}</BeamSurface> : row}
+      {effect ? <BeamSurface radius={onClick ? 999 : 16} enabled={!disabled}>{row}</BeamSurface> : row}
       {!isLast && <div className="ml-4 border-b border-separator-opaque" />}
     </>
   )

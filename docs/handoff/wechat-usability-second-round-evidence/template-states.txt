@@ -1,0 +1,24 @@
+{
+  "scope": "Current WXML compiled by wcc and evaluated with synthetic data.",
+  "bookingDate": {
+    "picker": "wx-picker",
+    "startsOn": "2026-11-21",
+    "recoveryLink": "查看我的订单"
+  },
+  "selection": {
+    "findMore": "继续查找已选照片",
+    "acknowledgeIncompletePreview": "仍提交选片"
+  },
+  "retouch": {
+    "confirmWithDraftDisabled": true
+  },
+  "delivery": {
+    "firstFileName": "合成照片.jpg",
+    "zipDownloadHidden": true,
+    "unverifiedActionsHidden": true,
+    "recoveryLink": "重新核实文件"
+  },
+  "accountHelp": {
+    "wechatContactEntry": true
+  }
+}

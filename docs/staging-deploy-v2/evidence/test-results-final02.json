@@ -1,0 +1,41 @@
+{
+  "environment": "LOCAL_SYNTHETIC_TOOL_TESTS",
+  "realNetworkSSHOrEngineCallsInTests": false,
+  "records": [
+    {
+      "command": [
+        "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "pytest",
+        "scripts/staging_recovery/tests",
+        "scripts/staging_recovery/r2/tests",
+        "scripts/staging_rollback/tests",
+        "scripts/staging/unit_tests",
+        "scripts/staging_v2/tests",
+        "scripts/staging_deploy_v2/tests",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider"
+      ],
+      "exitCode": 0,
+      "seconds": 5.86,
+      "log": "safety-tests-final02.log",
+      "summary": "636 passed, 1 skipped in 5.12s"
+    },
+    {
+      "command": [
+        "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/staging_deploy_v2"
+      ],
+      "exitCode": 0,
+      "seconds": 0.125,
+      "log": "lint-final02.log",
+      "summary": "All checks passed!"
+    }
+  ],
+  "historicalAndEarlierFailuresPreserved": true
+}

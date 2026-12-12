@@ -1,0 +1,9 @@
+{
+  "status": "REAL_BACKEND_BOOKING_RENDERED",
+  "surface": "WeChat DevTools native renderer; not a handset screenshot",
+  "userId": 5,
+  "bookingIds": [
+    2
+  ],
+  "preview": false
+}

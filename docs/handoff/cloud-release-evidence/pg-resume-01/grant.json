@@ -1,0 +1,12 @@
+{
+  "approved": true,
+  "planSHA256": "93f59bbee6d4ed1c38086e467df455867e96280f7bd51b72de2921c010e7cdae",
+  "issuedAt": "2026-11-10T13:25:14.7924280+00:00",
+  "expiresAt": "2026-11-10T17:25:14.7924280+00:00",
+  "userReference": "Current user Cloud Release Phase B continues schema-copy verification. User declined legacy-admin access and requested real-admin readiness before cutover: no cutover or exception. Fresh resume plan, existing owned copy/dump only, exact observed literal index cast normalization, no previous connection reuse.",
+  "maxConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "operation": "PG_RESTORE_SCHEMA_ONLY",
+  "sourceDatabaseMigration": false
+}

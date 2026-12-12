@@ -1,0 +1,13 @@
+{
+  "documents": 16,
+  "toolSourceBindings": 35,
+  "S1HistoricalEntries": 165,
+  "S1FreezeReferences": 5,
+  "S1REntries": 89,
+  "S1R2Entries": 73,
+  "hashMismatches": 0,
+  "remoteConnections": 0,
+  "remoteCommands": 0,
+  "nextAction": "LOCAL_STAGING_ONLY",
+  "deploymentAuthorized": false
+}

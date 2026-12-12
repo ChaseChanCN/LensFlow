@@ -1,0 +1,25 @@
+{
+  "policy": "BUILD_SEPARATELY_VERIFY_LOCALLY_DEPLOY_CONSERVATIVELY",
+  "status": "REVIEW_ONLY_NOT_A_RUNTIME_CONFIG",
+  "preferredNextAction": "LOCAL_STAGING_ONLY",
+  "builderLocations": ["LOCAL_ISOLATED_BUILDER", "DEDICATED_BUILDER"],
+  "sharedHostBuildAllowed": false,
+  "sharedHostLoadTestsAllowed": false,
+  "automaticImagePullAllowed": false,
+  "dependencyInstallationOnSharedHostAllowed": false,
+  "artifactRequirements": ["source_algorithm", "explicit_legacy_ordering_if_applicable", "source_sha", "archive_sha256", "dependency_manifest", "separate_build_identity", "local_tests", "target_runtime_limits"],
+  "runtimeProposal": {
+    "workers": 1,
+    "poolSize": 1,
+    "maxOverflow": 0,
+    "databasePublished": false,
+    "initialProxyBinding": "127.0.0.1",
+    "media": "PRIVATE_MEDIA_GRANT_ONLY",
+    "migrationOnStartup": false,
+    "extraPG16AuditService": false,
+    "automaticRestart": false
+  },
+  "newDeploymentAuthorizationRequired": true,
+  "cloudResourceCreationAuthorized": false,
+  "dnsAcmeAuthorized": false
+}

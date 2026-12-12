@@ -1,0 +1,13 @@
+{
+  "status": "VERIFIED_LOCAL_PREPARATION",
+  "documents": 16,
+  "S1HistoricalEntries": 165,
+  "S1FreezeReferences": 5,
+  "S1REntries": 89,
+  "historicalMismatches": 0,
+  "toolSourceBindings": 23,
+  "remoteConnections": 0,
+  "remoteRequests": 0,
+  "remoteCommands": 0,
+  "remoteWriteOperations": 0
+}

@@ -1,0 +1,37 @@
+{
+  "status": "REMOTE_BOUNDED_PILOT_AND_REAL_CLIENT_CLOSED_LOOP_VERIFIED",
+  "sshConnections": 1,
+  "connectionClosed": true,
+  "apiContainerID": "85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8",
+  "apiImageID": "sha256:7fa1c4e3e2e06b7b2cd48462c6ed951f52b278d2ff2b002a4d8190e603882069",
+  "sourceSHA256": "933d83ab28e1122e7b283b0dc584a5a18f621355a2faffffcc94cdbe19024f1f",
+  "revision": "e1a3b5c7d989",
+  "migrationExecuted": false,
+  "expiresAt": "2026-11-02T17:39:37.542375+00:00",
+  "memorySamples": [
+    "94.09MiB / 768MiB",
+    "94.09MiB / 768MiB",
+    "107.7MiB / 768MiB",
+    "94.1MiB / 768MiB",
+    "94.1MiB / 768MiB",
+    "94.1MiB / 768MiB"
+  ],
+  "cpuSamples": [
+    "0.15%",
+    "0.15%",
+    "47.85%",
+    "0.64%",
+    "0.16%",
+    "0.14%"
+  ],
+  "remainingMemoryGiB": 13.04,
+  "remainingDiskGiB": 42.83,
+  "wechatCode2session": "REAL_VERIFIED",
+  "wechatMobileLogin": "REAL_USER_CONFIRMED_WITH_BOUND_CLIENT_5_READBACK",
+  "phoneExchangeAttempts": "first network failure consumption unknown; later registration succeeded; durable limit remains 2",
+  "harmonyOS": "USER_DEFERRED",
+  "realSmsAcceptedSubmissionsObserved": 1,
+  "realCustomerId": 5,
+  "realCustomerRole": "client",
+  "ownTestBookingId": 2
+}

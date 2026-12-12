@@ -1,0 +1,354 @@
+Jest existing source baseline with --runInBand --no-cache and explicit paths
+PASS tests/unit/private-media.test.ts
+  M4 grant and JPEG boundaries
+    √ accepts actual cross-realm ArrayBuffer and rejects forged tags or typed views (5 ms)
+    √ TTL begins before grant request and is capped at 120s with clock tolerance (1 ms)
+    √ rejects unsafe grant case 0 (35 ms)
+    √ rejects unsafe grant case 1 (1 ms)
+    √ rejects unsafe grant case 2 (1 ms)
+    √ rejects unsafe grant case 3
+    √ rejects unsafe grant case 4 (1 ms)
+    √ rejects unsafe grant case 5
+    √ rejects unsafe grant case 6 (1 ms)
+    √ rejects unsafe grant case 7 (1 ms)
+    √ rejects unsafe grant case 8
+    √ reads actual JPEG dimensions and rejects rendition mismatch (2 ms)
+    √ rejects malformed JPEG SOI (1 ms)
+    √ rejects malformed JPEG EOI
+    √ rejects malformed JPEG SOF (1 ms)
+    √ rejects malformed JPEG SOS
+    √ rejects malformed JPEG length (1 ms)
+    √ rejects non-buffer and excessive bytes (1 ms)
+  M4 actual media service with controlled transport/files
+    √ fixed photo context, decoded file and no credential in returned handle (5 ms)
+    √ deduplicates identical jobs without extending TTL on cache hit (1 ms)
+    √ grant/download delay consumes original TTL (2 ms)
+    √ expiry clears cache and files without automatic grant refresh (3 ms)
+    √ clock rollback immediately invalidates all handles (2 ms)
+    √ account switch clears cache, old scope and file state (1 ms)
+    √ order invalidation clears only that scope and has no public fallback (2 ms)
+    √ rejects unsafe media response {"status":206} (1 ms)
+    √ rejects unsafe media response {"status":302} (1 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"text/html"}} (1 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"image/jpeg","content-length":"1"}} (1 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"image/jpeg","content-length":"NaN"}} (1 ms)
+    √ rejects unsafe media response {"headers":{"content-type":"image/jpeg","location":"https://evil.invalid"}} (1 ms)
+    √ rejects unsafe media response {"redirected":true} (1 ms)
+    √ denies scope on media HTTP 401 (1 ms)
+    √ denies scope on media HTTP 403 (2 ms)
+    √ denies scope on media HTTP 404 (2 ms)
+    √ 503 preserves unrelated authorization and never retries (2 ms)
+    √ 429 respects bounded Retry-After with no auto retry (2 ms)
+    √ at most 3 active jobs and bounded queue (3 ms)
+    √ only one preview transfer is active and at most two preview files retained (2 ms)
+    √ 64 requests retain no more than 32 controlled files (28 ms)
+    √ cancel one waiter preserves shared request for the other (2 ms)
+    √ all consumers cancelled reject late bytes and prevent files (1 ms)
+    √ late file after cancelled write is removed (1 ms)
+    √ file write failure is bounded and never displayed (1 ms)
+    √ file decode failure is bounded and never displayed (1 ms)
+    √ membership withdrawal invalidates already decoded file (2 ms)
+  M4 WeChat binary adapter source behavior
+    √ requires canonical HTTPS origin and verified native capability (1 ms)
+    √ uses arraybuffer, manual redirect, bounded chunks and exact MediaGrant header (2 ms)
+    √ aborts on observed redirect header before accepting bytes (1 ms)
+    √ stops accumulated chunks before exceeding application budget (1 ms)
+  M4 owned WeChat file store
+    √ startup sweeps owned residual files only (1 ms)
+    √ random controlled names, explicit unlink, no path traversal (1 ms)
+    √ rejects invalid or excessive input before any write 0 (1 ms)
+    √ rejects invalid or excessive input before any write 1
+    √ rejects invalid or excessive input before any write 2
+    √ rejects invalid native random output rather than predictable names 0 (1 ms)
+    √ rejects invalid native random output rather than predictable names 1 (1 ms)
+    √ rejects invalid native random output rather than predictable names 2
+    √ startup failed cleanup fails closed (2 ms)
+
+PASS tests/unit/selection-controller.test.ts
+  M4 real SelectionController CAS and recovery
+    √ B/W/L intent preserves unrelated remote additions (3 ms)
+    √ initial server selection includes IDs outside loaded photos (2 ms)
+    √ toggle is local only and does not advance revision (1 ms)
+    √ blocks unregistered IDs and enforces quota zero (1 ms)
+    √ quota cap can be reduced by removing existing selections
+    √ uses remove then add with each actual ACK revision (1 ms)
+    √ only-remove and only-add issue one mutation
+    √ invalid write ACK becomes unknown {"revision":0}
+    √ invalid write ACK becomes unknown {"revision":2} (1 ms)
+    √ invalid write ACK becomes unknown {"id":34} (1 ms)
+    √ invalid write ACK becomes unknown {"selected_photo_ids":[3]}
+    √ invalid write ACK becomes unknown {"status":"submitted","editable":false,"can_submit":false} (1 ms)
+    √ write 0 is unknown with no automatic retry (1 ms)
+    √ write 500 is unknown with no automatic retry (1 ms)
+    √ write 503 is unknown with no automatic retry
+    √ GET recovers satisfied write intent including unrelated additions (1 ms)
+    √ GET old state requires review and never auto-replays in-flight write (1 ms)
+    √ retains acknowledged remove when add fails, then recovers remaining intent (2 ms)
+    √ two independent controllers share one CAS state and preserve X/Y (2 ms)
+    √ same photo on two devices does not create duplicate intent
+    √ explicit remove preserves remote unrelated selection (1 ms)
+    √ 409 without valid current still requires GET {}
+    √ 409 without valid current still requires GET {"current":{"bad":true}} (1 ms)
+    √ adoptServer fetches a new record rather than trusting conflict detail
+    √ failed fresh GET keeps conflict and blocks mutation
+    √ rebase over quota preserves candidate and requires user to remove
+    √ another update after rebase leads to another conflict, no CAS bypass (1 ms)
+    √ clears private selection on 401
+    √ clears private selection on 403 (1 ms)
+    √ clears private selection on 404
+    √ submit requires clean nonempty state, new GET and explicit confirmation (1 ms)
+    √ cancel confirmation or toggle invalidates previous approval (1 ms)
+    √ submit conflict never turns previous confirmation into removal intent (1 ms)
+    √ remote submitted state overrides local edits and is read-only
+    √ lost POST response requires GET; submitted readback is authoritative (2 ms)
+    √ POST unknown readback still draft cancels confirmation without replay
+    √ malformed final ACK cannot claim submitted (1 ms)
+    √ ignores late ACK after cancel
+    √ ignores late ACK after account (1 ms)
+    √ expires editable state and supports readonly cancelled order response
+    √ 429 cooldown blocks immediate repeat until time advances (1 ms)
+
+PASS tests/unit/m2-bookings.test.ts
+  预约真实 DTO 与 date-only
+    √ 合法日期 2028-02-29
+    √ 合法日期 2000-02-29
+    √ 合法日期 0001-01-01
+    √ 合法日期 9999-12-31 (1 ms)
+    √ 拒绝非法或瞬时时间 1900-02-29
+    √ 拒绝非法或瞬时时间 2026-02-29
+    √ 拒绝非法或瞬时时间 2026-04-31
+    √ 拒绝非法或瞬时时间 2026-13-01
+    √ 拒绝非法或瞬时时间 2026-00-12
+    √ 拒绝非法或瞬时时间 0000-01-01
+    √ 拒绝非法或瞬时时间 2026-1-1
+    √ 拒绝非法或瞬时时间 2026-10-21T00:00:00Z (1 ms)
+    √ 必填校验与可空字段
+    √ 后端长度限制 shoot_type (1 ms)
+    √ 后端长度限制 contact_info
+    √ 后端长度限制 note
+    √ 后端长度限制 location
+    √ Unicode 按码点计数而非 UTF16 宽度
+    √ 非法时长 0 (1 ms)
+    √ 非法时长 -1
+    √ 非法时长 24.1
+    √ 非法时长 NaN
+    √ 非法时长 Infinity
+    √ 非法时长 0x10
+    √ 非法时长 1,5
+    √ 合法时长 0.5 (1 ms)
+    √ 合法时长 24
+    √ 合法时长 2.25
+    √ 日期保持 date-only 不按时区转换
+    √ 拒绝越权/非法响应 {"client_id":8} (22 ms)
+    √ 拒绝越权/非法响应 {"id":0} (1 ms)
+    √ 拒绝越权/非法响应 {"duration_hours":"2"} (1 ms)
+    √ 拒绝越权/非法响应 {"preferred_date":"2026-02-30"}
+    √ 拒绝越权/非法响应 {}
+    √ 拒绝越权/非法响应 {"created_at":"bad"} (1 ms)
+    √ 状态 pending
+    √ 状态 confirmed
+    √ 状态 cancelled
+    √ 状态 future (1 ms)
+  预约创建与结果未知恢复
+    √ 提交规范化载荷、随机幂等键并显示服务端编号 (2 ms)
+    √ 快速双击仅一次 POST (1 ms)
+    √ 未知结果先核对权威记录，随后保持原键和载荷 (2 ms)
+    √ 空列表不直接判失败或自动再提交
+    √ 23 小时安全窗口结束后不重放旧键 (1 ms)
+    √ 时钟回拨时禁止恢复 POST (1 ms)
+    √ 单调时钟到达窗口时即使墙钟未前进也不重放
+    √ 正确保留 HTTP 422 语义
+    √ 正确保留 HTTP 403 语义
+    √ 正确保留 HTTP 409 语义
+    √ 正确保留 HTTP 429 语义
+    √ 正确保留 HTTP 503 语义
+    √ 401 使真实会话和个人草稿失效
+    √ 创建响应归属不符不能显示成功 (1 ms)
+    √ 创建响应公司不符不能显示成功
+    √ 创建响应摄影师不符不能显示成功
+    √ 缺少工作室时不提交预约 (1 ms)
+    √ 账户切换期间迟到响应不回填
+    √ 未知结果不能随意创建另一份；须核对与明确确认
+    √ 无法生成安全随机键时不发送 (1 ms)
+  本人预约读取边界
+    √ 列表使用真实有界分页接口
+    √ 拒绝越权或不一致分页 {"items":[{"id":91,"company_id":11,"client_id":8,"photographer_id":null,"shoot_type":"家庭纪实","contact_info":"测试联系","preferred_date":"2028-02-29","note":null,"location":null,"duration_hours":2,"status":"pending","created_at":"2026-10-21T00:00:00Z","updated_at":"2026-10-21T00:00:00Z"}],"next_after":null}
+    √ 拒绝越权或不一致分页 {"items":[{"id":91,"company_id":11,"client_id":7,"photographer_id":null,"shoot_type":"家庭纪实","contact_info":"测试联系","preferred_date":"2028-02-29","note":null,"location":null,"duration_hours":2,"status":"pending","created_at":"2026-10-21T00:00:00Z","updated_at":"2026-10-21T00:00:00Z"},{"id":91,"company_id":11,"client_id":7,"photographer_id":null,"shoot_type":"家庭纪实","contact_info":"测试联系","preferred_date":"2028-02-29","note":null,"location":null,"duration_hours":2,"status":"pending","created_at":"2026-10-21T00:00:00Z","updated_at":"2026-10-21T00:00:00Z"}],"next_after":null} (1 ms)
+    √ 拒绝越权或不一致分页 {"items":[{"id":91,"company_id":11,"client_id":7,"photographer_id":null,"shoot_type":"家庭纪实","contact_info":"测试联系","preferred_date":"2028-02-29","note":null,"location":null,"duration_hours":2,"status":"pending","created_at":"2026-10-21T00:00:00Z","updated_at":"2026-10-21T00:00:00Z"}],"next_after":999}
+    √ 详情核对归属和编号
+    √ 读取过程账户切换丢弃响应 (1 ms)
+    √ 未认证或 Mock 身份不能读取真实记录
+    √ 平台安全随机数不可用时明确失败，不退回 Math.random (1 ms)
+
+PASS tests/unit/unified-orders.test.ts
+  √ accepts a server-owned opaque identity and rejects display numbers or URLs (1 ms)
+  √ rejects unsafe or inconsistent DTO {"client_id":7} (26 ms)
+  √ rejects unsafe or inconsistent DTO {"actions":["delivery"]} (1 ms)
+  √ rejects unsafe or inconsistent DTO {"production_order_id":9,"status":"RETOUCHING","actions":["selection"]} (1 ms)
+  √ rejects unsafe or inconsistent DTO {"link_conflict":true,"can_cancel":true} (1 ms)
+  √ rejects unsafe or inconsistent DTO {"preferred_time":"25:10"} (1 ms)
+  √ pending and rejected bookings have customer-facing states without becoming production orders (78 ms)
+  √ drops a response if the account changes during the request
+  √ passes the server cursor unchanged and does not scan production pages (1 ms)
+  √ creates through the unified endpoint with the original idempotency key
+  √ validates optional intent time without changing the production state (1 ms)
+  √ uses first-letter branding when no real public logo exists and never fabricates a rating (1 ms)
+  √ accepts only an exact same-origin public logo bound to that studio (1 ms)
+  √ opens a studio as a public page before requesting authentication (1 ms)
+  √ keeps an invalid photographer explicit and requires the user to choose studio allocation
+  √ preserves a legal explicit photographer in the booking route (1 ms)
+  √ whitelists a service login target without accepting a return URL or private fields
+  √ login returns to the existing unified detail rather than growing the stack (1 ms)
+  √ media returns to its matching service context and repeat tab selection creates nothing (1 ms)
+  √ account change clears unified list contents and cursors immediately (1 ms)
+  √ account change while cancellation is awaiting confirmation cannot submit
+  √ login never resumes an ancestor booking belonging to a different studio
+
+FAIL tests/component/customer-gallery-pages.test.ts
+  M4 native page wiring and privacy
+    √ registers three native destinations and retains three tabs (1 ms)
+    √ two-column neutral canvas uses contain with no WebView or remote media src (1 ms)
+    × stable photo ID drives viewer navigation without secret query fields (196 ms)
+    √ unknown photo ID cannot open a viewer (9 ms)
+    √ failed order verification stops loading and offers a manual refresh (5 ms)
+    √ a late verification cannot reopen the gallery after the page is hidden (8 ms)
+    √ flow cancellation between selection and catalog prevents a late catalog read (8 ms)
+    × viewer toggles actual shared working set and moves by loaded stable IDs (32 ms)
+    × review save and confirmation are distinct real controller calls (29 ms)
+    √ unload removes working state and managed image references (266 ms)
+    √ unknown and conflict screens offer read/adopt/rebase without automatic write (1 ms)
+    √ live transport has no token query, TLS bypass, logs or public fallback (1 ms)
+    √ real binary requires manual redirects and blocks unverified platforms
+
+  ● M4 native page wiring and privacy › stable photo ID drives viewer navigation without secret query fields
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: ObjectContaining {"url": "/pages/photo-viewer/photo-viewer?orderId=102&photoId=100001"}
+
+    Number of calls: 0
+
+       7 |   it('registers three native destinations and retains three tabs',()=>{const app=JSON.parse(read('app.json'));for(const p of ['customer-gallery','photo-viewer','selection-review'])expect(app.pages).toContain(`pages/${p}/${p}`);expect(app.tabBar.list).toHaveLength(3);});
+       8 |   it('two-column neutral canvas uses contain with no WebView or remote media src',()=>{expect(read('pages/customer-gallery/customer-gallery.wxss')).toContain('repeat(2,minmax(0,1fr))');const wxml=read('components/lf-private-image/lf-private-image.wxml');expect(wxml).toContain('mode="aspectFit"');expect(wxml).toContain('show-menu-by-longpress="{{false}}"');expect(wxml).not.toMatch(/https?:|token|web-view/);});
+    >  9 |   it('stable photo ID drives viewer navigation without secret query fields',async()=>{const{host,runtime}=page('customer-gallery');await runtime.openGallery(102);host.data.id=102;const nav=jest.spyOn(wx,'navigateTo');host.onPhoto({currentTarget:{dataset:{id:100001}}});expect(nav).toHaveBeenCalledWith(expect.objectContaining({url:'/pages/photo-viewer/photo-viewer?orderId=102&photoId=100001'}));runtime.gallery.dispose();runtime.selection.dispose();});
+         |                                                                                                                                                                                                                                                                                          ^
+      10 |   it('unknown photo ID cannot open a viewer',async()=>{const{host,runtime}=page('customer-gallery');await runtime.openGallery(102);host.data.id=102;const nav=jest.spyOn(wx,'navigateTo');host.onPhoto({currentTarget:{dataset:{id:999}}});expect(nav).not.toHaveBeenCalled();runtime.gallery.dispose();runtime.selection.dispose();});
+      11 |   it('failed order verification stops loading and offers a manual refresh',async()=>{const{host,runtime}=page('customer-gallery');host.__alive=true;host.__visible=true;host.data.id=102;jest.spyOn(runtime,'verifyPrivateOrder').mockResolvedValue(false);const open=jest.spyOn(runtime,'openGallery');await host.loadGallery();expect(host.data.ready).toBe(true);expect(host.data.notice).toContain('手动刷新');expect(open).not.toHaveBeenCalled();runtime.gallery.dispose();runtime.selection.dispose();});
+      12 |   it('a late verification cannot reopen the gallery after the page is hidden',async()=>{const{host,runtime}=page('customer-gallery');host.__alive=true;host.__visible=true;host.data.id=102;let resolve!:(v:boolean)=>void;jest.spyOn(runtime,'verifyPrivateOrder').mockReturnValue(new Promise<boolean>(r=>resolve=r));const open=jest.spyOn(runtime,'openGallery');const pending=host.loadGallery();host.onHide();resolve(true);await pending;expect(open).not.toHaveBeenCalled();expect(host.data.ready).toBe(false);runtime.gallery.dispose();runtime.selection.dispose();});
+
+      at Object.<anonymous> (tests/component/customer-gallery-pages.test.ts:9:282)
+
+  ● M4 native page wiring and privacy › viewer toggles actual shared working set and moves by loaded stable IDs
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: 100001
+    Received array: []
+
+      12 |   it('a late verification cannot reopen the gallery after the page is hidden',async()=>{const{host,runtime}=page('customer-gallery');host.__alive=true;host.__visible=true;host.data.id=102;let resolve!:(v:boolean)=>void;jest.spyOn(runtime,'verifyPrivateOrder').mockReturnValue(new Promise<boolean>(r=>resolve=r));const open=jest.spyOn(runtime,'openGallery');const pending=host.loadGallery();host.onHide();resolve(true);await pending;expect(open).not.toHaveBeenCalled();expect(host.data.ready).toBe(false);runtime.gallery.dispose();runtime.selection.dispose();});
+      13 |   it('flow cancellation between selection and catalog prevents a late catalog read',async()=>{const{runtime}=page('customer-gallery');let active=true;jest.spyOn(runtime.selection,'open').mockImplementation(async()=>{active=false;});const read=jest.spyOn(runtime.gallery,'open');await runtime.openGallery(102,()=>active);expect(read).not.toHaveBeenCalled();runtime.gallery.dispose();runtime.selection.dispose();});
+    > 14 |   it('viewer toggles actual shared working set and moves by loaded stable IDs',async()=>{const{host,runtime}=page('photo-viewer');await runtime.openGallery(102);host.__alive=true;host.data.orderId=102;host.data.photoId=100001;host.renderPhoto();host.onToggle();expect(runtime.selection.snapshot().working).toContain(100001);host.onNext();expect(host.data.photoId).toBe(100002);host.onPrevious();expect(host.data.photoId).toBe(100001);expect(host.data.chosen).toBe(true);runtime.gallery.dispose();runtime.selection.dispose();});
+         |                                                                                                                                                                                                                                                                                                                   ^
+      15 |   it('review save and confirmation are distinct real controller calls',async()=>{const{host,runtime}=page('selection-review');await runtime.openGallery(102);host.__alive=true;host.data.id=102;runtime.selection.toggle(100001);await runtime.selection.save();host.renderSelection();expect(host.data.canPrepare).toBe(true);await runtime.selection.prepareSubmit();expect(runtime.selection.snapshot().confirmationCount).toBe(1);expect(runtime.selection.snapshot().submitted).toBe(false);runtime.gallery.dispose();runtime.selection.dispose();});
+      16 |   it('unload removes working state and managed image references',()=>{
+      17 |     const source=read('pages/customer-gallery/customer-gallery.ts');
+
+      at Object.<anonymous> (tests/component/customer-gallery-pages.test.ts:14:307)
+
+  ● M4 native page wiring and privacy › review save and confirmation are distinct real controller calls
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      13 |   it('flow cancellation between selection and catalog prevents a late catalog read',async()=>{const{runtime}=page('customer-gallery');let active=true;jest.spyOn(runtime.selection,'open').mockImplementation(async()=>{active=false;});const read=jest.spyOn(runtime.gallery,'open');await runtime.openGallery(102,()=>active);expect(read).not.toHaveBeenCalled();runtime.gallery.dispose();runtime.selection.dispose();});
+      14 |   it('viewer toggles actual shared working set and moves by loaded stable IDs',async()=>{const{host,runtime}=page('photo-viewer');await runtime.openGallery(102);host.__alive=true;host.data.orderId=102;host.data.photoId=100001;host.renderPhoto();host.onToggle();expect(runtime.selection.snapshot().working).toContain(100001);host.onNext();expect(host.data.photoId).toBe(100002);host.onPrevious();expect(host.data.photoId).toBe(100001);expect(host.data.chosen).toBe(true);runtime.gallery.dispose();runtime.selection.dispose();});
+    > 15 |   it('review save and confirmation are distinct real controller calls',async()=>{const{host,runtime}=page('selection-review');await runtime.openGallery(102);host.__alive=true;host.data.id=102;runtime.selection.toggle(100001);await runtime.selection.save();host.renderSelection();expect(host.data.canPrepare).toBe(true);await runtime.selection.prepareSubmit();expect(runtime.selection.snapshot().confirmationCount).toBe(1);expect(runtime.selection.snapshot().submitted).toBe(false);runtime.gallery.dispose();runtime.selection.dispose();});
+         |                                                                                                                                                                                                                                                                                                                     ^
+      16 |   it('unload removes working state and managed image references',()=>{
+      17 |     const source=read('pages/customer-gallery/customer-gallery.ts');
+      18 |     expect(source).toMatch(/onUnload\(\).*privateMedia.clear\(\).*gallery.reset\(\).*selection.reset\(\)/);
+
+      at Object.<anonymous> (tests/component/customer-gallery-pages.test.ts:15:309)
+
+PASS tests/component/roadshow-booking-directory.test.ts
+  Company selection request races
+    √ late A photographers cannot replace selected company B roster (2 ms)
+    √ native picker resolves stable photographer id, skip returns null payload
+    √ hiding page discards outstanding directory reads (1 ms)
+    √ new search supersedes an in-flight directory read and ignores its late result
+    √ company selection cannot mutate an uncertain operation (1 ms)
+    √ temporary company lookup failure retains the draft and photographer selection
+    √ authoritative unavailable company clears only invalid company/photographer, retaining other inputs
+    √ guest directory is public and never submits, login retains only the chosen company (1 ms)
+    √ unavailable photographer blocks submission without discarding the form
+
+PASS tests/component/recovery-booking-context.test.ts
+  √ public selection travels through a whitelist without other form data (2 ms)
+  √ guest company/photographer login preserves both public IDs, never the private form (1 ms)
+  √ unavailable choice is kept explicitly invalid, not silently replaced with unspecified
+  √ fresh eligible roster keeps the photographer after authentication (1 ms)
+  √ reselecting the same company does not silently clear its photographer
+  √ authentication route with no ancestor reconstructs both public selections
+  √ only the active guest login intent resumes public selection, later account changes clear all inputs (2 ms)
+  √ return from login reloads company and photographer eligibility before form continuation (1 ms)
+
+PASS tests/unit/retouch-review.test.ts
+  √ requires successfully loaded versions before separate retouch confirmation (3 ms)
+  √ fresh server version invalidates consent and never writes stale version
+  √ feedback is bound to the selected task and same expected version set
+  √ unknown network write outcome requires explicit re-read (1 ms)
+  √ unknown invalid-ack write outcome requires explicit re-read (1 ms)
+  √ unknown conflict write outcome requires explicit re-read
+  √ double tap while rechecking cannot duplicate writes
+  √ account switch discards a late response and all reviewed IDs (1 ms)
+  √ session rejection before write requires new review
+  √ read failure preserves ability to retry without pretending no works exist
+  √ rejects inconsistent editable state and duplicate versions (21 ms)
+  √ legacy per-task confirmation is still eligible for the separate final review
+
+PASS tests/component/recovery-task-pages.test.ts
+  √ minimal login preserves complete gallery intent (3 ms)
+  √ minimal login preserves complete delivery intent (1 ms)
+  √ minimal login preserves complete orderDetail intent
+  √ minimal login preserves complete retouch intent
+  √ minimal login preserves complete records intent
+  √ retouch login continuation replaces its login page with the exact real review route (1 ms)
+  √ account change while a confirmation modal is open discards its consent (1 ms)
+  √ a second tap cannot open a second retouch confirmation modal
+  √ order state WAITING_SELECTION cannot enter a retouch decision
+  √ order state RETOUCHING cannot enter a retouch decision
+  √ order state WAITING_DELIVERY cannot enter a retouch decision
+  √ order state DELIVERED cannot enter a retouch decision
+  √ session loss in customer-gallery exposes a login continuation for the same order (1 ms)
+  √ session loss in customer-delivery exposes a login continuation for the same order
+
+PASS tests/component/customer-orders-pages.test.ts
+  M3 native page boundaries
+    √ registered detail page retains native three-tab navigation (1 ms)
+    √ detail booking navigation uses only current authoritative booking ID, not order ID (8 ms)
+    √ mock/stale/null booking has no live navigation (4 ms)
+    √ read-only stage display has no fabricated checkmarks or progress bar
+    √ list manual retry and native pull refresh are bound to real controllers (2 ms)
+    √ no customer payload, JWT, URL or private field storage/logging introduced (2 ms)
+    √ expired guest order state has no fake account session
+
+PASS tests/unit/m2-navigation.test.ts
+  M2 客户目的地与导航互斥
+    √ 拒绝任意跳转目的地 https://evil.invalid
+    √ 拒绝任意跳转目的地 ../../admin
+    √ 拒绝任意跳转目的地 /pages/orders/orders
+    √ 拒绝任意跳转目的地 undefined (1 ms)
+    √ 已验证客户直接预约，连续点击仅一次导航 (1 ms)
+    √ 未登录前往登录并保留 records 目的地
+    √ 导航失败释放锁并显示反馈 (1 ms)
+    √ 仅经认证才恢复预约目的地
+
+Test Suites: 1 failed, 10 passed, 11 total
+Tests:       3 failed, 257 passed, 260 total
+Snapshots:   0 total
+Time:        7.068 s
+Ran all test suites within paths "tests/unit/unified-orders.test.ts", "tests/unit/m2-bookings.test.ts", "tests/unit/m2-navigation.test.ts", "tests/unit/retouch-review.test.ts", "tests/unit/selection-controller.test.ts", "tests/unit/private-media.test.ts", "tests/component/recovery-booking-context.test.ts", "tests/component/customer-orders-pages.test.ts", "tests/component/customer-gallery-pages.test.ts", "tests/component/roadshow-booking-directory.test.ts", "tests/component/recovery-task-pages.test.ts".
+Test results written to: ..\LensFlow\docs\handoff\wechat-usability-implementation-evidence\jest-before.json
+Exit: 1

@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "{\"status\": \"VERIFIED_SOURCE\", \"namespace\": \"lensflow_s1_6f29eb66e1037406\", \"binding\": \"127.0.0.1\", \"dbPublished\": false, \"externalChannels\": \"disabled\", \"publicHTTPS\": \"BLOCKED\", \"sourceSHA\": \"5e47550a05cbb247334e1c3574da9ea29620ade8a7d6328a6cf8e0c1a5d1be99\"}\nCOMPOSE_VALIDATED",
+  "stderr": ""
+}

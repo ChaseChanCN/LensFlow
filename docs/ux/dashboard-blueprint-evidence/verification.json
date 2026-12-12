@@ -1,0 +1,31 @@
+{
+  "original_source_files": 535,
+  "changed_existing_files": [
+    "frontend/src/components/Layout.test.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/pages/photographer/DashboardPage.test.tsx",
+    "frontend/src/pages/photographer/DashboardPage.tsx",
+    "frontend/src/pages/photographer/OrdersPage.test.tsx"
+  ],
+  "protected_implementation_unchanged": true,
+  "resource_files_checked": 17,
+  "resource_changes": [],
+  "branch": "design-system",
+  "head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+  "frontend_http_status": 200,
+  "evidence_images": {
+    "1280-dark.jpg": "23add519f021cb1ed2dc4958d4ec3c5b6dc75b48a782cc4cd565bb051bdb8f77",
+    "1280-light.jpg": "b7be70e02d28faf9e2b15c4396a8a69018bf5bec84cbb4c789f1089745329ec8",
+    "1440-dark.jpg": "a422502b95feeb8458b4bdacdb2b1504190c96dde9826b6a7f862d83149de8bd",
+    "1440-light.jpg": "cd4542ff740dca65fba492159e2c9d74deda73398dfa03b41cbb39cbf8e552b0",
+    "390-dark.jpg": "bc7866a94abe9a498bffedfc7a9482f5ed1d6e06d944c5450d8858b10f75f170",
+    "390-drawer.jpg": "9f4f777b5c8a3959deaef17d8f717f265385a8d249ac88537c6e8fad9055f8ba",
+    "390-light.jpg": "78cd15e8e44d97b000376b94da73ae5a906de78c0776edc541031ab6fe143362",
+    "activity-company.jpg": "083e50598cb92a4945c776cd866bccec802f042052e90ec85c8f2eb2a7cd68f4",
+    "activity-error.jpg": "912e53e99dda6b7e46905f9e68068bba31d1277a87627f89a539a19f9798c086",
+    "desktop-drawer.jpg": "66f29a30369cbc8bb5e3a7d727ada316cdb12415987e2f39dce5db6ab4f5b752",
+    "pending.jpg": "8e839a0fd60fd494b6f54cbc9679e9bb861040755b7345b38f9a4f82a88c0ee2",
+    "photographer.jpg": "ab6002f34e4eda108f839feff4708a8ed5c40cbcb81eafffe9a5b962e6b76bb1",
+    "staff.jpg": "7ea9c1f456507f62bd0b55b5dada29310fdbfe45f2c95512c51df557e3a77800"
+  }
+}

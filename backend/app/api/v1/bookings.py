@@ -1,7 +1,7 @@
 """Booking API routes."""
 
 from fastapi import APIRouter, Depends, Header
-from sqlalchemy import and_, or_, update
+from sqlalchemy import update
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
@@ -16,9 +16,10 @@ from app.schemas.booking import (
     BookingResponse,
     BookingUpdateRequest,
 )
-from app.services.customer_workflow import booking_access
+from app.services.customer_workflow import booking_access, booking_order_match
 from app.services.customer_workflow import create_booking as save_booking
 from app.services.order_state import OrderStatus
+from app.services.tenancy import active_membership, bookable_photographer, business_scope
 
 router = APIRouter(prefix="/bookings", tags=["bookings"])
 
@@ -39,15 +40,7 @@ def list_bookings(
     db: Session = Depends(get_db),
 ):
     query = db.query(Booking)
-    if current_user.role == "client":
-        query = query.filter(Booking.client_id == current_user.id)
-    elif current_user.role == "photographer":
-        query = query.filter(
-            or_(
-                Booking.photographer_id == current_user.id,
-                and_(Booking.photographer_id.is_(None), Booking.status == "pending"),
-            )
-        )
+    query = query.filter(business_scope(db, Booking, current_user))
     return query.order_by(Booking.created_at.desc()).all()
 
 
@@ -75,11 +68,14 @@ def update_booking(
         current_user.role == "photographer"
         and booking.photographer_id is not None
         and booking.photographer_id != current_user.id
+        and (active_membership(db, current_user) is None or active_membership(db, current_user).role != "company_admin")
     ):
         raise ForbiddenException()
     if booking.status != "pending":
         raise ConflictException(message="Only pending booking can be modified")
     data = req.model_dump(exclude_unset=True)
+    if booking.shoot_project_id and data.get("shoot_type", booking.shoot_type) != booking.shoot_type:
+        raise ConflictException("该预约已关联门店拍摄项目，拍摄项目名称不能改写。")
     if any(data.get(field, "omitted") is None for field in ("shoot_type", "contact_info")):
         from app.core.exceptions import ValidationException
 
@@ -111,10 +107,22 @@ def confirm_booking(
     if booking.status != "pending":
         raise ConflictException(message="Booking is not pending")
 
+    target_id = req.photographer_id
+    member = active_membership(db, current_user)
+    if target_id != current_user.id and (member is None or member.role != "company_admin"):
+        raise ForbiddenException("仅公司管理员可分配其他摄影师")
+    if booking.company_id is not None:
+        bookable_photographer(db, booking.company_id, target_id)
+    elif target_id != current_user.id:
+        raise ForbiddenException("历史预约不支持未确认的跨账号迁移")
+
+    if db.query(Order.id).filter(booking_order_match(booking)).first() is not None:
+        raise ConflictException("Booking already has a production order")
+
     changed = db.execute(
         update(Booking)
         .where(Booking.id == booking_id, Booking.status == "pending")
-        .values(status="confirmed", photographer_id=current_user.id)
+        .values(status="confirmed", photographer_id=target_id)
     )
     if changed.rowcount != 1:
         raise ConflictException("Booking changed")
@@ -122,7 +130,8 @@ def confirm_booking(
     order = Order(
         booking_id=booking.id,
         client_id=booking.client_id,
-        photographer_id=current_user.id,
+        photographer_id=target_id,
+        company_id=booking.company_id,
         status=OrderStatus.CONFIRMED.value,
     )
     db.add(order)

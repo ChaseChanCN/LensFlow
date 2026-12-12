@@ -1,0 +1,15 @@
+{
+  "approved": true,
+  "planSHA256": "6b1bf00fb81ee4cb8d2e74f54890b55c01bb158f9fbd65c01f265e7720dd3e36",
+  "scopeSHA256": "6e20efe2b3f70dad6862a8eac7b072083678a99bfe3c902c6471c413a86e04ce",
+  "issuedAt": "2026-11-11T11:25:52.617858+00:00",
+  "expiresAt": "2026-11-11T15:25:52.617858+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "sourceMigration": true,
+  "sourceAdministratorGrant": true,
+  "apiReplacement": true,
+  "webPublish": true,
+  "userReference": "Original Cloud Release task section1.2 explicit API/Web/config/compatible-migration authorization; user rejected legacy-admin exception; genuine SMS and admin-copy-03 holder login gate verified; latest user continue. Fresh one-connection cutover-03; cutover-01 spent, cutover-02 retired before SSH."
+}

@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-02T09:30:00Z",
+  "overall_status": "PUBLIC_HTTP_VERIFIED",
+  "deployment_status": "DEPLOYED_AND_VERIFIED",
+  "domain": "lensflow.icu",
+  "server": {
+    "address": "8.138.5.87",
+    "user": "root",
+    "hostname": "iZ7xvc6kgcbss4vkj304raZ"
+  },
+  "ports": {
+    "frontend": 80,
+    "backend_api": 47115,
+    "backend_api_note": "loopback only, proxied via Nginx /api/ location"
+  },
+  "architecture": {
+    "type": "same-origin",
+    "description": "Nginx serves frontend static files on port 80 and proxies /api/ to backend Docker on 127.0.0.1:47115",
+    "cdn": "not configured (user will set up later)",
+    "https": "not configured (user will set up via CDN later)"
+  },
+  "nginx": {
+    "version": "1.28.0",
+    "managed_by": "baota",
+    "site_config": "/www/server/panel/vhost/nginx/lensflow.icu.conf",
+    "extension_config": "/www/server/panel/vhost/nginx/extension/lensflow.icu/api-proxy.conf",
+    "document_root": "/www/wwwroot/lensflow.icu",
+    "modified_main_config": false,
+    "modified_other_sites": false
+  },
+  "frontend": {
+    "build_env": "frontend/.env.production",
+    "vite_api_base_url": "(empty, same-origin relative paths)",
+    "build_time": "2026-11-02T09:26:00Z",
+    "dist_size": "4.7MB",
+    "uploaded_to": "/www/wwwroot/lensflow.icu/"
+  },
+  "backend": {
+    "compose_project": "lensflow_s1_de6826c95049bd23",
+    "containers": {
+      "db": "lensflow_s1_de6826c95049bd23-db-1 (healthy)",
+      "api": "lensflow_s1_de6826c95049bd23-api-1 (healthy)",
+      "proxy": "lensflow_s1_de6826c95049bd23-proxy-1 (healthy)"
+    },
+    "health": 200,
+    "ready": 200,
+    "alembic_head": "d0f2a4b6c878",
+    "rebuilt": false
+  },
+  "verification": {
+    "homepage": "200",
+    "api_login_get": "405 (Method Not Allowed - expected)",
+    "api_login_post": "422 (FastAPI validation - API proxy working)",
+    "api_orders": "401 (Unauthorized - API proxy working)",
+    "health": "200",
+    "ready": "200",
+    "spa_orders": "200 (SPA fallback)",
+    "spa_login": "200 (SPA fallback)",
+    "static_js": "200",
+    "static_css": "200",
+    "other_site_imaginedragons": "200 (unaffected)",
+    "docker_containers": "3/3 healthy"
+  },
+  "backup": {
+    "path": "/root/lensflow-backup-{timestamp}",
+    "content": "original site files + original nginx config"
+  },
+  "rollback": {
+    "restore_site": "cp -r /root/lensflow-backup-*/lensflow.icu/* /www/wwwroot/lensflow.icu/",
+    "remove_extension": "rm /www/server/panel/vhost/nginx/extension/lensflow.icu/api-proxy.conf && nginx -t && nginx -s reload",
+    "restore_config": "cp /root/lensflow-backup-*/lensflow.icu.conf /www/server/panel/vhost/nginx/lensflow.icu.conf && nginx -t && nginx -s reload"
+  },
+  "next_actions": [
+    "1. User configures CDN for lensflow.icu pointing to 8.138.5.87",
+    "2. User configures HTTPS (via CDN or Let's Encrypt)",
+    "3. After CDN is configured, verify https://lensflow.icu"
+  ]
+}

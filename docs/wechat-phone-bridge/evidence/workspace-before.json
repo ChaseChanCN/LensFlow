@@ -1,0 +1,1939 @@
+{
+  "captured_at": "2026-10-21T12:27:27.133877+00:00",
+  "roots": [
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow",
+      "git_root": "C:/Users/Chase/Desktop/LensFlow",
+      "branch": "design-system",
+      "head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+      "status": "?? backend/scripts/audit_wechat_bridge.py\n?? docs/wechat-phone-bridge/",
+      "worktrees": "worktree C:/Users/Chase/Desktop/LensFlow\nHEAD 02eeb17bf3e7c35be9486bf84e0d854098450e81\nbranch refs/heads/design-system\n\nworktree C:/Users/Chase/.codex/worktrees/lensflow-h2-sms-auth/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/codex/h2-sms-auth\n\nworktree C:/Users/Chase/Desktop/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/harmony\n\nworktree C:/Users/Chase/Desktop/LensFlow-Wechat\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/wechat",
+      "files": [
+        {
+          "file": "backend/app/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "backend/app/api/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "backend/app/api/v1/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "backend/app/api/v1/auth.py",
+          "sha256": "f59a1144cedcbacf7672b3456f30a2248e546ca95daacbd4126614fb106c6c20"
+        },
+        {
+          "file": "backend/app/api/v1/bookings.py",
+          "sha256": "0c1a40eef2ba7c6ea948be10ac4290984bf62ef8f2379832d2c49cd2fe255223"
+        },
+        {
+          "file": "backend/app/api/v1/customer.py",
+          "sha256": "4ad42c86523e2268f958e150fe98060d275a864aa6d88e7f5e2664e5edb26fda"
+        },
+        {
+          "file": "backend/app/api/v1/deliveries.py",
+          "sha256": "cf73f3b428f5240fa1466b78809a28242c2a59f4c09b4fd3ef91e35c1321ac7d"
+        },
+        {
+          "file": "backend/app/api/v1/image_edit.py",
+          "sha256": "8683f56df26696136159fe49ae21f624e7407e45881579ecd4d910117de72803"
+        },
+        {
+          "file": "backend/app/api/v1/metadata_index.py",
+          "sha256": "27d317ef6130af99a1289bab580c08b52cb3197f0a9d85310196f77b956ee0d8"
+        },
+        {
+          "file": "backend/app/api/v1/metadata_overlay.py",
+          "sha256": "90e0adadcd06af37bf71aada66a7cac6def0a6c1bfbcda2e68fe18561fbfc8a7"
+        },
+        {
+          "file": "backend/app/api/v1/orders.py",
+          "sha256": "5cf446ed2745dada7bb74e770f3e6225bec132e5b26123f66a8911402cef1f74"
+        },
+        {
+          "file": "backend/app/api/v1/photo_annotation.py",
+          "sha256": "560fb033fad1553a84ed43c5a3a78c4337508c14019e92feb87f39471e36dcbc"
+        },
+        {
+          "file": "backend/app/api/v1/photo_catalog.py",
+          "sha256": "e93036a9152e39122b1f4f5c169ca6b8e7ed8f4ef7e60b2b803195967b57c073"
+        },
+        {
+          "file": "backend/app/api/v1/photo_edit_draft.py",
+          "sha256": "d3f4147500c0fa4e9ac9982b81a0929ce80a071fab40f87191aab89e21432c30"
+        },
+        {
+          "file": "backend/app/api/v1/photo_metadata.py",
+          "sha256": "c440802824237a74fc2304db3c0d3087d3515ff84ad6943e4d9550585640a97c"
+        },
+        {
+          "file": "backend/app/api/v1/photos.py",
+          "sha256": "06791bd08a395bb9606d8220d5b879d64224d74ee6ef8f6137a6001c487dbac3"
+        },
+        {
+          "file": "backend/app/api/v1/retouch.py",
+          "sha256": "7eecebc0710d437908f8ab8163086438ddec0a6529508f4c21624646f48b2d5b"
+        },
+        {
+          "file": "backend/app/api/v1/selections.py",
+          "sha256": "309c0aeb2587858883d514004d3dde33396b1edd551ca53df13438874a731258"
+        },
+        {
+          "file": "backend/app/api/v1/todos.py",
+          "sha256": "745cb8150afb3422fe7c2468ee79765b270a428b74d53541d5ad33bc8fb3be24"
+        },
+        {
+          "file": "backend/app/core/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "backend/app/core/config.py",
+          "sha256": "245d33dc54d994bfc7433a6ff9a1fdf6900849c5c3e94cb575e7ed6abcb32238"
+        },
+        {
+          "file": "backend/app/core/database.py",
+          "sha256": "660a4e1cd4925acce832f7efb5e95dca1dc2a71c9f58eec170a15bdabc6b7c28"
+        },
+        {
+          "file": "backend/app/core/exceptions.py",
+          "sha256": "1aa0821da2a708b0e39d7c7f5153dfe216f7ecab0f2dd054200d3cab8f6912d0"
+        },
+        {
+          "file": "backend/app/core/logging.py",
+          "sha256": "29fc7a32b506b2f33008ef1f51685499d0751be29cc07248d50c869409ae2b47"
+        },
+        {
+          "file": "backend/app/core/security.py",
+          "sha256": "e14bf72944a5f39bec324993af783a5b7db306b260fa443e75ad4785174b4534"
+        },
+        {
+          "file": "backend/app/deps.py",
+          "sha256": "062660ab640a24102cbd726372c185ccc24777f6b4a6708de75b293ae0da1742"
+        },
+        {
+          "file": "backend/app/main.py",
+          "sha256": "13f88e153e9d391599b0d342e527953e7f3da60ef6866bf31882e5f6826fb085"
+        },
+        {
+          "file": "backend/app/models/__init__.py",
+          "sha256": "89e293dfadb8a394772271e24d972d79d3b1965fb9581d213e9efe059ddba2e4"
+        },
+        {
+          "file": "backend/app/models/analysis.py",
+          "sha256": "347cce8c50c07c8db1575e08316548c73f294d2cee4815a324cd2c3a3335d548"
+        },
+        {
+          "file": "backend/app/models/audit.py",
+          "sha256": "fdec4dd8e8d3dda6ffc795746248735a3af4de3c1ddbbf4a88e1ca5dc8b566a3"
+        },
+        {
+          "file": "backend/app/models/base.py",
+          "sha256": "80795c1f2ac4ab2bc8121aef8b80fa5066a9c00ef8e23a89ff2c099ba07e0d87"
+        },
+        {
+          "file": "backend/app/models/booking.py",
+          "sha256": "8d00002b61e3b1c90c8014e5c1ffaad595117e0854ebbefc400406570defd466"
+        },
+        {
+          "file": "backend/app/models/customer_bridge.py",
+          "sha256": "fbe4877712420423a4eb9accb0b56c1fac8e89243db8a1e15f94160e3e39b5b1"
+        },
+        {
+          "file": "backend/app/models/delivery.py",
+          "sha256": "ef2b4d270bdffebead490871539b700392560aa215498ef1a1dabe3d3e25b0dd"
+        },
+        {
+          "file": "backend/app/models/notification.py",
+          "sha256": "b3daa6a332597578a4365987bb9da400bc52aa110f6ded73f3b585d3d5dc22e8"
+        },
+        {
+          "file": "backend/app/models/order.py",
+          "sha256": "3726a8fac510827b32f068421cf4269a4cdf8d9a99cdbdd56d47e9ea6df2acaa"
+        },
+        {
+          "file": "backend/app/models/photo.py",
+          "sha256": "eb9227107be55d4e8ef8ff106221dda45191ce1060e25bbe7fe0ee881a8529f6"
+        },
+        {
+          "file": "backend/app/models/photo_asset_annotation.py",
+          "sha256": "e72fa39a7d1dc6c5a39416e9d772b9b85aa8d5f39307305b493ae6ba95a22ab5"
+        },
+        {
+          "file": "backend/app/models/photo_edit_draft.py",
+          "sha256": "718c9957814d217d7234f3efc9f294cc0a2779e1b63d1ce09b943cad87d55edf"
+        },
+        {
+          "file": "backend/app/models/photo_metadata_index.py",
+          "sha256": "134f5742017510a9f84b579f3dfdb63aacd26e1e335b07735efc0d14286e3ea8"
+        },
+        {
+          "file": "backend/app/models/photo_metadata_overlay.py",
+          "sha256": "88577f49436eb79781f092ca0c1bb8344bd0d1adbb59acc5cd517cb04083227c"
+        },
+        {
+          "file": "backend/app/models/retouch.py",
+          "sha256": "cf3a3adf19f33da051f47682986371f00ed4eac96ab9f694d29b88492ccb52ed"
+        },
+        {
+          "file": "backend/app/models/selection.py",
+          "sha256": "8d884589aff7c629c97a2422e47a9eb13393f3123bc0473eba3372f2bf318e9d"
+        },
+        {
+          "file": "backend/app/models/sms_auth.py",
+          "sha256": "ab2e93ea5f749f4249e342d862860798480f9b202b5eccdd65583cb11fbb1d7c"
+        },
+        {
+          "file": "backend/app/models/todo.py",
+          "sha256": "1376e24dd84e80dc4bb4e2a7cdc0c70259650b96f3c3540f5a1328e5e0d1e056"
+        },
+        {
+          "file": "backend/app/models/user.py",
+          "sha256": "41277da0f37703323c7d014a342ee6ca2f90621c6151006bebe7d6fd41e5803c"
+        },
+        {
+          "file": "backend/app/schemas/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "backend/app/schemas/analysis.py",
+          "sha256": "83bf7b2b3fb975800043c56f319bffc697a7ac516fdcdc71694ad2f9235212d5"
+        },
+        {
+          "file": "backend/app/schemas/auth.py",
+          "sha256": "48ef6a96b07d31e072be786f8710caa6b90b78a389a7ab34cd74675a174698ab"
+        },
+        {
+          "file": "backend/app/schemas/booking.py",
+          "sha256": "e155e873daed0c56090f6a4cd5317354a884e3ff87bd2f7c83fe9c970d4df45d"
+        },
+        {
+          "file": "backend/app/schemas/catalog_filters.py",
+          "sha256": "94048774d27b57f087b674d1bed797b70eb0da1befe1d6abdd303318942bee2e"
+        },
+        {
+          "file": "backend/app/schemas/customer.py",
+          "sha256": "d3e768819c9c89cbdaec052c25848056f9d4df2459016912462b25025ff5fd65"
+        },
+        {
+          "file": "backend/app/schemas/delivery.py",
+          "sha256": "7914ec70cb9a8d367e1b6373f6faab6593466fa6a094339197218b52f5d28263"
+        },
+        {
+          "file": "backend/app/schemas/image_edit.py",
+          "sha256": "f5dda6fc2a1dd8b8b46a9dc8b298bbac0f1205d338c7faeeb7832ce593d3deda"
+        },
+        {
+          "file": "backend/app/schemas/metadata_filters.py",
+          "sha256": "567805aa7e5d38521f7d0e9f5296b4612c2f25218ad71c1321abea56e602287e"
+        },
+        {
+          "file": "backend/app/schemas/metadata_index.py",
+          "sha256": "7d12473404d549358d35800dbcd827e06616140e9eb2149490dc22ef47a0839e"
+        },
+        {
+          "file": "backend/app/schemas/metadata_overlay.py",
+          "sha256": "740c6552259a045d2342c1fb3cf2929a175fd31c443226ec5b642a5c4ddb5080"
+        },
+        {
+          "file": "backend/app/schemas/order.py",
+          "sha256": "d02bc1558785a3edc098df2140a189a53d7ff9c1a168a67339dbdae2a0f00753"
+        },
+        {
+          "file": "backend/app/schemas/photo.py",
+          "sha256": "ea5ba0479d1ac0ccfaaf390024448eba22ea143af30073403ed892751c119e3f"
+        },
+        {
+          "file": "backend/app/schemas/photo_annotation.py",
+          "sha256": "8be65c59bacdb56fdd21dc0fefe50a787009b5dd19b2257b43404a1e1311acc1"
+        },
+        {
+          "file": "backend/app/schemas/photo_catalog.py",
+          "sha256": "b98ab5847d3c6dc0d4dd56f60f562f4b665928fcc16324eb930724723d29e905"
+        },
+        {
+          "file": "backend/app/schemas/photo_edit_draft.py",
+          "sha256": "bfc4f6a8414b3c88248c31fa5e9008981f842617152dc775b79fa7fbf919d2ee"
+        },
+        {
+          "file": "backend/app/schemas/photo_metadata.py",
+          "sha256": "9c3043c49cdb3226b39d890e9ab96866ebe4882e04eb344505fc11c953190ba8"
+        },
+        {
+          "file": "backend/app/schemas/retouch.py",
+          "sha256": "89aa20030576d1d4aba70cd6c974419bc3ae10b9c9d062569a2dc83240d2597e"
+        },
+        {
+          "file": "backend/app/schemas/selection.py",
+          "sha256": "b7065dc7751ddf6521e001750b5ab45d12945283ba6ada18790ca5d58fa70651"
+        },
+        {
+          "file": "backend/app/schemas/sms_auth.py",
+          "sha256": "5682710da8495f34956e756aef205c07904d929801d826993070b8818d424725"
+        },
+        {
+          "file": "backend/app/schemas/todo.py",
+          "sha256": "b90afd36c171e2270cf30fd61295c9d751477c48ff430c54d7732a76e39f1bff"
+        },
+        {
+          "file": "backend/app/services/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "backend/app/services/aliyun_sms.py",
+          "sha256": "2833adc07e09655b47f7f162f780a45c77f55a27c20a5720ea177471cde8fbe3"
+        },
+        {
+          "file": "backend/app/services/customer_media.py",
+          "sha256": "692997c4c76bf82f4f0b0474b7e05e210c81c15e2390655f8220d25e5b11102d"
+        },
+        {
+          "file": "backend/app/services/customer_workflow.py",
+          "sha256": "2f61dfb14e82aeb017cdf75ab309e3c8736d66336592735ddb2fd9822314db21"
+        },
+        {
+          "file": "backend/app/services/image_analyzer.py",
+          "sha256": "498f802c1a775ddbf0b7ef6a5556d00b90b14e01b0152c645941397c697bb63a"
+        },
+        {
+          "file": "backend/app/services/image_editor.py",
+          "sha256": "a75679392529ac0c06a1d349c1b6a226625ed5cc84c68cb487936d95566e8898"
+        },
+        {
+          "file": "backend/app/services/image_geometry.py",
+          "sha256": "52a26b7327d2033cfcc4b0962b82829e7c915c1b0fa2cf0c8445dbb304bd9263"
+        },
+        {
+          "file": "backend/app/services/keyword_search.py",
+          "sha256": "f05d7baebd037e6a433bf369da91ecb2de5acfe9942495a4cb2c7f62407804ff"
+        },
+        {
+          "file": "backend/app/services/metadata_embedded.py",
+          "sha256": "ef81736c6fe10ea0746bdf16e9a5eb27e35d902ce53efda8a9ffea40a04bf8de"
+        },
+        {
+          "file": "backend/app/services/metadata_index.py",
+          "sha256": "7cff30db6bd87bf3b8fd72ef1c3c3c3e345b65aa8f65952874f3e2ec3760ae57"
+        },
+        {
+          "file": "backend/app/services/metadata_issues.py",
+          "sha256": "99e925478e95d9f0ebe28edef14f30bcb104e8751c830bfb91f3b691ad13c96d"
+        },
+        {
+          "file": "backend/app/services/metadata_overlay.py",
+          "sha256": "4d5dcb3778003428b35e7f0c2b02fa980bd166f8d62c1e7b6424642ce8d7bace"
+        },
+        {
+          "file": "backend/app/services/metadata_search.py",
+          "sha256": "7f43315dde7b6ce69c458a98ca63cabe614e7643ecd92954cc71e1a921d0c80f"
+        },
+        {
+          "file": "backend/app/services/metadata_segments.py",
+          "sha256": "2a004ed6c5019e5185a470940e1ef94c90fcfc2b08b34a78059cb05f6eab1b7d"
+        },
+        {
+          "file": "backend/app/services/metadata_sidecar.py",
+          "sha256": "e1f40bb6f3857a80df52d65f858acc9d5d787b274b5069a6f8539dcd7b3af3f7"
+        },
+        {
+          "file": "backend/app/services/notification_service.py",
+          "sha256": "6232244b34f390b6303108c69da1a6a56c1d4f2d4ebfeafbc764f4f81e26a8cf"
+        },
+        {
+          "file": "backend/app/services/notifier.py",
+          "sha256": "e555b1cb29dc43fa93b5221ad49be07786ea12265d95642c88083c9025291528"
+        },
+        {
+          "file": "backend/app/services/order_state.py",
+          "sha256": "9699e1189b66bef01794fff0429f8a3826999295a6fcc18c7326e6d3a3c532c5"
+        },
+        {
+          "file": "backend/app/services/photo_access.py",
+          "sha256": "b9c27724084e2af375946eee2213805f40c0a5e36e6ff0a8c6461e1c344b903c"
+        },
+        {
+          "file": "backend/app/services/photo_annotation.py",
+          "sha256": "fa3b05e48d5e617c280d659be8657df8d6efa59b4ece7a10951dfc8da4bf53c4"
+        },
+        {
+          "file": "backend/app/services/photo_catalog.py",
+          "sha256": "6d3e71477617eb4ad22552d9c286e8f9533fbd1187c2e24acee867843c6ed968"
+        },
+        {
+          "file": "backend/app/services/photo_edit_draft.py",
+          "sha256": "13be18cbeae9d6753b4559fa5d3f1eb8d22df115ea70329d1005227b08ec94ac"
+        },
+        {
+          "file": "backend/app/services/photo_metadata.py",
+          "sha256": "0c756faa2970ed56fffb881b2182318e3191b072f7465f452d287ad5348061b1"
+        },
+        {
+          "file": "backend/app/services/schema_readiness.py",
+          "sha256": "0ffd7e76eda9365805ba6aeaa1384a52348d97045932b1a66e983e5dbc677459"
+        },
+        {
+          "file": "backend/app/services/sms_auth.py",
+          "sha256": "cec3cf0765869934c7ae979e49816da6e2601b9ae1b50c759cf1a519aa7b82db"
+        },
+        {
+          "file": "backend/app/services/storage.py",
+          "sha256": "e268108a419d2f315b2e708e438df0154645d2cdcf3a7d161bf2a7a13bd075b1"
+        },
+        {
+          "file": "backend/app/services/thumbnails.py",
+          "sha256": "dec1a926443b9d108d20c0d1ae7e951442eb5b5a6ff92faf4648747ae7f8c277"
+        },
+        {
+          "file": "backend/app/types.py",
+          "sha256": "1e23d6aa3681f8a0c1a404f996cdc073cd54bc73c3758f856ac5262d1de46046"
+        },
+        {
+          "file": "backend/alembic/env.py",
+          "sha256": "06fc02312321bb93084374ffa14e681b8a5ae58abc13a83ee5b3da5c69805ef3"
+        },
+        {
+          "file": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+          "sha256": "21cceefc8ef5b6c3aa1cd62020e8f3eaf56763d4eadefb176382ed907ebbf735"
+        },
+        {
+          "file": "backend/alembic/versions/a8c0e2f4b656_sms_auth.py",
+          "sha256": "03e61c5f60c20a92395a6981f772fe556e008e72721c371a5bfb5ac80531d8c2"
+        },
+        {
+          "file": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+          "sha256": "d0df012d5ef30f24b72a04b73d5af65d3c2b5b03478c93afb9af1d23725747cd"
+        },
+        {
+          "file": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+          "sha256": "45cd0c93fa9459f3bb77d438cd22f51284fd9f065ca538ba4418d93701db986a"
+        },
+        {
+          "file": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+          "sha256": "2ce4dd948e42d92802cfaa62d7880d8580c9b5b19c8d22e99b9fb6c64ddcedbe"
+        },
+        {
+          "file": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+          "sha256": "256a5219638c1e261c7850866ee3ffffa37ea65e5da321503f0987a946f2d041"
+        },
+        {
+          "file": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+          "sha256": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a"
+        },
+        {
+          "file": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+          "sha256": "baea27d105768adf1b2c40f1a68e4daad76a3e0235e51402e1cf7f5dc3ef1f55"
+        },
+        {
+          "file": "backend/tests/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "backend/tests/conftest.py",
+          "sha256": "ce16c39bd06a493186ccbb84a346f17e9d4cf80c5369c9912da5c5e86a88aa8d"
+        },
+        {
+          "file": "backend/tests/media_fixtures.py",
+          "sha256": "401d76d45edb69dc5f1122d75dce6fb56f39a1e857f66b8c41a19a9c882096a6"
+        },
+        {
+          "file": "backend/tests/metadata_samples.py",
+          "sha256": "bd619dba10c46fba2d9f3afb722246a345b439c1839f3158311ce7f20f069482"
+        },
+        {
+          "file": "backend/tests/postgres/__init__.py",
+          "sha256": "5810dd66ba35cc19caf729e3440f2f061b2d50d0a1604dde36571b614564a973"
+        },
+        {
+          "file": "backend/tests/postgres/c4_workers.py",
+          "sha256": "7ca13bb296cf72d6e33790dd608e6b1d8d9efd040ebb89d89717aa695ac6d1a8"
+        },
+        {
+          "file": "backend/tests/postgres/conftest.py",
+          "sha256": "635cc78a05ebee184087effeda5f43511cb9402ae9092b804a35ee32371e072d"
+        },
+        {
+          "file": "backend/tests/postgres/pg_workers.py",
+          "sha256": "ffb19385c1fa90a3220dcf3f37f0f2430435e6e7f74c4b38a608d69c725d298a"
+        },
+        {
+          "file": "backend/tests/postgres/test_concurrency.py",
+          "sha256": "0d82ee77a9689440fe6a8b7d3e0aca4f9dee8161113b3aa23b12899e8bd484ae"
+        },
+        {
+          "file": "backend/tests/postgres/test_customer_bridge.py",
+          "sha256": "d4022b02013e2c0445b65db994ca3c139bb73f4b7b2a2d17d4da9b88ccef7d79"
+        },
+        {
+          "file": "backend/tests/postgres/test_metadata_overlay.py",
+          "sha256": "99af326016ac416069ce76a7d5223abaa1c6e28998f145e542ec2122d7b661d0"
+        },
+        {
+          "file": "backend/tests/postgres/test_migrations.py",
+          "sha256": "ad69eb8f8af7cab0c048df3d43af34e8356cd1fce23659be3fb6fd47cade8e0e"
+        },
+        {
+          "file": "backend/tests/postgres/test_queries.py",
+          "sha256": "58e511bf1e1eed50e067e98ab68560a4697ebefd116395d801eddc74a8c04dae"
+        },
+        {
+          "file": "backend/tests/postgres/test_runtime.py",
+          "sha256": "db700134aafcc83016093fc7fb559d6e85556422b7a419d5dba9ab55b69a94b2"
+        },
+        {
+          "file": "backend/tests/postgres/test_sandbox_guards.py",
+          "sha256": "ca055638b0fefd9d6159a33c2218bd284fbe37398db3e1fddd1f4c359a7408a7"
+        },
+        {
+          "file": "backend/tests/test_analyzer.py",
+          "sha256": "4ae870184a9561ef4a1523417229a443c05c601ba256b80175cf61029862e6fa"
+        },
+        {
+          "file": "backend/tests/test_auth.py",
+          "sha256": "2214fd72e3a328b4d6854b1db58b23ac67cd4ffc561f03020814df8c82bfcd50"
+        },
+        {
+          "file": "backend/tests/test_catalog_filters.py",
+          "sha256": "4fe414e31feabfe894f7d8a6b56142886e7c88e0e14a60329b22ec19da1ff9ab"
+        },
+        {
+          "file": "backend/tests/test_customer_bridge.py",
+          "sha256": "ce730a5e9bda6c30158d420b100d22702ea16b1aba72e61d09b42a3eae677e5d"
+        },
+        {
+          "file": "backend/tests/test_deliveries.py",
+          "sha256": "d62243803eae589717af3c511f0fe8d30af0a2403c1e1e3a803a88078a3da15e"
+        },
+        {
+          "file": "backend/tests/test_draft_migration.py",
+          "sha256": "931005a961ad5b1853abb17999d0d0f364385eecff26746cc8e0de5a4a2845a7"
+        },
+        {
+          "file": "backend/tests/test_geometry_contract.py",
+          "sha256": "199663672ba6ccc3432066ea792246eb04e083b9486eb05e0bd019df3df84da8"
+        },
+        {
+          "file": "backend/tests/test_health.py",
+          "sha256": "b0556d7dd6823a520feca3365eb3f1038c91e733f4457c7d3c00d5946486963b"
+        },
+        {
+          "file": "backend/tests/test_image_export.py",
+          "sha256": "fb170b080505616c54fade20952756a53ac2f782c8a47c8d7e611b7da009e456"
+        },
+        {
+          "file": "backend/tests/test_image_geometry.py",
+          "sha256": "93cb445e458ad31e4bee63af8ba93ab76c9143339349260ae2712b8fa27d48d6"
+        },
+        {
+          "file": "backend/tests/test_image_preview.py",
+          "sha256": "51bfbb5152f3c3e7717852473d5709728cb219056315b7980dcfcc8d451730a6"
+        },
+        {
+          "file": "backend/tests/test_isolation.py",
+          "sha256": "ade07c4d69758a24012009292922a98f8aedb2a55768d0c6d4d343d91d1c7450"
+        },
+        {
+          "file": "backend/tests/test_metadata_compatibility.py",
+          "sha256": "2791b23752ec68654b35167755c7e30367adf08515ed4ff6f0fd57c3f2493a1a"
+        },
+        {
+          "file": "backend/tests/test_metadata_index.py",
+          "sha256": "a4b82104292c9e0b4913d49c13b191b9be5f9b53ae8482c3a5a8509584e014ed"
+        },
+        {
+          "file": "backend/tests/test_metadata_index_edges.py",
+          "sha256": "1db5256c6b05f4ca3b1d7fd81a1150ef30c76185d9da99ca7be0c77fa1c4d42e"
+        },
+        {
+          "file": "backend/tests/test_metadata_issues.py",
+          "sha256": "00aa30b77574a2ef28efc30815b6187aeed2953ced3e8c9c1abb80c6baf56647"
+        },
+        {
+          "file": "backend/tests/test_metadata_overlay.py",
+          "sha256": "e1fd91247c989e3d8fc758fcc71a461614ce1a736af3addba3249c72e601bfc0"
+        },
+        {
+          "file": "backend/tests/test_metadata_reliability.py",
+          "sha256": "4c0bee0b6e6e96e2fab1e4e11a117a9b5ee7929011199b1fa312a23ee580d920"
+        },
+        {
+          "file": "backend/tests/test_notifications.py",
+          "sha256": "ba7e6f083862215033c84cd8d74c46fb49e49f9d9f9813e653bc77bbabb8ff20"
+        },
+        {
+          "file": "backend/tests/test_orders.py",
+          "sha256": "a8a932a8806266b25bb334978dc3fe58c5a39a2dbd6c50bd814f66b93800a059"
+        },
+        {
+          "file": "backend/tests/test_photo_access.py",
+          "sha256": "75fd8afecae1c28a40d83ff90139d0b299d5b54593c656ed6c3621688df80c09"
+        },
+        {
+          "file": "backend/tests/test_photo_annotation.py",
+          "sha256": "79a5f6e8a56e89f953d36fc01db034127587e89b684d6d35ec0b7d3afb817501"
+        },
+        {
+          "file": "backend/tests/test_photo_catalog.py",
+          "sha256": "8cf9eb229860373703b7d37c2bd11c0d4228aab0704d44d87c273c2290ac60ee"
+        },
+        {
+          "file": "backend/tests/test_photo_edit_draft.py",
+          "sha256": "6c4bc0716b8527ebd2d4e478203d35a388734e05408eb894c633eb198d35d0e4"
+        },
+        {
+          "file": "backend/tests/test_photo_metadata.py",
+          "sha256": "cf4107cee5fe903dabf878bc5b87765cd2622702379637e73609e86d1835643a"
+        },
+        {
+          "file": "backend/tests/test_photos.py",
+          "sha256": "b57d8979b637689c3e7c8b23b1cab76036b62f50dadd61a0d227d8bb0fa46f6b"
+        },
+        {
+          "file": "backend/tests/test_registration_security.py",
+          "sha256": "3800fd70d3ae4b6b67f7c4cebb0902100d225c2d058fb83f094e7454ac11f041"
+        },
+        {
+          "file": "backend/tests/test_selections.py",
+          "sha256": "c06ba726b2fce0e108039491832d503e06b807f616a2d73892feded8aac887c6"
+        },
+        {
+          "file": "backend/tests/test_sms_auth.py",
+          "sha256": "33dd856c04b91eb6e9063bdf5903a3dbe2453c0f132b28cf2c15d16f365c04f8"
+        },
+        {
+          "file": "backend/tests/test_state_machine.py",
+          "sha256": "23031da518c15bbf974aaf8b7e4c5f7922939e492d489d648d7aa959b7af8730"
+        },
+        {
+          "file": "backend/tests/test_storage.py",
+          "sha256": "ea0f7b07a2a130bed5030f44043f132314c0c83ac1d4653fdf2d378789ef8102"
+        },
+        {
+          "file": "backend/tests/test_storage_security.py",
+          "sha256": "1cf5b529e6392f5c7508631449894e034a846c5311006ca9d65033a4d0c11dc1"
+        }
+      ]
+    },
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow-Wechat",
+      "git_root": "C:/Users/Chase/Desktop/LensFlow-Wechat",
+      "branch": "dev/wechat",
+      "head": "b878566ca5a6b103200ab8d0201cc389c25fc010",
+      "status": "?? .eslintrc.js\n?? docs/design-alignment/\n?? docs/m2/\n?? jest.config.js\n?? miniprogram/\n?? package-lock.json\n?? package.json\n?? project.config.json\n?? scripts/audit-m2.cjs\n?? scripts/finalize-m2.cjs\n?? scripts/fixtures/\n?? scripts/native-m2-scene.cjs\n?? scripts/regress-home-cta.cjs\n?? scripts/regress-m2-scenes.cjs\n?? scripts/regress-m2.cjs\n?? scripts/test-m2-backend.cjs\n?? scripts/verify-wechat-ui.cjs\n?? tests/\n?? tsconfig.build.json\n?? tsconfig.json",
+      "worktrees": "worktree C:/Users/Chase/Desktop/LensFlow\nHEAD 02eeb17bf3e7c35be9486bf84e0d854098450e81\nbranch refs/heads/design-system\n\nworktree C:/Users/Chase/.codex/worktrees/lensflow-h2-sms-auth/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/codex/h2-sms-auth\n\nworktree C:/Users/Chase/Desktop/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/harmony\n\nworktree C:/Users/Chase/Desktop/LensFlow-Wechat\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/wechat",
+      "files": [
+        {
+          "file": "miniprogram/app.js",
+          "sha256": "c8ca10a244525f74c0146299306437817dbaa31b4c2e7a48580cf0264b8e1410"
+        },
+        {
+          "file": "miniprogram/app.json",
+          "sha256": "030ebcac20ba034703f0a0cde83f32105b28b6535f5aa1ff8f2a737443d2b217"
+        },
+        {
+          "file": "miniprogram/app.ts",
+          "sha256": "3a5bcc1b3638647ab436f95b4a77ee54bb663247e7024076e4283b9deff4bbc5"
+        },
+        {
+          "file": "miniprogram/app.wxss",
+          "sha256": "95f824fc62e31d8c3ec9379299a66d6b8d878f7a2feff99066c8b523e63f690e"
+        },
+        {
+          "file": "miniprogram/components/lf-button/lf-button.js",
+          "sha256": "b0ac7b1a5ff8900dba0a858aeb63b61e67934d5cae651711ec9a82d12f1f6c1e"
+        },
+        {
+          "file": "miniprogram/components/lf-button/lf-button.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-button/lf-button.ts",
+          "sha256": "1b15cab9bcd34a624d2c2ddf7ec3aef7a58331627196de9fdda03fa3fd9f2a23"
+        },
+        {
+          "file": "miniprogram/components/lf-button/lf-button.wxml",
+          "sha256": "ad1a410cda1bdbed532b48624dd78b2ff716670abf04394e8129b7c842009743"
+        },
+        {
+          "file": "miniprogram/components/lf-button/lf-button.wxss",
+          "sha256": "9eb3169331184152be873689fd9cf58a3a4406b19729c67bdb829f44332c2c53"
+        },
+        {
+          "file": "miniprogram/components/lf-divider/lf-divider.js",
+          "sha256": "ea7b092c1338e4381480e8caf614c2bd350f1143f96d536b6b2be3a46e0eb355"
+        },
+        {
+          "file": "miniprogram/components/lf-divider/lf-divider.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-divider/lf-divider.ts",
+          "sha256": "eaf848cab67822056c8f8f6bae9a5d54bf986cdf26b33f7f1c1702f7a39027bc"
+        },
+        {
+          "file": "miniprogram/components/lf-divider/lf-divider.wxml",
+          "sha256": "3c04cc5d14f98445f2969ae323d00e83575289e8151f498e32f94c68348d105d"
+        },
+        {
+          "file": "miniprogram/components/lf-divider/lf-divider.wxss",
+          "sha256": "10d64789ba4e2cdc157eceaab333c1618631e51f46110dc2d43d59161ddaeb8b"
+        },
+        {
+          "file": "miniprogram/components/lf-empty-state/lf-empty-state.js",
+          "sha256": "ea3cc16a90798834f9d2d8d9621889a65583a32ba63b7ac3ec1799b7a8df1559"
+        },
+        {
+          "file": "miniprogram/components/lf-empty-state/lf-empty-state.json",
+          "sha256": "470a44e193147ed4d9cd858361abb9d78972f003a17670671f65602b350e058d"
+        },
+        {
+          "file": "miniprogram/components/lf-empty-state/lf-empty-state.ts",
+          "sha256": "176f0b87f6f248161ffb73c01ab633bacc1513b426443d0fe18b4c69eafc893c"
+        },
+        {
+          "file": "miniprogram/components/lf-empty-state/lf-empty-state.wxml",
+          "sha256": "0dd373cfe0d30ef26fda10c5c7594b3b9205a7f2472d2f4458bb55f714a7a662"
+        },
+        {
+          "file": "miniprogram/components/lf-empty-state/lf-empty-state.wxss",
+          "sha256": "8ecc78c480f5caaa8cd91d8b819b6de3d2afbbcd9d57fb6f472257cfb02db9c6"
+        },
+        {
+          "file": "miniprogram/components/lf-error-state/lf-error-state.js",
+          "sha256": "793430f50c983787aed0e9319f17a5de6c1cfd770af90af9184b3031ad15d851"
+        },
+        {
+          "file": "miniprogram/components/lf-error-state/lf-error-state.json",
+          "sha256": "5cab3201eb91976ae1b481c29e9bfca54b9907caeb0ff6718457ba40c62a7d48"
+        },
+        {
+          "file": "miniprogram/components/lf-error-state/lf-error-state.ts",
+          "sha256": "3267f0fa933f2816b9041f3b445b2fc22ad3c9aa9977a281e6dfc546510aaed9"
+        },
+        {
+          "file": "miniprogram/components/lf-error-state/lf-error-state.wxml",
+          "sha256": "8d6689e0abb2df8f4cb7dadac452b9e490dab86c68dc4a6c6871846af74cb112"
+        },
+        {
+          "file": "miniprogram/components/lf-error-state/lf-error-state.wxss",
+          "sha256": "1c49b0a1081eedca9e0981c9aba71f15573087d675c20796acb4980443741262"
+        },
+        {
+          "file": "miniprogram/components/lf-icon-button/lf-icon-button.js",
+          "sha256": "0609a8586cdc4207c0989113df95d39b78d8f03265597da54199fbaef06e9323"
+        },
+        {
+          "file": "miniprogram/components/lf-icon-button/lf-icon-button.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-icon-button/lf-icon-button.ts",
+          "sha256": "415b130bab71bb28feb5d4f477b2757205fb707ec81b2da5e94527fb38e3ec31"
+        },
+        {
+          "file": "miniprogram/components/lf-icon-button/lf-icon-button.wxml",
+          "sha256": "5378d2b5cbe2719307096cf93b50a595ab0b5da6764a0e7ab634cca4bdc99c2b"
+        },
+        {
+          "file": "miniprogram/components/lf-icon-button/lf-icon-button.wxss",
+          "sha256": "c59f84f1ab5081a8a24e7845caa1ebac838b3572e917fda18d915cc0c3f78d64"
+        },
+        {
+          "file": "miniprogram/components/lf-loading-state/lf-loading-state.js",
+          "sha256": "29c3bfc148418108e07199ba553221d63c0d8e940df934f0abb5b913d16f147d"
+        },
+        {
+          "file": "miniprogram/components/lf-loading-state/lf-loading-state.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-loading-state/lf-loading-state.ts",
+          "sha256": "4bd111e295b7a8f684b6559aea284cb5cd3ef212adca39f2cc461a186caeff37"
+        },
+        {
+          "file": "miniprogram/components/lf-loading-state/lf-loading-state.wxml",
+          "sha256": "832576f8a98ddc51b2088c172d1c422de92d9c8d1a22e81763f58e07233c6f11"
+        },
+        {
+          "file": "miniprogram/components/lf-loading-state/lf-loading-state.wxss",
+          "sha256": "c851f28b299dabd2eabd7060358cfc6d56e6d9a8851ec973bbbbaaade42e9c8c"
+        },
+        {
+          "file": "miniprogram/components/lf-order-card/lf-order-card.js",
+          "sha256": "75997e3037b3bc5849be3c11f7eee7923a8f5e74c3c3103b7c62b01793242ebf"
+        },
+        {
+          "file": "miniprogram/components/lf-order-card/lf-order-card.json",
+          "sha256": "35a04d912bb1f7ccd47de460e59a270a59ac45972c44dbd61902aadf3aebf1bd"
+        },
+        {
+          "file": "miniprogram/components/lf-order-card/lf-order-card.ts",
+          "sha256": "02ee5c739994e05d7188aa650ba59bc2cafc10a0984261c5b3db260558a42558"
+        },
+        {
+          "file": "miniprogram/components/lf-order-card/lf-order-card.wxml",
+          "sha256": "772f51d0f89e9a14ae0c7e1b139a69fac8852cce452f8bf980dc9c4fd11e9b9e"
+        },
+        {
+          "file": "miniprogram/components/lf-order-card/lf-order-card.wxss",
+          "sha256": "808bbff0df454ca21ae8de8b585bbe97b83d28aad70722c2dad9efaf5a24eb51"
+        },
+        {
+          "file": "miniprogram/components/lf-panel/lf-panel.js",
+          "sha256": "7b2841f8088b9adb9d5f9fdb0b6ed01858b02eaa7e0639814df88db62ee47f03"
+        },
+        {
+          "file": "miniprogram/components/lf-panel/lf-panel.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-panel/lf-panel.ts",
+          "sha256": "a6f6f13301c04c213d4fde8bf82fa1be88232b1c8a36c17ed95c4e01e371be75"
+        },
+        {
+          "file": "miniprogram/components/lf-panel/lf-panel.wxml",
+          "sha256": "452fb05e56ab43773e47dbb1385e339711e10ad786ad5d44234e7ad7c8dab3b2"
+        },
+        {
+          "file": "miniprogram/components/lf-panel/lf-panel.wxss",
+          "sha256": "7f4e2583b01f991d1386151a7e3ee38b072f50049bb161e8e4cb18a34fc2c159"
+        },
+        {
+          "file": "miniprogram/components/lf-photo-card/lf-photo-card.js",
+          "sha256": "573c3f3110e4c6d81ae8e2dbb0316a208894b7011c0d153df648319312e4bce7"
+        },
+        {
+          "file": "miniprogram/components/lf-photo-card/lf-photo-card.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-photo-card/lf-photo-card.ts",
+          "sha256": "284696b4aaa7f144ebc5e72079fd5ba69872020c88a7f5197592ca3f55f15aee"
+        },
+        {
+          "file": "miniprogram/components/lf-photo-card/lf-photo-card.wxml",
+          "sha256": "8c4363449fa56d83e068c9b9b1af0c2dc0d2a84db65cad9aa5c9286e3a2f5e05"
+        },
+        {
+          "file": "miniprogram/components/lf-photo-card/lf-photo-card.wxss",
+          "sha256": "c8650afaf7e8a86f7734a1c4b12596e1af34f412d20f2989cd11840fe227f1a6"
+        },
+        {
+          "file": "miniprogram/components/lf-section-header/lf-section-header.js",
+          "sha256": "47ab7464b814341a02bc49b60de8c86c9a4692a5c3649660bbd99b8c25c87a60"
+        },
+        {
+          "file": "miniprogram/components/lf-section-header/lf-section-header.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-section-header/lf-section-header.ts",
+          "sha256": "3268b327f7666453e1f2af183127846ea21f12288d578dc58b49a992e74877c2"
+        },
+        {
+          "file": "miniprogram/components/lf-section-header/lf-section-header.wxml",
+          "sha256": "4fab227454a128ccbbb6c95f95337b0246f66ebe636b7adb1e0a6e235631e641"
+        },
+        {
+          "file": "miniprogram/components/lf-section-header/lf-section-header.wxss",
+          "sha256": "dbb15873c89639d30a7117a2353e544bde618e7d6b8a0c43c9e9859a2e0c3a57"
+        },
+        {
+          "file": "miniprogram/components/lf-status-badge/lf-status-badge.js",
+          "sha256": "ea4be8284b2a1520e245d685e3fa9a7546c00c0ee8ebf6d665799d225cc8fc2b"
+        },
+        {
+          "file": "miniprogram/components/lf-status-badge/lf-status-badge.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-status-badge/lf-status-badge.ts",
+          "sha256": "f8df01d685c3719fa54bed90e215e7bb20c18bf670b09cf8fe8b9d1b36442eee"
+        },
+        {
+          "file": "miniprogram/components/lf-status-badge/lf-status-badge.wxml",
+          "sha256": "52d86601fe6dc63eef326619da368d2ffebe4a38d66542750588a0a662eb96a9"
+        },
+        {
+          "file": "miniprogram/components/lf-status-badge/lf-status-badge.wxss",
+          "sha256": "eb9f23d830384c21fd6a98535deadc2ba2163b1ddeab1da58afe7e8a1f42b79b"
+        },
+        {
+          "file": "miniprogram/components/lf-text-field/lf-text-field.js",
+          "sha256": "1ad3eabbf9c79de3f07fff86e1670e8a6c890572cfa649d029deab1af0ac05c6"
+        },
+        {
+          "file": "miniprogram/components/lf-text-field/lf-text-field.json",
+          "sha256": "99e09359b3a445b39cb11fac7e49dc89cfb2e06d3eea98d2855de34c86888fd7"
+        },
+        {
+          "file": "miniprogram/components/lf-text-field/lf-text-field.ts",
+          "sha256": "a95b65108847d9f83dd2d32a2ab9f2cc26cbc99a795959a8b726a98890a0a269"
+        },
+        {
+          "file": "miniprogram/components/lf-text-field/lf-text-field.wxml",
+          "sha256": "62c3c96c31d1132e03d6b9ba13523276793bc730db2b3c720c490b056bf6d59a"
+        },
+        {
+          "file": "miniprogram/components/lf-text-field/lf-text-field.wxss",
+          "sha256": "457c78f6e01b71f54139df0542559ab6f2dee9793c7a4cb0955f45a37bfa8121"
+        },
+        {
+          "file": "miniprogram/config/api-endpoints.js",
+          "sha256": "6bb299b436fc7e19877b11c51b30482f1dc1e536f1c7b1c24d68a8f0d60da5b8"
+        },
+        {
+          "file": "miniprogram/config/api-endpoints.ts",
+          "sha256": "98dee1ee15f6175c64b569d904614a700dd752111d87308478a0e2dd6ba4fcac"
+        },
+        {
+          "file": "miniprogram/config/env.js",
+          "sha256": "993567104acc7902ceadb175218c5e72efef33935a289f5c6cdc789e0d340079"
+        },
+        {
+          "file": "miniprogram/config/env.ts",
+          "sha256": "abf76a456a9089e625374ce71d0f20be54b1c60955258148b232077e7f977159"
+        },
+        {
+          "file": "miniprogram/models/component.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "file": "miniprogram/models/component.ts",
+          "sha256": "14624cdd17fea80ff3127463e6c0727f7267ab99f25c911835ea5f72c57b563a"
+        },
+        {
+          "file": "miniprogram/models/customer.js",
+          "sha256": "d43aa81f5bc89faa359e0f97c814ba25155591ff078fbb9bfd40f8c7c9683230"
+        },
+        {
+          "file": "miniprogram/models/customer.ts",
+          "sha256": "6f2563d69341bd81129e2764ebabcc514f01043299cc0eaf4c1a957445d5a515"
+        },
+        {
+          "file": "miniprogram/models/order.js",
+          "sha256": "79da61a4512c46b1f78096c1c15762a9042b56634ab554ca8d28cd3df2f833bd"
+        },
+        {
+          "file": "miniprogram/models/order.ts",
+          "sha256": "ca1c2f57ec94b2c3949bdb5e20bc2208e003920d731a1e11d6da95fab2bba4b9"
+        },
+        {
+          "file": "miniprogram/models/theme.js",
+          "sha256": "176a16e2a07c2caa66b7df7ef97493c086f7e4f22cf8e2a566a4079f7b2e520b"
+        },
+        {
+          "file": "miniprogram/models/theme.ts",
+          "sha256": "8774a0587f7aecdf9e442bc42d27bc72526248c8fb8a94ae4b714b662095eb2a"
+        },
+        {
+          "file": "miniprogram/models/token.js",
+          "sha256": "3366ec22e22570ad5ad1a7118e499594b9a50408e14b5c1ffe7516663c870931"
+        },
+        {
+          "file": "miniprogram/models/token.ts",
+          "sha256": "038bbc3f7f2b9f36232c5a743c2bbcd8619453736856f2d282101021843b96d1"
+        },
+        {
+          "file": "miniprogram/pages/booking/booking.js",
+          "sha256": "d6cd0d13f5bc7568e15a38093cf262050473653ca4f3588a8721bf05980ab176"
+        },
+        {
+          "file": "miniprogram/pages/booking/booking.json",
+          "sha256": "848c3a5be500fa544aef00a455c5bb115349af583cf7814d3536306bdd9b04f9"
+        },
+        {
+          "file": "miniprogram/pages/booking/booking.ts",
+          "sha256": "2b34d9353c940f8d258740bbc849c979e28dbe9a0fdb0590889c7bc3731afa93"
+        },
+        {
+          "file": "miniprogram/pages/booking/booking.wxml",
+          "sha256": "681270bcfe662312d3741410456781b41cec7f1c99a5b87011b6243ef46aa682"
+        },
+        {
+          "file": "miniprogram/pages/booking/booking.wxss",
+          "sha256": "5d7040836306dcd650eff5fd04f90e868440afd946a200c89d098eb9b1ca0ce5"
+        },
+        {
+          "file": "miniprogram/pages/booking-detail/booking-detail.js",
+          "sha256": "6a452abfa9af65e8235eb526bb5efff92db0f0aec76fcf767ba42c2e9888e093"
+        },
+        {
+          "file": "miniprogram/pages/booking-detail/booking-detail.json",
+          "sha256": "26a99a33401bf5dc6962f717a7917922f498ddccc5cc3a576d08ffa380b077cd"
+        },
+        {
+          "file": "miniprogram/pages/booking-detail/booking-detail.ts",
+          "sha256": "f363228c37bb7fcc2134a1e0f42c6718518f3dbf6afc29ec5fd19380e46a4e21"
+        },
+        {
+          "file": "miniprogram/pages/booking-detail/booking-detail.wxml",
+          "sha256": "2647bcb91b888729452cbfa2148830f701d052835f722146edc40c19d9aa9ecc"
+        },
+        {
+          "file": "miniprogram/pages/booking-detail/booking-detail.wxss",
+          "sha256": "37846eca7cc7f72b9ed46b3cb472bf3f2030602e15e11784faf82d51319fb7b5"
+        },
+        {
+          "file": "miniprogram/pages/bookings/bookings.js",
+          "sha256": "c2bb5a6072a0dd6064bb6012be7ef517fc54057008dc54de047e92073ecc3643"
+        },
+        {
+          "file": "miniprogram/pages/bookings/bookings.json",
+          "sha256": "0d9561862f2240ce3500f19730e1c99e09272bdecc1ed660dfc9e42c16a21629"
+        },
+        {
+          "file": "miniprogram/pages/bookings/bookings.ts",
+          "sha256": "18548ca3ce76b4f816bd9abde7d30a273678421ddf38a7ebcfc158d9e161952f"
+        },
+        {
+          "file": "miniprogram/pages/bookings/bookings.wxml",
+          "sha256": "de2276e6b67108b754d547ff753ee40cba5de1441fd0eee1bd4f82e43a0c3a2f"
+        },
+        {
+          "file": "miniprogram/pages/bookings/bookings.wxss",
+          "sha256": "37846eca7cc7f72b9ed46b3cb472bf3f2030602e15e11784faf82d51319fb7b5"
+        },
+        {
+          "file": "miniprogram/pages/home/home.js",
+          "sha256": "b4d1d334131375c4295f61f5d79dd0f58c010edc51b42a63b8399261b5811544"
+        },
+        {
+          "file": "miniprogram/pages/home/home.json",
+          "sha256": "d94fb40f1f42ae600924ef499a08e717d3378955ce6f6ceb0994369b57b1a0d3"
+        },
+        {
+          "file": "miniprogram/pages/home/home.ts",
+          "sha256": "47d30505c0bfb1b2f3ad481d3d58e7f7589ca84ccd71b3252f40c3eca31133ad"
+        },
+        {
+          "file": "miniprogram/pages/home/home.wxml",
+          "sha256": "21ac9982b6d2f9a7b785a8419047c2a12af0c3a8cc817ccf8cc5de77b68fb30b"
+        },
+        {
+          "file": "miniprogram/pages/home/home.wxss",
+          "sha256": "e31627222d31a27e597c41e410a99ed8e30674030d742250bbf870e45d98a9ed"
+        },
+        {
+          "file": "miniprogram/pages/login/login.js",
+          "sha256": "3466dcd7ca1d2a96b1540485d8996f1e75a026b0c1d0c85cc807a8642a2e047b"
+        },
+        {
+          "file": "miniprogram/pages/login/login.json",
+          "sha256": "f80747453a3c5802330f9db788adbd50d6bdfcafdc3f46f26319e9fc8864c0b3"
+        },
+        {
+          "file": "miniprogram/pages/login/login.ts",
+          "sha256": "907465939b87be6ef4956b810ccc8e1b33b64dfd5304ef246a4c2a198e5d4ca1"
+        },
+        {
+          "file": "miniprogram/pages/login/login.wxml",
+          "sha256": "96a38f0f65214004f38aa6cd94295cce8d0604a7eadbdf25070a4330447fdc3b"
+        },
+        {
+          "file": "miniprogram/pages/login/login.wxss",
+          "sha256": "7f0aefc70f9bcee01d88cca1f94570dfe49907c805d72f1fe0ab12bf24aff37f"
+        },
+        {
+          "file": "miniprogram/pages/orders/orders.js",
+          "sha256": "e6ed932d92ab0a6fb4fca538f6a7f070ef7408e05cb094bf721d76bd3a976150"
+        },
+        {
+          "file": "miniprogram/pages/orders/orders.json",
+          "sha256": "acceae581b9f665cf36eb3d6189076e79da33679ed1ae03cc583c05a7db85286"
+        },
+        {
+          "file": "miniprogram/pages/orders/orders.ts",
+          "sha256": "e2df678fea12cd36460cb5e2d0eef41ec519559f464e82421bdedde81442b454"
+        },
+        {
+          "file": "miniprogram/pages/orders/orders.wxml",
+          "sha256": "a98d51eac6c8c1315ef8180f84a51e6e95d2e94d30e706e946c217fe6a023bb3"
+        },
+        {
+          "file": "miniprogram/pages/orders/orders.wxss",
+          "sha256": "38c507a6221f5aef86582edbaccfceece1a4323e077a93798ac25889271d5293"
+        },
+        {
+          "file": "miniprogram/pages/profile/profile.js",
+          "sha256": "408a53fdf21cddd9215effc45878e8e79fd511a1f4e843f6bb51a230f12cf053"
+        },
+        {
+          "file": "miniprogram/pages/profile/profile.json",
+          "sha256": "6b186128c4d82983ec9025e09c514c8b5bf49f48af8b8d7afb48c52c952f8122"
+        },
+        {
+          "file": "miniprogram/pages/profile/profile.ts",
+          "sha256": "f759372d0c793ed35846dcb1e720a53e62c7987bf403f57ba644303d4032d902"
+        },
+        {
+          "file": "miniprogram/pages/profile/profile.wxml",
+          "sha256": "98cc7be18f85f85b3914a96ac974692f5cee9a135de8f7606d4c80aad15f6222"
+        },
+        {
+          "file": "miniprogram/pages/profile/profile.wxss",
+          "sha256": "697103f8383d5e9d00851930b4bd619fd58f203c6021643393cada6ceae1b0cb"
+        },
+        {
+          "file": "miniprogram/project.config.json",
+          "sha256": "fbbb9d2a2e4de4900a84c777e5977f2a960e7332da778fe25acd9afa3bd5dec3"
+        },
+        {
+          "file": "miniprogram/project.private.config.json",
+          "sha256": "f788c1cfba4b1ebd651659bb7eb981cab469ac7773d2a25e9f170cf965b70705"
+        },
+        {
+          "file": "miniprogram/services/auth.js",
+          "sha256": "97bf504793d9797fd962ba877401a84e22cfa54b03db0d03e496eaec4a39abb6"
+        },
+        {
+          "file": "miniprogram/services/auth.ts",
+          "sha256": "9756c4060144dce17add36d7aacd9ce417821d14a449ecf696942a318239547e"
+        },
+        {
+          "file": "miniprogram/services/bookings.js",
+          "sha256": "2d9bd3fc296ec9b72ae5af28934d3a680365045cec5d707129e2f2b9eabc73fa"
+        },
+        {
+          "file": "miniprogram/services/bookings.ts",
+          "sha256": "e1cf31e3ed25426832e1d0caed7df0bd04677e3f48ee907a249cbf3e6a521aba"
+        },
+        {
+          "file": "miniprogram/services/customer-navigation.js",
+          "sha256": "532f310c94e847e8f6abe20a1579a9a68fbda250dd3787ed39998a8a6520d907"
+        },
+        {
+          "file": "miniprogram/services/customer-navigation.ts",
+          "sha256": "b78090a0e87b3c8c4b6565d9ba4a295f4df80fb81559c5b7d6e8e3e8b464f5fa"
+        },
+        {
+          "file": "miniprogram/services/http.js",
+          "sha256": "8283431fa8600f390454f112469e53493a9db5a185fd4a7065cfbdf37bdd307b"
+        },
+        {
+          "file": "miniprogram/services/http.ts",
+          "sha256": "bebfc407eced2cfdf724654205b64a59a7c446b72b891168d1efad6227438744"
+        },
+        {
+          "file": "miniprogram/services/mock/bookings-mock.js",
+          "sha256": "194f2d5ea18663d69e2949c3b90e34a49d54e8490e6de979c19a59a5a44b0970"
+        },
+        {
+          "file": "miniprogram/services/mock/bookings-mock.ts",
+          "sha256": "994cce6062ae91c54dbef9ae30194416900c692c5f910dca29fbb9ed705c855a"
+        },
+        {
+          "file": "miniprogram/services/mock/mock-provider.js",
+          "sha256": "5c4bab1066086f5d1aaee860c20ea68d79ecadd4c808c4d0cac4f970806cdf65"
+        },
+        {
+          "file": "miniprogram/services/mock/mock-provider.ts",
+          "sha256": "63505730f6faab5d990504dc117fc44dccfd27c85e6f0885814f18f31aeb2eb4"
+        },
+        {
+          "file": "miniprogram/services/mock/order-visual-cases.js",
+          "sha256": "35e2c78f35899726a517f42b1eec8111d713a8f76f210f96819788d1e943c6d3"
+        },
+        {
+          "file": "miniprogram/services/mock/order-visual-cases.ts",
+          "sha256": "ae998f28fec069ca26563fc4c28c2609409c6ccad54dc050b583cd097413ddf6"
+        },
+        {
+          "file": "miniprogram/services/mock/orders-mock.js",
+          "sha256": "29fd566f52384ed170041189170a5ae6d420f7c6cbbbff4d8b00495489adcd0a"
+        },
+        {
+          "file": "miniprogram/services/mock/orders-mock.ts",
+          "sha256": "e18106fca2898c3998fbf9fd2c4cdd9bb91e29022211250034c643ebdf861330"
+        },
+        {
+          "file": "miniprogram/services/mock/profile-mock.js",
+          "sha256": "c8c95df3e054fb62d173282f361f3a8d3ab3dac31876d9d10f52f5eab67d2d46"
+        },
+        {
+          "file": "miniprogram/services/mock/profile-mock.ts",
+          "sha256": "0afba2ea258eb8bc16a4515b6978fd5f2df7fbdc883edb6a2da1c3be6aa857ae"
+        },
+        {
+          "file": "miniprogram/services/order-presentation.js",
+          "sha256": "53178762dbe43e6c37fb4d6f089bdc72606e6be94c1c70e034b484ecb9a51669"
+        },
+        {
+          "file": "miniprogram/services/order-presentation.ts",
+          "sha256": "e8615baf09e10bba1793afb5b092bb54973f6be0bb5c5ff28ececace538c62c8"
+        },
+        {
+          "file": "miniprogram/services/order-status-mapper.js",
+          "sha256": "9d52bc8c824f0c9f559d5241173f7293ef96a0a497d9900ffab7e8b2beaad51d"
+        },
+        {
+          "file": "miniprogram/services/order-status-mapper.ts",
+          "sha256": "8c342b13f3d60be8013c04060993d649029028f9a36f30ccdaa83d9317dcc86f"
+        },
+        {
+          "file": "miniprogram/services/page-theme.js",
+          "sha256": "4fb0ebbe3d3ebd1594335a81b9bf6de940956acd5a7e89246877c7847cb5910a"
+        },
+        {
+          "file": "miniprogram/services/page-theme.ts",
+          "sha256": "51059550230af8466a7d56a9acd18770d5f9f419ff59052fb8f57e42f926a83e"
+        },
+        {
+          "file": "miniprogram/services/wechat-phone.js",
+          "sha256": "333b32395e031246373dd28a2660aadb13763de5e33282a8b224204655135043"
+        },
+        {
+          "file": "miniprogram/services/wechat-phone.ts",
+          "sha256": "8271c300e6fafa2353db3d882aec3d4818ef0a97085ee9b193b22fa8f54095ce"
+        },
+        {
+          "file": "miniprogram/sitemap.json",
+          "sha256": "ed207342e3e2359aa22d98df79543a1109aa7207edae9eb46fca6cbe00a8a3e4"
+        },
+        {
+          "file": "miniprogram/styles/base.wxss",
+          "sha256": "e81ab6893087834c6f37a14788239b6a2294f4d199193f16086fd5315b862c93"
+        },
+        {
+          "file": "miniprogram/styles/components.wxss",
+          "sha256": "f40eb453e5376e516d32af92ce09f7004f8401300a8ec6b3b36777ec4597c06c"
+        },
+        {
+          "file": "miniprogram/styles/m2.wxss",
+          "sha256": "3c5aa937ca8e57eedeb111cfed28613e9dd9a8580aea926601a4f6d5ca49f323"
+        },
+        {
+          "file": "miniprogram/styles/theme.js",
+          "sha256": "4d7dc618f7c087eb8b7fc2c33be90376d486eed1dcb0c9771222e91a329f12a3"
+        },
+        {
+          "file": "miniprogram/styles/theme.ts",
+          "sha256": "38cb62d7cadc6ecaa965f80d78b81c99be95b27e5c709e9b6519af0223038373"
+        },
+        {
+          "file": "miniprogram/styles/tokens.js",
+          "sha256": "4a067c74a618da2effe6372e25177130762e6e104c0b7b3030fd20c65de36e90"
+        },
+        {
+          "file": "miniprogram/styles/tokens.ts",
+          "sha256": "eb409e987d86cf6440cb17e4984cb4aada66954a19cfebeaa86c1e0ffa70644d"
+        },
+        {
+          "file": "miniprogram/styles/typography.wxss",
+          "sha256": "3604316de2bc761ef400e87431aa3114f0b42857a38d16bab511677310c3f176"
+        },
+        {
+          "file": "docs/m2/01-wechat-phone-auth-audit.md",
+          "sha256": "9c3a40a6ce14a137803908e6a6dd3b40b5c835a0b305d085cc529cc9ed5f09c7"
+        },
+        {
+          "file": "docs/m2/02-unified-auth-architecture.md",
+          "sha256": "5f6407b6ef46ed7a4ed5b494f8760756bbc47080a69aa10c93b2ba60a2ad9ac1"
+        },
+        {
+          "file": "docs/m2/03-native-auth-ui.md",
+          "sha256": "0093318f7e8c6988a7abc2c20b29dffa804070e754cef1a1faa0f3deceeeff38"
+        },
+        {
+          "file": "docs/m2/04-booking-workflow.md",
+          "sha256": "8aed4e8e2b2e7036af9ad9a250a56d2f8c876c2536738aaa7dc8bbd5cc50f971"
+        },
+        {
+          "file": "docs/m2/05-idempotency-and-recovery.md",
+          "sha256": "6211ae8b8a24af19c22d34474c707ea0fdb010331b533ff48fc10a6b66a16649"
+        },
+        {
+          "file": "docs/m2/06-backend-bridge-requirements.md",
+          "sha256": "b2253cd817cc0b22f9f9c0d4de7151ee1c57dae6c87d23da75f2398e2247a12f"
+        },
+        {
+          "file": "docs/m2/07-test-results.md",
+          "sha256": "69dfd48bad2d5031fa971e9605dad62de4caf4fd010fbf8af1a0a8f80c066a43"
+        },
+        {
+          "file": "docs/m2/08-native-visual-validation.md",
+          "sha256": "c449ff42ee8b10cf1b0b839c75ec72e2d442ec3232a8b18168ea704887862eec"
+        },
+        {
+          "file": "docs/m2/09-m2-delivery-report.md",
+          "sha256": "31a07640a39a96a642eba760bf81683e63023595699957803259c1425139e644"
+        },
+        {
+          "file": "docs/m2/evidence/backend-http.json",
+          "sha256": "99aa6c0d67cdc9c0b16ba7f8ad37d2cf233d1a41884886ccf5c257ebac040618"
+        },
+        {
+          "file": "docs/m2/evidence/backend-openapi.json",
+          "sha256": "bc72fbdf8a5e95cc1fd1f4d3d81dc5956d67689284e238b49f809b379ca3b250"
+        },
+        {
+          "file": "docs/m2/evidence/backend-source-snapshot.json",
+          "sha256": "db86bb57539c0baed6d3c119a3487e28fb8e445dd09a112030f251a9de02e7ea"
+        },
+        {
+          "file": "docs/m2/evidence/changed-files.json",
+          "sha256": "6a5ed652cd284343609438b8afaa7cf632d91665ff996fbf874d76131cabd05b"
+        },
+        {
+          "file": "docs/m2/evidence/cta-regression-summary.json",
+          "sha256": "21013aa9d2f7db1d4766a9fdd32484de35419e38706c1f06817f166d1146bf77"
+        },
+        {
+          "file": "docs/m2/evidence/evidence-sha256.json",
+          "sha256": "87b37716bda9f414a6ea9025bf51357bfa345d27ab61dc1e09fbdb5caff83466"
+        },
+        {
+          "file": "docs/m2/evidence/jest-current.json",
+          "sha256": "0005151fa8bb3287df00df9a72b54d312a31ef9bb610279b3391327bfbdd41a7"
+        },
+        {
+          "file": "docs/m2/evidence/jest-final.json",
+          "sha256": "a3177751ba6d55d9f0ba9bac602dbe11b791df7245fad0570f96ae1ff4bc45a9"
+        },
+        {
+          "file": "docs/m2/evidence/jest-first.json",
+          "sha256": "cb2a6b4c7074e140ff3bdca41458ba9e2254da6b8da66751b33b54a3e667a010"
+        },
+        {
+          "file": "docs/m2/evidence/mock-consent-probe.json",
+          "sha256": "f3ca77644a885c22738410165154189474928b32e3ab3e204f8428ea829d3468"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-31-21-287Z/results.json",
+          "sha256": "432b0259f97db5c60bb99ed91a1139a8db896d0264f004770781c5a91617fa97"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-32-14-152Z/results.json",
+          "sha256": "50c97102a3a2a74248dbd1e28ae11ee37111782bb0990f37ea4b650d443dc8c8"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-33-28-669Z/results.json",
+          "sha256": "1d81296ac50b2e559f1fe80bdf3c7423267285e170a9a17eafbeebc0ad01f08b"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-35-17-582Z/results.json",
+          "sha256": "213e89c8445699fba31b12400c0c4f55a6a849b372342bc43ada13fc521f228b"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-36-38-023Z/results.json",
+          "sha256": "0234217496c0a8ccbd5114ca0ebbda893f99a87e163c989571b2a417b874314d"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-39-58-688Z/results.json",
+          "sha256": "432b0259f97db5c60bb99ed91a1139a8db896d0264f004770781c5a91617fa97"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-42-54-482Z/results.json",
+          "sha256": "fe3613867efbf7c2d4fd62926975a64c6d0d2745dd003a912a09c977029cd0bf"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-50-01-470Z/results.json",
+          "sha256": "29c629ca2278494eddfece34cbdc921a5cf984e883187a1b49a78efa5296b6b8"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-51-58-287Z/results.json",
+          "sha256": "568cc05e20950000af68bf76b76c9e2d42f7fec935bc37fdfe6b146da9d7dca8"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-55-04-731Z/results.json",
+          "sha256": "0f16b7324d36c71a228e8c12998eb4eb0e26e06d6ba02840d2dde514a8deb7f9"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T05-58-07-029Z/results.json",
+          "sha256": "4d7577ef99729a237b76ad24e345c2b6d6618abfcbf694ccc903ef1fd40fe6dc"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T06-01-09-235Z/results.json",
+          "sha256": "dba96ec094f0459e734d13930b589f3ac945fe5e1397b8e8e0bfa7ec925fe4cc"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T06-03-08-574Z/results.json",
+          "sha256": "47f0236c63e4fbb2aa8961bbd00755290bd044a1167ee0e2c30cb9fc3f296255"
+        },
+        {
+          "file": "docs/m2/evidence/native-2026-10-21T06-05-28-033Z/results.json",
+          "sha256": "a205848a0f0d32c7965cf0537146e28a4f478842b78c354e4f15eaaf4cc11cf7"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/dark-auth-top.json",
+          "sha256": "0f41dc6009f68c77e6dd440f6280bf627abbd06c7303f55fc526df9de01f87ba"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/dark-booking.json",
+          "sha256": "4449e81ed86b9b4e1bc27ec18672f6e1392c1a9566df762ebdba4de907f57617"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/dark-detail.json",
+          "sha256": "bf5a16c73d641a2fc24d62d1e56aefcc350973ce78cac542ffc9751909125c71"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/dark-open-login.json",
+          "sha256": "95427c42295bc54bf0a8bbf6945dd85faba3f472098312c2fe04a6ead3a24c90"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/dark-prepare.json",
+          "sha256": "7eb1442dac813b3fe0f595099b64178bc7592ae292c31623cc42d7d8b6f7d466"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/dark-records.json",
+          "sha256": "727fec8ac10bb05745b08998ba613e0b5faaa4e17fa9c3cfa08d14907118ec2c"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/dark-registration.json",
+          "sha256": "8d937add52646adfeb8c22ce34902abc1c981365485f14568529edfe83173d00"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/light-auth-top.json",
+          "sha256": "d339ea39c0fba8584cff112187e20fe3a429975691f0aeff647edc5f4e894839"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/light-booking.json",
+          "sha256": "5c987fd88e87d34ed93f9447928d081ea09ff8e1a36fcc55bd405900cb9e7f1e"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/light-detail.json",
+          "sha256": "9aad9963144a90266f8d9e1cbc097983154eede7dfd4522e025d1bf300fd2162"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/light-records.json",
+          "sha256": "3ca46644cc412676f968bf86e179bd5822487bd6ed7691cc9fdcc2b64afa750c"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-320/light-registration.json",
+          "sha256": "ccf46c982a5eee79cff2539ad92e5c315490b1437becc0bec03bdce7824a14e0"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375/light-auth-top.json",
+          "sha256": "80eda7f358e07bf051bd2612153cb118884619ac7a71dfe43620fcede9dcda90"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375/light-open-login.json",
+          "sha256": "50234c7fa4c6db9da3a3d093e29dac2197269ea4a3c1e6d9cd33b42953a12d88"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375/light-prepare.json",
+          "sha256": "a30c83fab76df7b702c89466e6e6d5fe09052050ff87b4f1a09f4c2ff5546929"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375/runtime-recovery.json",
+          "sha256": "d279b75bcb0af9cf5df053d51cc97542ecf5e958ea8c2307bec3bdd3e3ca25c1"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/dark-auth-top.json",
+          "sha256": "8f11b608bce5491b38475387051f70cc4a9b46739639e400d139ca8ff32411f2"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/dark-booking.json",
+          "sha256": "363f70ba9f8d8fa6a407cbb3cd8024680b950b4212bbf64b4c879a46700dc01b"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/dark-detail.json",
+          "sha256": "b6403b15e976bfe837262860ba62ab929d7a9ce8c3321d9f7d644bbf310fa845"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/dark-open-login.json",
+          "sha256": "88a72aa30b4f64d3a4b72efa5b65a0746c5e225a52426caacd3712d23c0d3085"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/dark-prepare.json",
+          "sha256": "b9fc1f2faa591b0cf68015d95b4fc0e2d6678f2de604ecd013cad29955081791"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/dark-records.json",
+          "sha256": "64ef4fac0a8b811c961ce28ef9c472af28dfc52704314301908a0f3daec4739b"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/dark-registration.json",
+          "sha256": "aecfca0dc4d5b2f6e9dadc965c503cd48dc46812827e56ad40748459150645a6"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/light-auth-top.json",
+          "sha256": "ad2bbf1ea0f11bc86656790d7fa8784963c9d01012abb14ca276680777bec943"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/light-booking.json",
+          "sha256": "5ef8a5519b0b737bb2ec6241f04cd0fbb3e519264bd202170cd44ea05d2552a6"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/light-detail.json",
+          "sha256": "ae770effe75c0df563d994d898c8b3818f82dd1e2d774f7083bbe1c5baa5fb60"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/light-open-login.json",
+          "sha256": "1862a7ee02e3c51a9de9a53bde3c1c0a660aa4eea095328a58483176cb303476"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/light-records.json",
+          "sha256": "9a58e9df2863fb7c5efc24a4f2d1b138a528646e18bfb2e5db8b0bb12fdb17fe"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-375-followup/light-registration.json",
+          "sha256": "6a73716a6c3d9ea682845f437b65c595ebeb892ef2b8a2678bd07d4838347613"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/dark-auth-top.json",
+          "sha256": "d6a1bfbae2c03727823ad75998925075df4bf33594a5f9ca7642aa8ddd18448d"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/dark-booking.json",
+          "sha256": "320c595709785e92289e278fb1a77f2407d4d2c579589657e16640f5cea86f8a"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/dark-detail.json",
+          "sha256": "0e7127e8db413aa40034ca0d8cda58e26df3d05b328f226a3dd4711e297c2af0"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/dark-open-login.json",
+          "sha256": "127ca01a00d603660ba6950d8457e3e0df458dc9b05a3c78714cf251340f88ad"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/dark-prepare.json",
+          "sha256": "368f2c3c8b934aa330e25031028d609677d5f08e3858cf62d6d74e6218c6ae4e"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/dark-records.json",
+          "sha256": "b12380ad39842b0be2ac400f8966cd51887bbcf172a4a039f497e75def0259d9"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/dark-registration.json",
+          "sha256": "3c413ac097ff01e723a7572958c42593e97c6dc12b6a26ebcbfa0cd3a2763624"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/failed-scroll-selector/dark-booking.json",
+          "sha256": "940a7243ec9be7e1cdb5761df55e015fffde5844a1e2a320156a278459216205"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/light-auth-top.json",
+          "sha256": "aaec52a76d44fd8d7422a6a0d65221316b090e2271309b0fd13de443c959950c"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/light-booking.json",
+          "sha256": "e48b0a42e5e7ccf494aa0bf0fb4ea056044dfabbe1313d521b052091b89b6e5e"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/light-detail.json",
+          "sha256": "a1d7c5cc3fdad9178ce737b7967775d0621100755573082baeb2f5ba87f0106f"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/light-open-login.json",
+          "sha256": "82d4008c2e377e02c26bc4aaba2d0529370b27684f985256c7da311a8951f456"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/light-prepare.json",
+          "sha256": "fa4380700871d8810c68f798ac1c8fbce600ee19ca4888df84e9ae1657fb0283"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/light-records.json",
+          "sha256": "4943a246a2be543ae0b4f3e56b3db9a691542bbcadbb21812b4b0568f923b2c3"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-414/light-registration.json",
+          "sha256": "f592a3fb7a17cbaa8cfddd42395d3ad6cf6adaf341aef6f018726c5480cc1f1d"
+        },
+        {
+          "file": "docs/m2/evidence/native-final-index.json",
+          "sha256": "ebbe1a7f2e08bb71565fb38fc1feae0eb75a48b32a8923da0af25214b9475714"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-08-16-248Z/light-auth-top.json",
+          "sha256": "3da2124ed545ba055371c57b0f22f84f6641c0b37fcfd0ae4acbb886963324df"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-08-16-248Z/light-open-login.json",
+          "sha256": "a2d56a3829f86eb7a991d2ec35db1104aa5665b472198ad35521e322a57efc58"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-08-16-248Z/light-prepare.json",
+          "sha256": "ab4ffc00b2b30ce5fbcef6842e4cfb0085fab993629fe3fad71687f4fc79b4e0"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-08-16-248Z/results.json",
+          "sha256": "f8dc0577ab5c7053e15b5ec2d07c842c96496465bda2add0097b893d3e17f788"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/dark-prepare.json",
+          "sha256": "379b1b6daf0096c7ef07495fad78e62bab3f4f97733a8ee8d752652f99374be8"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-auth-top.json",
+          "sha256": "88982e92ff84ee3fdc2df13d44fca43910054e1243d934c56a1b02674b2e4280"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-booking.json",
+          "sha256": "5f74568747546f0b49693f3593b71180b2e4b3f08a2649533fa26e8c0badb9dc"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-open-login.json",
+          "sha256": "8d2b3407703b0da1d794ccf56fa6e19a6caac7bc99cec29796ea0ab9aca205d3"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-prepare.json",
+          "sha256": "7bcbd96bc8c88ae9c89919686dc72b8d5034846d9ad8bffe697f4d1e5a0f0dba"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-registration.json",
+          "sha256": "a1184cdd787fd1379b00e102b3695a9f51ffab94d5aa48cb35612c3b4ff8849c"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-resume-booking.json",
+          "sha256": "c1c8f5e30876f32c0a0bdcb7607ca461d62a7408fda522e5cf92ea2519dcd85d"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-resume-detail.json",
+          "sha256": "93e919d9c6632d8785007ea9da0b5257b0d0d5be8df26f04dd182f56e942128b"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/light-resume-records.json",
+          "sha256": "2d583f81db1136da354a772ca041d225a4cfdd2cf2c28a2e7e73e72ee42713e8"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-11-34-880Z/results.json",
+          "sha256": "0a44d0f05522664d800abbc6784380586673a1d7cc8824a60cb6a8daaf2ddc93"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-14-07-449Z/light-auth-top.json",
+          "sha256": "03fbe2b774fe7e48ede9931634664948c2aa57a93ea270533de07d19d0c01e2c"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-14-07-449Z/light-open-login.json",
+          "sha256": "7b67656ebe54485b822a9aed48c76557bb77a118c27b948c3bebd6b9c8c7ef29"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-14-07-449Z/light-prepare.json",
+          "sha256": "c78e292213d4d5e802e589794d6a618fd5b61d6f33d0a9063ea65373a5d52cca"
+        },
+        {
+          "file": "docs/m2/evidence/native-scenes-2026-10-21T06-14-07-449Z/results.json",
+          "sha256": "f8dc0577ab5c7053e15b5ec2d07c842c96496465bda2add0097b893d3e17f788"
+        },
+        {
+          "file": "docs/m2/evidence/protected-roots.json",
+          "sha256": "422c3fc50093cf70efa5427c211e876f40b45f9fbb434fbed29f5105f2d1d107"
+        },
+        {
+          "file": "docs/m2/evidence/workspace-after.json",
+          "sha256": "93bc0c0cfa9048102457cbaa4af8cefba02f089843bc6f76f7ea8db899454d24"
+        },
+        {
+          "file": "docs/m2/evidence/workspace-before.json",
+          "sha256": "b61705a337417ed4fd3d3daa92c23c0c5e532fbdb504da690a39dcf76a2f73a9"
+        },
+        {
+          "file": "docs/m2/evidence/workspace-final.json",
+          "sha256": "f7a493ae3278a298d74eaa04b1b1c2907c7ecdf0e4d758b7dd4ba919e668789d"
+        },
+        {
+          "file": "docs/m2/evidence/workspace-followup.json",
+          "sha256": "6c253d833375a603cbf3898982c660a33d4208bd69bd9100ba93471273776c20"
+        }
+      ]
+    },
+    {
+      "root": "C:\\Users\\Chase\\Desktop\\LensFlow-HarmonyOS",
+      "git_root": "C:/Users/Chase/Desktop/LensFlow-HarmonyOS",
+      "branch": "codex/h0-h1",
+      "head": "UNBORN_OR_UNAVAILABLE",
+      "status": "?? .gitignore\n?? AppScope/\n?? README.md\n?? agconnect-services.json\n?? api-bridge-p3-d2-audit.md\n?? api-bridge-p3-d2-handoff.md\n?? api-spec.md\n?? architecture.md\n?? artifacts/\n?? beam-conditional-results.json\n?? beam-mono-policy.md\n?? beam-mono-results.json\n?? build-profile.json5\n?? card-cursor-glow.md\n?? contracts/\n?? demo-script.md\n?? deployment.md\n?? design-handoff/\n?? design-system-accessibility-checklist.md\n?? design-system-components.md\n?? design-system-performance-baseline.md\n?? design-system-performance-results.json\n?? design-system-phase-2-results.json\n?? design-system-phase-3-results.json\n?? design-system-phase-3.md\n?? design-system-phase-4-results.json\n?? design-system-phase-4.md\n?? design-system-phase-5-results.json\n?? design-system-phase-5.md\n?? design-system-screenshots/\n?? design-system.md\n?? design-tokens.md\n?? dev-plan.md\n?? docs/\n?? entry/\n?? home-face-refinement-results.json\n?? home-particle-portrait.md\n?? hvigor/\n?? hvigorfile.ts\n?? image-processing-core-audit-plan.md\n?? image-processing-p0-p1.md\n?? image-processing-p2-a.md\n?? image-processing-p2-a/\n?? image-processing-p2-b.md\n?? image-processing-p2-b/\n?? image-processing-p3-a.md\n?? image-processing-p3-a/\n?? image-processing-p3-b1.md\n?? image-processing-p3-b1/\n?? image-processing-p3-b2.md\n?? image-processing-p3-b2/\n?? image-processing-p3-b3.md\n?? image-processing-p3-b3/\n?? image-processing-p3-c1.md\n?? image-processing-p3-c1/\n?? image-processing-p3-c2.md\n?? image-processing-p3-c2/\n?? image-processing-p3-c3-camera-corpus.md\n?? image-processing-p3-c3.md\n?? image-processing-p3-c3/\n?? image-processing-p3-c4.md\n?? image-processing-p3-c4/\n?? image-processing-p3-d1.md\n?? image-processing-p3-d1/\n?? image-processing-p3-d2.md\n?? image-processing-p3-d2/\n?? libraries-effects-design-plan.md\n?? libraries-effects-pilot-results.json\n?? libraries-effects-pilot.md\n?? libraries-effects-preview.md\n?? light-portrait-dark-guard.json\n?? light-portrait-rebuild/\n?? material-ui-pilot-results.json\n?? material-ui-pilot.md\n?? material-ui-site-rollout.md\n?? mobile-customer-api-v1.md\n?? mocks/\n?? oh-package.json5\n?? package.json\n?? reference3-containment-results.json\n?? reference4-containment-results.json\n?? scripts/\n?? site-rollout-browser.json\n?? site-rollout-bundle.json\n?? site-rollout-contrast.json\n?? site-rollout-results.json\n?? site-rollout-states.json\n?? state-machine.md\n?? step-logs/\n?? tests/",
+      "worktrees": "worktree C:/Users/Chase/Desktop/LensFlow-HarmonyOS\nHEAD 0000000000000000000000000000000000000000\nbranch refs/heads/codex/h0-h1",
+      "files": [
+        {
+          "file": "entry/src/main/ets/components/LFBookingSummary.ets",
+          "sha256": "b346f2ecc96fdf22008a7459d421844420df2c0710112009bbd7b002dc74439c"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFButton.ets",
+          "sha256": "90034941c3c4b0274ebd2e2858b1c886e8f6fd329c471f16aece835ded453d32"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFDivider.ets",
+          "sha256": "26f6ad87f5a2fecafb544146bbd062acc603a95d19fd3eac3eea4ebcb1cd5d79"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFEmptyState.ets",
+          "sha256": "aebd58ca15743a432c7e070d958422d38002cad0e960c20acc4f2d6b40948b33"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFErrorState.ets",
+          "sha256": "0c98efd98da8b58a7297cb6cbfb1b257b249f97a1a4ab1adddd285c95d3c1306"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFIconButton.ets",
+          "sha256": "c380a1a0b160deec659a270a230ee50cb2c2ba5dd0b3cd8b67cf651d67679d92"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFLoadingState.ets",
+          "sha256": "f3c34044e85e9ab25d0a305f2a29bdce7841d3b8f7fad2093888fa5a7a9c9628"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFOrderCard.ets",
+          "sha256": "8a784aee92956c2580b7cf5fc1c3fe71b468e1893cedb2dd3fa28c410787b81f"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFPanel.ets",
+          "sha256": "fe461e54c95ccd180cde5f0cd07e0b38edaf0c6f3fe05cc823af99ecc9514695"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFPhotoPlaceholder.ets",
+          "sha256": "6b9a9df0e848fe3ee0b8f01f3ec965485a498f63228205627c12071dd1dd04ed"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFSectionHeader.ets",
+          "sha256": "2e7ca116a48c6e98e644779a83dcd96d5d337f511da09378200d929b4b3d307b"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFStatusBadge.ets",
+          "sha256": "7761fc4bec2c534b24ac928aee502b5cdc1862ec2fec72f86e347a54c73dab4b"
+        },
+        {
+          "file": "entry/src/main/ets/components/LFTextField.ets",
+          "sha256": "c7f22057ca9200ac19fa9b016c2829b7be96e040be16a3e9ebd98d67202d1b8b"
+        },
+        {
+          "file": "entry/src/main/ets/components/PrivateDeliveryImage.ets",
+          "sha256": "bdc7d89970eac626a002767f89faaac1c00d8cc16fb65cdcbb06ac6adaf14a5e"
+        },
+        {
+          "file": "entry/src/main/ets/components/PrivatePhotoImage.ets",
+          "sha256": "f47e262e856f7ddf1595e66e14465d33074e2efc525e9a74d6b577a83c1ef2f9"
+        },
+        {
+          "file": "entry/src/main/ets/entryability/EntryAbility.ets",
+          "sha256": "3a5d14b801939ab889452f00e71f8649604966043ade83a646d8e2f9ba56a9c2"
+        },
+        {
+          "file": "entry/src/main/ets/models/Authentication.ets",
+          "sha256": "13656dba7ad2a6fe8656cd0e456d0a45b5a60fd52f416a0443d50f397f9655c7"
+        },
+        {
+          "file": "entry/src/main/ets/models/Booking.ets",
+          "sha256": "d43166fe651b8b28db06c786dde3b531b42392a686adb22ab10ee8793b926e27"
+        },
+        {
+          "file": "entry/src/main/ets/models/Delivery.ets",
+          "sha256": "b11361cbf7e78e09efb91f389c868c6fa1683fd10ef3e94ea33e64c7dcc1eb57"
+        },
+        {
+          "file": "entry/src/main/ets/models/DeliveryDownload.ets",
+          "sha256": "fb1b18636d55a9f404aa1a87a8b0fabfc9f251b8d8b263a7dd0c7fbb44675f5c"
+        },
+        {
+          "file": "entry/src/main/ets/models/Domain.ets",
+          "sha256": "baac77820fc89902533078c1387b5f2eb1f4fbd5d7fd1a2eb3ec23ec44d86947"
+        },
+        {
+          "file": "entry/src/main/ets/models/Gallery.ets",
+          "sha256": "d32a389759b080b70ee19b853049abdf59416780494ffad5930c0313286d4fad"
+        },
+        {
+          "file": "entry/src/main/ets/models/Orders.ets",
+          "sha256": "e8634b3536fca8ca8b038e816305f1d275fa32a87535aa09ef393e62e5673a59"
+        },
+        {
+          "file": "entry/src/main/ets/models/Presentation.ets",
+          "sha256": "c21fff86121a76bc3aaebdf6f1a7f4f8b4ff9a297b6e74997ae6f73a39c6d629"
+        },
+        {
+          "file": "entry/src/main/ets/models/PrivateMedia.ets",
+          "sha256": "23d3c29dd32037ac223b2cd0952fc07bae6c5a1a740d1bee2caa1c2a068716d0"
+        },
+        {
+          "file": "entry/src/main/ets/models/Selection.ets",
+          "sha256": "a27c4eeeaf88b15a9ec621fa2b5d983100075eaa8b0fe1249981e3a20c42694d"
+        },
+        {
+          "file": "entry/src/main/ets/navigation/AuthenticationNavigation.ets",
+          "sha256": "a66f8060318d2b0c0e6fe01cf32204718c250825da0aba54e211e8de948efc5a"
+        },
+        {
+          "file": "entry/src/main/ets/navigation/NavigationState.ets",
+          "sha256": "05bacba38802a0f08ded769c831928e165a44367f5177150831dfb5be9329755"
+        },
+        {
+          "file": "entry/src/main/ets/pages/BookingDetails.ets",
+          "sha256": "1b64c9ed6ec7b53d92db0a441ae56e0b051a5b10b7b099a5538e816b97bd9599"
+        },
+        {
+          "file": "entry/src/main/ets/pages/BookingForm.ets",
+          "sha256": "3ef2fe88e4877addde4a4ffe81e91126c2aebb69e7d4a97d73c15ac34a4449a6"
+        },
+        {
+          "file": "entry/src/main/ets/pages/BookingRecords.ets",
+          "sha256": "89747e98394bdaf0d1e2e9787f2ced5bafa6a679ce986270ad9c1d108293e9af"
+        },
+        {
+          "file": "entry/src/main/ets/pages/CustomerDelivery.ets",
+          "sha256": "9e21656a2c1bfaa00d699a58c8a5d4c33646155d8a9ea50d3bbd8e1e3509ad3e"
+        },
+        {
+          "file": "entry/src/main/ets/pages/CustomerGallery.ets",
+          "sha256": "420c7584cf74a1549f3878ea67b5b70c57058632fe83c145715a4993c7a4d4db"
+        },
+        {
+          "file": "entry/src/main/ets/pages/Home.ets",
+          "sha256": "2f7ee31b9619b94c5097ef9d9379c9ebb893021c24a50ac0b4f810b7ab789cfc"
+        },
+        {
+          "file": "entry/src/main/ets/pages/Index.ets",
+          "sha256": "964650b8fc58527a73761aaaf22bedf1916b92a1f0b21c603e231cc59ffe93f6"
+        },
+        {
+          "file": "entry/src/main/ets/pages/Login.ets",
+          "sha256": "809da30c59ef853ff57f287d6168f18c2cec39436b7dfe466bd89efa27a90170"
+        },
+        {
+          "file": "entry/src/main/ets/pages/OrderDetails.ets",
+          "sha256": "db9faf8c10f9cadb8a1f95e147ca3b523d455b94ab0d084f255106bc092a7267"
+        },
+        {
+          "file": "entry/src/main/ets/pages/Orders.ets",
+          "sha256": "685be79042ff0f59c6890c9f4fe74ffccec7cde767e1e02d8fcbfe6eedaa815a"
+        },
+        {
+          "file": "entry/src/main/ets/pages/PhotoViewer.ets",
+          "sha256": "118435db2046e037a4ab5a924615db697aa1a64b696e069b54b33739969663a7"
+        },
+        {
+          "file": "entry/src/main/ets/pages/Profile.ets",
+          "sha256": "74a2adb177311742dfc5b22c4c78b2af9c2bec710740190e0e3c1c0b95d5eb93"
+        },
+        {
+          "file": "entry/src/main/ets/pages/SelectionReview.ets",
+          "sha256": "8dcf5daa26e4e88e932b5ff546707af3afc881b5dc43ccce5ba1a804dadd4b13"
+        },
+        {
+          "file": "entry/src/main/ets/services/AuthenticationService.ets",
+          "sha256": "f20d12bedef3514aaf8b806a4b8b77cafe0eb2b505927484469c6283b6ed75bb"
+        },
+        {
+          "file": "entry/src/main/ets/services/BookingRepository.ets",
+          "sha256": "00920372203370b744bd59150c07868131cee02203ba20b7adb310c390c6d176"
+        },
+        {
+          "file": "entry/src/main/ets/services/DeliveryDownloadService.ets",
+          "sha256": "280cf8ec865cb74f714bbaeb39287c1f79ef991c5f6b5c4a25a77bb9b376089c"
+        },
+        {
+          "file": "entry/src/main/ets/services/DeliveryPreviewService.ets",
+          "sha256": "0fbc2aaca4b76b2924ed0ea76bfd9f2c09cb498b104f02348ef5c75353341a38"
+        },
+        {
+          "file": "entry/src/main/ets/services/DeliveryRepository.ets",
+          "sha256": "08d01a8d5ffa9c9976787c7b4a1d98ea4d531fac02d7e46e32e353ada48d7dec"
+        },
+        {
+          "file": "entry/src/main/ets/services/Environment.ets",
+          "sha256": "905044bae548a006c78512af65045d8593bd59e5d468c6e5e7fa1ecaf95c8289"
+        },
+        {
+          "file": "entry/src/main/ets/services/HttpClient.ets",
+          "sha256": "17b5eb01878a0babab39957dbefc782a40f358e05ffe2cf97df16093efe64527"
+        },
+        {
+          "file": "entry/src/main/ets/services/MockFixtures.ets",
+          "sha256": "a9cd1c06d03a416379ac314755e535e166a5dfc275db8005f2265c4cfb3c924a"
+        },
+        {
+          "file": "entry/src/main/ets/services/NativeBookingKey.ets",
+          "sha256": "aa0906b43690b23bb3d34bed9cf1c39f473b0729e4208e814310d1d8d9eefa49"
+        },
+        {
+          "file": "entry/src/main/ets/services/NativeDeliveryAlbumExporter.ets",
+          "sha256": "c461026c401b50ea1a00dde2f7d90468f6db8d01c008be59718bd39ea75fc6c4"
+        },
+        {
+          "file": "entry/src/main/ets/services/NativeDeliveryDownloadTransport.ets",
+          "sha256": "0bc35178042d79a94ceed2777a9143bb62b900ed8a5d99007c351a2e15a68540"
+        },
+        {
+          "file": "entry/src/main/ets/services/NativeDeliveryTempStore.ets",
+          "sha256": "3ae97cd11c22674d34ee670069cfe050a2a91783968c82b3ecc4063c3fd7421a"
+        },
+        {
+          "file": "entry/src/main/ets/services/NativeHttpTransport.ets",
+          "sha256": "ffc6aa39178cac1faf7e9acd31cc71fa347520872ade887fb4ae90af450422a7"
+        },
+        {
+          "file": "entry/src/main/ets/services/NativePrivateMediaTransport.ets",
+          "sha256": "7e0c8ec7c49d987d52c444a6c12876d5491cf663471c0342b04cf33e8a053dec"
+        },
+        {
+          "file": "entry/src/main/ets/services/OrderRepository.ets",
+          "sha256": "0613e288682883a4c402d4ccfb5996cf57a54c27c9e20349e22a5fb3bdb87e1c"
+        },
+        {
+          "file": "entry/src/main/ets/services/PhotoRepository.ets",
+          "sha256": "cc169401b729455936625f8e90cd61cc3e06f094919a61a0491e3d9d036873ba"
+        },
+        {
+          "file": "entry/src/main/ets/services/PrivateMediaService.ets",
+          "sha256": "682c49c0727ec0ea1b6e77c3c289776eab66395d7f0d04fe87f805b74d428ab7"
+        },
+        {
+          "file": "entry/src/main/ets/services/RuntimeConfiguration.ets",
+          "sha256": "95517d1be67dc751b27ed2b6518651d7794cdfb3d03e89051c121780076d886d"
+        },
+        {
+          "file": "entry/src/main/ets/services/SelectionRepository.ets",
+          "sha256": "9c86b23c3001c6e15738a4809c0a9024a2d1572c8358efd8768a5b646177c286"
+        },
+        {
+          "file": "entry/src/main/ets/services/SessionProvider.ets",
+          "sha256": "c7777c7f1e0324e1f698d3f67da7499d16806af8156425bfa2629d0f34e0a2c1"
+        },
+        {
+          "file": "entry/src/main/ets/state/AppServices.ets",
+          "sha256": "9839e8148b3d80f295df95fb77969c997f4d97c3f0acbd0a596a5b517fb132ba"
+        },
+        {
+          "file": "entry/src/main/ets/state/BookingWorkflow.ets",
+          "sha256": "c98c9e8922c0ad9e639cc262245fe911ad406321c40b258bff23bc78e17017ef"
+        },
+        {
+          "file": "entry/src/main/ets/state/DeliveryController.ets",
+          "sha256": "b33f359e8d1584cb8c2be2de4c526f6f9ba5ae5ea6fa15a52a8453fbd0ba427c"
+        },
+        {
+          "file": "entry/src/main/ets/state/DeliveryDataSource.ets",
+          "sha256": "3e962cbd05544bd4b280f3ac6ef6623a394660ba16afa124b113332f560e5690"
+        },
+        {
+          "file": "entry/src/main/ets/state/GalleryController.ets",
+          "sha256": "141e20018d22f48f9710eed962252342b1b7a022de3cb6a09857c08d29ca4988"
+        },
+        {
+          "file": "entry/src/main/ets/state/OrderControllers.ets",
+          "sha256": "dec73a7143556963e07328a07be1032060ad0285e8283bf60d247de61335632b"
+        },
+        {
+          "file": "entry/src/main/ets/state/PhotoDataSource.ets",
+          "sha256": "f2fc7de4d6b8efb3f9675c1f0436bb3846b0141a0eaeeb3ad50189bba0f41016"
+        },
+        {
+          "file": "entry/src/main/ets/state/PrivateViewLifecycle.ets",
+          "sha256": "35dca2214bac9aa1829b47b2f05605e73f6517667cf435c2e6e007472cc1570f"
+        },
+        {
+          "file": "entry/src/main/ets/state/SelectionController.ets",
+          "sha256": "c03e818c81b64b1a5ef239019014332b4b0b912f7fb96e3b0296fd3be2ee0044"
+        },
+        {
+          "file": "entry/src/main/ets/theme/NativeAppearance.ets",
+          "sha256": "e732c23620a4d0bbfb0fcb9b548b0a2d04b8de33207fb96353692f972d0ce3f3"
+        },
+        {
+          "file": "entry/src/main/ets/theme/NativeThemeStorage.ets",
+          "sha256": "61524f020a80b821833105d30cb500a5b4452958da41f15ddf11fa42b593dbfd"
+        },
+        {
+          "file": "entry/src/main/ets/theme/ThemeController.ets",
+          "sha256": "606ac7c23b4e36ef44f0ee69b8583f8adedaee968a558785758fe581bd051151"
+        },
+        {
+          "file": "entry/src/main/ets/theme/Tokens.ets",
+          "sha256": "d13c2271634cde36fd19a02c5708a28c2c2e400caf02e2d85788045c19b1f09e"
+        }
+      ]
+    }
+  ]
+}

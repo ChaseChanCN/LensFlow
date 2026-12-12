@@ -1,0 +1,20 @@
+{
+  "status": "NOT_VERIFIED",
+  "remoteUsed": false,
+  "providerCalls": 0,
+  "sourceSHA256": "933d83ab28e1122e7b283b0dc584a5a18f621355a2faffffcc94cdbe19024f1f",
+  "imageID": "sha256:370d25e9d9011025f351c499f517187e63bded0b72874941c8dab5b1cb29f420",
+  "resources": {
+    "network": "lf_m2r2_d82e4cff73b93114_net",
+    "volume": "lf_m2r2_d82e4cff73b93114_data",
+    "container": "lf_m2r2_d82e4cff73b93114_pg"
+  },
+  "checks": [],
+  "cleanup": {
+    "client-first": "OWNED_RESOURCE_ABSENT",
+    "client-after-restart": "OWNED_RESOURCE_ABSENT",
+    "volume": "NOT_VERIFIED_NO_UNKNOWN_RESOURCE_DELETED",
+    "network": "OWNED_RESOURCE_REMOVED"
+  },
+  "failure": "LOCAL_PILOT_DOCKER_OPERATION_FAILED"
+}

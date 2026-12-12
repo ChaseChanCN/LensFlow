@@ -1,0 +1,124 @@
+I001 [*] Import block is un-sorted or un-formatted
+  --> app\models\__init__.py:3:1
+   |
+ 1 |   """ORM models package."""
+ 2 |
+ 3 | / from app.models.analysis import AnalysisResult
+ 4 | | from app.models.audit import AuditLog
+ 5 | | from app.models.base import Base
+ 6 | | from app.models.booking import Booking
+ 7 | | from app.models.customer_bridge import BookingRequestKey, CustomerSelectionDraft
+ 8 | | from app.models.delivery import Delivery
+ 9 | | from app.models.notification import NotificationLog
+10 | | from app.models.order import Order, OrderTimeline
+11 | | from app.models.photo import Photo
+12 | | from app.models.photo_edit_draft import PhotoEditDraft
+13 | | from app.models.photo_rendition import PhotoRendition
+14 | | from app.models.photo_asset_annotation import PhotoAssetAnnotation
+15 | | from app.models.photo_metadata_index import PhotoMetadataIndex
+16 | | from app.models.photo_metadata_overlay import PhotoMetadataOverlay, PhotoKeywordState, PhotoEffectiveKeyword
+17 | | from app.models.retouch import RetouchFeedback, RetouchTask, RetouchVersion
+18 | | from app.models.selection import SelectionItem, SelectionSet, SelectionSubmission
+19 | | from app.models.todo import TodoItem
+20 | | from app.models.user import User
+21 | | from app.models.auth_session import RevokedAccessToken
+22 | | from app.models.sms_auth import PhoneIdentity, SmsChallenge, SmsRateBucket
+23 | | from app.models.wechat_auth import (
+24 | |     WechatCodeUse, WechatIdentity, WechatPhoneProof, WechatRateBucket,
+25 | | )
+   | |_^
+26 |
+27 |   __all__ = [
+   |
+help: Organize imports
+   |
+4  | from app.models.audit import AuditLog
+5  + from app.models.auth_session import RevokedAccessToken
+6  | from app.models.base import Base
+--------------------------------------------------------------------------------
+12 | from app.models.photo import Photo
+   - from app.models.photo_edit_draft import PhotoEditDraft
+   - from app.models.photo_rendition import PhotoRendition
+13 | from app.models.photo_asset_annotation import PhotoAssetAnnotation
+14 + from app.models.photo_edit_draft import PhotoEditDraft
+15 | from app.models.photo_metadata_index import PhotoMetadataIndex
+   - from app.models.photo_metadata_overlay import PhotoMetadataOverlay, PhotoKeywordState, PhotoEffectiveKeyword
+16 + from app.models.photo_metadata_overlay import (
+17 +     PhotoEffectiveKeyword,
+18 +     PhotoKeywordState,
+19 +     PhotoMetadataOverlay,
+20 + )
+21 + from app.models.photo_rendition import PhotoRendition
+22 | from app.models.retouch import RetouchFeedback, RetouchTask, RetouchVersion
+23 | from app.models.selection import SelectionItem, SelectionSet, SelectionSubmission
+24 + from app.models.sms_auth import PhoneIdentity, SmsChallenge, SmsRateBucket
+25 | from app.models.todo import TodoItem
+26 | from app.models.user import User
+   - from app.models.auth_session import RevokedAccessToken
+   - from app.models.sms_auth import PhoneIdentity, SmsChallenge, SmsRateBucket
+27 | from app.models.wechat_auth import (
+   -     WechatCodeUse, WechatIdentity, WechatPhoneProof, WechatRateBucket,
+28 +     WechatCodeUse,
+29 +     WechatIdentity,
+30 +     WechatPhoneProof,
+31 +     WechatRateBucket,
+32 | )
+   |
+
+E501 Line too long (108 > 100)
+  --> app\models\__init__.py:16:101
+   |
+14 | from app.models.photo_asset_annotation import PhotoAssetAnnotation
+15 | from app.models.photo_metadata_index import PhotoMetadataIndex
+16 | from app.models.photo_metadata_overlay import PhotoMetadataOverlay, PhotoKeywordState, PhotoEffectiveKeyword
+   |                                                                                                     ^^^^^^^^
+17 | from app.models.retouch import RetouchFeedback, RetouchTask, RetouchVersion
+18 | from app.models.selection import SelectionItem, SelectionSet, SelectionSubmission
+   |
+
+E501 Line too long (101 > 100)
+  --> app\services\schema_readiness.py:19:101
+   |
+17 |     "booking_request_keys": {"user_id", "key_hash", "booking_id", "expires_at"},
+18 |     "customer_selection_drafts": {"selection_set_id", "user_id", "revision", "selected_photo_ids"},
+19 |     "photo_metadata_overlays": {"photo_id", "user_id", "revision", "source_sha256", "keywords_mode"},
+   |                                                                                                     ^
+20 |     "photo_keyword_states": {"photo_id", "user_id", "overlay_revision", "parser_version", "source_sha256"},
+21 |     "photo_effective_keywords": {"state_id", "keyword_key", "position"},
+   |
+
+E501 Line too long (107 > 100)
+  --> app\services\schema_readiness.py:20:101
+   |
+18 |     "customer_selection_drafts": {"selection_set_id", "user_id", "revision", "selected_photo_ids"},
+19 |     "photo_metadata_overlays": {"photo_id", "user_id", "revision", "source_sha256", "keywords_mode"},
+20 |     "photo_keyword_states": {"photo_id", "user_id", "overlay_revision", "parser_version", "source_sha256"},
+   |                                                                                                     ^^^^^^^
+21 |     "photo_effective_keywords": {"state_id", "keyword_key", "position"},
+22 |     "photo_metadata_indexes": {
+   |
+
+E501 Line too long (107 > 100)
+   --> app\services\wechat_auth.py:112:101
+    |
+110 |         openid = digest("openid", wechat_api.provider.openid(request.login_code))
+111 |         quota(db, "identity-hour", openid, 3600, settings.wechat_identity_hour_limit, utcnow())
+112 |         db.execute(update(WechatCodeUse).where(WechatCodeUse.code_digest == key).values(state="succeeded"))
+    |                                                                                                     ^^^^^^^
+113 |         db.commit()
+114 |     except AppException as error:
+    |
+
+E501 Line too long (107 > 100)
+   --> app\services\wechat_auth.py:123:86
+    |
+121 |     binding = db.get(WechatIdentity, (settings.wechat_app_id, openid))
+122 |     if not binding:
+123 |         raise AppException("WECHAT_PHONE_AUTH_REQUIRED", "请主动授权手机号以完成首次登录", status_code=409,
+    |                                                                                                     ^^^^^^^
+124 |                            detail={"same_code_retry": False})
+125 |     return client(db.get(User, binding.user_id))
+    |
+
+Found 6 errors.
+[*] 1 fixable with `--fix`.

@@ -1,0 +1,13 @@
+{
+  "approved": false,
+  "planSHA256": "14592506a4ce2cdac614cd8d0441f9d164a7e011902a7fd8d113bd43181ef5e7",
+  "scopeSHA256": "4a3ee85f81e3164505f25e4f6aa64ee9d8c02c3c374f9c04b75be035f19edc5f",
+  "issuedAt": "ABSOLUTE_UTC_REQUIRED",
+  "expiresAt": "ABSOLUTE_UTC_REQUIRED",
+  "humanReference": "CURRENT_USER_READONLY_PHASE_B_DIAGNOSIS_REQUIRED",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false
+}

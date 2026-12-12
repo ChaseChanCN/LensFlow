@@ -1,0 +1,40 @@
+Command: python scripts/test_postgres.py --require-postgres -- -k retouch_review -vv -p no:cacheprovider
+Owned disposable PostgreSQL: postgresql://127.0.0.1:55047/lensflow_test_0c326be0e638a25aa2814c6fe3d2aa15
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend\tests\postgres
+configfile: pytest.ini
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 243 items / 227 deselected / 16 selected
+
+tests\postgres\test_retouch_review.py::test_confirm_transitions_real_state_exactly_once[False] <- ..\test_customer_retouch_review.py PASSED [  6%]
+tests\postgres\test_retouch_review.py::test_confirm_transitions_real_state_exactly_once[True] <- ..\test_customer_retouch_review.py PASSED [ 12%]
+tests\postgres\test_retouch_review.py::test_failed_review_commit_rolls_back_all_rows[confirm] <- ..\test_customer_retouch_review.py PASSED [ 18%]
+tests\postgres\test_retouch_review.py::test_failed_review_commit_rolls_back_all_rows[feedback] <- ..\test_customer_retouch_review.py PASSED [ 25%]
+tests\postgres\test_retouch_review.py::test_feedback_invalidates_grants_even_when_review_reopens <- ..\test_customer_retouch_review.py PASSED [ 31%]
+tests\postgres\test_retouch_review.py::test_legacy_unversioned_confirmation_is_denied_without_mutation <- ..\test_customer_retouch_review.py PASSED [ 37%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[False-WAITING_DELIVERY] <- ..\test_customer_retouch_review.py PASSED [ 43%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[False-RETOUCHING] <- ..\test_customer_retouch_review.py PASSED [ 50%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[True-WAITING_DELIVERY] <- ..\test_customer_retouch_review.py PASSED [ 56%]
+tests\postgres\test_retouch_review.py::test_order_status_requires_version_bound_review[True-RETOUCHING] <- ..\test_customer_retouch_review.py PASSED [ 62%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions0] PASSED [ 68%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions1] PASSED [ 75%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions2] PASSED [ 81%]
+tests\postgres\test_retouch_review.py::test_concurrent_decisions_write_once[actions3] PASSED [ 87%]
+tests\postgres\test_retouch_review.py::test_publication_and_confirmation_share_order_lock[upload] PASSED [ 93%]
+tests\postgres\test_retouch_review.py::test_publication_and_confirmation_share_order_lock[confirm] PASSED [100%]
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+test_retouch_review.py: 32 warnings
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============== 16 passed, 227 deselected, 33 warnings in 52.35s ===============
+Verifying ownership before disposable database cleanup
+Pytest launcher exit: 0

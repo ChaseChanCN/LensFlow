@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "{\"status\": \"STAGED_SOURCE_ONLY\", \"from\": \"3447dbe0cceda774f1bce44f2c3df17f9bb476ce7a5a2b2f1d1e51db8de1da0a\", \"to\": \"8032af72b8165067790bbd89a44778153dca7a3d1d6080a16bccde7694d9ed88\", \"databaseAndSecretsUnchanged\": true, \"migration\": \"explicit migrate-check still required\"}\n ---> Removed intermediate container b41c3f5cd6d8\n ---> d8342ff7098a\nSuccessfully built d8342ff7098a\nSuccessfully tagged lensflow_s1_7559cb5ce249331c-api:8032af72b8165067790bbd89a44778153dca7a3d1d6080a16bccde7694d9ed88\n",
+  "stderr": ""
+}

@@ -1,0 +1,40 @@
+{
+  "environment": "LOCAL_ISOLATED_REAL_API",
+  "smsTransport": "MOCK",
+  "realProviderCalls": 0,
+  "remoteWrites": 0,
+  "checks": [
+    "E: real pending company returns to status without operating navigation",
+    "E: real platform administrator only sees independent company review and approves isolated company"
+  ],
+  "captures": [
+    {
+      "file": "01-pending-company-1440-light.png",
+      "path": "/company/status",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "02-platform-review-1440-light.png",
+      "path": "/platform/companies",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "03-admin-dashboard-1440-light.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "file": "failure.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440
+    }
+  ],
+  "status": "NOT_VERIFIED",
+  "error": "PAGE_STATE_TIMEOUT: [...document.querySelectorAll(\"main a\")].some(e=>e.textContent.includes(\"\\u6838\\u5bf9\\u9884\\u7ea6\"))",
+  "lastPath": "/dashboard",
+  "alerts": []
+}

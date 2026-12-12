@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "nonce": "4b4ba5c1f12cf3330df51a1d26b4dd61",
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false,
+  "status": "READONLY_VERIFIED",
+  "timeDeltas": {
+    "databaseMatches": true,
+    "revisionMatches": true,
+    "timezone": "UTC",
+    "candidateCount": 1,
+    "createdMinusSendSeconds": -0.718125,
+    "consumedMinusInitSeconds": 0.265202,
+    "verifiedMinusCreatedSeconds": -688502.749673,
+    "createdMinusStartSeconds": 109.463049,
+    "consumedMinusEndSeconds": -1061.685151,
+    "consumedMinusExpirySeconds": -272.134622,
+    "consumedMinusCreatedSeconds": 28.8518,
+    "proofAuditCount": 0
+  },
+  "exitCode": 0,
+  "connectionClosed": true,
+  "seconds": 1.641,
+  "completedAt": "2026-11-11T04:49:20.871871+00:00",
+  "planSHA256": "14592506a4ce2cdac614cd8d0441f9d164a7e011902a7fd8d113bd43181ef5e7",
+  "grantSHA256": "7f2805474aa31636ffa1c2285c2ab7de13676d87d374090cfcef98f65e6ccff6"
+}

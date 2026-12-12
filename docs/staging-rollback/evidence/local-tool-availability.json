@@ -1,0 +1,32 @@
+{
+  "scope": "LOCAL_COMMAND_DISCOVERY_ONLY",
+  "engineContacted": false,
+  "postgresConnected": false,
+  "commands": [
+    {
+      "name": "python",
+      "discovered": true,
+      "path": "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+    },
+    {
+      "name": "ruff",
+      "discovered": true,
+      "path": "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\Scripts\\ruff.exe"
+    },
+    {
+      "name": "docker",
+      "discovered": false,
+      "path": null
+    },
+    {
+      "name": "podman",
+      "discovered": false,
+      "path": null
+    },
+    {
+      "name": "pg_ctl",
+      "discovered": false,
+      "path": null
+    }
+  ]
+}

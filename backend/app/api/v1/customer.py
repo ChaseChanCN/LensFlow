@@ -37,6 +37,7 @@ from app.services.customer_media import (
 )
 from app.services.customer_workflow import (
     as_utc,
+    booking_order_match,
     change_selection,
     order_access,
     selection_for_order,
@@ -71,7 +72,7 @@ def order_query(db):
     delivered = exists().where(Delivery.order_id == Order.id)
     return db.query(
         Order, Booking, selectable.label("selectable"), delivered.label("delivered")
-    ).outerjoin(Booking, Order.booking_id == Booking.id)
+    ).outerjoin(Booking, booking_order_match(Booking))
 
 
 def project_order(row):
@@ -275,3 +276,8 @@ def media(
 
         raise UnauthorizedException("MediaGrant authorization required")
     return redeem_grant(db, authorization.removeprefix("MediaGrant "))
+
+
+from app.api.v1.customer_retouch import router as retouch_review_router  # noqa: E402
+
+router.include_router(retouch_review_router)

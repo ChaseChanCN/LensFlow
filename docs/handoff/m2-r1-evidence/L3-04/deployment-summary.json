@@ -1,0 +1,72 @@
+{
+  "status": "M2_AUTH_STAGING_DEPLOYED_AND_VERIFIED",
+  "sourceSHA256": "454afae5932b7da529c138672dacbbeb83b9946252b9ca964feccfc0ddccef33",
+  "imageID": "sha256:cb38a7e9e525754ecb07b09e0bf63690cc47f45c375055e5f6372152e08a64b2",
+  "revision": "e1a3b5c7d989",
+  "admin": {
+    "email": "staging-admin@lensflow.icu",
+    "id": 4,
+    "passwordDelivery": "WINDOWS_CURRENT_USER_DPAPI_ONLY"
+  },
+  "containers": {
+    "api": {
+      "id": "653ca5e1dc4f894cf9564a34bd03680d3cd41cedaa77fe9baa79fd146e4f032b",
+      "health": "healthy",
+      "oomKilled": false,
+      "restartCount": 0
+    },
+    "db": {
+      "id": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507",
+      "health": "healthy",
+      "oomKilled": false,
+      "restartCount": 0
+    },
+    "proxy": {
+      "id": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+      "health": "healthy",
+      "oomKilled": false,
+      "restartCount": 0
+    }
+  },
+  "healthEvidence": "All states asserted in the frozen operation before final verified event; full selected fields and per-container samples remain in server upgrade-result.json",
+  "auth": {
+    "event": "REMOTE_PROXY_VERIFIED",
+    "loopback": "127.0.0.1:47115",
+    "publicHTTPS": "https://lensflow.icu",
+    "login": 200,
+    "me": [
+      200,
+      200
+    ],
+    "logout": 200,
+    "revokedToken": 401,
+    "providersEnabled": false
+  },
+  "backup": {
+    "event": "REMOTE_BACKUP_RESTORE_VERIFIED",
+    "recoveryDatabase": "lf_m2r1_restore_454afae5932b_02",
+    "backupBytes": 133277,
+    "backupSHA256": "6f56eebb02a2eaf7df2391329db88cdd964f1f142ef3bae820813f776527a9ee",
+    "originalDataCompared": true
+  },
+  "observation": {
+    "seconds": 60,
+    "availableMemoryBytes": 13996232704,
+    "availableDiskBytes": 46167597056,
+    "availableMemoryGiB": 13.04,
+    "availableDiskGiB": 43.0
+  },
+  "providers": {
+    "SMS": false,
+    "WeChat": false
+  },
+  "NOT_VERIFIED": [
+    "REAL_SMS",
+    "WECHAT_OFFICIAL_EXCHANGE",
+    "WEB_REAL_BROWSER",
+    "HARMONY_DEVICE",
+    "FULL_REMOTE_BUSINESS_RETEST",
+    "LONG_TERM_LOAD_CAPACITY"
+  ],
+  "remoteSSHConnectionClosed": true
+}

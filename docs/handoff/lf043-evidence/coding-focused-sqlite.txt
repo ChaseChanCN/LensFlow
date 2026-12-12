@@ -1,0 +1,2 @@
+Command: python -m pytest -q -ra tests/test_unified_orders.py -p no:cacheprovider
+Default sandbox attempt canceled before any LF043 assertion. Single-case faulthandler traced the stall to Windows asyncio self-pipe socketpair accept while TestClient entered its fixture. The separately escalated isolated run supplies the functional test evidence.

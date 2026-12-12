@@ -1,0 +1,47 @@
+{
+  "status": "REAL_POSTGRES_VERIFIED",
+  "remoteUsed": false,
+  "realProviderCalls": 0,
+  "pgImage": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+  "runtimeImage": "sha256:370d25e9d9011025f351c499f517187e63bded0b72874941c8dab5b1cb29f420",
+  "currentSourceReadOnlyMount": true,
+  "resources": {
+    "pg": "lf_roadshow_dfc61b72bf573c11_pg",
+    "net": "lf_roadshow_dfc61b72bf573c11_net",
+    "data": "lf_roadshow_dfc61b72bf573c11_data"
+  },
+  "phases": [
+    {
+      "phase": "migration",
+      "checks": [
+        "Historical User5/Booking2, identity and revocation bytes unchanged",
+        "Historical booking tenant remains NULL",
+        "Historical order tenant remains NULL",
+        "Real Alembic e1 to f2 migration",
+        "Actual PostgreSQL16",
+        "Real partial unique live membership index",
+        "Concurrent platform approval commits once",
+        "Founder activated atomically",
+        "Concurrent-compatible one live membership enforced by PostgreSQL",
+        "Preserved customer still reads historical booking",
+        "Company admin cannot claim unassigned historical booking",
+        "Real PostgreSQL company booking HTTP write",
+        "Company admin does not inherit platform role",
+        "Unsafe populated downgrade rejected"
+      ]
+    },
+    {
+      "phase": "after-restart",
+      "checks": [
+        "Migration survives PG restart",
+        "Memberships survive PG restart",
+        "Existing revocation survives PG restart"
+      ]
+    }
+  ],
+  "cleanup": {
+    "pg": true,
+    "data": true,
+    "net": true
+  }
+}

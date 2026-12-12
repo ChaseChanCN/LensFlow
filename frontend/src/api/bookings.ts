@@ -1,10 +1,15 @@
 import client from './client'
+import type { BookedProject } from './studioStorefront'
 
 export interface Booking {
   id: number
+  company_id?: number | null
   client_id: number
   photographer_id: number | null
   shoot_type: string
+  shoot_project_id?: string | null
+  shoot_project_category?: string | null
+  shoot_project_snapshot?: BookedProject | null
   preferred_date: string | null
   contact_info: string
   note: string | null

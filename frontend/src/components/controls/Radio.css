@@ -1,0 +1,99 @@
+/* LensFlow Unified Controls - Radio Component */
+
+.lf-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lf-radio[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lf-radio-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.lf-radio-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid var(--mat-border);
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.15s;
+}
+
+.lf-radio:hover .lf-radio-circle {
+  border-color: var(--mat-hover-border);
+  background: var(--mat-hover);
+}
+
+.lf-radio-input:checked + .lf-radio-circle {
+  border-color: var(--mat-accent);
+}
+
+.lf-radio-input:focus-visible + .lf-radio-circle {
+  outline: 2px solid var(--mat-focus);
+  outline-offset: 2px;
+}
+
+.lf-radio-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mat-accent);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.15s;
+}
+
+.lf-radio-input:checked + .lf-radio-circle .lf-radio-dot {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lf-radio-label {
+  font-size: 13px;
+  color: var(--mat-text);
+  line-height: 1.5;
+}
+
+/* RadioGroup */
+.lf-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lf-radio-group[data-inline] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .lf-radio-circle {
+    width: 16px;
+    height: 16px;
+  }
+
+  .lf-radio-dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .lf-radio-label {
+    font-size: 12px;
+  }
+}

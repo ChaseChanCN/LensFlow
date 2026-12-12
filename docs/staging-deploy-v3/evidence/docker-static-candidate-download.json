@@ -1,0 +1,53 @@
+{
+  "status": "OFFICIAL_HTTPS_CANDIDATE_DOWNLOADED_NOT_EXECUTED",
+  "url": "https://download.docker.com/linux/static/stable/x86_64/docker-29.9.2.tgz",
+  "retrievedAtUTC": "2026-10-30T17:17:13.351862+00:00",
+  "archiveBytes": 86374273,
+  "archiveSHA256": "9ac225999fd5e863f7694c728ef23d480616b1e5639328fa309befd4243d69eb",
+  "source": "Docker official static stable x86_64 listing",
+  "separatePublisherSignatureVerified": false,
+  "files": [
+    {
+      "name": "containerd",
+      "bytes": 39473314,
+      "sha256": "5e970f05f9feef7b89e6f38965ea1e91224644864e60bd6f5f3242d84e094228"
+    },
+    {
+      "name": "runc",
+      "bytes": 14131248,
+      "sha256": "6043541aca928890ab8ad0630cafd2b272c3880779d8ada1b3fe81bc22e80d20"
+    },
+    {
+      "name": "containerd-shim-runc-v2",
+      "bytes": 8138914,
+      "sha256": "7a0ed4065fc701913aabb26b73b7dd07d67b51b1cfe7721bd287161b3b26e865"
+    },
+    {
+      "name": "docker",
+      "bytes": 44347864,
+      "sha256": "6c71cfe71faff949a602946a4df4799b563232e79d0b8b6fd343d0ef081c9621"
+    },
+    {
+      "name": "docker-proxy",
+      "bytes": 2696190,
+      "sha256": "e29981721256f9bde91cdffd23e1b5c6a50b9949e17a3aaa027d8112d0d97717"
+    },
+    {
+      "name": "ctr",
+      "bytes": 23195810,
+      "sha256": "2ac4aa817c12480c3d53f639753540ffc3fc6fca8eef248d56f920aea07e4b33"
+    },
+    {
+      "name": "dockerd",
+      "bytes": 102937400,
+      "sha256": "3a6132d4d99c1437e3422599f802207a3def9ba4de00ec1004a8e40d2740b9b0"
+    },
+    {
+      "name": "docker-init",
+      "bytes": 743016,
+      "sha256": "5ccb076690ac3d060511c63d02194bd5cefaba8dbf225fd60b26283eb1055e4b"
+    }
+  ],
+  "remoteUploaded": false,
+  "daemonStarted": false
+}

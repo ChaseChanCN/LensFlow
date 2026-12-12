@@ -1,0 +1,10 @@
+# Stack after the frozen base and overlay; changes image references only.
+services:
+  api:
+    image: ${S1_API_IMAGE:?Verified imported API image ID required}
+  migrate:
+    image: ${S1_API_IMAGE:?Verified imported API image ID required}
+  db:
+    image: ${S1_DB_IMAGE:?Verified imported PostgreSQL image ID required}
+  proxy:
+    image: ${S1_PROXY_IMAGE:?Verified imported Nginx image ID required}

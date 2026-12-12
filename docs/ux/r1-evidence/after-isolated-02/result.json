@@ -1,0 +1,66 @@
+{
+  "environment": "LOCAL_ISOLATED_REAL_API",
+  "smsTransport": "MOCK",
+  "realProviderCalls": 0,
+  "remoteWrites": 0,
+  "checks": [
+    "E: real pending company returns to status without operating navigation",
+    "E: real platform administrator only sees independent company review and approves isolated company",
+    "B: enable own bookability in members, preserve company_admin, return same booking and refresh actual directory"
+  ],
+  "captures": [
+    {
+      "file": "01-pending-company-1440-light.png",
+      "path": "/company/status",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": ""
+    },
+    {
+      "file": "02-platform-review-1440-light.png",
+      "path": "/platform/companies",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": ""
+    },
+    {
+      "file": "03-admin-dashboard-1440-light.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": ""
+    },
+    {
+      "file": "04-booking-no-photographer-1440-light.png",
+      "path": "/bookings/3?returnTo=%2Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": ""
+    },
+    {
+      "file": "05-bookability-saved-1440-light.png",
+      "path": "/company/members?returnTo=%2Fbookings%2F3%3FreturnTo%3D%252Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": ""
+    },
+    {
+      "file": "06-booking-confirmed-real-order-1440-light.png",
+      "path": "/bookings/3?returnTo=%2Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": ""
+    },
+    {
+      "file": "failure.png",
+      "path": "/orders/1?returnTo=%2Forders",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": ""
+    }
+  ],
+  "status": "NOT_VERIFIED",
+  "error": "PAGE_STATE_TIMEOUT: location.pathname===\"/orders/1\"&&document.body.textContent.includes(\"当前工作阶段\")",
+  "lastPath": "/orders/1?returnTo=%2Forders",
+  "alerts": []
+}

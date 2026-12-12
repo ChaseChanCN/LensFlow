@@ -1,0 +1,63 @@
+{
+  "status": "SCHEMA_RESTORE_VERIFIED_ADMIN_ACCESS_NOT_VERIFIED",
+  "sourceMigrated": false,
+  "servicesReplaced": false,
+  "releaseReady": false,
+  "release_ready": false,
+  "administrator_access_verified": false,
+  "source_database": "lensflow_s1_de6826c95049bd23_app",
+  "restore_database": "lf_cr_restore_f45bb9fcc767295f",
+  "restore_retained": true,
+  "source_migrated": false,
+  "revision_before": "f2b4c6d8e090",
+  "revision_after": "f3c4a7b9d10e",
+  "backup": {
+    "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-ca3208cd/private-backup/pg-f45bb9fcc767295f/source.dump",
+    "bytes": 155678,
+    "sha256": "f0105017254168edfd4bcd25c5f52cbe939b0b7cae60d323c5430755d811736f"
+  },
+  "original_table_count": 36,
+  "foreign_keys_checked": 30,
+  "api_image_id": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+  "source_sha256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+  "originalServicesVerified": true,
+  "stages": {
+    "sourceQuiesced": true,
+    "backup": {
+      "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-ca3208cd/private-backup/pg-f45bb9fcc767295f/source.dump",
+      "bytes": 155678,
+      "sha256": "f0105017254168edfd4bcd25c5f52cbe939b0b7cae60d323c5430755d811736f"
+    },
+    "originalAPIResumed": true,
+    "restoreDatabaseCreated": "lf_cr_restore_f45bb9fcc767295f",
+    "restoreCompleted": true,
+    "migration": {
+      "database": "lf_cr_restore_f45bb9fcc767295f",
+      "role": "lensflow_s1_de6826c95049bd23_app",
+      "image_id": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+      "source_sha256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+      "before_revision": "f2b4c6d8e090",
+      "after_revision": "f3c4a7b9d10e",
+      "schema_ready": true
+    },
+    "constraintProbes": {
+      "database": "lf_cr_restore_f45bb9fcc767295f",
+      "rolled_back": true,
+      "sqlstates": {
+        "non_photographer_bookable": "23514",
+        "staff_photographer": "23514",
+        "unknown_phone_source": "23514",
+        "duplicate_phone": "23505",
+        "duplicate_email": "23505",
+        "duplicate_email_user": "23505",
+        "email_challenge_invalid_state": "23514",
+        "email_challenge_attempts": "23514",
+        "negative_email_rate": "23514"
+      }
+    }
+  },
+  "seconds": 75.359,
+  "connectionClosed": true,
+  "completedAt": "2026-11-10T13:58:28.358600+00:00",
+  "planSHA256": "d8ad4c24a6d7df2434163e4943f33a97a2e24e59a470e638f261a155003dca87"
+}

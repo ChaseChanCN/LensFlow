@@ -1,0 +1,123 @@
+/* LensFlow Unified Controls - Select Component */
+
+.lf-select {
+  position: relative;
+  display: inline-block;
+  min-width: min(180px, 100%);
+  max-width: 100%;
+}
+
+.lf-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--mat-control);
+  border: 1px solid var(--mat-border);
+  border-radius: var(--radius-full);
+  color: var(--mat-text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  gap: 12px;
+}
+
+.lf-select-trigger:hover:not(:disabled) {
+  background: var(--mat-hover);
+  border-color: var(--mat-hover-border);
+}
+
+.lf-select-trigger:focus-visible {
+  outline: 2px solid var(--mat-focus);
+  outline-offset: 2px;
+}
+
+.lf-select-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lf-select-value {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lf-select-arrow {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--mat-muted);
+  transition: transform 0.15s;
+}
+
+.lf-select-dropdown {
+  position: fixed;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--mat-panel);
+  border: 1px solid var(--mat-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+}
+
+.lf-select-option {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  font-size: 13px;
+  color: var(--mat-text);
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.lf-select-option[data-highlighted] {
+  background: var(--mat-hover);
+  box-shadow: inset 0 0 0 1px var(--mat-focus);
+}
+
+.lf-select-option[data-selected] {
+  background: var(--mat-nav-active);
+  color: var(--mat-nav-text);
+  font-weight: 500;
+}
+
+.lf-select-option[data-disabled] {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.lf-select-option:not([data-disabled]):active {
+  background: var(--mat-button-hover);
+}
+
+/* 确保下拉框不被父容器裁切 */
+.lf-select-dropdown {
+  margin-top: 0;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .lf-select {
+    min-width: min(140px, 100%);
+  }
+
+  .lf-select-trigger {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .lf-select-option {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}

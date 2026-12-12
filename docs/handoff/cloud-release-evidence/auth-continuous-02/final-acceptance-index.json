@@ -1,0 +1,61 @@
+{
+  "at": "2026-11-13T10:22:24.116400+00:00",
+  "status": "CONTINUOUS_AUTH_DEPLOYED_AND_REAL_WECHAT_RESTORE_USER_CONFIRMED",
+  "planSHA256": "7bf3d510235a82dc2cdabf179198817f41a800c1ecda9dd322d9b3f338a37a7a",
+  "sourceSHA256": "5caeea6145d2bcb8b993dc443558e459d835d28002d0297474f293e2cbb1a673",
+  "imageID": "sha256:bec45d3a4bdfa770cc55be324b41d8e87d27143d894f318d178731a39c60e4c8",
+  "runtimeExpiry": null,
+  "audience": "public-cn",
+  "wholeSiteDailyFeeCap": null,
+  "frozenBindingsUnchanged": true,
+  "artifactBytesVerified": true,
+  "finalReceiptValidated": true,
+  "finalLocalJSONFilesParsed": 8,
+  "documentLinksChecked": 6,
+  "noAdditionalSSHOrProviderCallsByValidation": true,
+  "freshSMSAndPaidPhoneExchangeOnNewSource": "NOT_RETESTED",
+  "fullCrossAccountAndBAdminNegativeHTTP": "NOT_VERIFIED",
+  "miniProgramFormalRelease": "NOT_VERIFIED",
+  "artifacts": {
+    "docs/handoff/cloud-release-evidence/auth-continuous-02/plan.json": {
+      "bytes": 9820,
+      "sha256": "7bf3d510235a82dc2cdabf179198817f41a800c1ecda9dd322d9b3f338a37a7a"
+    },
+    "docs/handoff/cloud-release-evidence/auth-continuous-02/initialize-result.json": {
+      "bytes": 373,
+      "sha256": "0721ba1d981cce46717b11d74bba2bbaef5ad3281f77f6932959e52f5b026467"
+    },
+    "docs/handoff/cloud-release-evidence/auth-continuous-02/result.json": {
+      "bytes": 2415,
+      "sha256": "63ae1257a30ee906964fa6e464d6765f1420b8b7e7cb78a6c9ab337b6d41a762"
+    },
+    "docs/handoff/cloud-release-evidence/auth-continuous-02/local-validation.json": {
+      "bytes": 13160,
+      "sha256": "989cd31899165994ac0c8a069bb0880a59369542e14c81c6f7a18c0a7dd5958b"
+    },
+    "docs/handoff/cloud-release-evidence/auth-continuous-02/LOCAL_CORRECTION.md": {
+      "bytes": 5511,
+      "sha256": "5f61f845073b8232a2f795c36d160b537387696533ddcda3d981517416756377"
+    },
+    "docs/handoff/cloud-release-evidence/auth-continuous-02/post-deployment-wechat.json": {
+      "bytes": 1181,
+      "sha256": "77840a75b779144a9bc04e8547c172a978111faf412b91bfe736300d955f6626"
+    },
+    "docs/handoff/AUTH_CONTINUOUS_RELEASE.md": {
+      "bytes": 5886,
+      "sha256": "a7ad74ba311f352bfd7a2de113b7353d02dbaf35731a588a61d0aa87e4fa5f7d"
+    },
+    "docs/handoff/LENSFLOW_CLOUD_RELEASE_WECHAT_AUTH.md": {
+      "bytes": 41413,
+      "sha256": "3b241af111c7e1570481f51087a7c674bd3a0d638dbf8f2799c11d0a344514dd"
+    },
+    "deploy/auth-continuous/CONFIGURATION.md": {
+      "bytes": 2700,
+      "sha256": "195bb0a952abee73fa8684db72fa9aa52d86e9fdc61c97c5a1b1be9b0a52720b"
+    },
+    "docs/handoff/cloud-release-evidence/forward-02/acceptance-status.json": {
+      "bytes": 13466,
+      "sha256": "565a3b7f2ad963a08816128570afa509a12acf8b3ea65108ba8abccdba53fd75"
+    }
+  }
+}

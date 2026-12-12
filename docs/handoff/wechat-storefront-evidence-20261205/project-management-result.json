@@ -1,0 +1,10 @@
+{
+  "searchAndCategoryFilter": true,
+  "liveStateFilter": true,
+  "pauseOnlySelectedProject": true,
+  "unsubmittedEditPreserved": true,
+  "latestDraftDeliveryNotesInPreview": true,
+  "newBookingRejectedAfterPause": true,
+  "priorBookingVisible": true,
+  "browserErrors": 0
+}

@@ -1,0 +1,7 @@
+{
+  "scope": "negative HTTP validation only; empty body rejected before provider",
+  "status": 422,
+  "code": "WECHAT_INVALID_INPUT",
+  "seconds": 0.078,
+  "providerCalls": 0
+}

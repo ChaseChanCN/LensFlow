@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-11T04:51:28.632546+00:00",
+  "operation": "status",
+  "result": {
+    "ok": true,
+    "data": {
+      "ready": true,
+      "maskedPhone": "+86158****2836",
+      "copy": "lf_cr_restore_f45bb9fcc767295f",
+      "sourcePromoted": false,
+      "expiresAt": "2026-11-11T05:10:54.015128+00:00",
+      "copyAdministratorPrepared": true,
+      "proofSHA256": "b265d65ef6335b15c70b095087ebd72bac9aac96f9875ef7e8e2a67c3028457e"
+    }
+  },
+  "calls": {
+    "status": 1,
+    "authenticate": 0
+  }
+}

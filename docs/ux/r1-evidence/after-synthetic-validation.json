@@ -1,0 +1,237 @@
+{
+  "validatedAt": "2026-11-03T14:23:38.699335+00:00",
+  "evidenceMode": "RENDER_VERIFIED_SYNTHETIC_READ_ONLY",
+  "checks": [
+    {
+      "id": "dashboard-admin-1440-light",
+      "passed": true,
+      "pngSize": [
+        1440,
+        973
+      ],
+      "apiGETs": 6
+    },
+    {
+      "id": "dashboard-admin-1440-dark",
+      "passed": true,
+      "pngSize": [
+        1440,
+        973
+      ],
+      "apiGETs": 6
+    },
+    {
+      "id": "dashboard-admin-390-light",
+      "passed": true,
+      "pngSize": [
+        390,
+        1308
+      ],
+      "apiGETs": 6
+    },
+    {
+      "id": "dashboard-admin-390-dark",
+      "passed": true,
+      "pngSize": [
+        390,
+        1308
+      ],
+      "apiGETs": 6
+    },
+    {
+      "id": "bookings-1440-light",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "bookings-1440-dark",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "bookings-390-light",
+      "passed": true,
+      "pngSize": [
+        390,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "bookings-390-dark",
+      "passed": true,
+      "pngSize": [
+        390,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "team-1440-light",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "team-1440-dark",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "team-390-light",
+      "passed": true,
+      "pngSize": [
+        390,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "team-390-dark",
+      "passed": true,
+      "pngSize": [
+        390,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "orders-1440-light",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 13
+    },
+    {
+      "id": "orders-1440-dark",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 13
+    },
+    {
+      "id": "orders-390-light",
+      "passed": true,
+      "pngSize": [
+        390,
+        1177
+      ],
+      "apiGETs": 13
+    },
+    {
+      "id": "orders-390-dark",
+      "passed": true,
+      "pngSize": [
+        390,
+        1177
+      ],
+      "apiGETs": 13
+    },
+    {
+      "id": "dashboard-photographer-1440-light",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 4
+    },
+    {
+      "id": "dashboard-staff-390-dark",
+      "passed": true,
+      "pngSize": [
+        390,
+        1099
+      ],
+      "apiGETs": 4
+    },
+    {
+      "id": "company-pending-390-light",
+      "passed": true,
+      "pngSize": [
+        390,
+        960
+      ],
+      "apiGETs": 2
+    },
+    {
+      "id": "platform-1440-dark",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 3
+    },
+    {
+      "id": "dashboard-blocked-390-light",
+      "passed": true,
+      "pngSize": [
+        390,
+        1389
+      ],
+      "apiGETs": 6
+    },
+    {
+      "id": "dashboard-empty-1440-light",
+      "passed": true,
+      "pngSize": [
+        1440,
+        960
+      ],
+      "apiGETs": 6
+    },
+    {
+      "id": "dashboard-error-390-dark",
+      "passed": true,
+      "pngSize": [
+        390,
+        1383
+      ],
+      "apiGETs": 6
+    }
+  ],
+  "passed": true,
+  "sourceStableDuringCapture": true,
+  "screenshotsVisuallyInspected": [
+    "dashboard-admin-1440-light",
+    "dashboard-admin-390-light",
+    "dashboard-admin-390-dark",
+    "bookings-390-dark",
+    "team-1440-light",
+    "team-390-dark",
+    "orders-1440-dark",
+    "orders-390-light",
+    "dashboard-photographer-1440-light",
+    "dashboard-staff-390-dark",
+    "company-pending-390-light",
+    "platform-1440-dark",
+    "dashboard-blocked-390-light",
+    "dashboard-empty-1440-light",
+    "dashboard-error-390-dark"
+  ],
+  "visualObservations": [
+    "Representative desktop, narrow, light, dark and role pages have readable content and no visible clipping.",
+    "The synthetic 503 case correctly shows failures rather than zero; existing ErrorState is repeated in three large blocks, making this page long."
+  ],
+  "verificationLimit": "Validates component rendering and local artifacts only; no server authorization, business write or real user claim."
+}

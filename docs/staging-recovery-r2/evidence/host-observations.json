@@ -1,0 +1,20 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_FROZEN",
+  "reason": "REMOTE_AUTHORIZATION_MISSING",
+  "collectedAt": null,
+  "source": null,
+  "liveVerification": false,
+  "current": null,
+  "console": null,
+  "historicalMetrics": "HISTORICAL_METRICS_UNAVAILABLE",
+  "historicalReferenceOnly": {
+    "totalMiB": 1613,
+    "availableMiB": 590,
+    "swapTotalMiB": 1024,
+    "rootDiskGiBApprox": 40,
+    "rootFreeGiBApprox": 7.6,
+    "source": "docs/staging/evidence/server-initial-audit.json",
+    "coverage": "SINGLE_PRE_INCIDENT_SNAPSHOT"
+  }
+}

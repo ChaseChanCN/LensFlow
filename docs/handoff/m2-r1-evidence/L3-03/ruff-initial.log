@@ -1,0 +1,28 @@
+ISC004 Unparenthesized implicit string concatenation in collection
+   --> scripts\m2_r1_ops\local_pg.py:106:20
+    |
+104 |           check(len(common.query_json(cid, ns + "_app", simple_sql)["rows"]) == 2, "QUIET_FULL_JSON_PARSER_VERIFIED_WITH_REAL_PSQL")
+105 |           api(["-m", "alembic", "upgrade", "d0f2a4b6c878"])
+106 |           api(["-c", "from app.core.database import SessionLocal;from app.models.user import User;"
+    |  ____________________^
+107 | |              "db=SessionLocal();db.add_all([User(email='synthetic@example.test',name='Synthetic\\nUser',role='client'),"
+108 | |              "User(email='photographer@example.test',name='Synthetic Photographer',role='photographer')]);db.commit();db.close()"])
+    | |_________________________________________________________________________________________________________________________________^
+109 |           node = ast.parse((ROOT / "scripts/m2_r1_ops/execute.py").read_text(encoding="utf-8"))
+110 |           node.body = [n for n in node.body if not isinstance(n, ast.Expr) or not isinstance(n.value, ast.Call)]
+    |
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+    |
+105 |         api(["-m", "alembic", "upgrade", "d0f2a4b6c878"])
+    -         api(["-c", "from app.core.database import SessionLocal;from app.models.user import User;"
+106 +         api(["-c", ("from app.core.database import SessionLocal;from app.models.user import User;"
+107 |              "db=SessionLocal();db.add_all([User(email='synthetic@example.test',name='Synthetic\\nUser',role='client'),"
+    -              "User(email='photographer@example.test',name='Synthetic Photographer',role='photographer')]);db.commit();db.close()"])
+108 +              "User(email='photographer@example.test',name='Synthetic Photographer',role='photographer')]);db.commit();db.close()")])
+109 |         node = ast.parse((ROOT / "scripts/m2_r1_ops/execute.py").read_text(encoding="utf-8"))
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+Found 3 errors (2 fixed, 1 remaining).
+1 unsafe fix available with `--fix --unsafe-fixes`.

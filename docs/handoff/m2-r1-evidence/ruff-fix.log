@@ -1,0 +1,67 @@
+E501 Line too long (165 > 100)
+  --> backend\scripts\m2_r1_postgres.py:86:101
+   |
+84 | …
+85 | …
+86 | …nPOSTGRES_DB=postgres\nPOSTGRES_INITDB_ARGS=--encoding=UTF8 --locale=C --auth-host=scram-sha-256\n"
+   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+87 | …
+88 | …
+   |
+
+E501 Line too long (108 > 100)
+   --> backend\scripts\m2_r1_postgres.py:183:101
+    |
+181 |                 cur.execute(
+182 |                     sql.SQL(
+183 |                         "CREATE ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD %s"
+    |                                                                                                     ^^^^^^^^
+184 |                     ).format(sql.Identifier(role)),
+185 |                     (app_password,),
+    |
+
+E501 Line too long (116 > 100)
+   --> backend\scripts\m2_r1_postgres.py:189:101
+    |
+187 |                 cur.execute(
+188 |                     sql.SQL(
+189 |                         "CREATE DATABASE {} OWNER {} ENCODING 'UTF8' TEMPLATE template0 LC_COLLATE 'C' LC_CTYPE 'C'"
+    |                                                                                                     ^^^^^^^^^^^^^^^^
+190 |                     ).format(sql.Identifier(database), sql.Identifier(role))
+191 |                 )
+    |
+
+E501 Line too long (116 > 100)
+   --> backend\scripts\m2_r1_postgres.py:194:101
+    |
+192 |                 cur.execute(
+193 |                     sql.SQL(
+194 |                         "CREATE DATABASE {} OWNER {} ENCODING 'UTF8' TEMPLATE template0 LC_COLLATE 'C' LC_CTYPE 'C'"
+    |                                                                                                     ^^^^^^^^^^^^^^^^
+195 |                     ).format(sql.Identifier(restored), sql.Identifier(admin))
+196 |                 )
+    |
+
+E501 Line too long (170 > 100)
+   --> backend\scripts\m2_r1_postgres.py:364:101
+    |
+362 | …
+363 | …
+364 | …,pg_encoding_to_char(encoding),datcollate,datctype FROM pg_database WHERE datname=current_database()"
+    |                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+365 | …
+366 | …
+    |
+
+E501 Line too long (119 > 100)
+   --> backend\scripts\m2_r1_postgres.py:369:101
+    |
+367 |             flags = connection.execute(
+368 |                 text(
+369 |                     "SELECT rolsuper,rolcreatedb,rolcreaterole,rolreplication FROM pg_roles WHERE rolname=current_user"
+    |                                                                                                     ^^^^^^^^^^^^^^^^^^^
+370 |                 )
+371 |             ).one()
+    |
+
+Found 8 errors (2 fixed, 6 remaining).

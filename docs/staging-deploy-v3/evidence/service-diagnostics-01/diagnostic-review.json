@@ -1,0 +1,22 @@
+{
+  "status": "DIAGNOSTIC_COMPLETE_BUDGET_CONSUMED_NO_DEPLOYMENT",
+  "connectionClosed": true,
+  "newDiagnosticConnectionsUsed": 1,
+  "remoteStateWrites": 0,
+  "resizeCommandsExecuted": false,
+  "oldPreflightWrapperUnchanged": true,
+  "currentDiagnosticSealedFilesUnchanged": true,
+  "observedAtUTC": "2026-10-30T17:09:41.086380+00:00",
+  "root": {
+    "availableBytes": 47930671104,
+    "availableInodes": 4792568,
+    "totalBytes": 84151820288,
+    "totalInodes": 5224464
+  },
+  "rootTotalGiB": 78.37248992919922,
+  "rootAvailableGiB": 44.638916015625,
+  "mysqlQuerySucceeded": false,
+  "mysqlResponseErrorNumber": 1045,
+  "tlsVerified": false,
+  "publicHTTPSConclusionsNotInScope": true
+}

@@ -1,0 +1,8 @@
+{
+  "status": "FINAL_LOCAL_RELEASE_CONSISTENCY_VERIFIED",
+  "sourceSHA256": "454afae5932b7da529c138672dacbbeb83b9946252b9ca964feccfc0ddccef33",
+  "packageSHA256": "9faa677bd14ee73dccfedf9a83945c5032a11027480c9f0e8145254d9d708523",
+  "preflightBindingsUnchanged": true,
+  "remoteGrantPresent": false,
+  "candidateTestSandboxRemoved": true
+}

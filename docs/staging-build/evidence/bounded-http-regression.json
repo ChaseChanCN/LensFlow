@@ -1,0 +1,1 @@
+{"command":"python -m pytest tests/test_staging_v2_http.py -q --tb=short -p no:cacheprovider","cwd":"C:\\Users\\Chase\\Desktop\\LensFlow\\backend","environment":"new temporary SQLite and synthetic media; no container/PG/Nginx claims","exitCode":0,"log":"bounded-http-regression.log","passed":1,"sourceSHA256":"f1864d0818fda300cd2a5479fddd59b4fbeec359d541128d1b27c2071491ad5e"}

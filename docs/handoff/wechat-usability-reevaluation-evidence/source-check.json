@@ -1,0 +1,36 @@
+{
+  "firstRoundFiles": 44,
+  "differences": null,
+  "deliveryInputs": [
+    {
+      "path": "miniprogram/config/env.js",
+      "before": "4e00d143da1a596a9282ca8dec334ea1028ea07ea001cadd02c2ccfed7e9001b",
+      "current": "4e00d143da1a596a9282ca8dec334ea1028ea07ea001cadd02c2ccfed7e9001b",
+      "matches": true
+    },
+    {
+      "path": "miniprogram/services/private-media-acceptance.js",
+      "before": "e5ce34af848e66282645c6426ef1039bd2e5e9b402697e9990352f846292e5f0",
+      "current": "e5ce34af848e66282645c6426ef1039bd2e5e9b402697e9990352f846292e5f0",
+      "matches": true
+    },
+    {
+      "path": "miniprogram/services/delivery-runtime.js",
+      "before": "fad273f6b5fc772fb75f9da536ffe8ffcaa4e5946a0b070f66d5948d7c6caae9",
+      "current": "fad273f6b5fc772fb75f9da536ffe8ffcaa4e5946a0b070f66d5948d7c6caae9",
+      "matches": true
+    },
+    {
+      "path": "miniprogram/pages/customer-delivery/customer-delivery.js",
+      "before": "bf0752852cab7f4eba26ae323cd7a0eece0acbc99cffdba49090b4deaa6566cc",
+      "current": "bf0752852cab7f4eba26ae323cd7a0eece0acbc99cffdba49090b4deaa6566cc",
+      "matches": true
+    },
+    {
+      "path": "tests/component/customer-delivery-pages.test.ts",
+      "before": "24c99e5e85eb8eeaad5e6bbd5ec5055f55205e38a079a66ed5390052bcc07665",
+      "current": "24c99e5e85eb8eeaad5e6bbd5ec5055f55205e38a079a66ed5390052bcc07665",
+      "matches": true
+    }
+  ]
+}

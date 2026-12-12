@@ -1,0 +1,15 @@
+{
+  "status": "PURE_PREFLIGHT_POLICY_VERIFIED",
+  "cases": [
+    "valid",
+    "engine",
+    "missing-service",
+    "no-admin",
+    "wrong-revision",
+    "other-db",
+    "unhealthy",
+    "image",
+    "read-only-transaction"
+  ],
+  "remoteProgramExecuted": false
+}

@@ -1,0 +1,14 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_FROZEN",
+  "reason": "REMOTE_AUTHORIZATION_MISSING",
+  "collectedAt": null,
+  "source": null,
+  "liveVerification": false,
+  "connectionAttempts": 0,
+  "sessions": 0,
+  "retryAllowed": false,
+  "historicalTOFUPin": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "independentHostKeyVerification": "NOT_VERIFIED",
+  "currentBannerStatus": "NOT_VERIFIED"
+}

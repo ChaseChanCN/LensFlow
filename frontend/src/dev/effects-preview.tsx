@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { BrandMark } from '@/components/material/BrandMark'
 import { BorderBeam, type BorderBeamSize } from 'border-beam'
 import { ThinkingOrb, type OrbState } from 'thinking-orbs'
 import { Liquid } from 'liquid-gooey'
@@ -50,7 +51,7 @@ export function EffectsPreview() {
   return <main ref={cursorGlowRef} className="material-page" data-theme={theme} data-motion={stop ? 'paused' : 'running'}>
     <div className="material-shell">
       <header className="material-topbar">
-        <a className="material-wordmark" href="#top" aria-label="LensFlow 交互预览首页"><span className="material-mark" aria-hidden="true">◉</span> LensFlow<span className="material-divider">/</span><span className="material-lab">INTERACTION LAB</span></a>
+        <a className="material-wordmark" href="#top" aria-label="LensFlow 交互预览首页"><BrandMark /> LensFlow<span className="material-divider">/</span><span className="material-lab">INTERACTION LAB</span></a>
         <div className="material-header-actions"><span className="material-preview-label">DESIGN PREVIEW · 01</span><button className="material-icon-button" aria-label={dark ? '切换浅色主题' : '切换深色主题'} onClick={() => setDark(!dark)}>{dark ? '☼' : '☾'}</button></div>
       </header>
 

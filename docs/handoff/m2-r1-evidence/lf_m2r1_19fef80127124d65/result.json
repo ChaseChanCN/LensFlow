@@ -1,0 +1,279 @@
+{
+  "status": "REAL_POSTGRES_VERIFIED",
+  "namespace": "lf_m2r1_19fef80127124d65",
+  "checks": [
+    "EXISTING_PINNED_PG_IMAGE_NO_PULL",
+    "POSTGRES_PORT_BOUND_TO_LOOPBACK_ONLY",
+    "REAL_POSTGRESQL16_CONNECTED",
+    "OWNED_DATABASE_TARGET_CONFIRMED",
+    "REAL_PG_CUSTOM_BACKUP_CREATED",
+    "REAL_BACKUP_RESTORED_TO_SEPARATE_DATABASE",
+    "OLD_USERS_AND_IDENTITIES_UNCHANGED",
+    "REVOCATION_TABLE_CREATED",
+    "REVOCATION_EXPIRY_INDEX_CREATED",
+    "APPLICATION_ROLE_IS_NOT_PRIVILEGED",
+    "EXISTING_ADMIN_PASSWORD_LOGIN_WITH_SMS_UNAVAILABLE_COMPATIBILITY",
+    "ORDINARY_PASSWORD_COMPATIBILITY_REMAINS_DISABLED",
+    "OLD_JWT_WITHOUT_JTI_IAT_ACCEPTED",
+    "OLD_JWT_LOGOUT_PERSISTED",
+    "LOGGED_OUT_JWT_REJECTED",
+    "MOCK_CHALLENGE_STORED_IN_REAL_PG",
+    "CONCURRENT_OTP_CONSUMPTION_ONE_WINNER",
+    "POOL_SIZE_TWO_ZERO_OVERFLOW_TIMEOUT_VERIFIED",
+    "OWNED_CONTAINER_VERIFIED",
+    "REAL_POSTGRESQL16_CONNECTED",
+    "REVOCATION_SURVIVES_POSTGRES_RESTART",
+    "OTHER_SESSION_SURVIVES_RESTART",
+    "LIVE_REVOCATIONS_BLOCK_UNSAFE_DOWNGRADE",
+    "OLD_DATA_UNCHANGED_AFTER_MIGRATION_RESTART_ROLLBACK_REFUSAL",
+    "SAFE_ROLLBACK_ON_RESTORED_COPY_PRESERVES_DATA",
+    "OWNED_CONTAINER_VERIFIED",
+    "OWNED_VOLUME_VERIFIED",
+    "OWNED_NETWORK_VERIFIED"
+  ],
+  "remoteUsed": false,
+  "realProviderCalls": false,
+  "commands": [
+    {
+      "argv": [
+        "image",
+        "inspect",
+        "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+        "--format",
+        "{{.Id}}"
+      ],
+      "exitCode": 0,
+      "seconds": 0.093
+    },
+    {
+      "argv": [
+        "network",
+        "create",
+        "--label",
+        "lensflow.m2r1.owner=c277e03a61ed416ada5702d30ad5b5f20eccf98c8cb7e9847d7c621f7a74120c",
+        "lf_m2r1_19fef80127124d65_net"
+      ],
+      "exitCode": 0,
+      "seconds": 0.094
+    },
+    {
+      "argv": [
+        "volume",
+        "create",
+        "--label",
+        "lensflow.m2r1.owner=c277e03a61ed416ada5702d30ad5b5f20eccf98c8cb7e9847d7c621f7a74120c",
+        "lf_m2r1_19fef80127124d65_pgdata"
+      ],
+      "exitCode": 0,
+      "seconds": 0.063
+    },
+    {
+      "argv": [
+        "run",
+        "--pull=never",
+        "-d",
+        "--name",
+        "lf_m2r1_19fef80127124d65_db",
+        "--network",
+        "lf_m2r1_19fef80127124d65_net",
+        "--label",
+        "lensflow.m2r1.owner=c277e03a61ed416ada5702d30ad5b5f20eccf98c8cb7e9847d7c621f7a74120c",
+        "--env-file",
+        "C:\\Users\\Chase\\AppData\\Local\\Temp\\lensflow-m2-r1-pg-_f5yg4pw\\postgres.env",
+        "--publish",
+        "127.0.0.1:60968:5432",
+        "--mount",
+        "type=volume,src=lf_m2r1_19fef80127124d65_pgdata,dst=/var/lib/postgresql/data",
+        "--read-only",
+        "--user",
+        "70:70",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges:true",
+        "--tmpfs",
+        "/tmp:rw,noexec,nosuid,size=32m,uid=70,gid=70",
+        "--tmpfs",
+        "/var/run/postgresql:rw,noexec,nosuid,size=4m,uid=70,gid=70",
+        "--memory",
+        "512m",
+        "--memory-swap",
+        "512m",
+        "--cpus",
+        "0.5",
+        "--pids-limit",
+        "96",
+        "--log-opt",
+        "max-size=5m",
+        "--log-opt",
+        "max-file=2",
+        "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+        "postgres",
+        "-c",
+        "max_connections=20",
+        "-c",
+        "shared_buffers=128MB",
+        "-c",
+        "log_statement=none",
+        "-c",
+        "log_min_error_statement=panic"
+      ],
+      "exitCode": 0,
+      "seconds": 0.453
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{{json (index .NetworkSettings.Ports \"5432/tcp\")}}",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd"
+      ],
+      "exitCode": 0,
+      "seconds": 0.109
+    },
+    {
+      "argv": [
+        "exec",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd",
+        "pg_dump",
+        "-U",
+        "lf_m2r1_19fef80127124d65_admin",
+        "-d",
+        "lf_m2r1_19fef80127124d65_app",
+        "--format=custom",
+        "--no-owner",
+        "--no-acl"
+      ],
+      "exitCode": 0,
+      "seconds": 0.265
+    },
+    {
+      "argv": [
+        "exec",
+        "-i",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd",
+        "pg_restore",
+        "-U",
+        "lf_m2r1_19fef80127124d65_admin",
+        "-d",
+        "lf_m2r1_19fef80127124d65_restore",
+        "--no-owner",
+        "--no-acl",
+        "--exit-on-error"
+      ],
+      "exitCode": 0,
+      "seconds": 1.516
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{{json .Config.Labels}}",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd"
+      ],
+      "exitCode": 0,
+      "seconds": 0.063
+    },
+    {
+      "argv": [
+        "restart",
+        "--time",
+        "10",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd"
+      ],
+      "exitCode": 0,
+      "seconds": 1.547
+    },
+    {
+      "argv": [
+        "container",
+        "inspect",
+        "--format",
+        "{{json .Config.Labels}}",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd"
+      ],
+      "exitCode": 0,
+      "seconds": 0.062
+    },
+    {
+      "argv": [
+        "stop",
+        "--time",
+        "10",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd"
+      ],
+      "exitCode": 0,
+      "seconds": 0.438
+    },
+    {
+      "argv": [
+        "container",
+        "rm",
+        "d0308652de72b1cc75114eabefeeb86da2ccee4a7e255100fb0e6bf6967673dd"
+      ],
+      "exitCode": 0,
+      "seconds": 0.093
+    },
+    {
+      "argv": [
+        "volume",
+        "inspect",
+        "--format",
+        "{{json .Labels}}",
+        "lf_m2r1_19fef80127124d65_pgdata"
+      ],
+      "exitCode": 0,
+      "seconds": 0.078
+    },
+    {
+      "argv": [
+        "volume",
+        "rm",
+        "lf_m2r1_19fef80127124d65_pgdata"
+      ],
+      "exitCode": 0,
+      "seconds": 0.094
+    },
+    {
+      "argv": [
+        "network",
+        "inspect",
+        "--format",
+        "{{json .Labels}}",
+        "lf_m2r1_19fef80127124d65_net"
+      ],
+      "exitCode": 0,
+      "seconds": 0.063
+    },
+    {
+      "argv": [
+        "network",
+        "rm",
+        "lf_m2r1_19fef80127124d65_net"
+      ],
+      "exitCode": 0,
+      "seconds": 0.25
+    }
+  ],
+  "cleanup": {
+    "container": "OWNED_RESOURCE_REMOVED",
+    "volume": "OWNED_RESOURCE_REMOVED",
+    "network": "OWNED_RESOURCE_REMOVED"
+  },
+  "backup": {
+    "bytes": 131040,
+    "sha256": "bd4d978f5e2ff9efab121a8baa28a839c462e1e6d511f6dd0359aa92b3e148e0",
+    "containsSyntheticDataOnly": true
+  },
+  "database": {
+    "name": "lf_m2r1_19fef80127124d65_app",
+    "role": "lf_m2r1_19fef80127124d65_app",
+    "version": "PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "encoding": "UTF8",
+    "collation": "C",
+    "ctype": "C"
+  },
+  "temporaryPrivateDirectoryRemoved": true
+}

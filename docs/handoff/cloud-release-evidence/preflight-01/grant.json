@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "planSHA256": "20337886c6292840f4f9ff24f9032ebe0bd365a393befc490af88c053e5f2e51",
+  "scopeSHA256": "7bcabc0aa759e5f66988f364ca81db2ecc57d854d7c816744e0a3af60c9929d6",
+  "issuedAt": "2026-11-10T07:22:47.6378005+00:00",
+  "expiresAt": "2026-11-10T11:22:47.6378005+00:00",
+  "humanReference": "Current Cloud Release user request Phase 1.2 and Phase A, continued 2026-11-10. Fresh read-only sub-scope; no historical grants reused; no deployment writes authorized by this grant.",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false
+}

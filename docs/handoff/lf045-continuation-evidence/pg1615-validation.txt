@@ -1,0 +1,32 @@
+Independent validation of unchanged PostgreSQL 16.15 run logs
+Exact live runtime: PostgreSQL 16.15 (160015). Original run log SHA256=8C3BB25E301CD6EFB4ADA477AADB8E7BFB9983CECC50B69F0D1BE00BF7A5D099
+LF042 pytest process exit=0 selected=16 passed=16 remaining disposable databases=0 log=pg1615-lf042.txt SHA256=4D2B9ED9F1A76390ECD8B44F5FCD58D4EA221DFC1E95F525652E2F1A189D51EC
+LF043 pytest process exit=0 selected=20 passed=20 remaining disposable databases=0 log=pg1615-lf043.txt SHA256=D1062DE619862D57ACABC9BE5665D29DD2D174EC118B84C27BFA5081CAE479F6
+LF044 pytest process exit=0 selected=33 passed=33 remaining disposable databases=0 log=pg1615-lf044.txt SHA256=3E3FF992D9FC62D3A5CB2C15786787EE014C720BAC97D7835CB9520BF5A7F691
+LF045 pytest process exit=0 selected=1 passed=1 remaining disposable databases=0 log=pg1615-lf045.txt SHA256=237009940CB4F2911C3AE233B82B7D9F2551653CDC595FB5988437E9D7C831F4
+LF043 normalized exact node IDs match all 20 historical PG18.6 cases. Only pytest import-source annotations are stripped.
+  test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[different_company]
+  test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[different_customer]
+  test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[matching_production]
+  test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[company_match]
+  test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[legacy_match]
+  test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[other_company]
+  test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[other_customer]
+  test_unified_orders.py::test_unified_ambiguous_and_cross_tenant_associations_are_isolated
+  test_unified_orders.py::test_unified_cancel_retains_same_order_and_is_idempotent
+  test_unified_orders.py::test_unified_concurrent_reject_keeps_the_first_reason
+  test_unified_orders.py::test_unified_concurrent_submit_creates_one_booking_and_uuid
+  test_unified_orders.py::test_unified_full_photography_flow_real_apis_and_media
+  test_unified_orders.py::test_unified_identity_survives_confirmation_and_reopen
+  test_unified_orders.py::test_unified_intent_time_and_pending_reschedule
+  test_unified_orders.py::test_unified_keyset_preserves_exact_chronology_and_ties
+  test_unified_orders.py::test_unified_owner_isolation_and_cursor_binding
+  test_unified_orders.py::test_unified_priority_and_ties_remain_ordered_across_twenty_row_page
+  test_unified_orders.py::test_unified_retouch_action_respects_review_capacity
+  test_unified_orders.py::test_unified_server_keyset_more_than_first_twenty
+  test_unified_orders.py::test_unified_studio_rejection_uses_legacy_cancel_contract
+LF045 observed synthetic evidence {"backfill_ms":110,"f3_nonempty_tables":15,"f3_sequences_compared":27,"f3_tables_compared":39,"f3_to_g1_ms":2875,"lock_timeout_sqlstate":"55P03","native_dump_bytes":162893,"native_dump_sha256":"ea87bb70e21f187380877049d7133f664a445217e1d885cff31ccddd57758b09","server_version":"16.15","uuid_anchors_migrated":6,"uuid_anchors_reconciled":8}
+Owned postmaster stopped; cluster directory removed; four distinct launcher databases verified clean after every suite.
+Original aggregate runner exit=1 from comparing verbose imported-test display annotations. The test processes each exited 0. Original log preserved verbatim.
+Total tests passed: 70
+Validator exit: 0

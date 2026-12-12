@@ -1,51 +1,47 @@
 import { useState } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
-import { login, extractErrorMessage } from '@/api/auth'
+import { useNavigate, Link, useSearchParams } from 'react-router-dom'
+import { safeBusinessReturn } from '@/utils/businessNavigation'
+import { login } from '@/api/auth'
+import { loginBusiness } from '@/api/business'
+import { SmsFields } from './SmsFields'
+import { emptySms } from './smsState'
+import { useAuthRequest } from './useAuthRequest'
 import { useAuthStore } from '@/stores/auth'
 import { Button, Input } from '@/components/ui'
 import { BeamSurface } from '@/components/effects/EffectSurfaces'
-import { MaterialScope } from '@/components/material/MaterialScope'
-import { ThemeToggle } from '@/components/material/ThemeToggle'
+import { PublicShell } from '@/components/material/PublicShell'
 
 export function LoginPage() {
   const navigate = useNavigate()
-  const { setUser, setToken } = useAuthStore()
-  const [email, setEmail] = useState('')
+  const [search] = useSearchParams()
+  const { setSession } = useAuthStore()
+  const [identifier, setIdentifier] = useState('')
   const [password, setPassword] = useState('')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [mode, setMode] = useState<'sms' | 'password'>('sms')
+  const [sms, setSms] = useState(emptySms)
+  const { run, cancel, error, loading, setError } = useAuthRequest()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setError('')
-    setLoading(true)
-    try {
-      const data = await login({ email, password })
-      setToken(data.access_token)
-      setUser(data.user)
-      navigate(data.user.role === 'client' ? '/client' : '/dashboard')
-    } catch (err) {
-      setError(extractErrorMessage(err))
-    } finally {
-      setLoading(false)
+    if (loading) return
+    if (mode !== 'password' && !sms.challenge) {
+      setError('请先获取本次手机号的短信验证码')
+      return
+    }
+    const data = await run(signal => mode === 'password'
+      ? login({ identifier: identifier.trim(), password }, signal)
+      : loginBusiness({ phone: sms.phone, code: sms.code, challenge_id: sms.challenge!.challenge_id }, signal))
+    if (data) {
+      setSession(data.user, data.access_token)
+      navigate(data.user.role === 'admin' ? '/platform/companies' : data.user.role === 'client' ? '/company/status' : safeBusinessReturn(search.get('returnTo'), '/dashboard'))
     }
   }
 
   return (
-    <MaterialScope><main className="material-login">
-      <header className="material-login-top"><div className="material-login-wordmark"><span aria-hidden="true">◉</span> LensFlow <span className="material-login-edition">/ &nbsp; THE CREATIVE SPACE</span></div><div className="material-login-tools"><span className="material-overline">MEMBER ACCESS / 01</span><ThemeToggle /></div></header>
-      <div className="material-login-body">
-      <section className="material-login-story" aria-label="创作空间">
-        <p className="material-eyeline">THE FEELING OF FLOW</p>
-        <h2>让光，<br /><span>成为你的作品。</span></h2>
-        <p className="material-story-description">从一次预约，到最后一张成片。<br />为你的灵感，留出专注的空间。</p>
-        <div className="material-light-study" aria-hidden="true"><i /><i /><i /><i /><i /><i /><span>LIGHT / FORM / PERSPECTIVE</span></div>
-        <p className="material-story-footnote">为摄影师与每一个热爱影像的人而设计。</p>
-      </section>
+    <PublicShell><main className="material-auth">
       <section className="material-login-panel" aria-labelledby="login-heading">
-        <span className="material-overline">WELCOME TO YOUR WORKSPACE</span>
-        <h1 id="login-heading">欢迎回来</h1>
-        <p className="material-login-description">登录你的账号，继续上一次的创作。</p>
+        <h1 id="login-heading">登录工作台</h1>
+        <p className="material-login-description">短信登录使用手机号，密码登录也支持已验证邮箱。</p>
 
         {error && (
           <div id="login-error" role="alert" className="mb-4 rounded-card bg-error-bg px-4 py-3 text-body-sm text-error-label">
@@ -53,20 +49,27 @@ export function LoginPage() {
           </div>
         )}
 
+        <div role="group" aria-label="登录方式" className="mb-4 flex flex-wrap gap-2">
+          {([['sms', '短信登录'], ['password', '密码登录']] as const).map(([key, label]) => <Button key={key} type="button" size="sm" variant={mode === key ? 'tinted' : 'plain'} aria-pressed={mode === key} onClick={() => { cancel(); setMode(key); setSms(emptySms); setPassword('') }}>{label}</Button>)}
+        </div>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="material-login-fields overflow-hidden rounded-card bg-system-bg shadow-card">
+            {mode !== 'password' && <SmsFields key={mode} value={sms} onChange={setSms} purpose="login" disabled={loading} />}
+            {mode !== 'sms' && <>
             <div className="border-b border-separator-opaque p-4">
-              <label htmlFor="email" className="material-field-label">邮箱</label>
+              <label htmlFor="identifier" className="material-field-label">手机号或登录邮箱</label>
               <Input
                 variant="grouped"
-                name="email"
-                aria-label="邮箱"
+                name="identifier"
+                id="identifier"
+                disabled={loading}
+                aria-label="手机号或登录邮箱"
                 autoComplete="username"
                 aria-describedby={error ? 'login-error' : undefined}
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                type="text"
+                value={identifier}
+                onChange={(e) => setIdentifier(e.target.value)}
+                placeholder="手机号或已验证邮箱"
                 required
               />
             </div>
@@ -75,6 +78,8 @@ export function LoginPage() {
               <Input
                 variant="grouped"
                 name="password"
+                id="password"
+                disabled={loading}
                 aria-label="密码"
                 autoComplete="current-password"
                 aria-describedby={error ? 'login-error' : undefined}
@@ -85,6 +90,7 @@ export function LoginPage() {
                 required
               />
             </div>
+            </>}
           </div>
           <BeamSurface radius={999}><Button type="submit" fullWidth size="lg" loading={loading} className="material-primary-button">
             登录
@@ -93,14 +99,11 @@ export function LoginPage() {
 
         <p className="mt-6 text-center text-body-sm text-label-muted">
           没有账号？
-          <Link to="/register" className="ml-1 rounded-control font-medium text-action-primary-strong hover:text-action-primary-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong">
+          <Link to="/register" className="ml-1 rounded-full font-medium text-action-primary-strong hover:text-action-primary-pressed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong">
             注册
           </Link>
         </p>
-        <div className="material-login-panel-note"><span aria-hidden="true">◈</span> 你的作品，从这里开始。</div>
       </section>
-      </div>
-      <footer className="material-login-footer"><span>LensFlow / Photography in flow</span><span>LESS DISTRACTION. MORE CREATION.</span></footer>
-    </main></MaterialScope>
+    </main></PublicShell>
   )
 }

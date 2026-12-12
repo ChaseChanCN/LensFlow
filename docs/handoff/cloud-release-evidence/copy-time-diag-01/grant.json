@@ -1,0 +1,13 @@
+{
+  "approved": true,
+  "planSHA256": "14592506a4ce2cdac614cd8d0441f9d164a7e011902a7fd8d113bd43181ef5e7",
+  "scopeSHA256": "4a3ee85f81e3164505f25e4f6aa64ee9d8c02c3c374f9c04b75be035f19edc5f",
+  "issuedAt": "2026-11-11T04:48:54.523224+00:00",
+  "expiresAt": "2026-11-11T05:18:54.523224+00:00",
+  "humanReference": "Current Cloud Release task continue; necessary fixed owned-copy readonly diagnosis of boundedtime mismatch. Zero writes/provider calls, new oneconnection only.",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false
+}

@@ -1,0 +1,21 @@
+PASS tests/unit/private-media.test.ts
+PASS tests/unit/selection-controller.test.ts
+PASS tests/unit/m2-bookings.test.ts
+PASS tests/unit/unified-orders.test.ts
+PASS tests/component/recovery-booking-context.test.ts
+PASS tests/component/customer-gallery-pages.test.ts
+PASS tests/unit/retouch-review-page.test.ts
+PASS tests/component/roadshow-booking-directory.test.ts
+PASS tests/component/studio-usability.test.ts
+PASS tests/unit/retouch-review.test.ts
+PASS tests/component/recovery-task-pages.test.ts
+PASS tests/component/customer-orders-pages.test.ts
+PASS tests/component/gallery-ux-availability.test.ts
+PASS tests/unit/m2-navigation.test.ts
+
+Test Suites: 14 passed, 14 total
+Tests:       279 passed, 279 total
+Snapshots:   0 total
+Time:        6.608 s
+Ran all test suites within paths "tests/unit/unified-orders.test.ts", "tests/unit/m2-bookings.test.ts", "tests/unit/m2-navigation.test.ts", "tests/unit/retouch-review.test.ts", "tests/unit/selection-controller.test.ts", "tests/unit/private-media.test.ts", "tests/component/recovery-booking-context.test.ts", "tests/component/customer-orders-pages.test.ts", "tests/component/customer-gallery-pages.test.ts", "tests/component/roadshow-booking-directory.test.ts", "tests/component/recovery-task-pages.test.ts", "tests/component/gallery-ux-availability.test.ts", "tests/component/studio-usability.test.ts", "tests/unit/retouch-review-page.test.ts".
+Test results written to: ..\..\docs\handoff\wechat-usability-implementation-evidence\jest-ts.json

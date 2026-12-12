@@ -1,0 +1,21 @@
+{
+  "approved": true,
+  "planSHA256": "7bf3d510235a82dc2cdabf179198817f41a800c1ecda9dd322d9b3f338a37a7a",
+  "scopeSHA256": "31cd5862356608c9f21e2eee9551f80e10d0caf1c12678c2eb813b26431652ec",
+  "issuedAt": "2026-11-13T10:10:05+00:00",
+  "expiresAt": "2026-11-13T14:10:05+00:00",
+  "humanReference": "User explicitly approved continuous auth release02 in call_c96b5febccec41faaac890c894d0afb0",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "permissions": {
+    "continuousAudience": "public-cn",
+    "dailyFeeBudget": "unlimited",
+    "runtimeExpiry": null,
+    "operatorProviderCalls": 0,
+    "migrations": 0,
+    "operatorAccountWrites": 0,
+    "webPublish": false,
+    "automaticRollback": false
+  }
+}

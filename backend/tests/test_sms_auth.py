@@ -31,6 +31,7 @@ class CapturedSms(list):
 def sms_case(monkeypatch):
     monkeypatch.setattr(settings, "auth_legacy_password_enabled", False)
     monkeypatch.setattr(settings, "sms_enabled", True)
+    monkeypatch.setattr(settings, "sms_real_send_allowlist", "13800138000,13900139000")
     monkeypatch.setattr(settings, "sms_code_pepper", "isolated-test-only-pepper-" + "x" * 40)
     monkeypatch.setattr(settings, "sms_access_key_id", "not-a-real-access-key")
     monkeypatch.setattr(settings, "sms_access_key_secret", "not-a-real-secret")
@@ -53,11 +54,11 @@ def test_register_login_replay_and_identity_privacy(client, sms_case):
     db, sent = sms_case
     request = issue(client, sent)
     result = client.post(
-        "/api/v1/auth/register", json={**request, "name": "摄影师", "role": "photographer"}
+        "/api/v1/auth/register", json={**request, "name": "客户", "role": "client"}
     )
     assert result.status_code == 201
     user = result.json()["user"]
-    assert user["email"] is None and user["phone"] == PHONE and user["role"] == "photographer"
+    assert user["email"] is None and user["phone"] == PHONE and user["role"] == "client"
     assert client.post("/api/v1/auth/register", json={**request, "name": "重复"}).status_code == 401
     stored = db.get(SmsChallenge, request["challenge_id"])
     assert (
@@ -229,7 +230,7 @@ def test_legacy_phone_cannot_take_over_account_and_safe_link_preserves_id(client
     assert db.get(PhoneIdentity, PHONE).user_id == uid
 
 
-def test_public_password_disabled_and_admin_not_sms_registered(client, sms_case):
+def test_legacy_email_registration_and_unverified_login_are_rejected(client, sms_case):
     assert Settings.model_fields["auth_legacy_password_enabled"].default is False
     assert (
         client.post(
@@ -242,11 +243,11 @@ def test_public_password_disabled_and_admin_not_sms_registered(client, sms_case)
         client.post(
             "/api/v1/auth/login", json={"email": "x@example.com", "password": "Secret123"}
         ).status_code
-        == 403
+        == 401
     )
 
 
-def test_disabled_users_and_admin_cannot_use_sms(client, sms_case):
+def test_trusted_admin_phone_login_and_disabled_account_rejection(client, sms_case):
     db, sent = sms_case
     admin = User(
         email="admin@example.com",
@@ -259,10 +260,10 @@ def test_disabled_users_and_admin_cannot_use_sms(client, sms_case):
     db.add(PhoneIdentity(phone=PHONE, user_id=admin.id, verified_at=utcnow()))
     db.commit()
     proof = issue(client, sent, purpose="login")
-    assert client.post("/api/v1/auth/login", json=proof).status_code == 401
+    assert client.post("/api/v1/auth/login", json=proof).status_code == 200
     assert (
         client.post(
-            "/api/v1/auth/login", json={"email": "admin@example.com", "password": "Admin-proof-123"}
+            "/api/v1/auth/login", json={"identifier": PHONE, "password": "Admin-proof-123"}
         ).status_code
         == 200
     )
@@ -330,16 +331,26 @@ def test_real_tcp_auth_with_isolated_capturing_sender(sms_case):
             photographer_proof = issue(http, sent, phone="+8613900139000")
             photographer = http.post(
                 "/api/v1/auth/register",
-                json={**photographer_proof, "name": "短信摄影师", "role": "photographer"},
+                json={**photographer_proof, "name": "受控授权的摄影师", "role": "client"},
             )
             assert photographer.status_code == 201
+            # Test operator grants this role in the isolated database, never via public signup.
+            db.get(User, photographer.json()["user"]["id"]).role = "photographer"
+            db.commit()
             photographer_headers = {
                 "Authorization": "Bearer " + photographer.json()["access_token"]
             }
+            from tests.tenant_fixtures import approved_studio
+
+            company_id = approved_studio(db, db.get(User, photographer.json()["user"]["id"]))
             booking = http.post(
                 "/api/v1/bookings",
                 headers=customer_headers,
-                json={"shoot_type": "portrait", "contact_info": "isolated HTTP test"},
+                json={
+                    "company_id": company_id,
+                    "shoot_type": "portrait",
+                    "contact_info": "isolated HTTP test",
+                },
             )
             assert booking.status_code == 201
             confirmed = http.patch(
@@ -363,6 +374,7 @@ def test_real_tcp_auth_with_isolated_capturing_sender(sms_case):
 
 def test_send_sms_uses_approved_templates_and_redacts_rpc_logs(monkeypatch, caplog):
     monkeypatch.setattr(settings, "sms_enabled", True)
+    monkeypatch.setattr(settings, "sms_real_send_allowlist", "13800138000")
     monkeypatch.setattr(settings, "sms_code_pepper", "test-pepper" * 8)
     monkeypatch.setattr(settings, "sms_access_key_id", "test-key")
     monkeypatch.setattr(settings, "sms_access_key_secret", "test-secret")
@@ -390,6 +402,35 @@ def test_send_sms_uses_approved_templates_and_redacts_rpc_logs(monkeypatch, capl
         word not in caplog.text
         for word in ["052631", "063152", "13800138000", "test-key", "test-secret"]
     )
+
+
+@pytest.mark.parametrize("purpose", ["register", "login"])
+def test_unlisted_recipient_never_calls_provider_or_reserves_quota(
+    client, sms_case, monkeypatch, purpose
+):
+    from app.models.sms_auth import SmsRateBucket
+
+    db, sent = sms_case
+    monkeypatch.setattr(settings, "sms_real_send_allowlist", "15819452836")
+    response = client.post(
+        "/api/v1/auth/sms/codes", json={"phone": PHONE, "purpose": purpose}
+    )
+    assert response.status_code == 403 and response.json()["code"] == "SMS_TEST_ALLOWLIST"
+    assert sent == []
+    assert db.query(SmsChallenge).count() == db.query(SmsRateBucket).count() == 0
+    assert PHONE not in response.text and "15819452836" not in response.text
+
+
+def test_paid_sender_itself_enforces_allowlist_before_any_http(monkeypatch):
+    from app.core.exceptions import AppException
+
+    monkeypatch.setattr(settings, "sms_real_send_allowlist", "15819452836")
+    monkeypatch.setattr(
+        aliyun_sms.httpx, "Client", lambda **_kw: pytest.fail("Blocked recipient reached HTTP")
+    )
+    with pytest.raises(AppException) as caught:
+        aliyun_sms.send_code(PHONE, "123456", "login", "a" * 32)
+    assert caught.value.code == "SMS_TEST_ALLOWLIST"
 
 
 def test_concurrent_code_requests_and_single_consumption(client, sms_case):
@@ -431,6 +472,8 @@ def test_sqlite_migration_preserves_existing_user_children(tmp_path, monkeypatch
     path = tmp_path / "owned-sms-migration.sqlite"
     monkeypatch.setattr(settings, "db_sqlite_path", path.as_posix())
     config = Config("alembic.ini")
+    # This round trip exercises the SMS identity migration and its downgrade guard.
+    sms_revision = "a8c0e2f4b656"
     command.upgrade(config, "f7b9d1e3a545")
     engine = create_engine("sqlite:///" + path.as_posix())
     with engine.begin() as conn:
@@ -454,14 +497,14 @@ def test_sqlite_migration_preserves_existing_user_children(tmp_path, monkeypatch
             ),
             {"a": "a" * 64, "b": "b" * 64},
         )
-    command.upgrade(config, "head")
+    command.upgrade(config, sms_revision)
     with engine.connect() as conn:
         assert conn.scalar(text("SELECT email FROM users WHERE id=1")) == "kept@example.com"
         assert conn.scalar(text("SELECT count(*) FROM booking_request_keys")) == 1
         assert not conn.exec_driver_sql("PRAGMA foreign_key_check").all()
     command.downgrade(config, "f7b9d1e3a545")
     assert "phone_identities" not in inspect(engine).get_table_names()
-    command.upgrade(config, "head")
+    command.upgrade(config, sms_revision)
     with engine.begin() as conn:
         conn.execute(text("INSERT INTO users (name,role,is_active) VALUES ('手机账号','client',1)"))
     with pytest.raises(RuntimeError, match="Phone-only"):

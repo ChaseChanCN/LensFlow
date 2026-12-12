@@ -1,0 +1,17 @@
+{
+  "suite": "s1",
+  "exit": 1,
+  "command": [
+    "python",
+    "isolated postgres launcher",
+    "s1"
+  ],
+  "realPostgres": true,
+  "sourceCopy": ".cache\\pg-s1-multiprocess-01\\backend",
+  "envFilesCopied": false,
+  "databaseTarget": {
+    "host": "127.0.0.1",
+    "port": 62827,
+    "cluster": "new S1-owned PostgreSQL only"
+  }
+}

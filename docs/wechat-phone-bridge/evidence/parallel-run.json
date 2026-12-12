@@ -1,0 +1,68 @@
+{
+  "status": "FAIL",
+  "scope": "Complete suite, disjoint files, independent sandboxes",
+  "groups": [
+    {
+      "files": [
+        "tests/test_wechat_auth.py",
+        "tests/test_state_machine.py",
+        "tests/test_image_geometry.py",
+        "tests/test_catalog_filters.py",
+        "tests/test_photo_annotation.py",
+        "tests/test_orders.py",
+        "tests/postgres/test_sandbox_guards.py",
+        "tests/test_auth.py",
+        "tests/test_analyzer.py",
+        "tests/test_storage_security.py",
+        "tests/test_draft_migration.py",
+        "tests/postgres/test_concurrency.py",
+        "tests/postgres/test_customer_bridge.py",
+        "tests/postgres/test_metadata_overlay.py",
+        "tests/postgres/test_migrations.py",
+        "tests/postgres/test_queries.py",
+        "tests/postgres/test_runtime.py"
+      ],
+      "weight": 275.739,
+      "pid": 30424,
+      "exit_code": 1
+    },
+    {
+      "files": [
+        "tests/test_metadata_index.py",
+        "tests/test_customer_bridge.py",
+        "tests/test_metadata_overlay.py",
+        "tests/test_metadata_compatibility.py",
+        "tests/test_photos.py",
+        "tests/test_metadata_index_edges.py",
+        "tests/test_photo_edit_draft.py",
+        "tests/test_geometry_contract.py",
+        "tests/test_notifications.py",
+        "tests/test_storage.py",
+        "tests/test_health.py"
+      ],
+      "weight": 276.00999999999993,
+      "pid": 9832,
+      "exit_code": 0
+    },
+    {
+      "files": [
+        "tests/test_photo_metadata.py",
+        "tests/test_image_export.py",
+        "tests/test_metadata_reliability.py",
+        "tests/test_selections.py",
+        "tests/test_sms_auth.py",
+        "tests/test_deliveries.py",
+        "tests/test_metadata_issues.py",
+        "tests/test_image_preview.py",
+        "tests/test_registration_security.py",
+        "tests/test_photo_catalog.py",
+        "tests/test_isolation.py",
+        "tests/test_photo_access.py"
+      ],
+      "weight": 277.66900000000004,
+      "pid": 25652,
+      "exit_code": 0
+    }
+  ],
+  "test_count": 831
+}

@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 0,
+  "stdout": "{\"status\": \"STAGED_SOURCE_ONLY\", \"from\": \"9d62f578ecbd5c9bfe0c2f5e4452ec4e2cbfc9b8d5fd4c3e4fbd0821f0122d2d\", \"to\": \"1f4f396def8ca765c8de7efb6a872ab233097f3bc505f5c2ce2f003dded7f80b\", \"databaseAndSecretsUnchanged\": true, \"migration\": \"explicit migrate-check still required\"}\n ---> Removed intermediate container 0d2033747503\n ---> f4aa1f31af0f\nSuccessfully built f4aa1f31af0f\nSuccessfully tagged lensflow_s1_7559cb5ce249331c-api:1f4f396def8ca765c8de7efb6a872ab233097f3bc505f5c2ce2f003dded7f80b\n{\"status\": \"LOCAL_TLS_ONLY_PREPARED\", \"namespace\": \"lensflow_s1_7559cb5ce249331c\", \"url\": \"https://127.0.0.1:49183\", \"certificateSHA256\": \"b0a67134534d755c2ac35580bc9086336a8c64c3e0eaf69c049deedb1368cb24\", \"publicHTTPS\": \"NOT_CONFIGURED\", \"trust\": \"Explicit test CA file only; no global trust store changes\", \"override\": \"/opt/lensflow-staging-s1-20261024/source-final/deploy/staging/.runtime/lensflow_s1_7559cb5ce249331c/compose.local-tls.json\"}\n",
+  "stderr": ""
+}

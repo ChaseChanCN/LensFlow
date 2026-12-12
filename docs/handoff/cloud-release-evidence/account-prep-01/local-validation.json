@@ -1,0 +1,8 @@
+{
+  "tool_regression": "152 passed in 11.85s before focused security corrections",
+  "focused_final": "26 passed in 9.88s after phone CAS, absolute deadline and recipient admission corrections",
+  "ruff": "passed",
+  "realSMSExecuted": false,
+  "realDatabaseUsedByTests": false,
+  "archivedF2ORM": "isolated SQLite, fake sender only"
+}

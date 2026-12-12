@@ -1,0 +1,24 @@
+{
+  "ok": false,
+  "allowed": false,
+  "status": "RESOURCE_BASELINE_REQUIRED",
+  "missing": [
+    "baseline_peak_mib",
+    "daemon_kernel_reserve_mib",
+    "measurement_age_seconds",
+    "measurement_window_seconds",
+    "available_mib",
+    "swap_used_mib",
+    "cpu_busy_percent",
+    "io_wait_percent",
+    "memory_pressure_percent",
+    "disk_free_mib",
+    "inode_free_percent"
+  ],
+  "safeConcurrency": null,
+  "remoteLoadTests": "REMOTE_LOAD_TESTS_DISABLED",
+  "actualCurrentMeasurements": null,
+  "recoverySafeToApprove": false,
+  "baselineObservationStarted": false,
+  "newLoadTestsRun": false
+}

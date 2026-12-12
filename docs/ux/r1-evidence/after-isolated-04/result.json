@@ -1,0 +1,114 @@
+{
+  "environment": "LOCAL_ISOLATED_REAL_API",
+  "smsTransport": "MOCK",
+  "realProviderCalls": 0,
+  "remoteWrites": 0,
+  "checks": [
+    "E: real pending company returns to status without operating navigation",
+    "E: real platform administrator only sees independent company review and approves isolated company",
+    "B: enable own bookability in members, preserve company_admin, return same booking and refresh actual directory",
+    "A: dashboard → detail → explicit photographer → one real confirmed booking → distinct authoritative Order ID → orders list",
+    "Order list stage survives detail and stable return",
+    "C: photographer own task, own authorized order action, no company/platform review",
+    "D: staff sees readonly progress/detail, no write CTAs; direct upload tool and backend write refused",
+    "E: real pending employee lands at approval status with responsible reviewer",
+    "F: disabled company membership with own NULL-company history grants only that actual object; tenant order and global writes denied"
+  ],
+  "captures": [
+    {
+      "file": "01-pending-company-1440-light.png",
+      "path": "/company/status",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "02-platform-review-1440-light.png",
+      "path": "/platform/companies",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "03-admin-dashboard-1440-light.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "04-booking-no-photographer-1440-light.png",
+      "path": "/bookings/3?returnTo=%2Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "05-bookability-saved-1440-light.png",
+      "path": "/company/members?returnTo=%2Fbookings%2F3%3FreturnTo%3D%252Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "06-booking-confirmed-real-order-1440-light.png",
+      "path": "/bookings/3?returnTo=%2Fdashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "07-photographer-own-dashboard-1440-light.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "08-staff-readonly-order-1440-light.png",
+      "path": "/orders/1",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "09-staff-write-tool-denied-1440-light.png",
+      "path": "/orders/1/upload",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "10-pending-member-status-1440-light.png",
+      "path": "/company/status",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "11-legacy-owned-upload-1440-light.png",
+      "path": "/orders/3/upload",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "12-legacy-global-write-denied-1440-light.png",
+      "path": "/delivery-library",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    },
+    {
+      "file": "failure.png",
+      "path": "/dashboard",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "theme": "light"
+    }
+  ],
+  "status": "NOT_VERIFIED",
+  "error": "CDP_Runtime.evaluate",
+  "lastPath": "/dashboard",
+  "alerts": []
+}

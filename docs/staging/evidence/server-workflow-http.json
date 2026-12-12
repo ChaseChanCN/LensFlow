@@ -1,0 +1,6 @@
+{
+  "hostFingerprint": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/opt/s1-tools/container_workflow.py\", line 67, in <module>\n    result = workflow(http, ids, headers)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/s1-tools/workflow.py\", line 136, in workflow\n    r = call(\n        ^^^^^\n  File \"/opt/s1-tools/workflow.py\", line 47, in call\n    raise AssertionError(\nAssertionError: GET /api/v1/customer/media expected 200, got 503\n"
+}

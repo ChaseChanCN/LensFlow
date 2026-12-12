@@ -1,0 +1,33 @@
+{
+  "scope": "owned local test DB; read-only snapshot, not ECS",
+  "schema": "f3c4a7b9d10e",
+  "integrity": "ok",
+  "foreign_key_errors": 0,
+  "counts": {
+    "users": 4,
+    "companies": 1,
+    "company_memberships": 2,
+    "bookings": 3,
+    "orders": 2,
+    "photos": 2,
+    "analysis_results": 2,
+    "order_timelines": 6,
+    "photo_renditions": 0
+  },
+  "memberships": [
+    [
+      2,
+      "company_admin",
+      "active",
+      1,
+      0
+    ],
+    [
+      3,
+      "photographer",
+      "active",
+      1,
+      1
+    ]
+  ]
+}

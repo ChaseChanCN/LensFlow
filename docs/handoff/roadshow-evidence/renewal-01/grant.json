@@ -1,0 +1,11 @@
+{
+  "id": "ROADSHOW-AUTH-WINDOW-01",
+  "approved": true,
+  "scopeSHA256": "6cd0f1a3144f6a0d79485e4a2af7c9a1c8040f9a5dd64ed0acc0a4ed81783f1f",
+  "issuedAt": "2026-11-03T11:03:53+00:00",
+  "expiresAt": "2026-11-03T14:58:53+00:00",
+  "maxSSHConnections": 1,
+  "automaticRetry": false,
+  "quotaResetApproved": false,
+  "extraSMSApproved": false
+}

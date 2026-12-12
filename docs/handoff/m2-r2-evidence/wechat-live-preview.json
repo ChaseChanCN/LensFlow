@@ -1,0 +1,10 @@
+{
+  "status": "REAL_HTTPS_PREVIEW_CONFIG_OBSERVED",
+  "realPhoneAuthorization": false,
+  "config": {
+    "appId": "wx17b8a71f38932e97",
+    "mode": "production",
+    "enabled": true,
+    "consentApproved": true
+  }
+}

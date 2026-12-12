@@ -1,0 +1,8 @@
+{
+  "status": "LIVE_PLATFORM_REVIEW_READ_VERIFIED",
+  "origin": "http://127.0.0.1:5188",
+  "realProviderCalls": 0,
+  "approvalAttempted": false,
+  "privateBrowserContext": true,
+  "pending": []
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "name": "C 企业申请",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS",
+    "result": "UI注册创建企业→待审核（无重复表单）→隔离API审批→UI刷新已激活→进入工作台"
+  },
+  {
+    "name": "A 管理员接单",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS",
+    "result": "工作台→预约3→显式选择摄影师→一次确认→服务端Order2→详情"
+  },
+  {
+    "name": "B 摄影师",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS",
+    "result": "手机号登录→本人工作→订单2→合法拍摄状态→上传工具→返回同一订单与工作台来源"
+  },
+  {
+    "name": "D 员工只读",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS",
+    "result": "手机号登录→公司工作动态→订单2只读详情；无上传、修图或阶段推进控件"
+  }
+]

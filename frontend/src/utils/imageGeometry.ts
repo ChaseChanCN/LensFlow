@@ -1,12 +1,17 @@
 export interface CropRect { x: number; y: number; width: number; height: number }
-export interface Geometry { rotation_quadrants: number; flip_horizontal: boolean; flip_vertical: boolean; crop: CropRect | null }
+export interface Geometry {
+  rotation_quadrants: number; flip_horizontal: boolean; flip_vertical: boolean; crop: CropRect | null
+  straighten_degrees?: number
+}
 export const identityGeometry = (): Geometry => ({ rotation_quadrants: 0, flip_horizontal: false, flip_vertical: false, crop: null })
 export function validateGeometry(value: unknown): Geometry {
   if (!value || typeof value !== 'object') throw new Error('无效几何参数')
   const g = value as Geometry
-  if (Object.keys(g).some(k => !['rotation_quadrants','flip_horizontal','flip_vertical','crop'].includes(k))
+  if (Object.keys(g).some(k => !['rotation_quadrants','flip_horizontal','flip_vertical','crop','straighten_degrees'].includes(k))
     || !Number.isInteger(g.rotation_quadrants) || g.rotation_quadrants < 0 || g.rotation_quadrants > 3
-    || typeof g.flip_horizontal !== 'boolean' || typeof g.flip_vertical !== 'boolean') throw new Error('无效几何参数')
+    || typeof g.flip_horizontal !== 'boolean' || typeof g.flip_vertical !== 'boolean'
+    || (g.straighten_degrees !== undefined && (!Number.isFinite(g.straighten_degrees)
+      || Math.abs(g.straighten_degrees) > 45))) throw new Error('无效几何参数')
   let crop: CropRect | null = null
   if (g.crop !== null) {
     const c = g.crop
@@ -15,7 +20,8 @@ export function validateGeometry(value: unknown): Geometry {
       || c.width <= 0 || c.height <= 0 || c.x+c.width > 1 || c.y+c.height > 1) throw new Error('裁剪区域超出图片')
     crop = { x:c.x, y:c.y, width:c.width, height:c.height }
   }
-  return { rotation_quadrants:g.rotation_quadrants, flip_horizontal:g.flip_horizontal, flip_vertical:g.flip_vertical, crop }
+  return { rotation_quadrants:g.rotation_quadrants, flip_horizontal:g.flip_horizontal, flip_vertical:g.flip_vertical, crop,
+    ...(g.straighten_degrees ? { straighten_degrees: g.straighten_degrees } : {}) }
 }
 export function transformedSize(width: number, height: number, q: number): [number,number] {
   return q % 2 ? [height,width] : [width,height]
@@ -39,7 +45,7 @@ export function rotateGeometry(g: Geometry, delta: number): Geometry {
   let next=validateGeometry(g)
   for (let i=0;i<((delta%4)+4)%4;i++) {
     const c=next.crop
-    next={rotation_quadrants:(next.rotation_quadrants+1)%4,flip_horizontal:next.flip_vertical,flip_vertical:next.flip_horizontal,
+    next={...next,rotation_quadrants:(next.rotation_quadrants+1)%4,flip_horizontal:next.flip_vertical,flip_vertical:next.flip_horizontal,
       crop:c ? boundedRect({x:1-c.y-c.height,y:c.x,width:c.height,height:c.width}) : null}
   }
   return next
@@ -48,6 +54,7 @@ export function flipGeometry(g: Geometry, axis: 'horizontal'|'vertical'): Geomet
   const next=validateGeometry(g),c=next.crop
   if (axis==='horizontal') { next.flip_horizontal=!next.flip_horizontal; if(c) next.crop=boundedRect({...c,x:1-c.x-c.width}) }
   else { next.flip_vertical=!next.flip_vertical; if(c) next.crop=boundedRect({...c,y:1-c.y-c.height}) }
+  if (next.straighten_degrees) next.straighten_degrees *= -1
   return next
 }
 export function pointerInImage(clientX:number,clientY:number,rect:{left:number;top:number;width:number;height:number}) {
@@ -62,7 +69,7 @@ export function aspectCrop(c: CropRect, ratio: number|null, width:number,height:
   return boundedRect({x:c.x+(c.width-w)/2,y:c.y+(c.height-h)/2,width:w,height:h})
 }
 /** Exact integer transpose on RGBA, no resampling. */
-export function geometryPixels(data: Uint8ClampedArray,width:number,height:number,g:Geometry) {
+function transposePixels(data: Uint8ClampedArray,width:number,height:number,g:Geometry) {
   const [w,h]=transformedSize(width,height,g.rotation_quadrants),[l,t,r,b]=pixelCropBox(w,h,g.crop)
   const output=new Uint8ClampedArray((r-l)*(b-t)*4)
   for(let y=t;y<b;y++) for(let x=l;x<r;x++) {
@@ -75,4 +82,39 @@ export function geometryPixels(data: Uint8ClampedArray,width:number,height:numbe
     output.set(data.subarray(source,source+4),target)
   }
   return {data:output,width:r-l,height:b-t}
+}
+
+/** Apply the same covered frame to original pixels and to a downsampled preview. */
+export function geometryPixels(data: Uint8ClampedArray, width: number, height: number, g: Geometry,
+  fullWidth = width, fullHeight = height) {
+  if (!g.straighten_degrees) return transposePixels(data, width, height, g)
+  const oriented = transposePixels(data, width, height, { ...g, crop: null })
+  const w = oriented.width, h = oriented.height
+  const [frameWidth, frameHeight] = transformedSize(fullWidth, fullHeight, g.rotation_quadrants)
+  const [left, top, right, bottom] = pixelCropBox(w, h, g.crop)
+  const output = new Uint8ClampedArray((right - left) * (bottom - top) * 4)
+  const angle = g.straighten_degrees * Math.PI / 180
+  const cosine = Math.cos(angle), sine = Math.sin(angle)
+  const aspect = frameWidth / frameHeight
+  const zoom = cosine + Math.abs(sine) * Math.max(aspect, 1 / aspect)
+  const horizontal = cosine / zoom
+  const verticalX = sine / zoom / aspect
+  const horizontalY = -sine / zoom * aspect
+  let dest = 0
+  for (let y = top; y < bottom; y++) {
+    const dy = (y + 0.5) / h - 0.5
+    for (let x = left; x < right; x++) {
+      const dx = (x + 0.5) / w - 0.5
+      const sx = Math.min(w - 1, Math.max(0, (horizontal * dx + verticalX * dy + 0.5) * w - 0.5))
+      const sy = Math.min(h - 1, Math.max(0, (horizontalY * dx + horizontal * dy + 0.5) * h - 0.5))
+      const x0 = Math.floor(sx), y0 = Math.floor(sy), x1 = Math.min(x0 + 1, w - 1), y1 = Math.min(y0 + 1, h - 1)
+      const blendX = sx - x0, blendY = sy - y0
+      for (let channel = 0; channel < 4; channel++) {
+        const a = oriented.data[(y0 * w + x0) * 4 + channel], b = oriented.data[(y0 * w + x1) * 4 + channel]
+        const c = oriented.data[(y1 * w + x0) * 4 + channel], d = oriented.data[(y1 * w + x1) * 4 + channel]
+        output[dest++] = (a + (b - a) * blendX) * (1 - blendY) + (c + (d - c) * blendX) * blendY
+      }
+    }
+  }
+  return { data: output, width: right - left, height: bottom - top }
 }

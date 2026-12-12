@@ -1,14 +1,14 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { normalizeEdits, type EditControl, type ImageEdits } from '@/utils/imageEdit'
+import { normalizeEdits, type ImageEdits } from '@/utils/imageEdit'
 import { ParameterHistory } from './ParameterHistory'
 export function useEditHistory(edit: ImageEdits,onChange:(edit:ImageEdits)=>void, enabled=true) {
   const [history] = useState(() => new ParameterHistory(edit))
   const [, render] = useReducer(value => value + 1, 0)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  const gesture = useRef<EditControl | undefined>(undefined)
-  const implicitControl = useRef<EditControl | undefined>(undefined)
+  const gesture = useRef<string | undefined>(undefined)
+  const implicitControl = useRef<string | undefined>(undefined)
   const finish = () => { clearTimeout(timer.current); history.finish(); gesture.current = undefined; implicitControl.current = undefined; render() }
-  const begin = (control: EditControl) => {
+  const begin = (control: string) => {
     if (gesture.current !== control) { finish(); gesture.current = control; history.begin() }
   }
   const undo = () => { clearTimeout(timer.current); gesture.current = undefined; const next = history.undo(); if (next) onChange(next); render() }
@@ -33,7 +33,7 @@ export function useEditHistory(edit: ImageEdits,onChange:(edit:ImageEdits)=>void
     return () => { window.removeEventListener('keydown', keyboard); clearTimeout(timer.current) }
   }, [history, onChange, enabled])
   const apply = (next:ImageEdits) => { finish(); const valid=normalizeEdits(next); history.apply(valid); onChange(valid); render() }
-  const change = (next:ImageEdits,control:EditControl) => {
+  const change = (next:ImageEdits,control:string) => {
     if ((gesture.current && gesture.current !== control) || (implicitControl.current && implicitControl.current !== control)) finish()
     implicitControl.current=control
     const valid=normalizeEdits(next); history.change(valid);onChange(valid);render()

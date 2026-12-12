@@ -1,0 +1,44 @@
+Command: python scripts/test_postgres.py --require-postgres -- -k test_unified_orders -vv -p no:cacheprovider
+Owned disposable PostgreSQL: postgresql://127.0.0.1:55047/lensflow_test_eb3998ccff7a2ace7ced0c92270747a5
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend\tests\postgres
+configfile: pytest.ini
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 243 items / 223 deselected / 20 selected
+
+tests\postgres\test_unified_orders.py::test_unified_full_photography_flow_real_apis_and_media <- ..\test_unified_flow.py PASSED [  5%]
+tests\postgres\test_unified_orders.py::test_unified_intent_time_and_pending_reschedule <- ..\test_unified_flow.py PASSED [ 10%]
+tests\postgres\test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[matching_production] <- ..\test_unified_orders.py PASSED [ 15%]
+tests\postgres\test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[different_customer] <- ..\test_unified_orders.py PASSED [ 20%]
+tests\postgres\test_unified_orders.py::test_confirm_only_counts_production_owned_by_booking[different_company] <- ..\test_unified_orders.py PASSED [ 25%]
+tests\postgres\test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[legacy_match] <- ..\test_unified_orders.py PASSED [ 30%]
+tests\postgres\test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[company_match] <- ..\test_unified_orders.py PASSED [ 35%]
+tests\postgres\test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[other_customer] <- ..\test_unified_orders.py PASSED [ 40%]
+tests\postgres\test_unified_orders.py::test_legacy_order_reads_respect_booking_scope[other_company] <- ..\test_unified_orders.py PASSED [ 45%]
+tests\postgres\test_unified_orders.py::test_unified_cancel_retains_same_order_and_is_idempotent <- ..\test_unified_orders.py PASSED [ 50%]
+tests\postgres\test_unified_orders.py::test_unified_identity_survives_confirmation_and_reopen <- ..\test_unified_orders.py PASSED [ 55%]
+tests\postgres\test_unified_orders.py::test_unified_keyset_preserves_exact_chronology_and_ties <- ..\test_unified_orders.py PASSED [ 60%]
+tests\postgres\test_unified_orders.py::test_unified_owner_isolation_and_cursor_binding <- ..\test_unified_orders.py PASSED [ 65%]
+tests\postgres\test_unified_orders.py::test_unified_retouch_action_respects_review_capacity <- ..\test_unified_orders.py PASSED [ 70%]
+tests\postgres\test_unified_orders.py::test_unified_server_keyset_more_than_first_twenty <- ..\test_unified_orders.py PASSED [ 75%]
+tests\postgres\test_unified_orders.py::test_unified_studio_rejection_uses_legacy_cancel_contract <- ..\test_unified_orders.py PASSED [ 80%]
+tests\postgres\test_unified_orders.py::test_unified_concurrent_submit_creates_one_booking_and_uuid PASSED [ 85%]
+tests\postgres\test_unified_orders.py::test_unified_concurrent_reject_keeps_the_first_reason PASSED [ 90%]
+tests\postgres\test_unified_orders.py::test_unified_ambiguous_and_cross_tenant_associations_are_isolated PASSED [ 95%]
+tests\postgres\test_unified_orders.py::test_unified_priority_and_ties_remain_ordered_across_twenty_row_page PASSED [100%]
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+test_unified_orders.py::test_unified_full_photography_flow_real_apis_and_media
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\alembic\config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=============== 20 passed, 223 deselected, 2 warnings in 40.69s ===============
+Verifying ownership before disposable database cleanup
+Pytest launcher exit: 0

@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "path": "frontend/src/components/effects/useCardCursorGlow.ts",
+      "sha256": "15e731e29ae7d22391c5e3a65d82ace390fecab8425f225c7f2c262ea25389f1"
+    },
+    {
+      "path": "frontend/src/components/effects/useCardCursorGlow.test.tsx",
+      "sha256": "f8c98cd3b2f663030c931fadc6f038cf831892e81c923cbda0acee12de0411d6"
+    }
+  ],
+  "scope": "Only hook and standalone jsdom tests changed; no device touch claim",
+  "exit_code": 0,
+  "start": "20:12:36 Asia/Shanghai 2026-11-09",
+  "tests_passed": 30,
+  "command": "npx vitest run --config vite.config.ts src/components/effects/useCardCursorGlow.test.tsx src/components/effects/Effects.test.tsx",
+  "duration_seconds": 4.87,
+  "test_files_passed": 2
+}

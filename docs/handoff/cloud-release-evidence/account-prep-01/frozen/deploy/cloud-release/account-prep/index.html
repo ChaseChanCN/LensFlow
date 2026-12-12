@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LensFlow · 首次密码准备</title><link rel="icon" href="/logo.webp"><link rel="stylesheet" href="/ui.css"></head>
+<body><main><header><img src="/logo.webp" alt=""><span>LensFlow</span><small>账户准备</small></header><section>
+<p class="eyebrow">仅本机 · 一次性安全入口</p><h1>为现有账号设置密码</h1>
+<p>验证 <strong id="phone">正在核对账号…</strong> 的手机号，然后由你本人设置首次密码。</p>
+<p class="note">现有微信客户身份保留。本步骤不授予管理员权限，也不会切换线上版本。</p>
+<p id="status" role="status" aria-live="polite">正在连接受限账号通道…</p>
+<button id="send" type="button" disabled>获取一次短信验证码</button>
+<p class="hint">最多发送 1 条。提交发送后不自动重试；如结果未知，可使用已收到的验证码。</p>
+<form id="form"><label for="code">短信验证码</label><input id="code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+<label for="password">首次密码</label><input id="password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required><p class="hint">至少 8 个字符，UTF-8 编码不超过 72 字节。请勿使用服务器密码。</p>
+<label for="confirm">再次输入密码</label><input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+<button id="submit" type="submit" disabled>验证并保存首次密码</button></form>
+<p id="deadline" class="hint"></p><p class="hint">验证码和密码只在当前表单、加密 SSH 通道与服务端处理内存中使用；请勿发到聊天。</p>
+</section></main><script src="/ui.js"></script></body></html>

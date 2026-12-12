@@ -1,0 +1,13 @@
+{
+  "status": "REMOTE_API_IMAGE_BUILT_NOT_DEPLOYED",
+  "servicesReplaced": false,
+  "databaseTouched": false,
+  "imageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+  "imageTag": "lensflow-cloud-auth:664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+  "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+  "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+  "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+  "releaseDirectory": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-ca3208cd",
+  "sourceRuntimeVerified": true,
+  "seconds": 3.983
+}

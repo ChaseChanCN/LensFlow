@@ -1,0 +1,77 @@
+E501 Line too long (105 > 100)
+  --> scripts\staging_rollback\build_rollback_report.py:20:101
+   |
+18 | def inherited():
+19 |     old = audit(ROOT)
+20 |     r1 = check_manifest(ROOT, load(ROOT, "docs/staging-recovery/evidence/evidence-sha256.json")["files"])
+   |                                                                                                     ^^^^^
+21 |     r2 = check_manifest(ROOT, load(ROOT, "docs/staging-recovery-r2/evidence/evidence-sha256.json")["files"])
+22 |     return {"ok": old["ok"] and r1["ok"] and r2["ok"], "S1": old, "S1R": r1, "S1R2": r2}
+   |
+
+E501 Line too long (108 > 100)
+  --> scripts\staging_rollback\build_rollback_report.py:21:101
+   |
+19 |     old = audit(ROOT)
+20 |     r1 = check_manifest(ROOT, load(ROOT, "docs/staging-recovery/evidence/evidence-sha256.json")["files"])
+21 |     r2 = check_manifest(ROOT, load(ROOT, "docs/staging-recovery-r2/evidence/evidence-sha256.json")["files"])
+   |                                                                                                     ^^^^^^^^
+22 |     return {"ok": old["ok"] and r1["ok"] and r2["ok"], "S1": old, "S1R": r1, "S1R2": r2}
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts\staging_rollback\build_rollback_report.py:53:101
+   |
+51 |     })
+52 |     write_new(ROOT, OUT + "/existing-services.json", {
+53 |         **absent, "services": {name: "NOT_VERIFIED" for name in ("website", "mysql", "mail", "ssh")},
+   |                                                                                                     ^
+54 |         "userHealthConfirmation": None, "technicalObservations": None,
+55 |     })
+   |
+
+E501 Line too long (107 > 100)
+  --> scripts\staging_rollback\build_rollback_report.py:85:101
+   |
+83 |         raise Refused("INHERITED_SOURCE_OR_EVIDENCE_MISMATCH")
+84 |     before = load(ROOT, OUT + "/workspace-before.json")
+85 |     if before["scanPolicy"] != "S1_RB_PUBLIC_SOURCE_V1" or set(before["excludedDirectories"]) != SCAN_SKIP:
+   |                                                                                                     ^^^^^^^
+86 |         raise Refused("WORKSPACE_SCAN_POLICY_MISMATCH")
+87 |     after = [snapshot(ROOT), snapshot(ROOT.parent / "LensFlow-Wechat"),
+   |
+
+E501 Line too long (101 > 100)
+   --> scripts\staging_rollback\build_rollback_report.py:109:101
+    |
+107 |             existing = [name for name in changed if name in old_files]
+108 |             violations.extend(name for name in changed if not name.startswith(
+109 |                 ("scripts/staging_rollback/", "docs/staging-rollback/", "deploy/staging-rollback/")))
+    |                                                                                                     ^
+110 |     if not git_unchanged:
+111 |         violations.append("GIT_IDENTITY_CHANGED")
+    |
+
+E501 Line too long (102 > 100)
+   --> scripts\staging_rollback\build_rollback_report.py:115:101
+    |
+113 |                  "changed-files.json", "evidence-sha256.json")]
+114 |     write_new(ROOT, OUT + "/workspace-after.json", {
+115 |         "scanPolicy": before["scanPolicy"], "excludedDirectories": sorted(SCAN_SKIP), "roots": after})
+    |                                                                                                     ^^
+116 |     write_new(ROOT, OUT + "/protected-roots.json", {
+117 |         "ok": not violations and not existing, "roots": protected, "violations": violations,
+    |
+
+E501 Line too long (102 > 100)
+   --> scripts\staging_rollback\build_rollback_report.py:125:101
+    |
+123 |         raise Refused("WORKSPACE_SCOPE_VIOLATION")
+124 |     entries = []
+125 |     for directory in ("scripts/staging_rollback", "docs/staging-rollback", "deploy/staging-rollback"):
+    |                                                                                                     ^^
+126 |         for path in sorted((ROOT / directory).rglob("*")):
+127 |             if not path.is_file() or "__pycache__" in path.parts:
+    |
+
+Found 8 errors (1 fixed, 7 remaining).

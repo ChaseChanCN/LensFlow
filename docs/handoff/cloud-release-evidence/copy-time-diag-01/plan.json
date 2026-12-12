@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "scopeSHA256": "4a3ee85f81e3164505f25e4f6aa64ee9d8c02c3c374f9c04b75be035f19edc5f",
+  "bindings": {
+    "scripts/cloud_release/preflight.py": "ceed3136792010bb11dfa55379fe22625816186088b7863e4044e737683a7045",
+    "deploy/cloud-release/remote_copy_time_diag.py": "116f5b52d075ff0b88d61678649d16cca45f5a0b8ccc98ee2d9de4c61cdc45d9",
+    "deploy/cloud-release/COPY_TIME_DIAGNOSTIC_SCOPE.md": "4a3ee85f81e3164505f25e4f6aa64ee9d8c02c3c374f9c04b75be035f19edc5f"
+  },
+  "nonce": "4b4ba5c1f12cf3330df51a1d26b4dd61",
+  "remoteSourceSHA256": "68df0708128cbbd43ccd92fe12022a6678a9414565cc765751b960b086e73727",
+  "ssh": {
+    "host": "8.138.5.87",
+    "port": 22,
+    "user": "root",
+    "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw"
+  },
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "clientTimeoutSeconds": 180,
+  "remoteTimeoutSeconds": 60,
+  "automaticRetry": false,
+  "remoteStateWrites": 0,
+  "deploymentAuthorized": false,
+  "wrapperSHA256": "98ef5741af02868539a9dcec15bce18e72eec800d975bd7b8872a4b5f1061ab9",
+  "originPlanSHA256": "6af22ef4850b6743ce9ecd503aa54069bc91ca5854be7aee3109d6713428c803"
+}

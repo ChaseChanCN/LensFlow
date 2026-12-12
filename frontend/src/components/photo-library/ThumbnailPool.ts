@@ -2,6 +2,7 @@ import axios from 'axios'
 import { loadThumbnail } from '@/api/photoCatalog'
 export type ThumbnailSize=128|256|512
 export type ThumbnailState={status:'loading'|'ready'|'error';url?:string;error?:string}
+export type ThumbnailLoader=(id:number,size:ThumbnailSize,signal:AbortSignal)=>Promise<Blob>
 const LOADING:ThumbnailState={status:'loading'}
 type Entry={id:number;size:ThumbnailSize;state:ThumbnailState;blob?:Blob;controller:AbortController;listeners:Set<()=>void>;running:boolean;queued:boolean;used:number;attempt:number;timer?:ReturnType<typeof setTimeout>}
 /** Per-authenticated-library lifetime. Bounded requests and Blob LRU; URLs exist only while subscribed. */
@@ -10,8 +11,9 @@ export class ThumbnailPool {
   private active=0
   private disposed=false
   private authenticated:boolean
-  constructor(authenticated=true) {this.authenticated=authenticated}
-  readonly concurrency=4
+  private loader:ThumbnailLoader
+  readonly concurrency:number
+  constructor(authenticated=true,concurrency=4,loader:ThumbnailLoader=loadThumbnail) {this.authenticated=authenticated;this.concurrency=concurrency;this.loader=loader}
   private key(id:number,size:ThumbnailSize){return `${id}:${size}`}
   snapshot=(id:number,size:ThumbnailSize)=>this.entries.get(this.key(id,size))?.state??LOADING
   private emit(entry:Entry,state:ThumbnailState){entry.state=state;entry.listeners.forEach(listener=>listener())}
@@ -33,9 +35,11 @@ export class ThumbnailPool {
       }
     }
   }
-  retry=(id:number,size:ThumbnailSize)=>{
+  retry=(id:number,size:ThumbnailSize,force=false)=>{
     const entry=this.entries.get(this.key(id,size))
-    if(!entry||entry.state.status!=='error')return
+    if(!entry||entry.running||entry.queued||entry.timer||(entry.state.status!=='error'&&!force))return
+    if(entry.state.url)URL.revokeObjectURL(entry.state.url)
+    entry.blob=undefined
     entry.controller=new AbortController();entry.queued=true;entry.attempt=0;this.emit(entry,LOADING);this.pump()
   }
   private pump(){
@@ -44,7 +48,7 @@ export class ThumbnailPool {
       if(this.active>=this.concurrency)break
       if(!entry.queued||!entry.listeners.size||entry.running)continue
       entry.queued=false;entry.running=true;this.active++
-      void loadThumbnail(entry.id,entry.size,entry.controller.signal).then(blob=>{
+      void this.loader(entry.id,entry.size,entry.controller.signal).then(blob=>{
         if(this.disposed||this.entries.get(this.key(entry.id,entry.size))!==entry||entry.controller.signal.aborted)return
         entry.blob=blob;entry.used=Date.now()
         this.emit(entry,{status:'ready',url:entry.listeners.size?URL.createObjectURL(blob):undefined})

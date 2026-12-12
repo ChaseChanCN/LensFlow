@@ -1,0 +1,10 @@
+{
+  "status": "NOT_VERIFIED",
+  "nonce": "104dd1ecd191465c",
+  "automaticRetry": false,
+  "providerCallsByOperator": 0,
+  "migrationExecuted": false,
+  "databaseWritesByOperator": 0,
+  "reason": "CONTINUOUS_EXACT_EIGHT_LAYER_LINEAGE_REQUIRED",
+  "seconds": 0.0
+}

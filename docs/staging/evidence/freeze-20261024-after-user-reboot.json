@@ -1,0 +1,55 @@
+{
+  "recordedAt": "2026-10-24T11:46:47.4196857+08:00",
+  "timezone": "Asia/Shanghai",
+  "decision": "FROZEN_REMOTE_REVIEW_DEFERRED",
+  "userReported": {
+    "serverUnresponsiveAfterOperations": true,
+    "forcedReboot": true,
+    "rebootTime": "NOT_VERIFIED",
+    "instruction": "先冻结现有证据，远端状态待后续复核"
+  },
+  "remote": {
+    "host": "8.138.5.87",
+    "currentStatus": "NOT_VERIFIED_AFTER_FORCED_REBOOT",
+    "rootCause": "NOT_VERIFIED",
+    "postRebootConnectionAttempted": false,
+    "postRebootServiceHealth": "NOT_VERIFIED",
+    "postRebootDatabaseIntegrity": "NOT_VERIFIED",
+    "originalPublicServicesAvailability": "NOT_VERIFIED",
+    "pendingOwnedContainer": "lensflow_s1_7559cb5ce249331c-pg16-audit-01",
+    "pendingContainerResult": "NOT_VERIFIED",
+    "pendingContainerCleanup": "NOT_VERIFIED"
+  },
+  "evidence": {
+    "originalManifest": "docs/staging/evidence/evidence-sha256.json",
+    "entries": 165,
+    "missing": 0,
+    "hashMismatches": 0,
+    "originalEvidenceRewritten": false,
+    "remotePassEvidenceScope": "HISTORICAL_PRE_REBOOT_ONLY",
+    "sourceArchivesVerified": 2
+  },
+  "versions": {
+    "preRebootDeployedSourceSHA": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+    "localCandidateSourceSHA": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5",
+    "localCandidateBuilt": false,
+    "localCandidateDeployed": false
+  },
+  "publicHTTPS": {
+    "domain": "lensflow.icu",
+    "certificatePlan": "LETS_ENCRYPT",
+    "status": "BLOCKED",
+    "domainControl": "NOT_VERIFIED",
+    "dns": "NOT_VERIFIED",
+    "certificate": "NOT_VERIFIED",
+    "allowedSources": "NOT_SUPPLIED",
+    "secretAndDataCustody": "NOT_SUPPLIED",
+    "changesPerformed": false
+  },
+  "actionsThisFollowup": [
+    "LOCAL_READ_ONLY_EVIDENCE_HASH_VERIFICATION",
+    "APPEND_LOCAL_FREEZE_RECORDS"
+  ],
+  "resumeRequirement": "WAIT_FOR_NEW_USER_INSTRUCTION",
+  "note": "docs/staging/19-freeze-and-server-incident-20261024.md"
+}

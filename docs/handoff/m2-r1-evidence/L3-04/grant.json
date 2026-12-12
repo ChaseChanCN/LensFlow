@@ -1,0 +1,12 @@
+{
+  "planSHA256": "5a5d564d62b662c5fafb66007e4e1934691865ff8422fb520eca220f3790ae5a",
+  "issuedAt": "2026-11-02T10:32:53+00:00",
+  "expiresAt": "2026-11-02T14:32:53+00:00",
+  "humanReference": "user_reply:call_d7308d52719b461baea9e8a5aeb2ca6f:0:approved_M2_R1_L3_04_remaining_single_connection",
+  "maxSSHConnections": 1,
+  "connectionSeconds": [
+    1800
+  ],
+  "automaticRetry": false,
+  "remoteWritesAuthorized": true
+}

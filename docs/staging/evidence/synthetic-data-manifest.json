@@ -1,0 +1,43 @@
+{
+  "scope": "SYNTHETIC_ONLY",
+  "namespace": "lensflow_s1_7559cb5ce249331c",
+  "selectedTLSWorkflow": {
+    "users": [
+      10,
+      11,
+      12
+    ],
+    "booking": 4,
+    "order": 4,
+    "photos": [
+      10,
+      11,
+      12
+    ],
+    "delivery": 2,
+    "selectionRevision": 3
+  },
+  "syntheticPrefix": "synthetic-aa6f9a7b741ba3e1",
+  "failedRunsRetained": {
+    "firstHTTP": "partial synthetic data retained for audit",
+    "secondHTTP": {
+      "users": [
+        4,
+        5,
+        6
+      ]
+    }
+  },
+  "credentials": "random passwords are hashed; JWT/MediaGrant are not retained in manifests",
+  "identityWarning": "These IDs are backend fixture identities, not live phone identities. Do not silently bind them to a real phone or WeChat account.",
+  "persistentResources": "Retained; no compose down -v executed",
+  "temporaryDatabases": "Per-case ownership checked; local successful suites cleaned; remote PG16 pending",
+  "backupRestore": {
+    "status": "PASS",
+    "action": "RESTORE_TO_NEW_SCRATCH_ONLY",
+    "restoredOID": "17406",
+    "revision": "c9d1e3f5a767",
+    "sourceDatabaseUntouched": true,
+    "scratchCleaned": true
+  }
+}

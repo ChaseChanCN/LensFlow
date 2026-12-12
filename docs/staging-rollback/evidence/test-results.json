@@ -1,0 +1,28 @@
+{
+  "status": "VERIFIED_LOCAL_TOOL_TESTS",
+  "newRB": {
+    "passed": 66,
+    "failed": 0,
+    "skipped": 0
+  },
+  "combined": {
+    "passed": 304,
+    "failed": 0,
+    "skipped": 1,
+    "errors": 0,
+    "exitCode": 0
+  },
+  "legacyOperator": {
+    "passed": 18,
+    "exitCode": 0
+  },
+  "lintExitCode": 0,
+  "formatExitCode": 0,
+  "syntaxFiles": 35,
+  "skipReason": "Historical Windows real symlink creation permission; simulated link guard passes",
+  "networkAndProcessExecutionDeniedInNewTests": true,
+  "remoteTestsRun": false,
+  "PGConcurrencyRun": false,
+  "dockerBuildRun": false,
+  "backendFullSuiteRerun": false
+}

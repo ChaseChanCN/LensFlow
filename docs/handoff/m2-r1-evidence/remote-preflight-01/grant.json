@@ -1,0 +1,10 @@
+{
+  "issuedAt": "2026-11-02T04:05:47+00:00",
+  "expiresAt": "2026-11-02T08:05:47+00:00",
+  "planSHA256": "4185ce8520025c07896d7914e108440636e013d218e88a50a31fb01ecbaa4772",
+  "humanReference": "user_reply:call_272605a386bc4ed9ab1976b762deba03:0:approved_single_readonly_precheck",
+  "remoteWritesAuthorized": false,
+  "maxConnections": 1,
+  "maxPasswordPrompts": 1,
+  "automaticRetry": false
+}

@@ -1,0 +1,461 @@
+{
+  "comparison": "Targeted saved snapshots only; not a whole-tree attribution",
+  "files": [
+    {
+      "path": "backend/alembic/versions/5e0b2fd720d3_initial_schema.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/a8c0e2f4b656_sms_auth.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/b2d4a6c8e010_photo_edit_drafts.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/c4e6a8b0d212_photo_asset_annotations.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/d0f2a4b6c878_photo_renditions.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/d5f7a9c1e323_photo_metadata_index.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/e1a3b5c7d989_auth_token_revocations.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/e6a8c0d2f434_descriptive_overlay.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/f2b4c6d8e090_company_tenants.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/f3a1c2d4e5b6_add_booking_location_duration.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/alembic/versions/f7b9d1e3a545_customer_bridge.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "backend/app/api/v1/auth.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/api/v1/companies.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/core/config.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/models/__init__.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/models/company.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/schemas/auth.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/schemas/sms_auth.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/companies.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/sms_auth.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/sms_provider.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/tenancy.py",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/api/auth.ts",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/api/business.ts",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/App.tsx",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/business/useBusinessSession.ts",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/Layout.tsx",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/workspace/useR3Project.ts",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/auth/LoginPage.tsx",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/auth/RegisterPage.tsx",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/business/CompanyMembersPage.tsx",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardR3Preview.tsx",
+      "snapshot": "source-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/deps.py",
+      "snapshot": "integration-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/aliyun_sms.py",
+      "snapshot": "integration-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/schema_readiness.py",
+      "snapshot": "integration-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/wechat_auth.py",
+      "snapshot": "integration-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_auth.py",
+      "snapshot": "integration-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_sms_auth.py",
+      "snapshot": "integration-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/scripts/create_admin.py",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_company_tenancy.py",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_deliveries.py",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_orders.py",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_photos.py",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_registration_security.py",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/tests/test_selections.py",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/api/auth.test.ts",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/business/BusinessRoute.tsx",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/business/CompanyStatusPage.tsx",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": false
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardR3Preview.test.tsx",
+      "snapshot": "root-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/auth/LoginPage.test.tsx",
+      "snapshot": "frontend-identity-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/auth/RegisterPage.test.tsx",
+      "snapshot": "frontend-identity-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/business/CompanyManagement.test.tsx",
+      "snapshot": "frontend-identity-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/api/businessAccess.test.ts",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/business/BusinessRoute.test.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/Layout.test.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/workspace/DashboardOrderTask.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/workspace/OrderWorkItem.test.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/workspace/OrderWorkItem.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/components/workspace/RecentRenditionSummary.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardPage.test.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/DashboardPage.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/DeliveryPage.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrderDetailPage.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrderDetailWorkspace.test.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrdersPage.test.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/pages/photographer/OrdersPage.tsx",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "frontend/src/utils/businessNavigation.ts",
+      "snapshot": "frontend-finish-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/api/v1/deliveries.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/api/v1/orders.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/api/v1/photo_renditions.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/api/v1/retouch.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/api/v1/selections.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/photo_access.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/photo_annotation.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    },
+    {
+      "path": "backend/app/services/photo_renditions.py",
+      "snapshot": "media-capability-baseline",
+      "exists": true,
+      "changed_since_snapshot": true
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "exitCode": 0,
+  "imageID": "sha256:ecc27d98a18957558085e6870a359607c7bf2708d6b2251d6e258f23466a298a",
+  "remoteUsed": false,
+  "result": {
+    "status": "VERIFIED_IMAGE_AUTH_SMOKE",
+    "checks": [
+      "health",
+      "migrated-schema-ready",
+      "unauthenticated-401",
+      "admin-password-with-sms-off",
+      "me",
+      "logout",
+      "revoked-token-401"
+    ],
+    "providersEnabled": false,
+    "database": "temporary-sqlite-inside-new-image"
+  }
+}

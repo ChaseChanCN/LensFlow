@@ -1,0 +1,1 @@
+{"affectedDisks":null,"backupAvailability":null,"mailRecoveryPoint":null,"method":"Aliyun console rollback/reset described by user; exact method unknown","mysqlRecoveryPoint":null,"postSnapshotWritesPreserved":null,"restoreTest":"NOT_VERIFIED","snapshotAt":null,"snapshotId":null,"source":"USER_PRIOR_ROLLBACK_STATEMENT_ONLY","status":"ROLLBACK_SCOPE_NOT_VERIFIED"}

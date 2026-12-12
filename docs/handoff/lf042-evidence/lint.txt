@@ -1,0 +1,3 @@
+Command: ruff check app/api/v1/orders.py app/api/v1/customer_retouch.py app/api/v1/retouch.py app/schemas/retouch.py app/services/customer_media.py app/services/retouch_review.py tests/test_customer_retouch_review.py tests/postgres/test_retouch_review.py
+All checks passed!
+Exit: 0

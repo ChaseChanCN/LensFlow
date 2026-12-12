@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-13T09:56:18.858132+00:00",
+  "tlsVerification": true,
+  "redirectsFollowed": false,
+  "sshConnections": 0,
+  "providerCalls": 0,
+  "results": [
+    {
+      "path": "/health",
+      "status": 200,
+      "expected": 200,
+      "matches": true
+    },
+    {
+      "path": "/ready",
+      "status": 200,
+      "expected": 200,
+      "matches": true
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "expected": 401,
+      "matches": true
+    }
+  ],
+  "availabilityOnlyNotContinuousReleaseProof": true
+}

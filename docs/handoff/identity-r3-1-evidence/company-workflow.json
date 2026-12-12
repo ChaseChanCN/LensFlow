@@ -1,0 +1,16 @@
+{
+  "platform_login": "TEST_VERIFIED",
+  "company_status": "approved",
+  "founder_role": "company_admin",
+  "founder_photographer_enabled": true,
+  "founder_bookable": false,
+  "member_role": "photographer",
+  "member_status": "active",
+  "member_photographer": true,
+  "member_bookable_after_toggle": true,
+  "directory_ids": [
+    3
+  ],
+  "phone_verification": "controlled_fixture; NOT PHONE_VERIFIED",
+  "real_sms_sent": false
+}

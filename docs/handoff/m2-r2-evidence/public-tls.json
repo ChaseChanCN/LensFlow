@@ -1,0 +1,13 @@
+{
+  "domain": "lensflow.icu",
+  "certificateVerified": true,
+  "tlsVersion": "TLSv1.3",
+  "notBefore": "Nov  2 00:51:50 2026 GMT",
+  "notAfter": "Jan 31 00:51:49 2027 GMT",
+  "subjectAltName": [
+    [
+      "DNS",
+      "lensflow.icu"
+    ]
+  ]
+}

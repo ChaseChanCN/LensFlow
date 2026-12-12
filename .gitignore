@@ -5,6 +5,8 @@
 .codeartsdoer/
 .codegraph/
 .agentwork/
+.demo/
+backend/.venv/
 process_dir/
 .bashrc
 
@@ -48,3 +50,16 @@ Thumbs.db
 # === OpenViking / CodeArts plugin ===
 .config/
 .openviking/
+
+# === Build artifacts, QA outputs & local documents ===
+artifacts/
+output/
+pitch-qa/
+reevaluated-qa/
+submission-qa/
+申报材料/
+创新创业计划书-*
+~$*
+061cabff-378c-4a33-9ed3-70cc43a30227.png
+scripts/prepare_local_demo.py
+

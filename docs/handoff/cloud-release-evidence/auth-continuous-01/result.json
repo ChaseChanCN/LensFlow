@@ -1,0 +1,8 @@
+{
+  "status": "CONTINUOUS_RELEASE_STOPPED",
+  "automaticRetry": false,
+  "reason": "CONTINUOUS_INITIALIZATION_REFUSED",
+  "connectionClosed": true,
+  "at": "2026-11-13T09:51:30.639306+00:00",
+  "planSHA256": "ffb5eef2feef66226894a811c5d15272c09311c1e27f9a9a65aaba10142a4191"
+}

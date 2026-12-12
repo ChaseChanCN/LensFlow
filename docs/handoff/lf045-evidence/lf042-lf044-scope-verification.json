@@ -1,0 +1,45 @@
+[
+  {
+    "repo": "canonical",
+    "frozen_count": 569,
+    "changed_in_frozen": [
+      "backend/app/api/v1/bookings.py",
+      "backend/app/api/v1/customer_retouch.py",
+      "backend/app/api/v1/customer_services.py",
+      "backend/app/api/v1/customer_sms_auth.py",
+      "backend/app/api/v1/customer.py",
+      "backend/app/api/v1/orders.py",
+      "backend/app/api/v1/retouch.py",
+      "backend/app/schemas/retouch.py",
+      "backend/app/services/customer_media.py",
+      "backend/app/services/customer_service_orders.py",
+      "backend/app/services/customer_workflow.py",
+      "backend/app/services/sms_auth.py",
+      "backend/tests/test_customer_retouch_review.py",
+      "backend/tests/test_photo_capability.py",
+      "backend/tests/test_selections.py",
+      "backend/tests/test_sms_auth.py",
+      "backend/tests/test_unified_orders.py",
+      "frontend/src/api/retouch.ts"
+    ],
+    "verified_added_paths": [
+      "backend/app/services/retouch_review.py",
+      "backend/tests/postgres/test_customer_sms_login.py",
+      "backend/tests/postgres/test_retouch_review.py",
+      "backend/tests/postgres/test_unified_orders.py",
+      "backend/tests/test_customer_sms_login.py"
+    ],
+    "unexpected": []
+  },
+  {
+    "repo": "candidate",
+    "frozen_count": 493,
+    "changed_in_frozen": [
+      "miniprogram/services/auth.js",
+      "miniprogram/services/auth.ts",
+      "tests/unit/unified-login.test.ts"
+    ],
+    "verified_added_paths": [],
+    "unexpected": []
+  }
+]

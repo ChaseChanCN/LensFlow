@@ -1,0 +1,62 @@
+{
+  "wechat": {
+    "recordedAt": "2026-11-02T03:57:56.082765+00:00",
+    "configurations": {
+      "project.config.json": {
+        "appid": "wx17b8a71f38932e97",
+        "urlCheck": true
+      },
+      "miniprogram/project.config.json": {
+        "appid": "wx17b8a71f38932e97",
+        "urlCheck": null
+      },
+      "miniprogram/project.private.config.json": {
+        "appid": null,
+        "urlCheck": true
+      }
+    },
+    "apiCandidate": "https://lensflow.icu/api/v1",
+    "runtimeMode": "mock",
+    "wechatPhoneEnabled": false,
+    "requestDomainConsole": "NOT_VERIFIED",
+    "getPhoneNumberEligibility": "NOT_VERIFIED",
+    "appSecret": "NOT_VERIFIED_SERVER_ONLY",
+    "realOfficialExchange": "NOT_VERIFIED",
+    "nativeAccountProbe": {
+      "status": "NOT_VERIFIED",
+      "reason": "NATIVE_AUTOMATION_UNAVAILABLE",
+      "realProviderCalled": false
+    },
+    "build": {
+      "typecheck": {
+        "exitCode": 0
+      },
+      "build": {
+        "exitCode": 0
+      }
+    },
+    "targetedTests": {
+      "passed": 34,
+      "failed": 0
+    },
+    "paidCalls": false
+  },
+  "harmony": {
+    "recordedAt": "2026-11-02T03:57:56.082765+00:00",
+    "hdc": {
+      "toolExists": true,
+      "attemptedInstall": false,
+      "exitCode": 0,
+      "targetsPresent": false
+    },
+    "emulatorConfiguredBytes": 4294967296,
+    "hostAvailableBytes": 4375867392,
+    "signingConfigurations": 0,
+    "emulatorStarted": false,
+    "installation": "NOT_VERIFIED",
+    "deviceHTTPS": "NOT_VERIFIED",
+    "assetStorePersistenceOnDevice": "NOT_VERIFIED",
+    "reason": "CURRENT_RESOURCE_HEADROOM_AND_SIGNING_NOT_READY",
+    "realSMSCalled": false
+  }
+}

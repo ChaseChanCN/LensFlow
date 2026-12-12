@@ -1,0 +1,515 @@
+--- before/frontend/src/App.tsx
++++ after/frontend/src/App.tsx
+@@ -30,8 +30,12 @@
+ const PhotoEditorPage = lazy(() => import('@/pages/photographer/PhotoEditorPage').then(module => ({ default: module.PhotoEditorPage })))
+ const DeliveryLibraryPage = lazy(() => import('@/pages/photographer/DeliveryLibraryPage').then(module => ({ default: module.DeliveryLibraryPage })))
+ const LightTablePage = lazy(() => import('@/pages/photographer/LightTablePage').then(module => ({ default: module.LightTablePage })))
++// Both the route and lazy import are removed from production bundles.
++const DashboardR3Preview = import.meta.env.DEV ? lazy(() => import('@/pages/photographer/DashboardR3Preview').then(module => ({ default: module.DashboardR3Preview }))) : null
++const localPreview = import.meta.env.DEV && ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
+ const router = createBrowserRouter(createRoutesFromElements(<>
+ 
++          {localPreview && DashboardR3Preview && <Route path="/dev/dashboard-r3" element={<ProtectedRoute><Suspense fallback={<LoadingState label="正在加载构图预览" />}><DashboardR3Preview /></Suspense></ProtectedRoute>} />}
+           <Route path="/orders/:id/delivery-library" element={<ProtectedRoute write><Suspense fallback={<LoadingState label="正在加载交付库"/>}><DeliveryLibraryPage/></Suspense></ProtectedRoute>} />
+           <Route path="/delivery-library" element={<ProtectedRoute write><Suspense fallback={<LoadingState label="正在加载交付库"/>}><DeliveryLibraryPage/></Suspense></ProtectedRoute>} />
+           <Route path="/" element={<LandingPage />} />
+--- before/frontend/src/utils/businessNavigation.ts
++++ after/frontend/src/utils/businessNavigation.ts
+@@ -2,6 +2,8 @@
+ 
+ const root = 'https://lensflow.invalid'
+ const plain = new Set(['/dashboard', '/bookings', '/orders', '/delivery-library', '/company/status', '/company/members', '/platform/companies'])
++// Development navigation only; authorization still comes from BusinessRoute and the API.
++const localPreview = () => import.meta.env.DEV && typeof window !== 'undefined' && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+ const stages = new Set(['all', 'active', 'delivery', 'finished'])
+ const bookingStates = new Set(['all', 'pending', 'confirmed', 'cancelled'])
+ const renditionStates = new Set(['queued', 'generating', 'storing', 'ready', 'failed'])
+@@ -13,7 +15,7 @@
+     const url = new URL(raw, root)
+     if (url.origin !== root || url.hash || url.pathname !== raw.split('?')[0]) return null
+     const path = url.pathname
+-    if (!plain.has(path) && !/^\/(?:bookings|orders)\/[1-9]\d*$/.test(path)
++    if (!plain.has(path) && !(path === '/dev/dashboard-r3' && localPreview()) && !/^\/(?:bookings|orders)\/[1-9]\d*$/.test(path)
+       && !/^\/orders\/[1-9]\d*\/(?:upload|library|light-table|analysis|retouch|selection|delivery|delivery-library)$/.test(path)
+       && !/^\/orders\/[1-9]\d*\/photos\/[1-9]\d*\/edit$/.test(path)) return null
+     if ([...path.matchAll(/\d+/g)].some(match => !Number.isSafeInteger(Number(match[0])) || Number(match[0]) > 2 ** 31 - 1)) return null
+@@ -62,7 +64,7 @@
+ }
+ export function businessReturnLabel(path: string, fallback = '返回业务列表'): string {
+   const url = new URL(safeBusinessReturn(path, '/dashboard'), root)
+-  if (url.pathname === '/dashboard') return '返回工作台'
++  if (url.pathname === '/dashboard' || (url.pathname === '/dev/dashboard-r3' && localPreview())) return '返回工作台'
+   if (url.pathname === '/orders') return '返回订单列表'
+   if (url.pathname === '/bookings') return '返回预约管理'
+   if (/^\/bookings\/\d+$/.test(url.pathname)) return '返回原预约'
+--- before/frontend/src/components/workspace/DashboardOrderTask.tsx
++++ after/frontend/src/components/workspace/DashboardOrderTask.tsx
+@@ -11,7 +11,7 @@
+ import type { DashboardTask } from '@/utils/dashboardTasks'
+ import type { useWorkspaceMedia } from './useWorkspaceMedia'
+ 
+-export function DashboardOrderTask({ task, media, editable = true }: { task: DashboardTask; media: ReturnType<typeof useWorkspaceMedia>; editable?: boolean }) {
++export function DashboardOrderTask({ task, media, editable = true, returnTo = '/dashboard' }: { task: DashboardTask; media: ReturnType<typeof useWorkspaceMedia>; editable?: boolean; returnTo?: string }) {
+   const { order } = task
+   const business = useBusinessSession()
+   const { ref, visible } = usePhotoVisibility()
+@@ -23,12 +23,12 @@
+   const writable = editable && !business.isPending && !business.isError && business.data?.user.id === media.userId && hasOrderWriteAccess(business.data, order)
+   const edit = writable && photo && ['WAITING_UPLOAD', 'ANALYZING', 'WAITING_REVIEW', 'WAITING_RETOUCH', 'RETOUCHING'].includes(order.status)
+   const action = edit ? { label: '进入修图', to: `/orders/${order.id}/photos/${photo.id}/edit?from=order` } : writable ? task.action : { label: '查看订单', to: `/orders/${order.id}` }
+-  const remember = () => { rememberBusinessList('/dashboard'); rememberOrderContext(order.id, withBusinessReturn(`/orders/${order.id}`, '/dashboard')) }
++  const remember = () => { rememberBusinessList(returnTo); rememberOrderContext(order.id, withBusinessReturn(`/orders/${order.id}`, returnTo)) }
+   return <li className="dashboard-task" data-cursor-card>
+     <div ref={ref} className="dashboard-task-cover">{photo && media.allowed ? <TaskCover id={photo.id} media={media} /> : <span aria-hidden="true">{query.isError || invalid ? '—' : query.isSuccess ? '暂无照片' : '影像'}</span>}</div>
+     <div className="dashboard-task-copy"><h3>订单 #{order.id}<span>{task.stage}{task.source === 'legacy' ? ' · 本人历史' : ''}</span></h3><p>{edit ? '照片已就绪，继续处理画面。' : task.description}</p>
+       {(query.isError || invalid) && <Button variant="plain" density="compact" onClick={() => { void query.refetch() }}>{invalid ? '核对照片归属' : '重试照片信息'}</Button>}</div>
+-    <Link className="workspace-action-link" to={orderBusinessPath(order.id, action.to, '/dashboard')} onClick={remember}>{action.label} <span aria-hidden="true">→</span></Link>
++    <Link className="workspace-action-link" to={orderBusinessPath(order.id, action.to, returnTo)} onClick={remember}>{action.label} <span aria-hidden="true">→</span></Link>
+   </li>
+ }
+ function TaskCover({ id, media }: { id: number; media: ReturnType<typeof useWorkspaceMedia> }) {
+--- before/frontend/src/components/workspace/WorkActivity.tsx
++++ after/frontend/src/components/workspace/WorkActivity.tsx
+@@ -8,10 +8,10 @@
+ 
+ const actionLabels: Record<string, string> = { upload: '上传处理', status_change: '订单状态变更', publish_selection: '发布选片', submit_selection: '客户选片', start_retouch: '开始修图', request_changes: '客户反馈', upload_delivery: '正式交付', archive: '订单归档', confirm: '确认订单', upload_preview: '上传修图预览', confirm_retouch: '客户确认修图' }
+ 
+-export function WorkActivity({ orders, scope, onForbidden }: { orders: Order[]; scope: DashboardScope; onForbidden?: () => void }) {
+-  return <ActivityContent key={scope.key} orders={orders} scope={scope} onForbidden={onForbidden} />
++export function WorkActivity({ orders, scope, onForbidden, compactExplanation = false }: { orders: Order[]; scope: DashboardScope; onForbidden?: () => void; compactExplanation?: boolean }) {
++  return <ActivityContent key={scope.key} orders={orders} scope={scope} onForbidden={onForbidden} compactExplanation={compactExplanation} />
+ }
+-function ActivityContent({ orders, scope, onForbidden }: { orders: Order[]; scope: DashboardScope; onForbidden?: () => void }) {
++function ActivityContent({ orders, scope, onForbidden, compactExplanation = false }: { orders: Order[]; scope: DashboardScope; onForbidden?: () => void; compactExplanation?: boolean }) {
+   const [view, setView] = useState<ActivityView>(scope.role === 'staff' ? 'company' : 'mine')
+   const [range, setRange] = useState<90 | 365>(365)
+   const [today] = useState(() => new Date())
+@@ -53,7 +53,7 @@
+     <div className="dashboard-section-head"><div><span className="material-overline">CREATIVE RECORD</span><h2>工作轨迹</h2><p>让每一次创作与交付，都留下可以回望的记录。</p></div>
+       {scope.role === 'company_admin' ? <div className="activity-switch" role="group" aria-label="活动范围"><button type="button" aria-pressed={view === 'mine'} onClick={() => { setView('mine'); setSelected(undefined) }}>我的活动</button><button type="button" aria-pressed={view === 'company'} onClick={() => { setView('company'); setSelected(undefined) }}>本公司订单活动</button></div> : <span className="dashboard-scope">{view === 'mine' ? '我的活动' : '本公司订单活动 · 只读'}</span>}
+     </div>
+-    <p className="activity-scope">{view === 'mine' ? '本人负责的当前公司订单与本人历史（未关联公司）订单，仅计入本人执行的事件。' : '仅当前公司订单的时间线事件，包含客户操作；不含本人历史（未关联公司）订单。'}</p>
++    <p className="activity-scope">{compactExplanation ? (view === 'mine' ? '本人执行的订单事件 · 含本人历史订单' : '本公司订单事件 · 含客户操作，不含历史未关联订单') : view === 'mine' ? '本人负责的当前公司订单与本人历史（未关联公司）订单，仅计入本人执行的事件。' : '仅当前公司订单的时间线事件，包含客户操作；不含本人历史（未关联公司）订单。'}</p>
+     <div className="activity-period-row"><div className="activity-switch" role="group" aria-label="活动时段"><button type="button" aria-pressed={range === 90} onClick={() => { setRange(90); setSelected(undefined) }}>最近90天</button><button type="button" aria-pressed={range === 365} onClick={() => { setRange(365); setSelected(undefined) }}>近一年</button></div><span>仅已读取订单时间线 · 上海时区</span></div>
+     {query.isPending ? <p role="status">正在读取订单活动记录…</p> : query.isError || (query.data?.failures !== 0 && query.data?.records.length === 0) ? <div role="alert">活动记录读取失败。<button onClick={() => { void query.refetch() }}>重试活动记录</button></div> : <>
+       <div className="activity-summary"><strong>{aggregation.days.size}<small>个有记录日期</small></strong><strong>{aggregation.total}<small>条订单时间线事件</small></strong><span>{calendar.start} — {calendar.end}</span></div>
+@@ -74,7 +74,7 @@
+       <div className="activity-calendar-labels"><span>{calendar.start.slice(0, 7)}</span><span>每列一周 · 每行周日至周六</span><span>{calendar.end.slice(0, 7)}</span></div></div>
+       <div className="activity-detail" aria-live="polite">{selected ? <><strong>{description(selected)}</strong>{selectedDay && <span>{Object.entries(selectedDay.types).map(([type, count]) => (actionLabels[type] ?? '订单操作（' + type + '）') + ' ' + count + ' 次').join(' · ')}</span>}</> : <span>悬停、点击日期或用方向键查看每日记录。</span>}</div></div>}
+       {complete && aggregation.total === 0 && <p className="dashboard-quiet">当前时段的已读取订单时间线中暂无事件。新的订单操作被记录后，会显示在这里。</p>}
+-      <div className="activity-foot"><p>已读取 {query.data.records.length}/{eligible.length} 个授权订单（最多最近 {ACTIVITY_LIMIT} 个）。{eligible.length > ACTIVITY_LIMIT || query.data.failures ? '部分范围。' : ''}{aggregation.total > 0 || !complete ? '空格仅表示此范围内没有已读取事件。' : '此时段暂无已读取事件，日期网格已收起。'}未计入草稿保存、照片编辑、分析完成、成品生成及成员审批。</p>{(!complete || aggregation.total > 0) && <div className="activity-legend" aria-label="活动强度：0、1、2至3、4至6、7次以上"><span>少</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={'activity-day activity-level-' + level} />)}<span>多</span></div>}</div>
++      <div className="activity-foot">{compactExplanation ? <details className="activity-explanation"><summary>已读取 {query.data.records.length}/{eligible.length} 个授权订单 · 最多最近 {ACTIVITY_LIMIT} 个 · 统计口径</summary><p>{view === 'mine' ? '本人负责的当前公司及本人历史未关联公司订单，仅计本人执行事件。' : '仅本公司订单时间线，包含客户操作；不含NULL-company历史订单。'} 空格只代表已读取范围没有事件。未计入草稿保存、照片编辑、分析完成、成品生成及成员审批。时间窗口按打开页面时的上海日期计算，跨午夜需刷新。</p></details> : <p>已读取 {query.data.records.length}/{eligible.length} 个授权订单（最多最近 {ACTIVITY_LIMIT} 个）。{eligible.length > ACTIVITY_LIMIT || query.data.failures ? '部分范围。' : ''}{aggregation.total > 0 || !complete ? '空格仅表示此范围内没有已读取事件。' : '此时段暂无已读取事件，日期网格已收起。'}未计入草稿保存、照片编辑、分析完成、成品生成及成员审批。</p>}{(!complete || aggregation.total > 0) && <div className="activity-legend" aria-label="活动强度：0、1、2至3、4至6、7次以上"><span>少</span>{[0, 1, 2, 3, 4].map(level => <i key={level} className={'activity-day activity-level-' + level} />)}<span>多</span></div>}</div>
+     </>}
+   </section>
+ }
+--- before/frontend/src/utils/dashboardPreviewNavigation.test.ts
++++ after/frontend/src/utils/dashboardPreviewNavigation.test.ts
+@@ -0,0 +1,30 @@
++import { afterEach, describe, expect, it, vi } from 'vitest'
++import { businessReturnLabel, orderBusinessPath, safeBusinessReturn } from './businessNavigation'
++afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals() })
++describe('local development preview navigation', () => {
++  it('preserves a nested editor return to the localhost candidate', () => {
++    vi.stubEnv('DEV', true)
++    vi.stubGlobal('window', { location: { hostname: '127.0.0.1' } })
++    const target = orderBusinessPath(7, '/orders/7/photos/11/edit?from=order', '/dev/dashboard-r3')
++    const editor = new URL(target, 'https://lensflow.invalid')
++    const order = new URL(editor.searchParams.get('returnTo')!, editor.origin)
++    expect(order.searchParams.get('returnTo')).toBe('/dev/dashboard-r3')
++    expect(businessReturnLabel('/dev/dashboard-r3')).toBe('返回工作台')
++  })
++  it('rejects candidate navigation outside development builds', () => {
++    vi.stubEnv('DEV', false)
++    vi.stubGlobal('window', { location: { hostname: 'localhost' } })
++    expect(safeBusinessReturn('/dev/dashboard-r3', '/orders')).toBe('/orders')
++  })
++  it('rejects candidate navigation on a nonlocal development hostname', () => {
++    vi.stubEnv('DEV', true)
++    vi.stubGlobal('window', { location: { hostname: 'studio.example' } })
++    expect(safeBusinessReturn('/dev/dashboard-r3', '/orders')).toBe('/orders')
++  })
++  it('retains strict query and path validation for the candidate', () => {
++    vi.stubEnv('DEV', true)
++    vi.stubGlobal('window', { location: { hostname: 'localhost' } })
++    expect(safeBusinessReturn('/dev/dashboard-r3?company=4', '/orders')).toBe('/orders')
++    expect(safeBusinessReturn('//localhost/dev/dashboard-r3', '/orders')).toBe('/orders')
++  })
++})
+--- before/frontend/src/components/workspace/R3FeaturedProject.tsx
++++ after/frontend/src/components/workspace/R3FeaturedProject.tsx
+@@ -0,0 +1,20 @@
++import { useState } from 'react'
++import { Link } from 'react-router-dom'
++import type { PhotoAsset } from '@/api/photoCatalog'
++import { useThumbnail } from '@/components/photo-library/useThumbnail'
++import type { DashboardTask } from '@/utils/dashboardTasks'
++import { orderBusinessPath, rememberOrderContext, withBusinessReturn } from '@/utils/businessNavigation'
++import type { useWorkspaceMedia } from './useWorkspaceMedia'
++import { ConsoleIcon } from './ConsoleIcon'
++type Media = ReturnType<typeof useWorkspaceMedia>
++export type R3Project = { task: DashboardTask; photo: PhotoAsset }
++export function R3FeaturedProject({ project, media, returnTo }: { project: R3Project; media: Media; returnTo: string }) {
++  const { task, photo } = project
++  const image = useThumbnail(media.pool, photo.id, 512)
++  const [failed, setFailed] = useState<string>()
++  const target = orderBusinessPath(task.order.id, '/orders/' + task.order.id + '/photos/' + photo.id + '/edit?from=order', returnTo)
++  return <section className="r3-project" aria-label="继续创作" data-cursor-card>
++    <div className="r3-project-photo">{image.url && failed !== image.url ? <img src={image.url} alt={'订单 #' + task.order.id + ' 的真实照片封面'} onError={() => setFailed(image.url)} /> : <div className="r3-photo-unavailable"><ConsoleIcon name="image" size={32} /><span>{image.status === 'error' || failed ? '封面暂不可用' : '正在读取私有封面'}</span>{(image.status === 'error' || failed) && <button onClick={() => { setFailed(undefined); media.pool.retry(photo.id, 512, true) }}>重试封面</button>}</div>}</div>
++    <div className="r3-project-copy"><span className="material-overline">CONTINUE CREATING</span><div className="r3-project-identity"><h2>继续创作</h2><span>{task.source === 'legacy' ? '本人历史 · 未关联公司' : '当前公司'}</span></div><h3>订单 #{task.order.id}<span>{task.stage}</span></h3><p>照片已就绪，回到画面继续处理。</p><Link className="r3-primary-link" to={target} onClick={() => rememberOrderContext(task.order.id, withBusinessReturn('/orders/' + task.order.id, returnTo))}>进入修图工作台 <ConsoleIcon name="arrow" size={17} /></Link></div>
++  </section>
++}
+--- before/frontend/src/components/workspace/useR3Project.ts
++++ after/frontend/src/components/workspace/useR3Project.ts
+@@ -0,0 +1,38 @@
++import { useEffect } from 'react'
++import { isAxiosError } from 'axios'
++import { useQueries } from '@tanstack/react-query'
++import { hasOrderWriteAccess, type BusinessSession } from '@/api/business'
++import type { Order } from '@/api/orders'
++import { loadCatalog } from '@/api/photoCatalog'
++import { classifyDashboardOrders, type DashboardScope } from '@/utils/dashboardTasks'
++import { orderActivityTime } from '@/utils/orderWorkflow'
++import type { useWorkspaceMedia } from './useWorkspaceMedia'
++import type { R3Project } from './R3FeaturedProject'
++type Media = ReturnType<typeof useWorkspaceMedia>
++const editableStages = new Set(['WAITING_UPLOAD', 'ANALYZING', 'WAITING_REVIEW', 'WAITING_RETOUCH', 'RETOUCHING'])
++
++/** Permission-filter before metadata reads; bounded to the six most recently active editable projects. */
++function r3ProjectCandidates(orders: Order[], scope: DashboardScope | null, session?: BusinessSession) {
++  if (!scope || scope.role === 'staff' || scope.role === 'legacy' || session?.user.id !== scope.userId) return []
++  const tasks = classifyDashboardOrders(orders, scope)
++  return tasks.action.filter(task => editableStages.has(task.order.status) && hasOrderWriteAccess(session, task.order))
++    .sort((a, b) => orderActivityTime(b.order) - orderActivityTime(a.order) || b.order.id - a.order.id).slice(0, 6)
++}
++export function useR3Project(orders: Order[], scope: DashboardScope | null, session: BusinessSession | undefined, media: Media, onForbidden?: () => void) {
++  const candidates = r3ProjectCandidates(orders, scope, session)
++  const queries = useQueries({ queries: candidates.map(task => ({
++    queryKey: ['workspace-order-summary', media.userId, task.order.id],
++    queryFn: ({ signal }: { signal: AbortSignal }) => media.metadata.run(owned => loadCatalog(task.order.id, null, owned), signal),
++    enabled: media.allowed && media.userId === scope?.userId, retry: false, staleTime: 60000, refetchOnWindowFocus: false,
++  })) })
++  const forbidden = queries.some(query => isAxiosError(query.error) && query.error.response?.status === 403)
++  useEffect(() => { if (forbidden) onForbidden?.() }, [forbidden, onForbidden])
++  let value: R3Project | undefined
++  for (let i = 0; i < candidates.length; i++) {
++    const photos = queries[i].data?.items
++    if (photos?.length && photos.every(photo => photo.orderId === candidates[i].order.id) && new Set(photos.map(photo => photo.id)).size === photos.length) {
++      value = { task: candidates[i], photo: photos[0] }; break
++    }
++  }
++  return { value, loading: queries.some(query => query.isPending), failed: queries.some(query => query.isError), retry: () => { queries.filter(query => query.isError).forEach(query => { void query.refetch() }) } }
++}
+--- before/frontend/src/pages/photographer/dashboard-r3.css
++++ after/frontend/src/pages/photographer/dashboard-r3.css
+@@ -0,0 +1,61 @@
++/* Candidate-only styles. Every selector is rooted here; R2 remains the comparison surface. */
++.dashboard-r3 { padding-top:18px; }
++.dashboard-r3 .r3-preview-bar { display:flex;justify-content:space-between;gap:16px;margin-bottom:22px;color:var(--mat-muted);font-size:11px; }
++.dashboard-r3 .r3-preview-bar a { display:inline-flex;align-items:center;gap:8px;color:var(--mat-accent); }
++.dashboard-r3 > .workspace-page-header { padding-bottom:22px!important; }
++.dashboard-r3 .r3-overview { display:flex;gap:28px;align-items:center;padding:18px 0;border-top:1px solid var(--mat-line);border-bottom:1px solid var(--mat-line);margin-bottom:24px; }
++.dashboard-r3 .r3-overview > div { min-width:180px; }
++.dashboard-r3 .r3-overview strong { display:block;font-size:13px;font-weight:500; }
++.dashboard-r3 .r3-overview > div span { display:block;font-size:11px;color:var(--mat-muted);margin-top:5px; }
++.dashboard-r3 .r3-overview dl { flex:1;display:flex;justify-content:flex-end;gap:38px; }
++.dashboard-r3 .r3-overview dl > div { display:flex;flex-direction:column-reverse;gap:7px;min-width:92px; }
++.dashboard-r3 .r3-overview dt { font-size:12px;color:var(--mat-body); }
++.dashboard-r3 .r3-overview dd { font-size:26px;line-height:1;font-weight:400;font-variant-numeric:tabular-nums; }
++.dashboard-r3 .r3-history { display:flex;gap:12px;flex-wrap:wrap;font-size:11px;line-height:1.7;color:var(--mat-muted);margin-bottom:16px; }
++.dashboard-r3 .r3-history strong { font-weight:500;color:var(--mat-body); }
++.dashboard-r3 .r3-work-area { display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:stretch; }
++.dashboard-r3 .r3-work-area.has-project { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); }
++.dashboard-r3 .r3-project { display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.93fr);min-width:0;border:1px solid var(--mat-line);border-radius:var(--radius-card);overflow:hidden;background:var(--mat-panel); }
++.dashboard-r3 .r3-project-photo { min-height:320px;min-width:0;background:var(--mat-control);display:flex; }
++.dashboard-r3 .r3-project-photo img { display:block;width:100%;height:100%;min-height:320px;object-fit:cover;object-position:50% 36%; }
++.dashboard-r3 .r3-photo-unavailable { width:100%;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;color:var(--mat-muted);font-size:12px; }
++.dashboard-r3 .r3-project-copy { display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px;min-width:0; }
++.dashboard-r3 .r3-project-copy > .material-overline { font-size:9px;letter-spacing:1.2px;color:var(--mat-muted);margin-bottom:22px; }
++.dashboard-r3 .r3-project-identity h2 { font-size:21px;font-weight:500;letter-spacing:-.5px; }
++.dashboard-r3 .r3-project-identity > span { display:block;color:var(--mat-muted);font-size:11px;margin-top:7px;line-height:1.6; }
++.dashboard-r3 .r3-project h3 { font-weight:500;font-size:16px;margin-top:27px; }
++.dashboard-r3 .r3-project h3 span { display:block;margin-top:7px;font-size:13px;font-weight:400;color:var(--mat-body); }
++.dashboard-r3 .r3-project-copy > p { font-size:12px;line-height:1.8;color:var(--mat-muted);margin:12px 0 24px; }
++.dashboard-r3 .r3-primary-link { display:inline-flex;gap:12px;align-items:center;justify-content:center;background:var(--mat-accent);color:var(--mat-panel);padding:12px 15px;border-radius:var(--radius-control);font-size:12px;line-height:1.5;transition:filter .18s; }
++.dashboard-r3 .r3-primary-link:hover { filter:brightness(1.12); }
++.dashboard-r3 .r3-tasks { padding:22px 24px; }
++.dashboard-r3 .r3-tasks .dashboard-section-head { margin-bottom:12px; }
++.dashboard-r3 .r3-task-list { list-style:none;padding:0;margin:0; }
++.dashboard-r3 .r3-task-row { display:flex;align-items:center;gap:12px;border-top:1px solid var(--mat-line);padding:15px 0;min-width:0; }
++.dashboard-r3 .r3-row-icon { width:30px;height:36px;display:grid;place-items:center;flex-shrink:0;color:var(--mat-muted); }
++.dashboard-r3 .r3-task-row > div { min-width:0;flex:1; }
++.dashboard-r3 .r3-task-row h3 { font-size:14px;font-weight:500;line-height:1.6; }
++.dashboard-r3 .r3-task-row p { font-size:12px;color:var(--mat-muted);line-height:1.7;margin-top:3px; }
++.dashboard-r3 .r3-task-row > a { font-size:12px;color:var(--mat-accent);flex-shrink:0;line-height:1.6;padding:6px 0 6px 4px; }
++.dashboard-r3 .r3-empty-line { font-size:12px;line-height:1.8;color:var(--mat-muted);padding:12px 0; }
++.dashboard-r3 .r3-empty-line button,.dashboard-r3 .r3-more { color:var(--mat-accent);font-size:12px; }
++.dashboard-r3 .r3-task-list > .dashboard-task { padding:13px 0;gap:12px; }
++.dashboard-r3 .r3-task-list .dashboard-task-cover { width:42px;height:48px; }
++.dashboard-r3 .r3-task-list .dashboard-task-copy p { display:none; }
++.dashboard-r3 .r3-task-list .dashboard-task h3 span { font-size:12px; }
++.dashboard-r3 .r3-task-list .workspace-action-link { padding:6px 0 6px 6px; }
++.dashboard-r3 .work-activity:not(.is-quarter) .activity-calendar-scroll,.dashboard-r3 .work-activity:not(.is-quarter) .activity-calendar-labels { max-width:960px; }
++.dashboard-r3 .r3-first-use { border-top:1px solid var(--mat-line);padding-top:18px; }
++.dashboard-r3 .r3-first-use h3 { font-size:16px; }.dashboard-r3 .r3-first-use p { font-size:13px;color:var(--mat-muted);margin:10px 0;line-height:1.8; }.dashboard-r3 .r3-first-use a { font-size:13px;color:var(--mat-accent); }
++.dashboard-r3 .r3-notices { display:flex;gap:20px;flex-wrap:wrap;padding:14px 2px 0;font-size:12px;line-height:1.8;color:var(--mat-body); }.dashboard-r3 .r3-notices a { color:var(--mat-accent);margin-left:10px; }
++.dashboard-r3 .r3-waiting { display:flex;align-items:center;gap:24px;padding:20px 0;border-bottom:1px solid var(--mat-line);margin-bottom:30px; }
++.dashboard-r3 .r3-waiting > div { flex-shrink:0;min-width:150px; }.dashboard-r3 .r3-waiting h2 { font-size:14px;font-weight:500; }.dashboard-r3 .r3-waiting p { font-size:11px;color:var(--mat-muted);margin-top:6px; }
++.dashboard-r3 .r3-waiting ul { flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:20px; }.dashboard-r3 .r3-waiting li { min-width:0;border-left:1px solid var(--mat-line);padding-left:20px; }.dashboard-r3 .r3-waiting a { display:block; }.dashboard-r3 .r3-waiting span { display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mat-body); }.dashboard-r3 .r3-waiting small { display:block;color:var(--mat-muted);font-size:12px;margin-top:7px;line-height:1.7; }
++.dashboard-r3 .r3-resources { margin:28px 0; }.dashboard-r3 .r3-resources > .dashboard-section-head { margin-bottom:16px; }
++.dashboard-r3 .r3-directory { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--mat-line);border-radius:var(--radius-card);overflow:hidden;background:var(--mat-panel); }
++.dashboard-r3 .r3-directory article { display:flex;gap:14px;padding:22px 20px;min-width:0; }.dashboard-r3 .r3-directory article + article { border-left:1px solid var(--mat-line); }.dashboard-r3 .r3-directory article:hover { background:var(--mat-hover); }.dashboard-r3 .r3-resource-icon { flex-shrink:0;color:var(--mat-accent);padding-top:3px; }.dashboard-r3 .r3-directory h3 { font-size:14px;font-weight:500;line-height:1.7; }.dashboard-r3 .r3-directory p { font-size:12px;color:var(--mat-muted);line-height:1.8;margin:4px 0 12px; }.dashboard-r3 .r3-directory a { display:inline-flex;gap:12px;align-items:center;color:var(--mat-accent);font-size:12px;min-height:26px; }
++.dashboard-r3 .r3-resources > .dashboard-rendition-note { margin-top:0;padding:12px 4px;border:0; }.dashboard-r3 .r3-resources > .dashboard-rendition-note p { font-size:12px; }
++.dashboard-r3 .work-activity { background:transparent;padding:22px 0;border-width:1px 0 0;border-radius:0; }.dashboard-r3 .work-activity .dashboard-section-head p { display:none; }.dashboard-r3 .activity-explanation { font-size:12px;line-height:1.8;color:var(--mat-muted); }.dashboard-r3 .activity-explanation summary { display:inline-flex;cursor:pointer;color:var(--mat-accent);padding:8px 0; }.dashboard-r3 .activity-explanation summary:focus-visible { outline:2px solid var(--mat-focus);outline-offset:3px; }.dashboard-r3 .activity-explanation p { margin:8px 0; }
++@media(max-width:1100px) { .dashboard-r3 .r3-project { grid-template-columns:minmax(0,1fr); }.dashboard-r3 .r3-project-photo { min-height:200px;max-height:240px; }.dashboard-r3 .r3-project-photo img { min-height:200px;max-height:240px; }.dashboard-r3 .r3-project-copy { padding:20px; }.dashboard-r3 .r3-project-copy > .material-overline { margin-bottom:10px; }.dashboard-r3 .r3-project h3 { margin-top:14px; }.dashboard-r3 .r3-project-copy > p { margin:8px 0 14px; }.dashboard-r3 .r3-directory { grid-template-columns:repeat(2,minmax(0,1fr)); }.dashboard-r3 .r3-directory article:nth-child(3) { border-left:0; }.dashboard-r3 .r3-directory article:nth-child(n+3) { border-top:1px solid var(--mat-line); } }
++@media(max-width:800px) { .dashboard-r3 .r3-work-area.has-project { grid-template-columns:minmax(0,1fr); }.dashboard-r3 .r3-project { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }.dashboard-r3 .r3-project-photo,.dashboard-r3 .r3-project-photo img { max-height:none;min-height:260px; }.dashboard-r3 .r3-overview { flex-direction:column;align-items:stretch;gap:18px; }.dashboard-r3 .r3-overview dl { justify-content:space-between;gap:14px;flex-wrap:wrap; }.dashboard-r3 .r3-overview dl > div { min-width:70px; }.dashboard-r3 .r3-waiting { align-items:flex-start;flex-direction:column;gap:16px; }.dashboard-r3 .r3-waiting ul { width:100%;grid-template-columns:repeat(2,minmax(0,1fr)); }.dashboard-r3 .r3-waiting li { padding-left:12px; } }
++@media(max-width:480px) { .dashboard-r3 { padding-top:14px; }.dashboard-r3 .r3-preview-bar { font-size:10px;margin-bottom:18px; }.dashboard-r3 .r3-project { grid-template-columns:minmax(0,.9fr) minmax(0,1fr); }.dashboard-r3 .r3-project-photo,.dashboard-r3 .r3-project-photo img { min-height:300px; }.dashboard-r3 .r3-project-copy { padding:18px 14px; }.dashboard-r3 .r3-project-identity h2 { font-size:19px; }.dashboard-r3 .r3-project-copy > .material-overline { font-size:8px;letter-spacing:.6px; }.dashboard-r3 .r3-primary-link { padding:10px;font-size:11px;gap:7px; }.dashboard-r3 .r3-task-row { gap:8px; }.dashboard-r3 .r3-row-icon { display:none; }.dashboard-r3 .r3-tasks { padding:20px 16px; }.dashboard-r3 .r3-task-row > a { max-width:98px; }.dashboard-r3 .r3-directory article { padding:18px 14px;gap:9px; }.dashboard-r3 .r3-resource-icon svg { width:18px; }.dashboard-r3 .r3-directory h3 { font-size:13px; }.dashboard-r3 .r3-directory p { font-size:11px; }.dashboard-r3 .r3-resources > .dashboard-section-head > span { display:none; } }
+--- before/frontend/src/pages/photographer/DashboardR3Preview.test.tsx
++++ after/frontend/src/pages/photographer/DashboardR3Preview.test.tsx
+@@ -0,0 +1,143 @@
++import { describe, it, expect, vi, beforeEach } from 'vitest'
++import '@/test-effects-mocks'
++import { render, screen, waitFor, within } from '@testing-library/react'
++import userEvent from '@testing-library/user-event'
++import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom'
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
++import { DashboardR3Preview as DashboardPage } from './DashboardR3Preview'
++import { loadCatalog, loadThumbnail } from '@/api/photoCatalog'
++import { listBookings, type Booking } from '@/api/bookings'
++import { listOrders, getOrderTimeline, type Order } from '@/api/orders'
++import { listMembers, listPhotographers, type BusinessSession, type MemberRole, type Membership } from '@/api/business'
++import { useBusinessSession } from '@/components/business/useBusinessSession'
++import { useAuthStore } from '@/stores/auth'
++
++vi.mock('@/components/business/useBusinessSession', () => ({ useBusinessSession: vi.fn() }))
++vi.mock('@/api/bookings', () => ({ listBookings: vi.fn(), confirmBooking: vi.fn() }))
++vi.mock('@/api/business', async original => ({ ...await original<typeof import('@/api/business')>(), listMembers: vi.fn(), listPhotographers: vi.fn() }))
++vi.mock('@/api/orders', () => ({ listOrders: vi.fn(), getOrderTimeline: vi.fn() }))
++
++vi.mock('@/api/photoCatalog', () => ({ loadThumbnail: vi.fn().mockResolvedValue(new Blob()), loadCatalog: vi.fn().mockResolvedValue({ items: [], nextCursor: null }) }))
++vi.mock('@/api/photoRenditions', () => ({ listRenditions: vi.fn().mockResolvedValue([]) }))
++
++function businessSession(role: MemberRole = 'photographer'): BusinessSession {
++  return {
++    user: { id: 7, email: null, name: '摄影师', role: 'photographer', created_at: '2026-11-01T00:00:00Z' },
++    company: { id: 3, name: '测试工作室', status: 'approved', founder_user_id: 7, description: null, contact_phone: null, reviewed_by: 1, reviewed_at: '', review_reason: null, created_at: '', updated_at: '' },
++    membership: { id: 11, company_id: 3, user_id: 7, role, name: '摄影师', status: 'active', is_bookable: true, created_at: '', approved_at: '' },
++    legacy_access_available: false,
++  }
++}
++function booking(id = 5, overrides: Partial<Booking> = {}): Booking {
++  return { id, company_id: 3, client_id: 2, photographer_id: null, shoot_type: '人像', preferred_date: '2026-11-04', contact_info: '', note: null, location: '摄影棚', duration_hours: null, status: 'pending', created_at: '2026-11-01T00:00:00Z', updated_at: '2026-11-01T00:00:00Z', ...overrides }
++}
++function order(id = 37, status: Order['status'] = 'WAITING_UPLOAD', overrides: Partial<Order> = {}): Order {
++  return { id, booking_id: id + 100, company_id: 3, client_id: 2, photographer_id: 7, status, created_at: '2026-11-01T00:00:00Z', updated_at: '2026-11-02T00:00:00Z', archived_at: null, ...overrides }
++}
++function member(overrides: Partial<Membership> = {}): Membership { return { ...businessSession().membership!, ...overrides } }
++function setBusiness(session: BusinessSession | undefined = businessSession(), overrides: Partial<ReturnType<typeof useBusinessSession>> = {}) {
++  const refetch = vi.fn().mockResolvedValue({ data: session })
++  vi.mocked(useBusinessSession).mockReturnValue({ data: session, isPending: false, isLoading: false, isError: false, isFetching: false, isSuccess: true, dataUpdatedAt: 1, refetch, ...overrides } as ReturnType<typeof useBusinessSession>)
++  if (session) useAuthStore.setState({ user: session.user })
++  return refetch
++}
++function Landing({ title }: { title: string }) {
++  const location = useLocation()
++  return <><h1>{title}</h1><output>{location.pathname}{location.search}</output></>
++}
++function setup() {
++  const user = userEvent.setup()
++  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })
++  const tree = () => <QueryClientProvider client={client}><MemoryRouter initialEntries={['/dev/dashboard-r3']}><Routes>
++    <Route path="/dev/dashboard-r3" element={<DashboardPage />} />
++    <Route path="/orders" element={<Landing title="订单列表目标" />} />
++    <Route path="/orders/:id" element={<Landing title="订单详情目标" />} />
++    <Route path="/orders/:id/upload" element={<Landing title="上传目标" />} />
++    <Route path="/orders/:id/analysis" element={<Landing title="复核目标" />} />
++    <Route path="/bookings" element={<Landing title="预约列表目标" />} />
++    <Route path="/bookings/:id" element={<Landing title="预约详情目标" />} />
++    <Route path="/company/members" element={<Landing title="成员目标" />} />
++  </Routes></MemoryRouter></QueryClientProvider>
++  const result = render(tree())
++  return { user, client, rerender: () => result.rerender(tree()) }
++}
++beforeEach(() => {
++  vi.resetAllMocks()
++  useAuthStore.setState({ user: businessSession().user, token: 'r1-component-session', verifiedToken: 'r1-component-session', isAuthenticated: true })
++  setBusiness()
++  vi.mocked(listBookings).mockResolvedValue([])
++  vi.mocked(listOrders).mockResolvedValue([])
++  vi.mocked(getOrderTimeline).mockResolvedValue([])
++  vi.mocked(listMembers).mockResolvedValue([member()])
++  vi.mocked(listPhotographers).mockResolvedValue([{ id: 7, name: '摄影师' }])
++})
++
++
++const asset = (orderId: number) => ({ id: orderId + 1000, orderId, filename: 'local.jpg', mimeType: 'image/jpeg', width: 600, height: 800, sizeBytes: 100, createdAt: '2026-11-01T00:00:00Z', displayAspectRatio: .75, rating: 0, colorLabel: null, pickStatus: 'unmarked', annotationRevision: 0 } as Awaited<ReturnType<typeof loadCatalog>>['items'][number])
++beforeEach(() => { vi.mocked(loadThumbnail).mockResolvedValue(new Blob()); vi.mocked(loadCatalog).mockReset().mockResolvedValue({ items: [], nextCursor: null, hasMore: false }) })
++describe('R3 candidate composition with real authorization', () => {
++  it('features a photo-bearing editable order once and preserves nested editor return context', async () => {
++    vi.mocked(listOrders).mockResolvedValue([order(37, 'RETOUCHING'), order(38)])
++    vi.mocked(loadCatalog).mockImplementation(async id => ({ items: id === 37 ? [asset(37)] : [], nextCursor: null, hasMore: false }))
++    setup()
++    const featured = await screen.findByRole('region', { name: '继续创作' })
++    expect(within(featured).getByRole('heading', {name:/订单 #37/})).toBeInTheDocument()
++    expect(screen.getAllByRole('heading',{name:/订单 #37/})).toHaveLength(1)
++    const link = new URL(within(featured).getByRole('link',{name:'进入修图工作台'}).getAttribute('href')!, 'https://lensflow.invalid')
++    expect(link.pathname).toBe('/orders/37/photos/1037/edit')
++    expect(new URL(link.searchParams.get('returnTo')!,link.origin).searchParams.get('returnTo')).toBe('/dev/dashboard-r3')
++  })
++  it('keeps a complete task layout when editable orders have no photos', async () => {
++    vi.mocked(listOrders).mockResolvedValue([order(37)])
++    vi.mocked(listBookings).mockResolvedValue([booking()])
++    setup()
++    await screen.findByRole('heading',{name:/订单 #37/})
++    await waitFor(() => expect(loadCatalog).toHaveBeenCalled())
++    expect(screen.queryByRole('region',{name:'继续创作'})).not.toBeInTheDocument()
++    expect(screen.getByRole('link',{name:'上传照片'})).toHaveAttribute('href',expect.stringContaining('/orders/37/upload?'))
++  })
++  it('does not select a project or show editing and member operations for staff', async () => {
++    setBusiness(businessSession('staff'))
++    vi.mocked(listOrders).mockResolvedValue([order(37,'RETOUCHING')])
++    setup()
++    await screen.findByRole('heading',{name:/订单 #37/})
++    expect(screen.queryByRole('region',{name:'继续创作'})).not.toBeInTheDocument()
++    expect(screen.queryByRole('link',{name:/修图|成员管理|成品库/})).not.toBeInTheDocument()
++    expect(listMembers).not.toHaveBeenCalled()
++    expect(screen.getByRole('link',{name:'查看订单'})).toHaveAttribute('href','/orders/37?returnTo=%2Fdev%2Fdashboard-r3')
++  })
++  it('filters other-company and unassigned-to-me orders before any photo reads', async () => {
++    vi.mocked(listOrders).mockResolvedValue([order(37),order(38,'RETOUCHING',{photographer_id:8}),order(39,'RETOUCHING',{company_id:4}),order(40,'RETOUCHING',{company_id:null,photographer_id:8})])
++    setup()
++    await waitFor(() => expect(loadCatalog).toHaveBeenCalledTimes(1))
++    expect(loadCatalog).toHaveBeenCalledWith(37,null,expect.any(AbortSignal))
++    expect(screen.queryByRole('heading',{name:/订单 #38|订单 #39|订单 #40/})).not.toBeInTheDocument()
++  })
++  it('keeps historical work explicitly labeled and outside company overview', async () => {
++    vi.mocked(listOrders).mockResolvedValue([order(37,'WAITING_UPLOAD',{company_id:null})])
++    setup()
++    await screen.findByRole('heading',{name:/订单 #37/})
++    expect(screen.getByText('待上传 · 本人历史')).toBeInTheDocument()
++    expect(within(screen.getByRole('region',{name:'当前业务概况'})).getByText('可继续推进').nextElementSibling).toHaveTextContent('0')
++  })
++  it('shows metadata failure separately and recovers to a real project on retry', async () => {
++    vi.mocked(listOrders).mockResolvedValue([order(37,'RETOUCHING')])
++    vi.mocked(loadCatalog).mockRejectedValueOnce(new Error('offline')).mockResolvedValue({items:[asset(37)],nextCursor:null,hasMore:false})
++    const {user}=setup()
++    await user.click(await within(screen.getByRole('region',{name:'待处理事项'})).findAllByRole('button',{name:'重试照片信息'}).then(buttons => buttons[0]))
++    expect(await screen.findByRole('region',{name:'继续创作'})).toBeInTheDocument()
++  })
++  it('does not treat order request failure as an empty successful workspace', async () => {
++    vi.mocked(listOrders).mockRejectedValue(new Error('offline'))
++    setup()
++    await screen.findByText('订单任务加载失败')
++    expect(screen.queryByText('当前还没有业务记录')).not.toBeInTheDocument()
++    expect(screen.getByText('订单未读取成功，暂不统计活动。')).toBeInTheDocument()
++  })
++  it('refuses a legacy-only workspace and never reads its dashboard APIs', async () => {
++    setBusiness({...businessSession(),company:null,membership:null,legacy_access_available:true})
++    setup()
++    await screen.findByText('请先查看公司与成员状态')
++    expect(listOrders).not.toHaveBeenCalled();expect(loadCatalog).not.toHaveBeenCalled()
++  })
++})
+--- before/frontend/src/pages/photographer/DashboardR3Preview.tsx
++++ after/frontend/src/pages/photographer/DashboardR3Preview.tsx
+@@ -0,0 +1,101 @@
++import { useEffect } from 'react'
++import { useQuery } from '@tanstack/react-query'
++import { Link } from 'react-router-dom'
++import { isAxiosError } from 'axios'
++import { Layout } from '@/components/Layout'
++import { listBookings } from '@/api/bookings'
++import { listOrders } from '@/api/orders'
++import { listMembers, listPhotographers } from '@/api/business'
++import { useAuthStore } from '@/stores/auth'
++import { EmptyState, ErrorState, LoadingState } from '@/components/ui'
++import { useBusinessSession } from '@/components/business/useBusinessSession'
++import { dashboardScope, classifyDashboardOrders, pendingDashboardBookings, dashboardBookingDate } from '@/utils/dashboardTasks'
++import { orderBusinessPath, withBusinessReturn } from '@/utils/businessNavigation'
++import { WorkspaceHeader } from '@/components/workspace/WorkspaceHeader'
++import { useWorkspaceMedia } from '@/components/workspace/useWorkspaceMedia'
++import { WorkActivity } from '@/components/workspace/WorkActivity'
++import { useDashboardPosition } from '@/components/workspace/useDashboardPosition'
++import { ConsoleIcon } from '@/components/workspace/ConsoleIcon'
++import { RecentRenditionSummary } from '@/components/workspace/RecentRenditionSummary'
++import './dashboard-r3.css'
++import { R3FeaturedProject } from '@/components/workspace/R3FeaturedProject'
++import { useR3Project } from '@/components/workspace/useR3Project'
++import { DashboardOrderTask } from '@/components/workspace/DashboardOrderTask'
++
++const previewPath = '/dev/dashboard-r3'
++
++export function DashboardR3Preview() {
++  const user = useAuthStore(state => state.user)
++  const business = useBusinessSession()
++  const media = useWorkspaceMedia()
++  const scope = dashboardScope(business.data, user?.id)
++  const allowed = !!scope && scope.role !== 'legacy' && !business.isPending && !business.isError
++  const admin = allowed && scope.role === 'company_admin'
++  const staff = scope?.role === 'staff'
++  const bookings = useQuery({ queryKey: ['bookings', user?.id, 'dashboard', scope?.key], queryFn: listBookings, enabled: allowed, retry: false })
++  const orders = useQuery({ queryKey: ['orders', user?.id, 'dashboard', scope?.key], queryFn: listOrders, enabled: allowed, retry: false })
++  const members = useQuery({ queryKey: ['company-members', scope?.companyId], queryFn: listMembers, enabled: admin, retry: false })
++  const directory = useQuery({ queryKey: ['company-photographers', scope?.companyId], queryFn: ({ signal }) => listPhotographers(scope!.companyId!, signal), enabled: admin, retry: false })
++  useDashboardPosition(allowed ? scope.key + ':r3' : undefined, orders.isSuccess && bookings.isSuccess)
++  const project = useR3Project(orders.data ?? [], allowed ? scope : null, business.data, media, business.refetch)
++  const permissionError = [bookings.error, orders.error, members.error].find(error => isAxiosError(error) && error.response?.status === 403)
++  const refreshBusiness = business.refetch
++  useEffect(() => { if (permissionError) void refreshBusiness() }, [permissionError, refreshBusiness])
++
++  if (business.isPending) return <Layout><LoadingState label="正在核验工作区" /></Layout>
++  if (business.isError || permissionError) return <Layout><p className="p-4 text-label-muted">原有任务已暂停显示，请重新核验当前公司与成员身份。</p><ErrorState title="暂时无法确认当前工作权限" onRetry={() => { void business.refetch() }} /></Layout>
++  if (!allowed) return <Layout><EmptyState title="请先查看公司与成员状态" description="企业审核与成员激活完成后，工作任务会显示在这里。" action={{ label: '查看申请状态', onClick: () => { window.location.assign('/company/status') } }} /></Layout>
++
++  const pending = pendingDashboardBookings(bookings.data ?? [], scope)
++  const tasks = classifyDashboardOrders(orders.data ?? [], scope)
++  const continuing = tasks.waiting.filter(task => ['CONFIRMED', 'WAITING_SHOOT', 'PENDING_CONFIRM'].includes(task.order.status))
++  const immediate = tasks.action.filter(task => task.order.id !== project.value?.task.order.id)
++  const waiting = tasks.waiting.filter(task => !continuing.includes(task) && task.order.id !== project.value?.task.order.id)
++  const companyTasks = classifyDashboardOrders((orders.data ?? []).filter(order => order.company_id === scope.companyId), scope)
++  const historicalTasks = [...tasks.action, ...tasks.waiting].filter(task => task.source === 'legacy')
++  const companyPending = pending.filter(booking => booking.company_id === scope.companyId)
++  const pendingMembers = members.data?.filter(member => member.status === 'pending') ?? []
++  const blockedAssignment = bookings.isSuccess && pending.length > 0 && directory.isSuccess && directory.data.length === 0
++  const memberPath = withBusinessReturn('/company/members', previewPath)
++  const firstUse = orders.isSuccess && bookings.isSuccess && !orders.data.length && !bookings.data.length
++  const orderRows = staff ? tasks.waiting : immediate
++  const hasNotices = admin && (blockedAssignment || pendingMembers.length > 0 || members.isError || (directory.isError && pending.length > 0) || members.data?.length === 500)
++  return <Layout><div className="dashboard-r3 dashboard-blueprint">
++    <div className="r3-preview-bar"><span>本地构图预览 · R3</span><Link to="/dashboard">对照 R2 正式工作台 <ConsoleIcon name="arrow" size={14} /></Link></div>
++    <WorkspaceHeader title="工作台" description="让每一次拍摄都有清晰的下一步。" actions={business.data?.company?.name + ' · ' + (staff ? '员工 · 只读' : admin ? '公司管理员' : '摄影师')} />
++    <section className="r3-overview" aria-label="当前业务概况">
++      <div><strong>{staff || admin ? '当前公司订单' : '当前公司 · 本人负责订单'}</strong><span>本次已读取的授权记录{staff ? ' · 只读' : ''}</span></div>
++      <dl>{bookings.isSuccess && <div><dt>待确认预约</dt><dd>{companyPending.length}</dd></div>}
++      {orders.isSuccess && <><div><dt>{staff ? '进行中订单' : '可继续推进'}</dt><dd>{staff ? companyTasks.waiting.length : companyTasks.action.length + companyTasks.waiting.filter(task => ['CONFIRMED', 'WAITING_SHOOT', 'PENDING_CONFIRM'].includes(task.order.status)).length}</dd></div><div><dt>等待客户操作</dt><dd>{companyTasks.waiting.filter(task => ['WAITING_SELECTION', 'WAITING_CLIENT_CONFIRM'].includes(task.order.status)).length}</dd></div></>}
++      {admin && members.isSuccess && <div><dt>待审核成员</dt><dd>{pendingMembers.length}</dd></div>}</dl>
++    </section>
++    {historicalTasks.length > 0 && <p className="r3-history"><strong>本人历史 · 未关联公司</strong><span>{historicalTasks.length} 个进行中订单在任务中单独标识，不计入公司概况。</span></p>}
++    <div className={'r3-work-area' + (project.value ? ' has-project' : '')}>
++      {project.value && <R3FeaturedProject project={project.value} media={media} returnTo={previewPath} />}
++      <section className="dashboard-panel r3-tasks" aria-label={staff ? '公司订单进度' : '待处理事项'} data-cursor-card>
++        <div className="dashboard-section-head"><div><span className="material-overline">{staff ? 'WORKSPACE / OVERVIEW' : 'UP NEXT'}</span><h2>{staff ? '公司业务进度' : '待处理事项'}</h2></div><Link to={withBusinessReturn('/orders?stage=active', previewPath)}>进行中订单 <ConsoleIcon name="arrow" size={16} /></Link></div>
++        <section aria-label="待确认预约">
++          {bookings.isPending ? <LoadingState label="正在加载预约" /> : bookings.isError ? <ErrorState title="预约加载失败" onRetry={() => { void bookings.refetch() }} /> : pending.length > 0 ? <ul className="r3-task-list">{pending.slice(0, 2).map(booking => <li key={booking.id} className="r3-task-row"><span className="r3-row-icon"><ConsoleIcon name="calendar" size={18} /></span><div><h3>预约 #{booking.id} · {booking.shoot_type}</h3><p>待确认{booking.company_id === null ? ' · 本人历史' : ''} · {dashboardBookingDate(booking.preferred_date)}{!booking.photographer_id ? ' · 待分配' : ''}</p></div><Link to={withBusinessReturn('/bookings/' + booking.id, previewPath)}>{staff ? '查看' : '处理预约'} →</Link></li>)}</ul> : <p className="r3-empty-line">暂无待确认预约。</p>}
++          {pending.length > 2 && <Link className="r3-more" to={withBusinessReturn('/bookings?status=pending', previewPath)}>其余预约请进入预约管理 →</Link>}
++        </section>
++        {orders.isPending ? <LoadingState label="正在加载订单" /> : orders.isError ? <ErrorState title="订单任务加载失败" onRetry={() => { void orders.refetch() }} /> : <section aria-label={staff ? '只读订单动态' : '需你推进的订单'}><ul className="r3-task-list">{orderRows.slice(0, 3).map(task => <DashboardOrderTask key={task.order.id} task={task} media={media} editable={!staff} returnTo={previewPath} />)}</ul>{!orderRows.length && <p className="r3-empty-line">{staff ? '当前没有进行中的公司订单。' : '当前没有其他需要立即处理的订单。'}</p>}{orderRows.length > 3 && <Link className="r3-more" to={withBusinessReturn('/orders?stage=active', previewPath)}>更多进行中订单 →</Link>}</section>}
++        {project.loading && <p className="r3-empty-line" role="status">正在核对可继续编辑的照片…</p>}
++        {project.failed && <p className="r3-empty-line" role="alert">部分订单照片未读取成功。<button onClick={project.retry}>重试照片信息</button></p>}
++        {firstUse && <div className="r3-first-use"><h3>{admin ? '先完成接单准备' : '当前还没有业务记录'}</h3><p>{admin ? '核对成员与接拍资格，收到预约后即可开始安排工作。' : '收到业务后，授权任务会显示在这里。'}</p><Link to={admin ? memberPath : withBusinessReturn('/orders', previewPath)}>{admin ? '检查成员与预约资格' : '查看订单'} →</Link></div>}
++      </section>
++    </div>
++    {hasNotices && <section className="r3-notices" aria-label="公司管理员提醒">{blockedAssignment && <p>待确认预约暂时无人可分配。<Link to={memberPath}>设置成员与预约资格 →</Link></p>}{pendingMembers.length > 0 && <p>{pendingMembers.length} 位成员等待加入审核。<Link to={memberPath}>查看加入申请 →</Link></p>}{members.data?.length === 500 && <p>仅载入前500位成员。</p>}{members.isError && <ErrorState title="成员申请信息读取失败" onRetry={() => { void members.refetch() }} />}{directory.isError && pending.length > 0 && <ErrorState title="暂无法核验可分配摄影师" onRetry={() => { void directory.refetch() }} />}</section>}
++    {!staff && orders.isSuccess && (waiting.length > 0 || continuing.length > 0) && <section className="r3-waiting" aria-label="等待与安排"><div><h2>等待与安排</h2><p>拍摄安排与客户等待事项</p></div><ul>{[...continuing, ...waiting].slice(0, 4).map(task => <li key={task.order.id}><Link to={orderBusinessPath(task.order.id, '/orders/' + task.order.id, previewPath)}><span>订单 #{task.order.id}<ConsoleIcon name="arrow" size={14} /></span><small>{task.stage}{task.source === 'legacy' ? ' · 本人历史' : ''}</small></Link></li>)}</ul></section>}
++    <section className="r3-resources" aria-label="业务资源"><div className="dashboard-section-head"><div><span className="material-overline">YOUR WORKSPACE</span><h2>业务资源</h2></div><span>从拍摄需求，到影像交付</span></div><div className="r3-directory">
++      <Resource icon="calendar" title="预约与需求" description="拍摄需求与时间安排" to="/bookings" action={staff ? '查看预约' : '预约管理'} />
++      <Resource icon="orders" title="订单与项目" description="拍摄、选片与项目进度" to="/orders" action="订单管理" />
++      <Resource icon="image" title="影像与交付" description={staff ? '授权订单内查看照片' : '订单内修图，成品集中管理'} to={staff ? '/orders?stage=active' : '/delivery-library'} action={staff ? '查看项目影像' : '成品库'} />
++      <Resource icon="team" title="团队与工作室" description={admin ? '成员协作与接拍资格' : '工作室状态与成员身份'} to={admin ? '/company/members' : '/company/status'} action={admin ? '成员管理' : '工作室状态'} />
++    </div>{!staff && <RecentRenditionSummary compact />}</section>
++    {orders.isSuccess ? <WorkActivity orders={orders.data} scope={scope} onForbidden={refreshBusiness} compactExplanation /> : <section className="dashboard-panel"><h2>工作轨迹</h2><p className="dashboard-quiet">{orders.isError ? '订单未读取成功，暂不统计活动。' : '正在核对活动范围。'}</p></section>}
++  </div></Layout>
++}
++
++function Resource({ icon, title, description, to, action }: { icon: 'orders' | 'calendar' | 'image' | 'team'; title: string; description: string; to: string; action: string }) {
++  return <article data-cursor-card><span className="r3-resource-icon"><ConsoleIcon name={icon} size={22} /></span><div><h3>{title}</h3><p>{description}</p><Link to={withBusinessReturn(to, previewPath)}>{action}<ConsoleIcon name="arrow" size={15} /></Link></div></article>
++}

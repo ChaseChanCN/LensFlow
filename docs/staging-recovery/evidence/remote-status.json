@@ -1,0 +1,18 @@
+{
+  "status": "NOT_CHECKED_FROZEN",
+  "host": "8.138.5.87",
+  "remoteAuthorization": false,
+  "sshConnected": false,
+  "consoleAccessed": false,
+  "dnsQueried": false,
+  "remoteCommandsExecuted": 0,
+  "deploymentPerformed": false,
+  "rootCause": "NOT_VERIFIED",
+  "docker": "NOT_VERIFIED",
+  "postgres": "NOT_VERIFIED",
+  "existingServices": "NOT_VERIFIED",
+  "extraAuditContainer": "NOT_VERIFIED",
+  "dataIntegrity": "NOT_VERIFIED",
+  "currentRemoteSourceSHA": "NOT_VERIFIED",
+  "publicHTTPS": "BLOCKED"
+}

@@ -1,0 +1,34 @@
+E501 Line too long (104 > 100)
+   --> scripts\staging_recovery\r2\build_remote_readonly_report.py:201:101
+    |
+199 |             "remoteStagesSkipped": list(range(1, 9)),
+200 |             "serverProcessesStopped": 0,
+201 |             "meaning": "No remote observations; absence of observed events does not imply healthy host",
+    |                                                                                                     ^^^^
+202 |         },
+203 |     )
+    |
+
+E501 Line too long (106 > 100)
+   --> scripts\staging_recovery\r2\build_remote_readonly_report.py:215:101
+    |
+213 |             "existingBusinessConfirmed": False,
+214 |             "currentHostSafeForReadOnly": "NOT_VERIFIED",
+215 |             "independentServer": "CONDITIONAL_RECOMMENDATION_IF_MEASURED_SHARED_HOST_BUDGET_INSUFFICIENT",
+    |                                                                                                     ^^^^^^
+216 |             "remoteRecovery": "NOT_PERFORMED",
+217 |             "deployment": "NOT_AUTHORIZED",
+    |
+
+E501 Line too long (112 > 100)
+   --> scripts\staging_recovery\r2\project_remote_evidence.py:163:101
+    |
+161 |         created = instant(state.get("createdAt")).isoformat()
+162 |         finished = instant(state["finishedAt"]).isoformat() if state.get("finishedAt") else None
+163 |         if state["status"] in {"exited", "dead"} and (finished is None or instant(finished) < instant(created)):
+    |                                                                                                     ^^^^^^^^^^^^
+164 |             return refused("CONTAINER_EXIT_TIME_INCONSISTENT")
+165 |     except ValueError:
+    |
+
+Found 3 errors.

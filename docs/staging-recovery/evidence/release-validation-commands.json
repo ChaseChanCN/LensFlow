@@ -1,0 +1,7 @@
+{
+  "lintExitCode": 0,
+  "formatExitCode": 0,
+  "toolTestsExitCode": 0,
+  "toolTestLog": "tool-tests-release.log",
+  "toolTestXML": "tool-tests-release.xml"
+}

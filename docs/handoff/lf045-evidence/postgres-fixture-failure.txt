@@ -1,0 +1,13 @@
+First synthetic rehearsal, fixture assertion only. Test source sha256: b6064182bb1cfe6a79368622b2f617b933a20b1587fe34b26df03dd8310fdc68
+Command: python scripts/test_postgres.py --require-postgres -- -k lf045 -vv -s -p no:cacheprovider
+Local test cluster, loopback only on 127.0.0.1:55046, SCRAM-authenticated
+pg_dump (PostgreSQL) 18.6
+pg_restore (PostgreSQL) 18.6
+Verified task-owned PostgreSQL 18.6, matching process, data directory, port and role
+E             +         ('studio_public_logos_company_id_seq', None),
+Pytest launcher exit: 1
+Disposable databases remaining: 0
+Owned postmaster stopped: True
+Owned cluster directory removed
+Exit: 1
+f3 native restore matched its source. g1 readiness passed. The initial comparison counted the new logo-table SERIAL sequence as legacy drift. The corrected assertion compares every legacy sequence and permits only the new companion sequence.

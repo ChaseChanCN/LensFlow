@@ -1,0 +1,5 @@
+Verified case-level aggregation; not fabricated single-run stdout.
+Non-PostgreSQL cases: full-shard-0/1/2.xml and raw .log files.
+PostgreSQL cases: postgres-fixtures-rerun.xml and raw .log file.
+The earlier nested-fixture setup errors are superseded only by those actual rerun cases.
+All 831 unique original case names are present exactly once.

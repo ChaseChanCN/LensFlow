@@ -1,0 +1,240 @@
+{
+  "at": "2026-11-13T10:14:45.6169626Z",
+  "status": "LOCAL_CORRECTION_VALIDATED_REMOTE_OUTCOME_SEPARATE",
+  "scope": "Local documentation and evidence only; no tests, provider calls, network operations or implementation changes performed by this documentation subtask.",
+  "requestedAudience": "all-valid-mainland-+86",
+  "requestedDailyWholeSiteFeeCap": "unlimited-user-explicitly-confirmed",
+  "appEnvUnchanged": "staging",
+  "stagingProfileUnchanged": "auth-m2-r1",
+  "sourceSHA256": "5caeea6145d2bcb8b993dc443558e459d835d28002d0297474f293e2cbb1a673",
+  "releaseSHA256": "ab26c3ffa8f14a566fdb3b7d16777dfcd788693a9a174cb77a0d55f965f15a83",
+  "contextSHA256": "b970dea55e1494d40150fa7f0626da0655b9320543a42bec14e5a3e8882cf2fe",
+  "contextBytes": 1013760,
+  "artifact": "artifacts/auth-continuous/api/20261113T081123815790Z-ab26c3ffa8f1",
+  "artifactRebuiltForCorrection": false,
+  "businessSourceChangedForCorrection": false,
+  "businessTestsPassed": 445,
+  "businessTestsReexecutedForCorrection": false,
+  "businessEvidenceReference": {
+    "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/local-validation.json",
+    "fileSHA256": "2629bb3335e594539b73f46674b03d58229a679682e9c15e8202a64ce19cb2a6",
+    "sourceSHA256": "5caeea6145d2bcb8b993dc443558e459d835d28002d0297474f293e2cbb1a673",
+    "groupsPassed": {
+      "continuousPolicy": 105,
+      "continuousServices": 31,
+      "originalSmsWechatPilotCloud": 172,
+      "stagingUnifiedDualPasswordEmail": 137
+    },
+    "note": "Historical isolated business results referenced without rerunning unchanged business source or representing them as live-provider acceptance."
+  },
+  "releaseToolTestsPassed": 148,
+  "releaseToolValidation": {
+    "reportedBy": "Root agent; completed before this documentation subtask.",
+    "suite": "scripts/auth_continuous_release/tests",
+    "executionEnvironment": "Local synthetic boundary tests; no transport.",
+    "priorOperation01ToolTestsPassed": 73,
+    "correctionSuiteTotalPassed": 148,
+    "additiveToPrior73": false,
+    "ruff": "All checks passed!",
+    "rerunByDocumentationSubtask": false,
+    "keyRegressions": [
+      "Actual frozen operation01 packet rejected by the new producer before connection.",
+      "Both actual frozen operation01 backslash path values rejected by the new receiver's first pure gate before host admission.",
+      "Full frozen operation01 remote plan rejected before runtime timestamp checks or host access.",
+      "Authoritative successful Linux receipt paths validate under native Windows and explicit POSIX projections.",
+      "Noncanonical Linux paths, backslashes, parent components and duplicate separators rejected.",
+      "Historical operation01 producer and receiver remain equal to their frozen bindings."
+    ],
+    "regressionFiles": [
+      "scripts/auth_continuous_release/tests/test_release_client_02.py",
+      "scripts/auth_continuous_release/tests/test_linux_contract_02.py"
+    ]
+  },
+  "correction": {
+    "producer": "scripts/auth_continuous_release/release_02.py",
+    "producerSHA256": "334e2482e424f0c92131433d9bf255410806565faff7c97ed905d17d44bb70b3",
+    "receiver": "deploy/auth-continuous/remote_operator_02.py",
+    "receiverSHA256": "d84fe11e86828bfd07fc85046c80644477757b2871f0070c195dc9a9aed17b33",
+    "cause": "Operation01 used native Windows Path conversion for the seventh/eighth serialized Linux Compose paths; same-platform constants in the old local tests masked the receiver mismatch.",
+    "pathContract": "First seven Compose paths are copied from the actual successful wechat-window-01 receipt; the eighth is a literal POSIX absolute path. Linux wire paths must be canonical independently of the preparation host OS.",
+    "localAdmission": "Both prepare() and load() call the actual operation02 receiver's pure validate_linux_paths() and validate_plan() before any SSH connection.",
+    "receiverGateWeakened": false,
+    "original01ToolsOverwritten": false
+  },
+  "operation01": {
+    "evidenceDirectory": "docs/handoff/cloud-release-evidence/auth-continuous-01",
+    "planSHA256": "ffb5eef2feef66226894a811c5d15272c09311c1e27f9a9a65aaba10142a4191",
+    "status": "CONTINUOUS_RELEASE_STOPPED",
+    "reason": "CONTINUOUS_INITIALIZATION_REFUSED",
+    "initializeReason": "CONTINUOUS_EXACT_EIGHT_LAYER_LINEAGE_REQUIRED",
+    "initializeSeconds": 0,
+    "singleSSHConsumed": true,
+    "connectionClosed": true,
+    "automaticRetry": false,
+    "pureValidationStoppedBeforeHostQueriesOrWrites": true,
+    "releaseDirectoryCreated": false,
+    "uploaded": false,
+    "imageBuilt": false,
+    "apiStoppedOrReplaced": false,
+    "migrationExecuted": false,
+    "operatorAccountWrites": 0,
+    "evidencePreserved": true
+  },
+  "operation02AuthorizationReference": {
+    "planSHA256": "7bf3d510235a82dc2cdabf179198817f41a800c1ecda9dd322d9b3f338a37a7a",
+    "freshApprovedGrant": true,
+    "issuedAt": "2026-11-13T10:10:05Z",
+    "expiresAt": "2026-11-13T14:10:05Z",
+    "maxSSHConnections": 1,
+    "maxAuthentications": 1,
+    "automaticRetry": false,
+    "prior01ConnectionBudgetReused": false,
+    "stateAtDelegation": "The root agent reported the unique operation02 SSH execution in progress.",
+    "remoteFinalOutcomeIndependentlyVerifiedByThisRecord": false,
+    "authoritativeRemoteResult": "docs/handoff/cloud-release-evidence/auth-continuous-02/result.json",
+    "note": "Finite deployment authorization is separate from continuous authentication runtime policy. This local record does not establish deployment success."
+  },
+  "operation02ReceiptReference": {
+    "path": "docs/handoff/cloud-release-evidence/auth-continuous-02/result.json",
+    "fileSHA256": "63ae1257a30ee906964fa6e464d6765f1420b8b7e7cb78a6c9ab337b6d41a762",
+    "referenceKind": "Root agent's actual completed remote execution receipt; parsed locally only.",
+    "status": "CONTINUOUS_AUTH_API_DEPLOYED",
+    "at": "2026-11-13T18:11:59.89028+08:00",
+    "connectionClosed": true,
+    "automaticRetry": false,
+    "sourceSHA256": "5caeea6145d2bcb8b993dc443558e459d835d28002d0297474f293e2cbb1a673",
+    "imageID": "sha256:bec45d3a4bdfa770cc55be324b41d8e87d27143d894f318d178731a39c60e4c8",
+    "apiContainerID": "ee60d9bbe999b2df59b14716b0880656497c805bfc80d59174bd3a0f62bfb530",
+    "providerCallsByOperator": 0,
+    "planSHA256": "7bf3d510235a82dc2cdabf179198817f41a800c1ecda9dd322d9b3f338a37a7a",
+    "completedAtUTC": "2026-11-13T10:11:59.890280Z",
+    "sshConnectionConsumedAndClosed": true,
+    "independentRemoteActionsByDocumentationSubtask": 0,
+    "note": "This local-validation status remains a local correction record. Deployment evidence and any later business acceptance remain owned by the root agent."
+  },
+  "original01EvidencePreservation": {
+    "method": "SHA256 comparison of all 27 pre-existing operation01 files before and after writing these two operation02 local records.",
+    "fileCount": 27,
+    "verifiedUnchanged": true,
+    "files": [
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/connection-start.json",
+        "sha256": "03a8819eecde4f045686cd287ec7d093926182c9ad740613ab91f5a6e6ed7888"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/artifacts/auth-continuous/api/20261113T081123815790Z-ab26c3ffa8f1/release.json",
+        "sha256": "0e02026a083a558832248532a5e0b0b9ada3c2ef52777adb9b0fd35df32a30cf"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/artifacts/auth-continuous/api/20261113T081123815790Z-ab26c3ffa8f1/source-manifest.json",
+        "sha256": "7796fa788b1ef6222e4ed887750a7bf0fb61b136babde5c3f8a02628257dc02b"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/deploy/auth-continuous/APPROVAL_REQUEST.md",
+        "sha256": "ad4f4efb5539e15fe6116f1a2bdc5b8a63031fa0cba3fb60f4fbf1bd8ff97ac8"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/deploy/auth-continuous/Dockerfile",
+        "sha256": "ceac565f5dce3480b254db58e9c6498e27f903594458050288fc78bed31a6662"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/deploy/auth-continuous/remote_operator.py",
+        "sha256": "7d1f114ef396d9642a092e537e60b878b09449d38610b01985d93f7d2c5df0d2"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/deploy/cloud-release/api_switch.py",
+        "sha256": "5af57a01e73c49bc8e1d8c3475de63d5d204b9d2b724ad546c0c6dc44793c87e"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/deploy/cloud-release/remote_build.py",
+        "sha256": "0f511fe74c172a7bb054a7a2598176a54ab69ff19b42379af5047d98b4bc9593"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/docs/handoff/cloud-release-evidence/forward-02/plan.json",
+        "sha256": "27f78bea117bd4dd842334a02224d7bd0fe85ba086afb779acce1e468b7d0f73"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/docs/handoff/cloud-release-evidence/forward-02/result.json",
+        "sha256": "4f92f4c2b1c1dcee52f138e51415c182d51919f7723319b148e18320f8e15f5c"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/docs/handoff/cloud-release-evidence/wechat-window-01/grant.json",
+        "sha256": "67dfb85170d55ec7454ebad5f3a94c810448aa3ed9f996b6556748ef2d7e3948"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/docs/handoff/cloud-release-evidence/wechat-window-01/plan.json",
+        "sha256": "f136eb8787d48754df70c3b9a53ba45d4f112cba7bac10c8a90571b28145a5e6"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/docs/handoff/cloud-release-evidence/wechat-window-01/result.json",
+        "sha256": "03878c6ed3719d61699a05be750e4024a890c9d54095159ae788142e954169b4"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/scripts/auth_continuous_release/package.py",
+        "sha256": "3a7df79f41f9809bf84d0a45f53740fe07df6d4c6c1cd05865d2d35030d46038"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/scripts/auth_continuous_release/release.py",
+        "sha256": "77622f6b9db1a33b376069500b414c1ab5d0bf7d5c99116f966456eb45daa91a"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/scripts/cloud_release/cutover.py",
+        "sha256": "a0389e9a785bea579e5f3ee3beb7cac3fa83cee067aa4a3a50ec22bdfd028c3f"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/scripts/cloud_release/package_api.py",
+        "sha256": "5c4bc9fd578b08c5f3812800212d0d0922f6e9a2f83c88fa4186173941aeb111"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/scripts/cloud_release/preflight.py",
+        "sha256": "ceed3136792010bb11dfa55379fe22625816186088b7863e4044e737683a7045"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/scripts/staging_v2/build_manifest.py",
+        "sha256": "31bab744fc7e9ce5c5aafe5e168d71c57b065cd5dea56fec523a325ef5ddd397"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/frozen/scripts/staging_v2/common.py",
+        "sha256": "ba7b5085b229bb68d475f16328857f54625481b50ad871926924860ee7254ca9"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/grant.json",
+        "sha256": "0ba26104aff6409bb5d3b93e5135ee27ac0ac63ddd2d66458136722cfb8674f0"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/grant.template.json",
+        "sha256": "464df26ff760efae3020dcd35919956b698d6a4ded026663ef0be622f8e9dc29"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/initialize-result.json",
+        "sha256": "3aece93f568d1c1eac13e010ce94258191bfa70fcb2f3381482ae50656fc7e48"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/local-validation.json",
+        "sha256": "2629bb3335e594539b73f46674b03d58229a679682e9c15e8202a64ce19cb2a6"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/plan.json",
+        "sha256": "ffb5eef2feef66226894a811c5d15272c09311c1e27f9a9a65aaba10142a4191"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/public-availability-after-stop.json",
+        "sha256": "867353fdd971fc79b57f8299408a8047b8cadee5f2dc94984ca335c382d1cc07"
+      },
+      {
+        "path": "docs/handoff/cloud-release-evidence/auth-continuous-01/result.json",
+        "sha256": "3c9ae46846deba34a08f816fa42bd93308d94e6ca8c92c592c9e0fb9ec6832aa"
+      }
+    ]
+  },
+  "checksByDocumentationSubtask": {
+    "testsRun": 0,
+    "networkOperations": 0,
+    "providerCalls": 0,
+    "implementationFilesChanged": 0,
+    "permittedChecks": [
+      "JSON parsing",
+      "SHA256 preservation of original operation01 files"
+    ]
+  }
+}

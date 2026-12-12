@@ -1,0 +1,102 @@
+{
+  "head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+  "scope": "Explicit next-sprint target files only; not whole working-tree attribution",
+  "files": [
+    {
+      "length": 7623,
+      "path": "frontend/src/App.tsx",
+      "sha256": "a5578876eb3a2045e62d2e063bdeb7e50cb47caaf9234c6a4f5ae73ef39da7a3"
+    },
+    {
+      "length": 2203,
+      "path": "frontend/src/pages/LandingPage.tsx",
+      "sha256": "6eec1579ff04589abb0ad3f0ae8f96453befbd24cac1dd77e8f32d5d3aa076d4"
+    },
+    {
+      "length": 2697,
+      "path": "frontend/src/pages/LandingPage.test.tsx",
+      "sha256": "b5cfaa2b5ffb3dff2a1b07e012b433bfff920d4ad7fb590cba32c9613914f4dc"
+    },
+    {
+      "length": 986,
+      "path": "frontend/src/components/material/LandingArtwork.tsx",
+      "sha256": "bedb60641b038ec9799ef995c0f8c3cce1ccb3c279e7daa74b4c87164a8a60c5"
+    },
+    {
+      "length": 1132,
+      "path": "frontend/src/components/material/landing-artwork.css",
+      "sha256": "c5ebb045d935eac416f6bf21a8c47b7c59bb44b8e53a04b540034126b0dc6ad7"
+    },
+    {
+      "length": 15336,
+      "path": "frontend/src/pages/photographer/DashboardR3Preview.tsx",
+      "sha256": "9569cc45b93c5763bb62c74d4e12df4a6f14fb9e95c48665872f0e41eaeb4430"
+    },
+    {
+      "length": 21137,
+      "path": "frontend/src/pages/photographer/DashboardR3Preview.test.tsx",
+      "sha256": "92cab46e4d879ccd95095040bd98ba1d2060f64615ff56b2c2ab4963abde2203"
+    },
+    {
+      "length": 7432,
+      "path": "frontend/src/utils/businessNavigation.ts",
+      "sha256": "566ada9cde44d79fb702daa1ea09ad5a8449a9e88bd6a278035c3b7af66c36d9"
+    },
+    {
+      "length": 2632,
+      "path": "frontend/src/utils/dashboardPreviewNavigation.test.ts",
+      "sha256": "919a3b959edbd933cdfb0e2d197e8c57732195ac13eb224088b91e88ab5b3ff3"
+    },
+    {
+      "length": 6653,
+      "path": "frontend/src/components/photo-editor/PhotoWorkbench.tsx",
+      "sha256": "c7b5b45ec137502089cc42282b03519f4f20b90bd67e121dfadc0d07d9b1d8af"
+    },
+    {
+      "length": 922,
+      "path": "frontend/src/components/photo-editor/PhotoAnalysisPanel.tsx",
+      "sha256": "faa1670120e817436fe7c9d299bc6eff52d4560f530c66792ea189aa33cd26e9"
+    },
+    {
+      "length": 7188,
+      "path": "frontend/src/components/photo-editor/PhotoAnalysisPanel.test.tsx",
+      "sha256": "29f3c04a872bdc1e303863e5cbaafbb03fb003dd7f6e8b0b13f5c1478a2830d3"
+    },
+    {
+      "length": 2061,
+      "path": "frontend/src/components/photo-editor/photo-analysis-panel.css",
+      "sha256": "aec1539fe56cddf6aa6d43d6c4be7fad3ea0b1c748b15bc851237fcf7cf0d59c"
+    },
+    {
+      "length": 4742855,
+      "path": "frontend/src/assets/landing/black.png",
+      "sha256": "f459d9840544f7e9ce64627d03227532bc1ed37d2fb31c55f6e7b59fe276c3f9"
+    },
+    {
+      "length": 2644048,
+      "path": "frontend/src/assets/landing/black.webp",
+      "sha256": "ad43ad700bc6d9d64b2d07fc16a8f7786137629666eabe099fac4cc5e84516d2"
+    },
+    {
+      "length": 4007928,
+      "path": "frontend/src/assets/landing/Landing.png",
+      "sha256": "0dc50251aad0028a7b719936f92036dd3a4c2193d49f8569a94d5f1cb02fda52"
+    },
+    {
+      "length": 2308114,
+      "path": "frontend/src/assets/landing/Landing.webp",
+      "sha256": "c12fadb65f47a286dce8736f8b3b21a08ae8f854d64fa910c5c160fc58d1a850"
+    },
+    {
+      "length": 3350230,
+      "path": "frontend/src/assets/landing/white.png",
+      "sha256": "acdc6224f1b01289464b3d0739b708b053eb5847f6a34b74432f8fbad00412bc"
+    },
+    {
+      "length": 1775930,
+      "path": "frontend/src/assets/landing/white.webp",
+      "sha256": "8e5dd7112c74afb929ab1eeb0ba2a807d233ec88baec59def39f4e5bf652370d"
+    }
+  ],
+  "branch": "design-system"
+}

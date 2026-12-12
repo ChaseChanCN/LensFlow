@@ -1,0 +1,25 @@
+{
+  "services": {
+    "api": {
+      "image": "lensflow-roadshow:589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+      "environment": {
+        "LENSFLOW_SOURCE_SHA256": "589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+        "STAGING_AUTH_SOURCE_SHA256": "589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+        "STAGING_PROFILE": "auth-m2-r1",
+        "SMS_ENABLED": "${ROADSHOW_AUTH_APPROVED:?fresh exact approval is required}",
+        "WECHAT_AUTH_ENABLED": "${ROADSHOW_AUTH_APPROVED:?fresh exact approval is required}",
+        "STAGING_AUTH_SMS_APPROVED": "${ROADSHOW_AUTH_APPROVED:?fresh exact approval is required}",
+        "STAGING_AUTH_WECHAT_APPROVED": "${ROADSHOW_AUTH_APPROVED:?fresh exact approval is required}",
+        "STAGING_AUTH_PILOT_ID": "${ROADSHOW_GRANT_ID:?new immutable roadshow grant is required}",
+        "STAGING_AUTH_PILOT_STARTED_AT": "${ROADSHOW_STARTED_AT:?absolute UTC start is required}",
+        "STAGING_AUTH_PILOT_EXPIRES_AT": "${ROADSHOW_EXPIRES_AT:?absolute UTC end is required}",
+        "STAGING_AUTH_PILOT_PHONES": "${ROADSHOW_PRIVATE_PHONES:?approved private B and C phones are required}",
+        "STAGING_AUTH_ROADSHOW_BUSINESS_PHONES": "${ROADSHOW_PRIVATE_B_PHONE:?approved private B subset is required}",
+        "STAGING_AUTH_PILOT_OPENIDS": "${ROADSHOW_PRIVATE_OPENID_DIGEST:?existing approved C subject is required}",
+        "STAGING_AUTH_PILOT_SMS_LIMIT": "2",
+        "STAGING_AUTH_PILOT_WECHAT_REQUEST_LIMIT": "20",
+        "STAGING_AUTH_PILOT_WECHAT_PHONE_LIMIT": "0"
+      }
+    }
+  }
+}

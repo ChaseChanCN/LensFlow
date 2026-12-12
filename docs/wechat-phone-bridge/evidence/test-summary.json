@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "tests": 831,
+  "passed": 672,
+  "skipped": 159,
+  "failures": [],
+  "bridge_tests": 62,
+  "skip_reasons": {
+    "OS does not permit test symlinks": 1,
+    "PostgreSQL unavailable: use scripts/test_postgres.py with explicit test config": 158
+  },
+  "scope": "Actual SQLite FastAPI/JWT tests and controlled WeChat HTTP; no live paid API",
+  "real_wechat": "NOT_VERIFIED",
+  "postgres_execution": "NOT_VERIFIED",
+  "business_database_migrated": false
+}

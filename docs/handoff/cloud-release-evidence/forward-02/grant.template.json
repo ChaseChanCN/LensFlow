@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "planSHA256": "27f78bea117bd4dd842334a02224d7bd0fe85ba086afb779acce1e468b7d0f73",
+  "scopeSHA256": "bc6edf2365a773f8b6cde92f398737185ba586643141b39acb377d265ebc2dbc",
+  "issuedAt": "2026-11-11T11:43:43.238037+00:00",
+  "expiresAt": "2026-11-11T12:43:43.238037+00:00",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "sourceMigration": false,
+  "administratorGrant": false,
+  "apiReplacement": true,
+  "webPublish": true
+}

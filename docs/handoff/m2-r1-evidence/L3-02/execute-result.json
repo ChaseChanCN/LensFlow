@@ -1,0 +1,18 @@
+{
+  "sshExitCode": 2,
+  "connectionClosed": true,
+  "events": [
+    {
+      "event": "UPGRADE_STOPPED",
+      "phase": "PREWRITE",
+      "apiStopped": false,
+      "migrationAttempted": false,
+      "adminCreated": false,
+      "revocationWritten": false,
+      "apiReplaced": false,
+      "errorCode": "CONTAINER_METADATA_CHANGED_SINCE_UPLOAD"
+    }
+  ],
+  "sendErrors": [],
+  "automaticRetry": false
+}

@@ -1,0 +1,10 @@
+{
+  "status": "REAL_B_SMS_REGISTRATION_AND_COMPANY_APPROVAL_VERIFIED",
+  "registrationEvidence": "User confirmed OTP submission and pending company; live platform API showed the new founder application",
+  "founderUserId": 6,
+  "companyId": 1,
+  "approvedViaActualWebUI": true,
+  "customerUser5Promoted": false,
+  "clientPhoneOrOTPExported": false,
+  "businessSessionRefreshUserVerification": "PENDING"
+}

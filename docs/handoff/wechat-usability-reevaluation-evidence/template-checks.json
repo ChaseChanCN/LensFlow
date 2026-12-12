@@ -1,0 +1,98 @@
+{
+  "scope": "Current WXML from LensFlow-Wechat rendered into an ordered native template tree using local wcc and synthetic data; no viewport, device or network.",
+  "source": {
+    "pages/orders/orders.wxml": "a716ebb8902465bcef53db310a716dd2d55512e32a6b10cc23b83288e93eac6d",
+    "pages/service-order/service-order.wxml": "c9615f67e7ac6a7d45610d7f323c14a4d4c53316fd3e6a7abaab31e768075ada",
+    "pages/selection-review/selection-review.wxml": "eb1f9584f8983dabc60c952a82a67ce9385ff002c1a942e5bcbb0b290e971120",
+    "pages/retouch-review/retouch-review.wxml": "3f1521faa48aa7568f93181396d07e6af19852dd0b3ad6fce12f7a2e23706338",
+    "pages/customer-delivery/customer-delivery.wxml": "0bb83d0491c350e9c033d9232ad2d6c761dd4a9c94cb9eb27c313ac439405111"
+  },
+  "checks": {
+    "bookingRecovery": {
+      "kind": "button",
+      "label": "继续核实原申请",
+      "id": "orders-booking-recovery",
+      "disabled": false
+    },
+    "orderDetail": [
+      "审阅并确认修图作品",
+      "查看客户相册",
+      "服务进度"
+    ],
+    "selectionSave": [
+      {
+        "kind": "button",
+        "label": "保存选片草稿",
+        "id": "selection-save",
+        "disabled": false
+      },
+      {
+        "kind": "button",
+        "label": "返回相册",
+        "id": "selection-return",
+        "disabled": false
+      }
+    ],
+    "selectionPrepare": [
+      {
+        "kind": "button",
+        "label": "核对并提交选片",
+        "id": "selection-prepare",
+        "disabled": false
+      },
+      {
+        "kind": "button",
+        "label": "返回相册",
+        "id": "selection-return",
+        "disabled": false
+      }
+    ],
+    "blockedRetouch": [
+      "审阅修图结果",
+      "等待你审阅确认",
+      "当前设备尚不能安全显示私有预览，请联系工作室核对可用的审阅方式。",
+      "作品 #7 · 第 2 版",
+      "发布于",
+      "重新读取修图结果",
+      "返回订单详情"
+    ],
+    "deliveryBeforeFirstFile": [
+      "订单 #12 · 最终成片交付",
+      "仅列出摄影师正式发布的交付文件。“已交付”不表示已下载或已保存到手机。",
+      "交付预览最长边1024，仅供查看；正式下载获取独立发布文件，不以选片预览或RAW原片替代。",
+      "本版本支持单文件至16 MiB，超限不会压缩。临时副本随授权到期或离开清理，保存相册须另行确认。"
+    ],
+    "downloadedZipActions": [
+      {
+        "kind": "button",
+        "label": "刷新交付与权限",
+        "id": "delivery-refresh",
+        "disabled": false
+      },
+      {
+        "kind": "button",
+        "label": "查看交付预览",
+        "id": "delivery-preview-open",
+        "disabled": true
+      },
+      {
+        "kind": "button",
+        "label": "文件已下载到临时目录",
+        "id": "delivery-download",
+        "disabled": true
+      },
+      {
+        "kind": "button",
+        "label": "清理本机临时文件",
+        "id": "delivery-clear",
+        "disabled": false
+      },
+      {
+        "kind": "button",
+        "label": "返回订单详情",
+        "id": "delivery-return",
+        "disabled": false
+      }
+    ]
+  }
+}

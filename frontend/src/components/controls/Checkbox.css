@@ -1,0 +1,91 @@
+/* LensFlow Unified Controls - Checkbox Component */
+
+.lf-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lf-checkbox[data-disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lf-checkbox-input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.lf-checkbox-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border: 2px solid var(--mat-border);
+  border-radius: 4px;
+  background: transparent;
+  transition: all 0.15s;
+}
+
+.lf-checkbox:hover .lf-checkbox-box {
+  border-color: var(--mat-hover-border);
+  background: var(--mat-hover);
+}
+
+.lf-checkbox-input:checked + .lf-checkbox-box {
+  background: var(--mat-accent);
+  border-color: var(--mat-accent);
+}
+
+.lf-checkbox-input:indeterminate + .lf-checkbox-box {
+  background: var(--mat-accent);
+  border-color: var(--mat-accent);
+}
+
+.lf-checkbox-input:focus-visible + .lf-checkbox-box {
+  outline: 2px solid var(--mat-focus);
+  outline-offset: 2px;
+}
+
+.lf-checkbox-checkmark {
+  color: var(--mat-page);
+  font-size: 12px;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.15s;
+}
+
+.lf-checkbox-input:checked + .lf-checkbox-box .lf-checkbox-checkmark,
+.lf-checkbox-input:indeterminate + .lf-checkbox-box .lf-checkbox-checkmark {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.lf-checkbox-label {
+  font-size: 13px;
+  color: var(--mat-text);
+  line-height: 1.5;
+}
+
+/* 响应式 */
+@media (max-width: 480px) {
+  .lf-checkbox-box {
+    width: 16px;
+    height: 16px;
+  }
+
+  .lf-checkbox-checkmark {
+    font-size: 10px;
+  }
+
+  .lf-checkbox-label {
+    font-size: 12px;
+  }
+}

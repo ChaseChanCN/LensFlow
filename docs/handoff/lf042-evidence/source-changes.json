@@ -1,0 +1,95 @@
+{
+  "historicalRun": {
+    "skipped": 0,
+    "path": ".agentwork/live-data-20261119/backend-regression.xml",
+    "time": "2026-11-19T17:49:31.747263+08:00",
+    "sha256": "fd8b0463ec8dee17f5b1c84cda605fdcc3a87296f8583cf1ee83644bc6b0c5cc",
+    "tests": 183,
+    "errors": 0,
+    "failures": 0
+  },
+  "frozenScopes": [
+    {
+      "repo": "canonical",
+      "frozenFiles": 569,
+      "initialDrift": 0,
+      "changedFrozenFiles": 9,
+      "changedOutsideLF042": []
+    },
+    {
+      "repo": "candidate",
+      "frozenFiles": 493,
+      "initialDrift": 0,
+      "changedFrozenFiles": 0,
+      "changedOutsideLF042": []
+    }
+  ],
+  "changes": [
+    {
+      "path": "backend/app/api/v1/customer_retouch.py",
+      "lf041": "416f03b7461abd06e54bc53f1324456009ebff7314e2f9287c943dc809258a21",
+      "before": "416f03b7461abd06e54bc53f1324456009ebff7314e2f9287c943dc809258a21",
+      "after": "7e305229ebfa8fc1b2b992d3d84fc275c6b48237d33b1f436e10d5a2a6224720"
+    },
+    {
+      "path": "backend/app/api/v1/orders.py",
+      "lf041": "044bf278f4907c7e755685b58eef9cc73849024b1c995f39ff9d53477c1d0a4c",
+      "before": "044bf278f4907c7e755685b58eef9cc73849024b1c995f39ff9d53477c1d0a4c",
+      "after": "a52aadf77021e7cdf99472e098befd7eb600d9e69463e356a011202c75ab9b3a"
+    },
+    {
+      "path": "backend/app/api/v1/retouch.py",
+      "lf041": "76543f17428464fcd84f215babfe0f0e21ed2615124c66a09dfceb3ca77e4148",
+      "before": "76543f17428464fcd84f215babfe0f0e21ed2615124c66a09dfceb3ca77e4148",
+      "after": "8446436a454f3d41cd55a01221a99b438b0111a60705f3ab9b1c9b78de5848a1"
+    },
+    {
+      "path": "backend/app/schemas/retouch.py",
+      "lf041": "9e16a6fd98260b9de8fa323154b8c827deaef5495e33be95d9929c38276e01cb",
+      "before": "9e16a6fd98260b9de8fa323154b8c827deaef5495e33be95d9929c38276e01cb",
+      "after": "cf69aa25707f0f59f8613bc35ca50fbf0bafb24be2317b27bc10cbc0137f0af4"
+    },
+    {
+      "path": "backend/app/services/customer_media.py",
+      "lf041": "ae5920d5cc1aa7807eca90335c717fa8c27d7f26390bb0d46987fb15b840c10a",
+      "before": "ae5920d5cc1aa7807eca90335c717fa8c27d7f26390bb0d46987fb15b840c10a",
+      "after": "bb12a5ddd4dad86d8f287f799fc221971ac840ffe331a7e47a264a36c5f463a5"
+    },
+    {
+      "path": "backend/app/services/retouch_review.py",
+      "lf041": null,
+      "before": null,
+      "after": "9ae9669ad374cbc833c15fba54aea928e0ddb876b03a066161e1a495c6f799f4"
+    },
+    {
+      "path": "backend/tests/postgres/test_retouch_review.py",
+      "lf041": null,
+      "before": null,
+      "after": "345e47f45470c933ea113148f236a54d23118344eaabbd81bc7b47724aa8f67e"
+    },
+    {
+      "path": "backend/tests/test_customer_retouch_review.py",
+      "lf041": "5b1482b6f6e96f1dc452d62fcdf14cd906e8331fa15de6fbf835c8f9a9e52e55",
+      "before": "5b1482b6f6e96f1dc452d62fcdf14cd906e8331fa15de6fbf835c8f9a9e52e55",
+      "after": "d43286db1189bb875defbc40de297488145f4203f125a6acb0915822cec616c9"
+    },
+    {
+      "path": "backend/tests/test_photo_capability.py",
+      "lf041": "89a5a4f4ba9ed104f18498a610d20c8584502490c1e291d574825be35f38ff9f",
+      "before": "89a5a4f4ba9ed104f18498a610d20c8584502490c1e291d574825be35f38ff9f",
+      "after": "bd3a38f5eab38ec3527a92cc45eb4199076ad2303808f2da75fdf4d7ac65febc"
+    },
+    {
+      "path": "backend/tests/test_selections.py",
+      "lf041": "4d514e7b88725087a3b0c12817f71a04dd11ecfe14379d10783b48b23eb40c7d",
+      "before": "4d514e7b88725087a3b0c12817f71a04dd11ecfe14379d10783b48b23eb40c7d",
+      "after": "5477227ff2d81e41d4c7b2b488c2a9d11f95b4c1c88d877dfdd59a6059249d0e"
+    },
+    {
+      "path": "frontend/src/api/retouch.ts",
+      "lf041": "e3d1a57ff606487aca4cb0fefac533de2b859ea5bc61450a68c28a485a1c4f49",
+      "before": "e3d1a57ff606487aca4cb0fefac533de2b859ea5bc61450a68c28a485a1c4f49",
+      "after": "c328b41b4da39a3963905fc2839d2cc3b7e171e9b262331b9f13779cefc17cca"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_FROZEN",
+  "reason": "REMOTE_AUTHORIZATION_MISSING",
+  "collectedAt": null,
+  "source": null,
+  "liveVerification": false,
+  "daemon": null,
+  "containers": null,
+  "volumes": null,
+  "expectedAuditName": "lensflow_s1_7559cb5ce249331c-pg16-audit-01",
+  "actualAuditState": "NOT_VERIFIED",
+  "exitCode": null,
+  "oomKilled": null,
+  "cleanupVerified": false
+}

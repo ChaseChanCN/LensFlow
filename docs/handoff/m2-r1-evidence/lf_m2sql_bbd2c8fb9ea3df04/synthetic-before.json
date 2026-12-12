@@ -1,0 +1,3545 @@
+{
+  "constraints": [
+    {
+      "table_name": "alembic_version",
+      "conname": "alembic_version_pkc",
+      "def": "PRIMARY KEY (version_num)"
+    },
+    {
+      "table_name": "analysis_results",
+      "conname": "analysis_results_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "audit_logs",
+      "conname": "audit_logs_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "booking_request_keys_booking_id_fkey",
+      "def": "FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "booking_request_keys_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "booking_request_keys_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "conname": "uq_booking_request_user_key",
+      "def": "UNIQUE (user_id, key_hash)"
+    },
+    {
+      "table_name": "bookings",
+      "conname": "bookings_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "ck_customer_selection_revision",
+      "def": "CHECK ((revision > 0))"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "customer_selection_drafts_pkey",
+      "def": "PRIMARY KEY (selection_set_id)"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "customer_selection_drafts_selection_set_id_fkey",
+      "def": "FOREIGN KEY (selection_set_id) REFERENCES selection_sets(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "conname": "customer_selection_drafts_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "deliveries",
+      "conname": "deliveries_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "notification_logs",
+      "conname": "notification_logs_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "order_timelines",
+      "conname": "order_timelines_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "orders",
+      "conname": "orders_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "phone_identities",
+      "conname": "phone_identities_pkey",
+      "def": "PRIMARY KEY (phone)"
+    },
+    {
+      "table_name": "phone_identities",
+      "conname": "phone_identities_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "phone_identities",
+      "conname": "phone_identities_user_id_key",
+      "def": "UNIQUE (user_id)"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_color",
+      "def": "CHECK (((color_label IS NULL) OR ((color_label)::text = ANY ((ARRAY['red'::character varying, 'yellow'::character varying, 'green'::character varying, 'blue'::character varying, 'purple'::character varying])::text[]))))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_pick",
+      "def": "CHECK (((pick_status)::text = ANY ((ARRAY['unmarked'::character varying, 'pick'::character varying, 'reject'::character varying])::text[])))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_rating",
+      "def": "CHECK (((rating >= 0) AND (rating <= 5)))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "ck_photo_annotation_revision",
+      "def": "CHECK ((revision >= 0))"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "photo_asset_annotations_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "photo_asset_annotations_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "photo_asset_annotations_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "conname": "uq_photo_annotation_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "ck_photo_edit_draft_revision",
+      "def": "CHECK ((revision >= 0))"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "photo_edit_drafts_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "photo_edit_drafts_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "photo_edit_drafts_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "conname": "uq_photo_edit_draft_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "ck_effective_position",
+      "def": "CHECK (((\"position\" >= 0) AND (\"position\" <= 63)))"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "ck_keyword_display",
+      "def": "CHECK (((length((display)::text) >= 1) AND (length((display)::text) <= 128)))"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "ck_keyword_key",
+      "def": "CHECK (((length((keyword_key)::text) >= 1) AND (length((keyword_key)::text) <= 256)))"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "photo_effective_keywords_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "photo_effective_keywords_state_id_fkey",
+      "def": "FOREIGN KEY (state_id) REFERENCES photo_keyword_states(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "uq_effective_keyword",
+      "def": "UNIQUE (state_id, keyword_key)"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "conname": "uq_effective_position",
+      "def": "UNIQUE (state_id, \"position\")"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "ck_keyword_parser",
+      "def": "CHECK (((length((parser_version)::text) >= 1) AND (length((parser_version)::text) <= 32)))"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "ck_keyword_revision",
+      "def": "CHECK ((overlay_revision >= 0))"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "ck_keyword_sha",
+      "def": "CHECK ((length((source_sha256)::text) = 64))"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "photo_keyword_states_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "photo_keyword_states_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "photo_keyword_states_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "conname": "uq_keyword_state_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_aperture",
+      "def": "CHECK (((f_number IS NULL) OR ((f_number >= (0.1)::double precision) AND (f_number <= (1024)::double precision))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_complete",
+      "def": "CHECK ((((status)::text <> 'indexed'::text) OR ((source_sha256 IS NOT NULL) AND (indexed_at IS NOT NULL))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_exposure",
+      "def": "CHECK (((exposure_seconds IS NULL) OR ((exposure_seconds >= (0.0000001)::double precision) AND (exposure_seconds <= (86400)::double precision))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_focal",
+      "def": "CHECK (((focal_length_mm IS NULL) OR ((focal_length_mm >= (0.1)::double precision) AND (focal_length_mm <= (100000)::double precision))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_iso",
+      "def": "CHECK (((iso IS NULL) OR ((iso >= 1) AND (iso <= 10000000))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_offset",
+      "def": "CHECK (((capture_timezone_offset_minutes IS NULL) OR ((capture_timezone_offset_minutes >= '-840'::integer) AND (capture_timezone_offset_minutes <= 840))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_parser",
+      "def": "CHECK (((length((parser_version)::text) >= 1) AND (length((parser_version)::text) <= 32)))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_revision",
+      "def": "CHECK ((revision >= 0))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_sha",
+      "def": "CHECK (((source_sha256 IS NULL) OR ((length((source_sha256)::text) = 64) AND (length(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace(replace((source_sha256)::text, '0'::text, ''::text), '1'::text, ''::text), '2'::text, ''::text), '3'::text, ''::text), '4'::text, ''::text), '5'::text, ''::text), '6'::text, ''::text), '7'::text, ''::text), '8'::text, ''::text), '9'::text, ''::text), 'a'::text, ''::text), 'b'::text, ''::text), 'c'::text, ''::text), 'd'::text, ''::text), 'e'::text, ''::text), 'f'::text, ''::text)) = 0))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_status",
+      "def": "CHECK (((status)::text = ANY ((ARRAY['pending'::character varying, 'indexed'::character varying, 'unsupported'::character varying, 'failed'::character varying])::text[])))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "ck_metadata_timezone",
+      "def": "CHECK ((((capture_timezone_known = false) AND (capture_timezone_offset_minutes IS NULL)) OR ((capture_timezone_known = true) AND (capture_timezone_offset_minutes IS NOT NULL))))"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "photo_metadata_indexes_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "photo_metadata_indexes_photo_id_key",
+      "def": "UNIQUE (photo_id)"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "conname": "photo_metadata_indexes_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_caption",
+      "def": "CHECK (((((caption_mode)::text = ANY ((ARRAY['inherit'::character varying, 'clear'::character varying])::text[])) AND (caption_value IS NULL)) OR (((caption_mode)::text = 'override'::text) AND (caption_value IS NOT NULL) AND ((length((caption_value)::text) >= 1) AND (length((caption_value)::text) <= 8192)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_copyright",
+      "def": "CHECK (((((copyright_mode)::text = ANY ((ARRAY['inherit'::character varying, 'clear'::character varying])::text[])) AND (copyright_value IS NULL)) OR (((copyright_mode)::text = 'override'::text) AND (copyright_value IS NOT NULL) AND ((length((copyright_value)::text) >= 1) AND (length((copyright_value)::text) <= 1024)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_creator",
+      "def": "CHECK (((((creator_mode)::text = ANY ((ARRAY['inherit'::character varying, 'clear'::character varying])::text[])) AND (creator_value IS NULL)) OR (((creator_mode)::text = 'override'::text) AND (creator_value IS NOT NULL) AND ((length((creator_value)::text) >= 1) AND (length((creator_value)::text) <= 512)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_0",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 0) OR ((length((COALESCE(((keywords_value ->> 0))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 0))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_1",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 1) OR ((length((COALESCE(((keywords_value ->> 1))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 1))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_10",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 10) OR ((length((COALESCE(((keywords_value ->> 10))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 10))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_11",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 11) OR ((length((COALESCE(((keywords_value ->> 11))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 11))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_12",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 12) OR ((length((COALESCE(((keywords_value ->> 12))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 12))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_13",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 13) OR ((length((COALESCE(((keywords_value ->> 13))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 13))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_14",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 14) OR ((length((COALESCE(((keywords_value ->> 14))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 14))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_15",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 15) OR ((length((COALESCE(((keywords_value ->> 15))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 15))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_16",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 16) OR ((length((COALESCE(((keywords_value ->> 16))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 16))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_17",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 17) OR ((length((COALESCE(((keywords_value ->> 17))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 17))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_18",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 18) OR ((length((COALESCE(((keywords_value ->> 18))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 18))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_19",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 19) OR ((length((COALESCE(((keywords_value ->> 19))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 19))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_2",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 2) OR ((length((COALESCE(((keywords_value ->> 2))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 2))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_20",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 20) OR ((length((COALESCE(((keywords_value ->> 20))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 20))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_21",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 21) OR ((length((COALESCE(((keywords_value ->> 21))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 21))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_22",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 22) OR ((length((COALESCE(((keywords_value ->> 22))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 22))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_23",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 23) OR ((length((COALESCE(((keywords_value ->> 23))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 23))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_24",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 24) OR ((length((COALESCE(((keywords_value ->> 24))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 24))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_25",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 25) OR ((length((COALESCE(((keywords_value ->> 25))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 25))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_26",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 26) OR ((length((COALESCE(((keywords_value ->> 26))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 26))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_27",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 27) OR ((length((COALESCE(((keywords_value ->> 27))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 27))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_28",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 28) OR ((length((COALESCE(((keywords_value ->> 28))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 28))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_29",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 29) OR ((length((COALESCE(((keywords_value ->> 29))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 29))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_3",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 3) OR ((length((COALESCE(((keywords_value ->> 3))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 3))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_30",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 30) OR ((length((COALESCE(((keywords_value ->> 30))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 30))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_31",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 31) OR ((length((COALESCE(((keywords_value ->> 31))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 31))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_32",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 32) OR ((length((COALESCE(((keywords_value ->> 32))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 32))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_33",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 33) OR ((length((COALESCE(((keywords_value ->> 33))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 33))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_34",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 34) OR ((length((COALESCE(((keywords_value ->> 34))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 34))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_35",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 35) OR ((length((COALESCE(((keywords_value ->> 35))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 35))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_36",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 36) OR ((length((COALESCE(((keywords_value ->> 36))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 36))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_37",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 37) OR ((length((COALESCE(((keywords_value ->> 37))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 37))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_38",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 38) OR ((length((COALESCE(((keywords_value ->> 38))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 38))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_39",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 39) OR ((length((COALESCE(((keywords_value ->> 39))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 39))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_4",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 4) OR ((length((COALESCE(((keywords_value ->> 4))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 4))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_40",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 40) OR ((length((COALESCE(((keywords_value ->> 40))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 40))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_41",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 41) OR ((length((COALESCE(((keywords_value ->> 41))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 41))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_42",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 42) OR ((length((COALESCE(((keywords_value ->> 42))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 42))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_43",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 43) OR ((length((COALESCE(((keywords_value ->> 43))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 43))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_44",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 44) OR ((length((COALESCE(((keywords_value ->> 44))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 44))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_45",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 45) OR ((length((COALESCE(((keywords_value ->> 45))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 45))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_46",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 46) OR ((length((COALESCE(((keywords_value ->> 46))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 46))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_47",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 47) OR ((length((COALESCE(((keywords_value ->> 47))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 47))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_48",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 48) OR ((length((COALESCE(((keywords_value ->> 48))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 48))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_49",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 49) OR ((length((COALESCE(((keywords_value ->> 49))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 49))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_5",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 5) OR ((length((COALESCE(((keywords_value ->> 5))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 5))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_50",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 50) OR ((length((COALESCE(((keywords_value ->> 50))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 50))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_51",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 51) OR ((length((COALESCE(((keywords_value ->> 51))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 51))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_52",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 52) OR ((length((COALESCE(((keywords_value ->> 52))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 52))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_53",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 53) OR ((length((COALESCE(((keywords_value ->> 53))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 53))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_54",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 54) OR ((length((COALESCE(((keywords_value ->> 54))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 54))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_55",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 55) OR ((length((COALESCE(((keywords_value ->> 55))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 55))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_56",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 56) OR ((length((COALESCE(((keywords_value ->> 56))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 56))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_57",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 57) OR ((length((COALESCE(((keywords_value ->> 57))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 57))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_58",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 58) OR ((length((COALESCE(((keywords_value ->> 58))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 58))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_59",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 59) OR ((length((COALESCE(((keywords_value ->> 59))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 59))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_6",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 6) OR ((length((COALESCE(((keywords_value ->> 6))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 6))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_60",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 60) OR ((length((COALESCE(((keywords_value ->> 60))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 60))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_61",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 61) OR ((length((COALESCE(((keywords_value ->> 61))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 61))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_62",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 62) OR ((length((COALESCE(((keywords_value ->> 62))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 62))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_63",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 63) OR ((length((COALESCE(((keywords_value ->> 63))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 63))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_7",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 7) OR ((length((COALESCE(((keywords_value ->> 7))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 7))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_8",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 8) OR ((length((COALESCE(((keywords_value ->> 8))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 8))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keyword_9",
+      "def": "CHECK ((((keywords_mode)::text <> 'override'::text) OR (json_array_length(keywords_value) <= 9) OR ((length((COALESCE(((keywords_value ->> 9))::character varying, ''::character varying))::text) >= 1) AND (length((COALESCE(((keywords_value ->> 9))::character varying, ''::character varying))::text) <= 128))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_keywords",
+      "def": "CHECK (((((keywords_mode)::text = ANY ((ARRAY['inherit'::character varying, 'clear'::character varying])::text[])) AND (keywords_value IS NULL)) OR (((keywords_mode)::text = 'override'::text) AND (keywords_value IS NOT NULL) AND ((json_array_length(keywords_value) >= 0) AND (json_array_length(keywords_value) <= 64)) AND (length((keywords_value)::text) <= 65536))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_revision",
+      "def": "CHECK ((revision >= 1))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_sha",
+      "def": "CHECK ((length((source_sha256)::text) = 64))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "ck_overlay_title",
+      "def": "CHECK (((((title_mode)::text = ANY ((ARRAY['inherit'::character varying, 'clear'::character varying])::text[])) AND (title_value IS NULL)) OR (((title_mode)::text = 'override'::text) AND (title_value IS NOT NULL) AND ((length((title_value)::text) >= 1) AND (length((title_value)::text) <= 512)))))"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "photo_metadata_overlays_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "photo_metadata_overlays_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "photo_metadata_overlays_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "conname": "uq_metadata_overlay_owner",
+      "def": "UNIQUE (photo_id, user_id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "ck_rendition_state",
+      "def": "CHECK (((state)::text = ANY ((ARRAY['queued'::character varying, 'generating'::character varying, 'storing'::character varying, 'ready'::character varying, 'failed'::character varying])::text[])))"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "ck_rendition_versions",
+      "def": "CHECK (((version_no > 0) AND (draft_revision > 0)))"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_order_id_fkey",
+      "def": "FOREIGN KEY (order_id) REFERENCES orders(id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_photo_id_fkey",
+      "def": "FOREIGN KEY (photo_id) REFERENCES photos(id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "photo_renditions_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "uq_rendition_draft",
+      "def": "UNIQUE (photo_id, user_id, draft_revision, source_sha256)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "uq_rendition_request",
+      "def": "UNIQUE (user_id, request_id)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "conname": "uq_rendition_version",
+      "def": "UNIQUE (photo_id, version_no)"
+    },
+    {
+      "table_name": "photos",
+      "conname": "photos_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "conname": "retouch_feedbacks_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "retouch_tasks",
+      "conname": "retouch_tasks_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "retouch_versions",
+      "conname": "retouch_versions_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "selection_items",
+      "conname": "selection_items_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "selection_sets",
+      "conname": "selection_sets_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "selection_submissions",
+      "conname": "selection_submissions_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "ck_sms_attempts",
+      "def": "CHECK (((attempts >= 0) AND (attempts <= 5)))"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "ck_sms_purpose",
+      "def": "CHECK (((purpose)::text = ANY ((ARRAY['register'::character varying, 'login'::character varying])::text[])))"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "ck_sms_state",
+      "def": "CHECK (((state)::text = ANY ((ARRAY['sending'::character varying, 'sent'::character varying, 'failed'::character varying, 'unknown'::character varying])::text[])))"
+    },
+    {
+      "table_name": "sms_challenges",
+      "conname": "sms_challenges_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "sms_rate_buckets",
+      "conname": "ck_sms_rate_count",
+      "def": "CHECK ((count >= 0))"
+    },
+    {
+      "table_name": "sms_rate_buckets",
+      "conname": "sms_rate_buckets_pkey",
+      "def": "PRIMARY KEY (key)"
+    },
+    {
+      "table_name": "todo_items",
+      "conname": "todo_items_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "users",
+      "conname": "users_pkey",
+      "def": "PRIMARY KEY (id)"
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "conname": "ck_wechat_code_kind",
+      "def": "CHECK (((kind)::text = ANY ((ARRAY['phone'::character varying, 'login'::character varying])::text[])))"
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "conname": "ck_wechat_code_state",
+      "def": "CHECK (((state)::text = ANY ((ARRAY['pending'::character varying, 'succeeded'::character varying, 'rejected'::character varying, 'unknown'::character varying])::text[])))"
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "conname": "wechat_code_uses_pkey",
+      "def": "PRIMARY KEY (code_digest)"
+    },
+    {
+      "table_name": "wechat_identities",
+      "conname": "uq_wechat_app_user",
+      "def": "UNIQUE (appid, user_id)"
+    },
+    {
+      "table_name": "wechat_identities",
+      "conname": "wechat_identities_pkey",
+      "def": "PRIMARY KEY (appid, openid_digest)"
+    },
+    {
+      "table_name": "wechat_identities",
+      "conname": "wechat_identities_user_id_fkey",
+      "def": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "conname": "ck_wechat_proof_attempts",
+      "def": "CHECK (((attempts >= 0) AND (attempts <= 5)))"
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "conname": "ck_wechat_proof_purpose",
+      "def": "CHECK (((purpose)::text = ANY ((ARRAY['enroll'::character varying, 'link'::character varying])::text[])))"
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "conname": "wechat_phone_proofs_pkey",
+      "def": "PRIMARY KEY (token_digest)"
+    },
+    {
+      "table_name": "wechat_rate_buckets",
+      "conname": "ck_wechat_rate_count",
+      "def": "CHECK ((count >= 0))"
+    },
+    {
+      "table_name": "wechat_rate_buckets",
+      "conname": "wechat_rate_buckets_pkey",
+      "def": "PRIMARY KEY (key)"
+    }
+  ],
+  "tables": {
+    "analysis_results": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "audit_logs": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "booking_request_keys": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "bookings": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "customer_selection_drafts": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "deliveries": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "notification_logs": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "order_timelines": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "orders": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "phone_identities": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_asset_annotations": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_edit_drafts": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_effective_keywords": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_keyword_states": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_metadata_indexes": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_metadata_overlays": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photo_renditions": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "photos": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "retouch_feedbacks": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "retouch_tasks": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "retouch_versions": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "selection_items": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "selection_sets": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "selection_submissions": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "sms_challenges": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "sms_rate_buckets": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "todo_items": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "users": {
+      "count": 2,
+      "digest": "4502b8545aeb9e9f3414f2b4534a7ed7"
+    },
+    "wechat_code_uses": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "wechat_identities": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "wechat_phone_proofs": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "wechat_rate_buckets": {
+      "count": 0,
+      "digest": "d41d8cd98f00b204e9800998ecf8427e"
+    }
+  },
+  "columns": [
+    {
+      "table_name": "alembic_version",
+      "attnum": 1,
+      "attname": "version_num",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 1,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 10,
+      "attname": "reviewed_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 11,
+      "attname": "final_decision",
+      "type": "character varying(10)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 12,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 13,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('analysis_results_id_seq'::regclass)"
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 2,
+      "attname": "sharpness_score",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 3,
+      "attname": "brightness_mean",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 4,
+      "attname": "highlight_ratio",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 5,
+      "attname": "shadow_ratio",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 6,
+      "attname": "suggestion",
+      "type": "character varying(20)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 7,
+      "attname": "risk_level",
+      "type": "character varying(10)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 8,
+      "attname": "reviewed",
+      "type": "boolean",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "analysis_results",
+      "attnum": 9,
+      "attname": "reviewer_id",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "audit_logs",
+      "attnum": 1,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "audit_logs",
+      "attnum": 2,
+      "attname": "action",
+      "type": "character varying(100)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "audit_logs",
+      "attnum": 3,
+      "attname": "entity_type",
+      "type": "character varying(50)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "audit_logs",
+      "attnum": 4,
+      "attname": "entity_id",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "audit_logs",
+      "attnum": 5,
+      "attname": "payload",
+      "type": "text",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "audit_logs",
+      "attnum": 6,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "audit_logs",
+      "attnum": 7,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('audit_logs_id_seq'::regclass)"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('booking_request_keys_id_seq'::regclass)"
+    },
+    {
+      "table_name": "booking_request_keys",
+      "attnum": 2,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "booking_request_keys",
+      "attnum": 3,
+      "attname": "key_hash",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "booking_request_keys",
+      "attnum": 4,
+      "attname": "payload_hash",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "booking_request_keys",
+      "attnum": 5,
+      "attname": "booking_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "booking_request_keys",
+      "attnum": 6,
+      "attname": "expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 1,
+      "attname": "client_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 10,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 11,
+      "attname": "location",
+      "type": "character varying(200)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 12,
+      "attname": "duration_hours",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 2,
+      "attname": "photographer_id",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 3,
+      "attname": "shoot_type",
+      "type": "character varying(50)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 4,
+      "attname": "preferred_date",
+      "type": "date",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 5,
+      "attname": "contact_info",
+      "type": "character varying(500)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 6,
+      "attname": "note",
+      "type": "text",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 7,
+      "attname": "status",
+      "type": "character varying(20)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 8,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('bookings_id_seq'::regclass)"
+    },
+    {
+      "table_name": "bookings",
+      "attnum": 9,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "attnum": 1,
+      "attname": "selection_set_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "attnum": 2,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "attnum": 3,
+      "attname": "revision",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "attnum": 4,
+      "attname": "selected_photo_ids",
+      "type": "json",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "customer_selection_drafts",
+      "attnum": 5,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "deliveries",
+      "attnum": 1,
+      "attname": "order_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "deliveries",
+      "attnum": 2,
+      "attname": "storage_key",
+      "type": "character varying(500)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "deliveries",
+      "attnum": 3,
+      "attname": "filename",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "deliveries",
+      "attnum": 4,
+      "attname": "delivered_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "deliveries",
+      "attnum": 5,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('deliveries_id_seq'::regclass)"
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 1,
+      "attname": "channel",
+      "type": "character varying(30)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 10,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 11,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('notification_logs_id_seq'::regclass)"
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 2,
+      "attname": "target",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 3,
+      "attname": "template",
+      "type": "character varying(100)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 4,
+      "attname": "payload",
+      "type": "text",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 5,
+      "attname": "status",
+      "type": "character varying(10)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 6,
+      "attname": "error_message",
+      "type": "text",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 7,
+      "attname": "retry_count",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 8,
+      "attname": "related_order_id",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "notification_logs",
+      "attnum": 9,
+      "attname": "sent_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 1,
+      "attname": "order_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 2,
+      "attname": "from_status",
+      "type": "character varying(30)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 3,
+      "attname": "to_status",
+      "type": "character varying(30)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 4,
+      "attname": "actor_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 5,
+      "attname": "action",
+      "type": "character varying(100)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 6,
+      "attname": "note",
+      "type": "text",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 7,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "order_timelines",
+      "attnum": 8,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('order_timelines_id_seq'::regclass)"
+    },
+    {
+      "table_name": "orders",
+      "attnum": 1,
+      "attname": "booking_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "orders",
+      "attnum": 2,
+      "attname": "client_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "orders",
+      "attnum": 3,
+      "attname": "photographer_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "orders",
+      "attnum": 4,
+      "attname": "status",
+      "type": "character varying(30)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "orders",
+      "attnum": 5,
+      "attname": "archived_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "orders",
+      "attnum": 6,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('orders_id_seq'::regclass)"
+    },
+    {
+      "table_name": "orders",
+      "attnum": 7,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "orders",
+      "attnum": 8,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "phone_identities",
+      "attnum": 1,
+      "attname": "phone",
+      "type": "character varying(16)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "phone_identities",
+      "attnum": 2,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "phone_identities",
+      "attnum": 3,
+      "attname": "verified_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photo_asset_annotations_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 2,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 3,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 4,
+      "attname": "rating",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 5,
+      "attname": "color_label",
+      "type": "character varying(12)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 6,
+      "attname": "pick_status",
+      "type": "character varying(12)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 7,
+      "attname": "revision",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 8,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_asset_annotations",
+      "attnum": 9,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photo_edit_drafts_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 2,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 3,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 4,
+      "attname": "parameters_json",
+      "type": "json",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 5,
+      "attname": "revision",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 6,
+      "attname": "source_sha256",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 7,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_edit_drafts",
+      "attnum": 8,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photo_effective_keywords_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "attnum": 2,
+      "attname": "state_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "attnum": 3,
+      "attname": "keyword_key",
+      "type": "character varying(256)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "attnum": 4,
+      "attname": "display",
+      "type": "character varying(128)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_effective_keywords",
+      "attnum": 5,
+      "attname": "position",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photo_keyword_states_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 2,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 3,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 4,
+      "attname": "source_sha256",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 5,
+      "attname": "parser_version",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 6,
+      "attname": "overlay_revision",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 7,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_keyword_states",
+      "attnum": 8,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photo_metadata_indexes_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 10,
+      "attname": "iso",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 11,
+      "attname": "focal_length_mm",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 12,
+      "attname": "f_number",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 13,
+      "attname": "exposure_seconds",
+      "type": "double precision",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 14,
+      "attname": "capture_datetime_local",
+      "type": "character varying(32)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 15,
+      "attname": "capture_timezone_offset_minutes",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 16,
+      "attname": "capture_date",
+      "type": "date",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 17,
+      "attname": "capture_timezone_known",
+      "type": "boolean",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 18,
+      "attname": "indexed_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 19,
+      "attname": "error_code",
+      "type": "character varying(40)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 2,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 20,
+      "attname": "lease_token",
+      "type": "character varying(32)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 21,
+      "attname": "lease_expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 22,
+      "attname": "revision",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 23,
+      "attname": "warning_count",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 24,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 25,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 3,
+      "attname": "source_sha256",
+      "type": "character varying(64)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 4,
+      "attname": "parser_version",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 5,
+      "attname": "status",
+      "type": "character varying(12)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 6,
+      "attname": "camera_make",
+      "type": "character varying(160)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 7,
+      "attname": "camera_model",
+      "type": "character varying(160)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 8,
+      "attname": "lens_make",
+      "type": "character varying(160)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_indexes",
+      "attnum": 9,
+      "attname": "lens_model",
+      "type": "character varying(160)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photo_metadata_overlays_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 10,
+      "attname": "creator_mode",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 11,
+      "attname": "creator_value",
+      "type": "character varying(512)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 12,
+      "attname": "copyright_mode",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 13,
+      "attname": "copyright_value",
+      "type": "character varying(1024)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 14,
+      "attname": "keywords_mode",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 15,
+      "attname": "keywords_value",
+      "type": "json",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 16,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 17,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 2,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 3,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 4,
+      "attname": "revision",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 5,
+      "attname": "source_sha256",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 6,
+      "attname": "title_mode",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 7,
+      "attname": "title_value",
+      "type": "character varying(512)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 8,
+      "attname": "caption_mode",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_metadata_overlays",
+      "attnum": 9,
+      "attname": "caption_value",
+      "type": "character varying(8192)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 1,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photo_renditions_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 10,
+      "attname": "state",
+      "type": "character varying(16)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 11,
+      "attname": "lease_token",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 12,
+      "attname": "lease_expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 13,
+      "attname": "storage_key",
+      "type": "character varying(100)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 14,
+      "attname": "sha256",
+      "type": "character varying(64)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 15,
+      "attname": "size_bytes",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 16,
+      "attname": "width",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 17,
+      "attname": "height",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 18,
+      "attname": "mime",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 19,
+      "attname": "failure_code",
+      "type": "character varying(48)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 2,
+      "attname": "order_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 20,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 21,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "now()"
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 3,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 4,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 5,
+      "attname": "request_id",
+      "type": "character varying(36)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 6,
+      "attname": "draft_revision",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 7,
+      "attname": "version_no",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 8,
+      "attname": "parameters_json",
+      "type": "json",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photo_renditions",
+      "attnum": 9,
+      "attname": "source_sha256",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 1,
+      "attname": "order_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 10,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "photos",
+      "attnum": 2,
+      "attname": "filename",
+      "type": "character varying(255)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 3,
+      "attname": "storage_key",
+      "type": "character varying(500)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 4,
+      "attname": "mime",
+      "type": "character varying(50)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 5,
+      "attname": "size_bytes",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 6,
+      "attname": "width",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 7,
+      "attname": "height",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "photos",
+      "attnum": 8,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('photos_id_seq'::regclass)"
+    },
+    {
+      "table_name": "photos",
+      "attnum": 9,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "attnum": 1,
+      "attname": "retouch_task_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "attnum": 2,
+      "attname": "version_id",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "attnum": 3,
+      "attname": "content",
+      "type": "text",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "attnum": 4,
+      "attname": "author_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "attnum": 5,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "retouch_feedbacks",
+      "attnum": 6,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('retouch_feedbacks_id_seq'::regclass)"
+    },
+    {
+      "table_name": "retouch_tasks",
+      "attnum": 1,
+      "attname": "order_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_tasks",
+      "attnum": 2,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_tasks",
+      "attnum": 3,
+      "attname": "status",
+      "type": "character varying(20)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_tasks",
+      "attnum": 4,
+      "attname": "due_date",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_tasks",
+      "attnum": 5,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "retouch_tasks",
+      "attnum": 6,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('retouch_tasks_id_seq'::regclass)"
+    },
+    {
+      "table_name": "retouch_versions",
+      "attnum": 1,
+      "attname": "retouch_task_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_versions",
+      "attnum": 2,
+      "attname": "storage_key",
+      "type": "character varying(500)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_versions",
+      "attnum": 3,
+      "attname": "version_no",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "retouch_versions",
+      "attnum": 4,
+      "attname": "uploaded_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "retouch_versions",
+      "attnum": 5,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('retouch_versions_id_seq'::regclass)"
+    },
+    {
+      "table_name": "selection_items",
+      "attnum": 1,
+      "attname": "selection_set_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_items",
+      "attnum": 2,
+      "attname": "photo_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_items",
+      "attnum": 3,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('selection_items_id_seq'::regclass)"
+    },
+    {
+      "table_name": "selection_sets",
+      "attnum": 1,
+      "attname": "order_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_sets",
+      "attnum": 2,
+      "attname": "max_select",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_sets",
+      "attnum": 3,
+      "attname": "expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_sets",
+      "attnum": 4,
+      "attname": "published_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_sets",
+      "attnum": 5,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "selection_sets",
+      "attnum": 6,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('selection_sets_id_seq'::regclass)"
+    },
+    {
+      "table_name": "selection_submissions",
+      "attnum": 1,
+      "attname": "selection_set_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_submissions",
+      "attnum": 2,
+      "attname": "selected_photo_ids",
+      "type": "character varying(500)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "selection_submissions",
+      "attnum": 3,
+      "attname": "submitted_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "selection_submissions",
+      "attnum": 4,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('selection_submissions_id_seq'::regclass)"
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 1,
+      "attname": "id",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 2,
+      "attname": "phone",
+      "type": "character varying(16)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 3,
+      "attname": "purpose",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 4,
+      "attname": "code_digest",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 5,
+      "attname": "state",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 6,
+      "attname": "attempts",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 7,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 8,
+      "attname": "expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_challenges",
+      "attnum": 9,
+      "attname": "consumed_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_rate_buckets",
+      "attnum": 1,
+      "attname": "key",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_rate_buckets",
+      "attnum": 2,
+      "attname": "count",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "sms_rate_buckets",
+      "attnum": 3,
+      "attname": "expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 1,
+      "attname": "assignee_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 2,
+      "attname": "order_id",
+      "type": "integer",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 3,
+      "attname": "type",
+      "type": "character varying(50)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 4,
+      "attname": "title",
+      "type": "character varying(200)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 5,
+      "attname": "due_date",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 6,
+      "attname": "done",
+      "type": "boolean",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 7,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "todo_items",
+      "attnum": 8,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('todo_items_id_seq'::regclass)"
+    },
+    {
+      "table_name": "users",
+      "attnum": 1,
+      "attname": "email",
+      "type": "character varying(255)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "users",
+      "attnum": 2,
+      "attname": "password_hash",
+      "type": "character varying(255)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "users",
+      "attnum": 3,
+      "attname": "name",
+      "type": "character varying(100)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "users",
+      "attnum": 4,
+      "attname": "role",
+      "type": "character varying(20)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "users",
+      "attnum": 5,
+      "attname": "phone",
+      "type": "character varying(20)",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "users",
+      "attnum": 6,
+      "attname": "is_active",
+      "type": "boolean",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "users",
+      "attnum": 7,
+      "attname": "id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": "nextval('users_id_seq'::regclass)"
+    },
+    {
+      "table_name": "users",
+      "attnum": 8,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "users",
+      "attnum": 9,
+      "attname": "updated_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": "CURRENT_TIMESTAMP"
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "attnum": 1,
+      "attname": "code_digest",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "attnum": 2,
+      "attname": "kind",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "attnum": 3,
+      "attname": "state",
+      "type": "character varying(12)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "attnum": 4,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_code_uses",
+      "attnum": 5,
+      "attname": "expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_identities",
+      "attnum": 1,
+      "attname": "appid",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_identities",
+      "attnum": 2,
+      "attname": "openid_digest",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_identities",
+      "attnum": 3,
+      "attname": "user_id",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_identities",
+      "attnum": 4,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_identities",
+      "attnum": 5,
+      "attname": "consented_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_identities",
+      "attnum": 6,
+      "attname": "consent_version",
+      "type": "character varying(40)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 1,
+      "attname": "token_digest",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 2,
+      "attname": "appid",
+      "type": "character varying(32)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 3,
+      "attname": "openid_digest",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 4,
+      "attname": "phone",
+      "type": "character varying(16)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 5,
+      "attname": "purpose",
+      "type": "character varying(8)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 6,
+      "attname": "attempts",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 7,
+      "attname": "created_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 8,
+      "attname": "expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_phone_proofs",
+      "attnum": 9,
+      "attname": "consumed_at",
+      "type": "timestamp without time zone",
+      "attnotnull": false,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_rate_buckets",
+      "attnum": 1,
+      "attname": "key",
+      "type": "character varying(64)",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_rate_buckets",
+      "attnum": 2,
+      "attname": "count",
+      "type": "integer",
+      "attnotnull": true,
+      "default_expr": null
+    },
+    {
+      "table_name": "wechat_rate_buckets",
+      "attnum": 3,
+      "attname": "expires_at",
+      "type": "timestamp without time zone",
+      "attnotnull": true,
+      "default_expr": null
+    }
+  ],
+  "indexes": [
+    {
+      "tablename": "alembic_version",
+      "indexname": "alembic_version_pkc",
+      "indexdef": "CREATE UNIQUE INDEX alembic_version_pkc ON public.alembic_version USING btree (version_num)"
+    },
+    {
+      "tablename": "analysis_results",
+      "indexname": "analysis_results_pkey",
+      "indexdef": "CREATE UNIQUE INDEX analysis_results_pkey ON public.analysis_results USING btree (id)"
+    },
+    {
+      "tablename": "analysis_results",
+      "indexname": "ix_analysis_results_photo_id",
+      "indexdef": "CREATE INDEX ix_analysis_results_photo_id ON public.analysis_results USING btree (photo_id)"
+    },
+    {
+      "tablename": "audit_logs",
+      "indexname": "audit_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)"
+    },
+    {
+      "tablename": "booking_request_keys",
+      "indexname": "booking_request_keys_pkey",
+      "indexdef": "CREATE UNIQUE INDEX booking_request_keys_pkey ON public.booking_request_keys USING btree (id)"
+    },
+    {
+      "tablename": "booking_request_keys",
+      "indexname": "ix_booking_request_keys_expires_at",
+      "indexdef": "CREATE INDEX ix_booking_request_keys_expires_at ON public.booking_request_keys USING btree (expires_at)"
+    },
+    {
+      "tablename": "booking_request_keys",
+      "indexname": "ix_booking_request_keys_user_id",
+      "indexdef": "CREATE INDEX ix_booking_request_keys_user_id ON public.booking_request_keys USING btree (user_id)"
+    },
+    {
+      "tablename": "booking_request_keys",
+      "indexname": "uq_booking_request_user_key",
+      "indexdef": "CREATE UNIQUE INDEX uq_booking_request_user_key ON public.booking_request_keys USING btree (user_id, key_hash)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "bookings_pkey",
+      "indexdef": "CREATE UNIQUE INDEX bookings_pkey ON public.bookings USING btree (id)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "ix_bookings_client_id",
+      "indexdef": "CREATE INDEX ix_bookings_client_id ON public.bookings USING btree (client_id)"
+    },
+    {
+      "tablename": "bookings",
+      "indexname": "ix_bookings_photographer_id",
+      "indexdef": "CREATE INDEX ix_bookings_photographer_id ON public.bookings USING btree (photographer_id)"
+    },
+    {
+      "tablename": "customer_selection_drafts",
+      "indexname": "customer_selection_drafts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX customer_selection_drafts_pkey ON public.customer_selection_drafts USING btree (selection_set_id)"
+    },
+    {
+      "tablename": "customer_selection_drafts",
+      "indexname": "ix_customer_selection_drafts_user_id",
+      "indexdef": "CREATE INDEX ix_customer_selection_drafts_user_id ON public.customer_selection_drafts USING btree (user_id)"
+    },
+    {
+      "tablename": "deliveries",
+      "indexname": "deliveries_pkey",
+      "indexdef": "CREATE UNIQUE INDEX deliveries_pkey ON public.deliveries USING btree (id)"
+    },
+    {
+      "tablename": "deliveries",
+      "indexname": "ix_deliveries_order_id",
+      "indexdef": "CREATE INDEX ix_deliveries_order_id ON public.deliveries USING btree (order_id)"
+    },
+    {
+      "tablename": "notification_logs",
+      "indexname": "ix_notification_logs_related_order_id",
+      "indexdef": "CREATE INDEX ix_notification_logs_related_order_id ON public.notification_logs USING btree (related_order_id)"
+    },
+    {
+      "tablename": "notification_logs",
+      "indexname": "notification_logs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX notification_logs_pkey ON public.notification_logs USING btree (id)"
+    },
+    {
+      "tablename": "order_timelines",
+      "indexname": "ix_order_timelines_order_id",
+      "indexdef": "CREATE INDEX ix_order_timelines_order_id ON public.order_timelines USING btree (order_id)"
+    },
+    {
+      "tablename": "order_timelines",
+      "indexname": "order_timelines_pkey",
+      "indexdef": "CREATE UNIQUE INDEX order_timelines_pkey ON public.order_timelines USING btree (id)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "ix_orders_booking_id",
+      "indexdef": "CREATE INDEX ix_orders_booking_id ON public.orders USING btree (booking_id)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "ix_orders_client_id",
+      "indexdef": "CREATE INDEX ix_orders_client_id ON public.orders USING btree (client_id)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "ix_orders_photographer_id",
+      "indexdef": "CREATE INDEX ix_orders_photographer_id ON public.orders USING btree (photographer_id)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "ix_orders_status",
+      "indexdef": "CREATE INDEX ix_orders_status ON public.orders USING btree (status)"
+    },
+    {
+      "tablename": "orders",
+      "indexname": "orders_pkey",
+      "indexdef": "CREATE UNIQUE INDEX orders_pkey ON public.orders USING btree (id)"
+    },
+    {
+      "tablename": "phone_identities",
+      "indexname": "phone_identities_pkey",
+      "indexdef": "CREATE UNIQUE INDEX phone_identities_pkey ON public.phone_identities USING btree (phone)"
+    },
+    {
+      "tablename": "phone_identities",
+      "indexname": "phone_identities_user_id_key",
+      "indexdef": "CREATE UNIQUE INDEX phone_identities_user_id_key ON public.phone_identities USING btree (user_id)"
+    },
+    {
+      "tablename": "photo_asset_annotations",
+      "indexname": "ix_photo_asset_annotations_user_id",
+      "indexdef": "CREATE INDEX ix_photo_asset_annotations_user_id ON public.photo_asset_annotations USING btree (user_id)"
+    },
+    {
+      "tablename": "photo_asset_annotations",
+      "indexname": "photo_asset_annotations_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photo_asset_annotations_pkey ON public.photo_asset_annotations USING btree (id)"
+    },
+    {
+      "tablename": "photo_asset_annotations",
+      "indexname": "uq_photo_annotation_owner",
+      "indexdef": "CREATE UNIQUE INDEX uq_photo_annotation_owner ON public.photo_asset_annotations USING btree (photo_id, user_id)"
+    },
+    {
+      "tablename": "photo_edit_drafts",
+      "indexname": "ix_photo_edit_drafts_photo_id",
+      "indexdef": "CREATE INDEX ix_photo_edit_drafts_photo_id ON public.photo_edit_drafts USING btree (photo_id)"
+    },
+    {
+      "tablename": "photo_edit_drafts",
+      "indexname": "ix_photo_edit_drafts_user_id",
+      "indexdef": "CREATE INDEX ix_photo_edit_drafts_user_id ON public.photo_edit_drafts USING btree (user_id)"
+    },
+    {
+      "tablename": "photo_edit_drafts",
+      "indexname": "photo_edit_drafts_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photo_edit_drafts_pkey ON public.photo_edit_drafts USING btree (id)"
+    },
+    {
+      "tablename": "photo_edit_drafts",
+      "indexname": "uq_photo_edit_draft_owner",
+      "indexdef": "CREATE UNIQUE INDEX uq_photo_edit_draft_owner ON public.photo_edit_drafts USING btree (photo_id, user_id)"
+    },
+    {
+      "tablename": "photo_effective_keywords",
+      "indexname": "ix_photo_effective_keywords_keyword_key",
+      "indexdef": "CREATE INDEX ix_photo_effective_keywords_keyword_key ON public.photo_effective_keywords USING btree (keyword_key)"
+    },
+    {
+      "tablename": "photo_effective_keywords",
+      "indexname": "ix_photo_effective_keywords_state_id",
+      "indexdef": "CREATE INDEX ix_photo_effective_keywords_state_id ON public.photo_effective_keywords USING btree (state_id)"
+    },
+    {
+      "tablename": "photo_effective_keywords",
+      "indexname": "photo_effective_keywords_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photo_effective_keywords_pkey ON public.photo_effective_keywords USING btree (id)"
+    },
+    {
+      "tablename": "photo_effective_keywords",
+      "indexname": "uq_effective_keyword",
+      "indexdef": "CREATE UNIQUE INDEX uq_effective_keyword ON public.photo_effective_keywords USING btree (state_id, keyword_key)"
+    },
+    {
+      "tablename": "photo_effective_keywords",
+      "indexname": "uq_effective_position",
+      "indexdef": "CREATE UNIQUE INDEX uq_effective_position ON public.photo_effective_keywords USING btree (state_id, \"position\")"
+    },
+    {
+      "tablename": "photo_keyword_states",
+      "indexname": "ix_photo_keyword_states_user_id",
+      "indexdef": "CREATE INDEX ix_photo_keyword_states_user_id ON public.photo_keyword_states USING btree (user_id)"
+    },
+    {
+      "tablename": "photo_keyword_states",
+      "indexname": "photo_keyword_states_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photo_keyword_states_pkey ON public.photo_keyword_states USING btree (id)"
+    },
+    {
+      "tablename": "photo_keyword_states",
+      "indexname": "uq_keyword_state_owner",
+      "indexdef": "CREATE UNIQUE INDEX uq_keyword_state_owner ON public.photo_keyword_states USING btree (photo_id, user_id)"
+    },
+    {
+      "tablename": "photo_metadata_indexes",
+      "indexname": "ix_photo_metadata_indexes_camera_model",
+      "indexdef": "CREATE INDEX ix_photo_metadata_indexes_camera_model ON public.photo_metadata_indexes USING btree (camera_model)"
+    },
+    {
+      "tablename": "photo_metadata_indexes",
+      "indexname": "ix_photo_metadata_indexes_capture_date",
+      "indexdef": "CREATE INDEX ix_photo_metadata_indexes_capture_date ON public.photo_metadata_indexes USING btree (capture_date)"
+    },
+    {
+      "tablename": "photo_metadata_indexes",
+      "indexname": "ix_photo_metadata_indexes_lens_model",
+      "indexdef": "CREATE INDEX ix_photo_metadata_indexes_lens_model ON public.photo_metadata_indexes USING btree (lens_model)"
+    },
+    {
+      "tablename": "photo_metadata_indexes",
+      "indexname": "photo_metadata_indexes_photo_id_key",
+      "indexdef": "CREATE UNIQUE INDEX photo_metadata_indexes_photo_id_key ON public.photo_metadata_indexes USING btree (photo_id)"
+    },
+    {
+      "tablename": "photo_metadata_indexes",
+      "indexname": "photo_metadata_indexes_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photo_metadata_indexes_pkey ON public.photo_metadata_indexes USING btree (id)"
+    },
+    {
+      "tablename": "photo_metadata_overlays",
+      "indexname": "ix_photo_metadata_overlays_user_id",
+      "indexdef": "CREATE INDEX ix_photo_metadata_overlays_user_id ON public.photo_metadata_overlays USING btree (user_id)"
+    },
+    {
+      "tablename": "photo_metadata_overlays",
+      "indexname": "photo_metadata_overlays_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photo_metadata_overlays_pkey ON public.photo_metadata_overlays USING btree (id)"
+    },
+    {
+      "tablename": "photo_metadata_overlays",
+      "indexname": "uq_metadata_overlay_owner",
+      "indexdef": "CREATE UNIQUE INDEX uq_metadata_overlay_owner ON public.photo_metadata_overlays USING btree (photo_id, user_id)"
+    },
+    {
+      "tablename": "photo_renditions",
+      "indexname": "ix_photo_renditions_order_id",
+      "indexdef": "CREATE INDEX ix_photo_renditions_order_id ON public.photo_renditions USING btree (order_id)"
+    },
+    {
+      "tablename": "photo_renditions",
+      "indexname": "ix_photo_renditions_photo_id",
+      "indexdef": "CREATE INDEX ix_photo_renditions_photo_id ON public.photo_renditions USING btree (photo_id)"
+    },
+    {
+      "tablename": "photo_renditions",
+      "indexname": "photo_renditions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photo_renditions_pkey ON public.photo_renditions USING btree (id)"
+    },
+    {
+      "tablename": "photo_renditions",
+      "indexname": "uq_rendition_draft",
+      "indexdef": "CREATE UNIQUE INDEX uq_rendition_draft ON public.photo_renditions USING btree (photo_id, user_id, draft_revision, source_sha256)"
+    },
+    {
+      "tablename": "photo_renditions",
+      "indexname": "uq_rendition_request",
+      "indexdef": "CREATE UNIQUE INDEX uq_rendition_request ON public.photo_renditions USING btree (user_id, request_id)"
+    },
+    {
+      "tablename": "photo_renditions",
+      "indexname": "uq_rendition_version",
+      "indexdef": "CREATE UNIQUE INDEX uq_rendition_version ON public.photo_renditions USING btree (photo_id, version_no)"
+    },
+    {
+      "tablename": "photos",
+      "indexname": "ix_photos_order_id",
+      "indexdef": "CREATE INDEX ix_photos_order_id ON public.photos USING btree (order_id)"
+    },
+    {
+      "tablename": "photos",
+      "indexname": "photos_pkey",
+      "indexdef": "CREATE UNIQUE INDEX photos_pkey ON public.photos USING btree (id)"
+    },
+    {
+      "tablename": "retouch_feedbacks",
+      "indexname": "ix_retouch_feedbacks_retouch_task_id",
+      "indexdef": "CREATE INDEX ix_retouch_feedbacks_retouch_task_id ON public.retouch_feedbacks USING btree (retouch_task_id)"
+    },
+    {
+      "tablename": "retouch_feedbacks",
+      "indexname": "retouch_feedbacks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX retouch_feedbacks_pkey ON public.retouch_feedbacks USING btree (id)"
+    },
+    {
+      "tablename": "retouch_tasks",
+      "indexname": "ix_retouch_tasks_order_id",
+      "indexdef": "CREATE INDEX ix_retouch_tasks_order_id ON public.retouch_tasks USING btree (order_id)"
+    },
+    {
+      "tablename": "retouch_tasks",
+      "indexname": "ix_retouch_tasks_photo_id",
+      "indexdef": "CREATE INDEX ix_retouch_tasks_photo_id ON public.retouch_tasks USING btree (photo_id)"
+    },
+    {
+      "tablename": "retouch_tasks",
+      "indexname": "retouch_tasks_pkey",
+      "indexdef": "CREATE UNIQUE INDEX retouch_tasks_pkey ON public.retouch_tasks USING btree (id)"
+    },
+    {
+      "tablename": "retouch_versions",
+      "indexname": "ix_retouch_versions_retouch_task_id",
+      "indexdef": "CREATE INDEX ix_retouch_versions_retouch_task_id ON public.retouch_versions USING btree (retouch_task_id)"
+    },
+    {
+      "tablename": "retouch_versions",
+      "indexname": "retouch_versions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX retouch_versions_pkey ON public.retouch_versions USING btree (id)"
+    },
+    {
+      "tablename": "selection_items",
+      "indexname": "ix_selection_items_photo_id",
+      "indexdef": "CREATE INDEX ix_selection_items_photo_id ON public.selection_items USING btree (photo_id)"
+    },
+    {
+      "tablename": "selection_items",
+      "indexname": "ix_selection_items_selection_set_id",
+      "indexdef": "CREATE INDEX ix_selection_items_selection_set_id ON public.selection_items USING btree (selection_set_id)"
+    },
+    {
+      "tablename": "selection_items",
+      "indexname": "selection_items_pkey",
+      "indexdef": "CREATE UNIQUE INDEX selection_items_pkey ON public.selection_items USING btree (id)"
+    },
+    {
+      "tablename": "selection_sets",
+      "indexname": "ix_selection_sets_order_id",
+      "indexdef": "CREATE INDEX ix_selection_sets_order_id ON public.selection_sets USING btree (order_id)"
+    },
+    {
+      "tablename": "selection_sets",
+      "indexname": "selection_sets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX selection_sets_pkey ON public.selection_sets USING btree (id)"
+    },
+    {
+      "tablename": "selection_submissions",
+      "indexname": "ix_selection_submissions_selection_set_id",
+      "indexdef": "CREATE INDEX ix_selection_submissions_selection_set_id ON public.selection_submissions USING btree (selection_set_id)"
+    },
+    {
+      "tablename": "selection_submissions",
+      "indexname": "selection_submissions_pkey",
+      "indexdef": "CREATE UNIQUE INDEX selection_submissions_pkey ON public.selection_submissions USING btree (id)"
+    },
+    {
+      "tablename": "sms_challenges",
+      "indexname": "ix_sms_challenges_expires_at",
+      "indexdef": "CREATE INDEX ix_sms_challenges_expires_at ON public.sms_challenges USING btree (expires_at)"
+    },
+    {
+      "tablename": "sms_challenges",
+      "indexname": "ix_sms_challenges_phone",
+      "indexdef": "CREATE INDEX ix_sms_challenges_phone ON public.sms_challenges USING btree (phone)"
+    },
+    {
+      "tablename": "sms_challenges",
+      "indexname": "sms_challenges_pkey",
+      "indexdef": "CREATE UNIQUE INDEX sms_challenges_pkey ON public.sms_challenges USING btree (id)"
+    },
+    {
+      "tablename": "sms_rate_buckets",
+      "indexname": "ix_sms_rate_buckets_expires_at",
+      "indexdef": "CREATE INDEX ix_sms_rate_buckets_expires_at ON public.sms_rate_buckets USING btree (expires_at)"
+    },
+    {
+      "tablename": "sms_rate_buckets",
+      "indexname": "sms_rate_buckets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX sms_rate_buckets_pkey ON public.sms_rate_buckets USING btree (key)"
+    },
+    {
+      "tablename": "todo_items",
+      "indexname": "ix_todo_items_assignee_id",
+      "indexdef": "CREATE INDEX ix_todo_items_assignee_id ON public.todo_items USING btree (assignee_id)"
+    },
+    {
+      "tablename": "todo_items",
+      "indexname": "ix_todo_items_order_id",
+      "indexdef": "CREATE INDEX ix_todo_items_order_id ON public.todo_items USING btree (order_id)"
+    },
+    {
+      "tablename": "todo_items",
+      "indexname": "todo_items_pkey",
+      "indexdef": "CREATE UNIQUE INDEX todo_items_pkey ON public.todo_items USING btree (id)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "ix_users_email",
+      "indexdef": "CREATE UNIQUE INDEX ix_users_email ON public.users USING btree (email)"
+    },
+    {
+      "tablename": "users",
+      "indexname": "users_pkey",
+      "indexdef": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+    },
+    {
+      "tablename": "wechat_code_uses",
+      "indexname": "ix_wechat_code_uses_expires_at",
+      "indexdef": "CREATE INDEX ix_wechat_code_uses_expires_at ON public.wechat_code_uses USING btree (expires_at)"
+    },
+    {
+      "tablename": "wechat_code_uses",
+      "indexname": "wechat_code_uses_pkey",
+      "indexdef": "CREATE UNIQUE INDEX wechat_code_uses_pkey ON public.wechat_code_uses USING btree (code_digest)"
+    },
+    {
+      "tablename": "wechat_identities",
+      "indexname": "uq_wechat_app_user",
+      "indexdef": "CREATE UNIQUE INDEX uq_wechat_app_user ON public.wechat_identities USING btree (appid, user_id)"
+    },
+    {
+      "tablename": "wechat_identities",
+      "indexname": "wechat_identities_pkey",
+      "indexdef": "CREATE UNIQUE INDEX wechat_identities_pkey ON public.wechat_identities USING btree (appid, openid_digest)"
+    },
+    {
+      "tablename": "wechat_phone_proofs",
+      "indexname": "ix_wechat_phone_proofs_expires_at",
+      "indexdef": "CREATE INDEX ix_wechat_phone_proofs_expires_at ON public.wechat_phone_proofs USING btree (expires_at)"
+    },
+    {
+      "tablename": "wechat_phone_proofs",
+      "indexname": "wechat_phone_proofs_pkey",
+      "indexdef": "CREATE UNIQUE INDEX wechat_phone_proofs_pkey ON public.wechat_phone_proofs USING btree (token_digest)"
+    },
+    {
+      "tablename": "wechat_rate_buckets",
+      "indexname": "ix_wechat_rate_buckets_expires_at",
+      "indexdef": "CREATE INDEX ix_wechat_rate_buckets_expires_at ON public.wechat_rate_buckets USING btree (expires_at)"
+    },
+    {
+      "tablename": "wechat_rate_buckets",
+      "indexname": "wechat_rate_buckets_pkey",
+      "indexdef": "CREATE UNIQUE INDEX wechat_rate_buckets_pkey ON public.wechat_rate_buckets USING btree (key)"
+    }
+  ]
+}

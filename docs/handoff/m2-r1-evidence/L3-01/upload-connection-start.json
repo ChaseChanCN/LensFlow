@@ -1,0 +1,8 @@
+{
+  "startedAt": "2026-11-02T08:28:51.651299+00:00",
+  "planSHA256": "9c52d56f1de81ee7eba27f5af2f53f0b4f4173866eb7e20bc2f6c3c0dbff2ccd",
+  "connectionNumber": 1,
+  "timeoutSeconds": 900,
+  "sourceSHA256": "b893e0ce2556d437ba027afea5e1a26f60eb7333979ef90916350f41a58f34ac",
+  "automaticRetry": false
+}

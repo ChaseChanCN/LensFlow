@@ -1,0 +1,176 @@
+{
+  "at": "2026-11-13T10:11:23.212712+00:00",
+  "planSHA256": "7bf3d510235a82dc2cdabf179198817f41a800c1ecda9dd322d9b3f338a37a7a",
+  "grantSHA256": "f1f10e61c39313c9e88ff1cea2bc941fdbd743a851e91e3fc449eb5c76fd41cc",
+  "maxSSHConnections": 1,
+  "maxAuthentications": 1,
+  "automaticRetry": false,
+  "remoteOperationPlan": {
+    "sourceSHA256": "5caeea6145d2bcb8b993dc443558e459d835d28002d0297474f293e2cbb1a673",
+    "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+    "dockerfileSHA256": "ceac565f5dce3480b254db58e9c6498e27f903594458050288fc78bed31a6662",
+    "releaseSHA256": "ab26c3ffa8f14a566fdb3b7d16777dfcd788693a9a174cb77a0d55f965f15a83",
+    "contextSHA256": "b970dea55e1494d40150fa7f0626da0655b9320543a42bec14e5a3e8882cf2fe",
+    "contextBytes": 1013760,
+    "inputsSHA256": "1ea730ef2c90c3ef50c412f67922136827b6e8cfa61d2bee83c226c90249561c",
+    "inputsBytes": 25935,
+    "baseImageID": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+    "hostGuard": {
+      "baseImageID": "sha256:bdeee6cf60007d1becf5b04131e75430ddc055cb239a11f0498913d9e88ae583",
+      "sourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+      "operatorSHA256": "9b78ae1b55b3ffa3ccd1fbed452b18bdb4efccdebbc96e669049172859bd2551",
+      "releaseSHA256": "664da74c643cc1f5ebeecd2134ceedd7de881bd8712a3548316832d95b742e6c",
+      "contextSHA256": "9def00bc0c5c2c2efc19383f2df56e166844e1ca802c7f9e46eb22122912a469",
+      "contextBytes": 1013760,
+      "host": "iZ7xvc6kgcbss4vkj304raZ",
+      "engineID": "12711407-d20e-43a0-817e-81d4f2a255e7",
+      "containerIDs": {
+        "api": "df95db1bf6d6bd4b105d1ebca47c5ace4229d058b79f8e7add26fead862d0ba3",
+        "proxy": "8ea3ebdae1647d5cd083fb7e3429be867536bdb6dca3d2a985de0b111ab366dd",
+        "db": "ee9a29a39194bab79e239cf5f38a7d678c18ac15e69e3f57dceec7d958ad9507"
+      },
+      "imageIDs": {
+        "api": "sha256:61dc2d95d0d3c682855bcc19687ee061065153d19088186cd0fff1231fc2e2d0",
+        "proxy": "sha256:88f52f3d58a505b7e1ad96ca6969478517bcccb58418e75a54223271a64da7df",
+        "db": "sha256:6a2e324ebe59af6031c4c1cd96c1d5072c2ebc36563d2196365e43b8297c062d"
+      },
+      "units": {
+        "nginx.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "mysqld.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "postfix.service": {
+          "MainPID": "0",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "exited"
+        },
+        "dovecot.service": {
+          "MainPID": "899",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "ssh.service": {
+          "MainPID": "1550330",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "docker.service": {
+          "MainPID": "20731",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        },
+        "containerd.service": {
+          "MainPID": "20682",
+          "LoadState": "loaded",
+          "ActiveState": "active",
+          "SubState": "running"
+        }
+      },
+      "tcpListeners": [
+        "*:1053",
+        "*:13389",
+        "*:25565",
+        "*:27735",
+        "*:3000",
+        "*:3001",
+        "*:3306",
+        "*:7000",
+        "*:7500",
+        "*:8765",
+        "*:8787",
+        "0.0.0.0:110",
+        "0.0.0.0:143",
+        "0.0.0.0:22",
+        "0.0.0.0:25",
+        "0.0.0.0:443",
+        "0.0.0.0:465",
+        "0.0.0.0:587",
+        "0.0.0.0:714",
+        "0.0.0.0:80",
+        "0.0.0.0:888",
+        "0.0.0.0:993",
+        "0.0.0.0:995",
+        "127.0.0.1:11332",
+        "127.0.0.1:11333",
+        "127.0.0.1:11334",
+        "127.0.0.1:16443",
+        "127.0.0.1:33723",
+        "127.0.0.1:47115",
+        "127.0.0.1:7890",
+        "127.0.0.1:7891",
+        "127.0.0.53%lo:53",
+        "127.0.0.54:53",
+        "[::]:110",
+        "[::]:143",
+        "[::]:22",
+        "[::]:25",
+        "[::]:465",
+        "[::]:587",
+        "[::]:993",
+        "[::]:995"
+      ],
+      "directory": "cloud-0727129dfe1b-ca3208cd",
+      "inputsSHA256": "6b6cbd84c537848fc0739427740ae9ce820daf1be16bae6e912181341943a7bd"
+    },
+    "composeLayers": [
+      {
+        "path": "/opt/lensflow-staging-v3/docker-compose.yml",
+        "sha256": "73811c036c930968cf7a0d3d8f3cb308eabf0e41103be6ab2c90f25ca9e5e05f"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02/compose.m2-r1.override.json",
+        "sha256": "e97d32c4add43efa2b0e551238c2c5a76a6a5d4cd5587b78742183701af27197"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/m2-r2-933d83ab28e1-01/compose.private-pilot.json",
+        "sha256": "653e8c93a4d8558b17d25d7d8e9317e6320b7a8d9da227614078aec44855d935"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/roadshow-589647a43224-01/compose.roadshow.private.json",
+        "sha256": "fb69e4e24aea98e7f231f2b41c19afcbe9674fc991f10e9f84f5e3178dba94e9"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/roadshow-auth-window-01/compose.auth-window.json",
+        "sha256": "50e7e176e81299ee0e31c4f760356eaceb2a611a665cfbfca6e96e41d5e0d9c6"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/roadshow-bookability-32e5191f538f-01/compose.api-patch.json",
+        "sha256": "8eafa0b7be40f60d6c332467e27a9514cd0dac4d2c527835cb9de7ae12177b04"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/cloud-0727129dfe1b-5d741b05/compose.cloud-auth-5d741b0580506080.json",
+        "sha256": "d70ce4e818ec267be89d6b3af8dba9429633e4ebbf3fb89cd076ff0bbaab50d8"
+      },
+      {
+        "path": "/opt/lensflow-staging-v3/releases/cloud-wechat-window-01/compose.wechat-window.json",
+        "sha256": "04e835e2a7868120de2ad27b3e1ca6a2f042d095526baa3b27a81bace1cb8eb8"
+      }
+    ],
+    "siteConfigSHA256": "d28ca7198a59ccbbc4844180ac191bcd7129b4fd39eccf7931ad4e15f66a5d6e",
+    "currentAPI": "df95db1bf6d6bd4b105d1ebca47c5ace4229d058b79f8e7add26fead862d0ba3",
+    "priorSourceSHA256": "0727129dfe1b0f6d3e44506bc23aa4ccf4aec56b0c7af0b9065ff15fdd493d93",
+    "owner": "s1-owned:716a8c96d9042d781b20281c7bf910815541c29f634a812b7285442b9907dd33",
+    "priorWindow": {
+      "issuedAt": "2026-11-13T03:29:39+00:00",
+      "expiresAt": "2026-11-13T07:29:39+00:00",
+      "smsUsed": 3
+    },
+    "nonce": "037081457fe50fb0",
+    "releaseDirectory": "cloud-continuous-5caeea6145d2-03708145",
+    "issuedAt": "2026-11-13T10:10:05+00:00",
+    "expiresAt": "2026-11-13T14:10:05+00:00",
+    "operationStartedAt": "2026-11-13T10:11:23.212712+00:00"
+  }
+}

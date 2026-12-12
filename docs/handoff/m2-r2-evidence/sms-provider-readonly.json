@@ -1,0 +1,49 @@
+{
+  "utc": "2026-11-02T12:39:22.081261+00:00",
+  "sendSmsCalls": 0,
+  "credentialsPrinted": false,
+  "requests": [
+    {
+      "action": "GetSmsSign",
+      "SignName": "时隙摄影工作室",
+      "result": {
+        "Code": "OK",
+        "RequestId": "01A19C45-7FBE-5A67-BD58-5B3AF566ECB4",
+        "SignName": "时隙摄影工作室",
+        "SignStatus": 1,
+        "SignTag": 2
+      }
+    },
+    {
+      "action": "GetSmsTemplate",
+      "TemplateCode": "SMS_512571445",
+      "result": {
+        "Code": "OK",
+        "RequestId": "01A19C45-8219-5757-BEAC-2927468C15A7",
+        "TemplateCode": "SMS_512571445",
+        "TemplateType": 0,
+        "TemplateStatus": 1,
+        "TemplateTag": 2,
+        "RelatedSignName": "时隙摄影工作室",
+        "templateContent": "您正在注册LensFlow平台。验证码为：${code}，如非本人操作，请忽略本短信！",
+        "singleSegmentCharacterCount": 51
+      }
+    },
+    {
+      "action": "GetSmsTemplate",
+      "TemplateCode": "SMS_512641429",
+      "result": {
+        "Code": "OK",
+        "RequestId": "01A19C45-8481-5103-809A-47CCE993CF81",
+        "TemplateCode": "SMS_512641429",
+        "TemplateType": 0,
+        "TemplateStatus": 1,
+        "TemplateTag": 2,
+        "RelatedSignName": "珠海市香洲区时隙摄影",
+        "templateContent": "您正在登录LensFlow平台。验证码为：${code}，5分钟内有效，请勿泄露！",
+        "singleSegmentCharacterCount": 49
+      }
+    }
+  ],
+  "status": "PROVIDER_METADATA_VERIFIED"
+}

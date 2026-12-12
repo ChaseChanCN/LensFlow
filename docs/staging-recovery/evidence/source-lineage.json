@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "deployedBeforeReboot": {
+    "sourceSHA": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+    "ok": true,
+    "status": "HISTORICAL_PRE_REBOOT_ONLY",
+    "currentRuntimeVerified": false,
+    "inheritsHistoricalVerification": false
+  },
+  "laterS1Candidate": {
+    "sourceSHA": "97d8bbc3b45cafa1ae0c109805b7bf77454d0c5de512e2f9e8f369352aee03e5",
+    "ok": true,
+    "status": "LOCAL_PATCH_CANDIDATE_NOT_DEPLOYED",
+    "built": false,
+    "deployed": false,
+    "inheritsHistoricalVerification": false
+  },
+  "currentRemoteSource": "NOT_VERIFIED",
+  "currentRuntimeClaimAllowed": false
+}

@@ -1,0 +1,59 @@
+{
+  "head": "02eeb17bf3e7c35be9486bf84e0d854098450e81",
+  "files": [
+    {
+      "path": "backend/app/api/v1/bookings.py",
+      "before_sha256": "3613a499e81da4a3cebb14d663a3ff3e83641744c946611aff969354fcd7c8d1",
+      "after_sha256": "d6d28c32cc226502efde990130ca627b2da8dc86b1fccf31e08458854bea31c2",
+      "changed": true
+    },
+    {
+      "path": "backend/app/api/v1/customer.py",
+      "before_sha256": "61ae3b26208b5f15bbd957ef8f359c625fed758202acab2ed4d2401bc1193b8d",
+      "after_sha256": "2af4c29fd1c5d4e19e0a233e5cf56e731a68feecbc10764caa6b61b1019cf623",
+      "changed": true
+    },
+    {
+      "path": "backend/app/api/v1/customer_services.py",
+      "before_sha256": "8cbde24d8241ff7fbd090f5a2dd4c443f63c6ed7f246f2400fa8d9020c528220",
+      "after_sha256": "24d6c47a23236b542491fad89a3c2b8029e60ddbd734dfcf1285121c4c39b180",
+      "changed": true
+    },
+    {
+      "path": "backend/app/schemas/retouch.py",
+      "before_sha256": "cf69aa25707f0f59f8613bc35ca50fbf0bafb24be2317b27bc10cbc0137f0af4",
+      "after_sha256": "271db44bd7a3de5916c6b63b1b7f319b96b08e23dac059e57126bedfd602383c",
+      "changed": true
+    },
+    {
+      "path": "backend/app/services/customer_service_orders.py",
+      "before_sha256": "3abf852cbd509c8107b646de1a53ea6212f54b079c7dbfb401a9d0aacde133cb",
+      "after_sha256": "4b430a4b321797ba283fbc1a2446061fd6343fe26e44fb8c62288ade00c0c4c8",
+      "changed": true
+    },
+    {
+      "path": "backend/app/services/customer_workflow.py",
+      "before_sha256": "ccd7920a1e85a3564905a5d145fba25fb30443f9aadd191b9f384d71ff264f8c",
+      "after_sha256": "cb9135353242b30224ef2f25c00c2da07051b52501703f3513c76ce3d6d94ff5",
+      "changed": true
+    },
+    {
+      "path": "backend/app/services/retouch_review.py",
+      "before_sha256": "9ae9669ad374cbc833c15fba54aea928e0ddb876b03a066161e1a495c6f799f4",
+      "after_sha256": "a9beee2226e5ac6c60672a7d8511d444086ebe740c9dc3192923925574788497",
+      "changed": true
+    },
+    {
+      "path": "backend/tests/test_unified_orders.py",
+      "before_sha256": "a21a7e2a0045d8e93a6a373156f29702615ea6f80b490c45d29be54d3cbea00f",
+      "after_sha256": "1f1c0dccf7806d0e65824395c7ad899cb0cdf59661ab20dd4eff88497a03a569",
+      "changed": true
+    },
+    {
+      "path": "backend/tests/postgres/test_unified_orders.py",
+      "before_sha256": null,
+      "after_sha256": "2c43a24bdd977cfe924641211c348746d9fac8d739807872d67868e6d1f883fb",
+      "changed": true
+    }
+  ]
+}

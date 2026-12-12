@@ -1,0 +1,38 @@
+{
+  "records": [
+    {
+      "command": [
+        "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "pytest",
+        "scripts/staging/tests",
+        "scripts/staging_recovery/tests",
+        "scripts/staging_recovery/r2/tests",
+        "scripts/staging_rollback/tests",
+        "scripts/staging_v2/tests",
+        "-q"
+      ],
+      "exitCode": 4,
+      "seconds": 0.813,
+      "log": "docs/staging-build/batches/docker-ready-20261024-01/evidence/security-regression-final.log"
+    },
+    {
+      "command": [
+        "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/staging_v2/build_release.py",
+        "scripts/staging_v2/image_archive.py",
+        "scripts/staging_v2/tests/test_build_supply_chain.py",
+        "scripts/staging_v2/verify_runtime_config.py",
+        "scripts/staging_v2/container_e2e.py",
+        "scripts/staging_v2/local_runtime.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.594,
+      "log": "docs/staging-build/batches/docker-ready-20261024-01/evidence/lint-final.log"
+    }
+  ],
+  "realNetworkOrSMSUsed": false
+}

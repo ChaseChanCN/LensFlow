@@ -1,0 +1,220 @@
+{
+  "captured_at": "2026-10-21T13:26:47.755085+00:00",
+  "files": [
+    {
+      "file": "client-contract.md",
+      "bytes": 8388,
+      "sha256": "28cedad7f56527176c4db0daf101970b678aa8015cbad3857c4afa11908d65b0"
+    },
+    {
+      "file": "delivery-report.md",
+      "bytes": 5008,
+      "sha256": "b46f30165f626f25e7e30be890b9900fe2a843aecfd7243322b01770977bb16a"
+    },
+    {
+      "file": "evidence/changed-files.json",
+      "bytes": 3186,
+      "sha256": "269ef38a2fdc9b8f7d25a8587cb8825de4e3c2d157b26c72c4f9a41a61df8ac3"
+    },
+    {
+      "file": "evidence/clock-regression.log",
+      "bytes": 658,
+      "sha256": "43847deb45253c4a7d320c1958e35ccec51a89dccc615ffcc635000114a40791"
+    },
+    {
+      "file": "evidence/clock-regression.xml",
+      "bytes": 1249,
+      "sha256": "5d9c8b24057fc8e9aa46867d95d37dc744dd434e7827a11467ec9a9738ffad9e"
+    },
+    {
+      "file": "evidence/contract-provenance.json",
+      "bytes": 1543,
+      "sha256": "c658a6befeeb328c382b8d72e8e6a4887b2ad3496dfc802cf206be52f5b2ffd7"
+    },
+    {
+      "file": "evidence/final-test-provenance.json",
+      "bytes": 173098,
+      "sha256": "562163c632559506bdab1b5870e22e26c5cf815ec705e19e2a6a8310e3551675"
+    },
+    {
+      "file": "evidence/full-shard-0.log",
+      "bytes": 259901,
+      "sha256": "99d57db1b6edb936b43ba58a5f0af890b49ba28d1b1b991995e6345b80546d72"
+    },
+    {
+      "file": "evidence/full-shard-0.xml",
+      "bytes": 540270,
+      "sha256": "237f03599e27caa7a1c2767823033da807fd84fffcdbee15bcd4e535e3d7f494"
+    },
+    {
+      "file": "evidence/full-shard-1.log",
+      "bytes": 1813,
+      "sha256": "15b46b8e291959fff8b0e12daaed9062a771b206e676a15709c9066ada3740e1"
+    },
+    {
+      "file": "evidence/full-shard-1.xml",
+      "bytes": 26982,
+      "sha256": "31fd77664d06103895df7dd7294bebd304f6ed58eb5dbf5f5c79841f8093b5c4"
+    },
+    {
+      "file": "evidence/full-shard-2.log",
+      "bytes": 1630,
+      "sha256": "24ef2f841fef1fad784c8406d5930c762270ac30e69fb7cc4463958046b71f10"
+    },
+    {
+      "file": "evidence/full-shard-2.xml",
+      "bytes": 26670,
+      "sha256": "4c6ac1707f486e3ecbe5fd2c9c95bf1989d60ce2bcfefa270a1a032afe8fa447"
+    },
+    {
+      "file": "evidence/full-tests-initial-failure.log",
+      "bytes": 2764,
+      "sha256": "915b5f65c82ef158319a0cc56133d7e51fd00549fec86aa51d422c90f6bfae8b"
+    },
+    {
+      "file": "evidence/full-tests-initial-failure.xml",
+      "bytes": 149525,
+      "sha256": "25c23ffb6c3f2dcc312bd3c3133c230a5f8bdc9aef0972a4d6dbc975bd9570bb"
+    },
+    {
+      "file": "evidence/full-tests-parallel-fixture-failure.log",
+      "bytes": 263415,
+      "sha256": "3b7bc36b7995579f3ca4a1c9d596cf1a0259951b01ccac28441247d914687d78"
+    },
+    {
+      "file": "evidence/full-tests-parallel-fixture-failure.xml",
+      "bytes": 593738,
+      "sha256": "985890c0da732e39f671855d0f2e7eeea53b5ba4305620900b8d5c54ff7705b6"
+    },
+    {
+      "file": "evidence/full-tests.log",
+      "bytes": 350,
+      "sha256": "af14a95a6fd07b71b53f5076fb27b0f27bd957b75c62eeec933ca2e69db58df2"
+    },
+    {
+      "file": "evidence/full-tests.xml",
+      "bytes": 149044,
+      "sha256": "1b7b1ef122ac726330d7f29f4c751ae07e0dfd8974ae22269499e45053ee8786"
+    },
+    {
+      "file": "evidence/official-code2session.html",
+      "bytes": 192004,
+      "sha256": "01376138f89650ec92bacbd51ed88a1db1de56c2eae8d4cee95a2cc3c09e0889"
+    },
+    {
+      "file": "evidence/official-code2session.txt",
+      "bytes": 41028,
+      "sha256": "0d3db263ea337803091fa8b203e4b865971b6480cea1c8ea2f696808119a36d7"
+    },
+    {
+      "file": "evidence/official-getPhoneNumber.html",
+      "bytes": 145852,
+      "sha256": "0df625157e082ccd5baf5499cc89398b2001239a096a8fcdbef3d256b97a6530"
+    },
+    {
+      "file": "evidence/official-getPhoneNumber.txt",
+      "bytes": 34299,
+      "sha256": "623803bbf06fc61cd1a0debe5e200536ea0a4aa7d0cc6e59f316cc90afe885c8"
+    },
+    {
+      "file": "evidence/official-getuserphonenumber.html",
+      "bytes": 194668,
+      "sha256": "68fe9f4d0f5e9b19bb9493aa5b058c88b44a3a4fcead1170b073db35cf2c96cc"
+    },
+    {
+      "file": "evidence/official-getuserphonenumber.txt",
+      "bytes": 41857,
+      "sha256": "ce5a126e401a655f59395ef5be5b05f259699e55047bbbe481f0392eaeaa33bb"
+    },
+    {
+      "file": "evidence/official-stable-token.html",
+      "bytes": 200114,
+      "sha256": "5522ab8b9d6712b3898499bc43cbd4816e05fc3e9e78d6124ccb2a9a6bae67a6"
+    },
+    {
+      "file": "evidence/official-stable-token.txt",
+      "bytes": 44142,
+      "sha256": "84251264ca4fd22638dfa8619c51be38d2c79ca1e51b4bfca6a6dc224bd6e0a6"
+    },
+    {
+      "file": "evidence/parallel-run-initial-fixture-failure.json",
+      "bytes": 2139,
+      "sha256": "f9ed564684cd464cd7574fb9b227c09f0859bce1edcbcc4ec9f8513d0f855616"
+    },
+    {
+      "file": "evidence/parallel-run.json",
+      "bytes": 2139,
+      "sha256": "f9ed564684cd464cd7574fb9b227c09f0859bce1edcbcc4ec9f8513d0f855616"
+    },
+    {
+      "file": "evidence/parallel-runner-initial.py.txt",
+      "bytes": 4540,
+      "sha256": "5747f2574648bb93835dd0c1636d0f13d27b49a6458aad605476662a11585e67"
+    },
+    {
+      "file": "evidence/postgres-fixtures-rerun.log",
+      "bytes": 820,
+      "sha256": "c35b8b39a90e8c33c4fe19dc36e7d13b7bed0501c0cf086ba2cfa8501476c897"
+    },
+    {
+      "file": "evidence/postgres-fixtures-rerun.xml",
+      "bytes": 68310,
+      "sha256": "a9ad9596dbed02546312a2e66038051a2a5ee0da4fc2fbd271619137c820626a"
+    },
+    {
+      "file": "evidence/postgres-migration.log",
+      "bytes": 344,
+      "sha256": "c090bf61c980adb1498560e0aef1a1461894aa4dd9be562eae628fca27e6cd69"
+    },
+    {
+      "file": "evidence/postgres-migration.sql",
+      "bytes": 2213,
+      "sha256": "18c10099339c56c07f1bd3824b29de448a0104678c89a89ac376cb48b4c90274"
+    },
+    {
+      "file": "evidence/protected-workspaces.json",
+      "bytes": 318,
+      "sha256": "6fd7b30fe1d4ccd6a275aa57a9aec436da3953dbb384934453cddc687870b18f"
+    },
+    {
+      "file": "evidence/ruff-new-files.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "evidence/test-summary.json",
+      "bytes": 489,
+      "sha256": "0b54849bfb4dac44fad77addaca86ef347408802e9bb4782320e54e814ad0a02"
+    },
+    {
+      "file": "evidence/wechat-tests.log",
+      "bytes": 1430,
+      "sha256": "1dd6a9b95b8df1442f249d527c02c655c1af983e180771c381636338e2921a26"
+    },
+    {
+      "file": "evidence/wechat-tests.xml",
+      "bytes": 8010,
+      "sha256": "591b062da0c326b768af9e5509479f06feb05611e5b5e24ccd5ed0a7514469d4"
+    },
+    {
+      "file": "evidence/workspace-after.json",
+      "bytes": 91386,
+      "sha256": "068420b41a0284777371df7265b2840325d1bf98fa909a0365b718fe9d916a26"
+    },
+    {
+      "file": "evidence/workspace-before.json",
+      "bytes": 89575,
+      "sha256": "3582699205bc4acafb0d047d08951352c3384ee3e94fae63ae6041120f364822"
+    },
+    {
+      "file": "openapi.json",
+      "bytes": 223659,
+      "sha256": "45f32873ba31727902261357bb875dfea38554d62be40a83bd5652b94c56c5ed"
+    },
+    {
+      "file": "security-and-recovery.md",
+      "bytes": 6253,
+      "sha256": "9b5efb11fac3661dc5a1aae346d9317094c245e604413f151ea7c8053eb94ea5"
+    }
+  ]
+}

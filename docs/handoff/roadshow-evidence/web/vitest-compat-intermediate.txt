@@ -1,0 +1,378 @@
+
+ RUN  v5.0.4 C:/Users/Chase/Desktop/LensFlow/frontend
+
+Not implemented: HTMLCanvasElement's getContext() method: without installing the canvas npm package
+··································x···························x·············
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pages/photographer/DashboardPage.test.tsx > DashboardPage > recovers orders from a failed request without hiding usable bookings
+Error: expect(element).toBeEnabled()
+
+Received element is not enabled:
+  <button
+  aria-label="确认预约 #5"
+  class="relative inline-flex items-center justify-center font-medium transition-all duration-[var(--duration-fast)] ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong bg-info-bg text-info-label hover:text-action-primary-pressed active:text-action-primary-pressed px-4 py-2.5 text-sm rounded-control  "
+  data-ui-button="tinted"
+  data-ui-density="compact"
+  disabled=""
+  type="button"
+/>
+ ❯ src/pages/photographer/DashboardPage.test.tsx:86:61
+     84|     const { user } = setup()
+     85|     const error = await screen.findByRole('alert')
+     86|     expect(screen.getByRole('button', { name: '确认预约 #5' })).toBeEnable…
+       |                                                             ^
+     87|     await user.click(within(error).getByRole('button', { name: '重试' }))
+     88|     expect(await screen.findByRole('link', { name: '查看分析' })).toHaveAt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/pages/photographer/OrdersPage.test.tsx > OrdersPage > uses the dashboard route and logs out
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "登录目标"
+
+Here are the accessible roles:
+
+  button:
+
+  Name "后退":
+  <button />
+
+  Name "前进":
+  <button />
+
+  Name "切换浅色模式":
+  <button
+    aria-label="切换浅色模式"
+    class="material-theme-toggle"
+    title="切换浅色模式"
+    type="button"
+  />
+
+  Name "退出":
+  <button
+    aria-busy="true"
+    class="ml-1 rounded-full px-3.5 py-1.5 text-body-sm font-medium text-label-muted transition-colors duration-[var(--duration-fast)] hover:text-label active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong"
+    disabled=""
+    type="button"
+  />
+
+  Name "全部":
+  <button
+    aria-pressed="true"
+    class="relative inline-flex items-center justify-center font-medium transition-all duration-[var(--duration-fast)] ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-action-primary-strong hover:text-action-primary-pressed active:text-action-primary-pressed px-4 py-2.5 text-sm rounded-control  "
+    data-ui-button="plain"
+    data-ui-density="compact"
+    type="button"
+  />
+
+  Name "进行中":
+  <button
+    aria-pressed="false"
+    class="relative inline-flex items-center justify-center font-medium transition-all duration-[var(--duration-fast)] ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-action-primary-strong hover:text-action-primary-pressed active:text-action-primary-pressed px-4 py-2.5 text-sm rounded-control  "
+    data-ui-button="plain"
+    data-ui-density="compact"
+    type="button"
+  />
+
+  Name "待交付":
+  <button
+    aria-pressed="false"
+    class="relative inline-flex items-center justify-center font-medium transition-all duration-[var(--duration-fast)] ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-action-primary-strong hover:text-action-primary-pressed active:text-action-primary-pressed px-4 py-2.5 text-sm rounded-control  "
+    data-ui-button="plain"
+    data-ui-density="compact"
+    type="button"
+  />
+
+  Name "已结束":
+  <button
+    aria-pressed="false"
+    class="relative inline-flex items-center justify-center font-medium transition-all duration-[var(--duration-fast)] ease-[var(--ease-out)] active:scale-[0.97] motion-reduce:active:scale-100 disabled:opacity-40 disabled:pointer-events-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-action-primary-strong hover:text-action-primary-pressed active:text-action-primary-pressed px-4 py-2.5 text-sm rounded-control  "
+    data-ui-button="plain"
+    data-ui-density="compact"
+    type="button"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "主导航":
+  <nav
+    aria-label="主导航"
+    class="sticky top-0 z-20 border-b border-separator bg-system-bg/70 backdrop-blur-xl"
+  />
+
+  --------------------------------------------------
+  link:
+
+  Name "LensFlow":
+  <a
+    class="text-base font-semibold tracking-tight text-label"
+    data-discover="true"
+    href="/dashboard"
+  />
+
+  Name "工作台":
+  <a
+    class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+    data-discover="true"
+    href="/dashboard"
+  />
+
+  Name "预约":
+  <a
+    class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+    data-discover="true"
+    href="/bookings"
+  />
+
+  Name "订单":
+  <a
+    aria-current="page"
+    class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong bg-action-primary-strong text-white"
+    data-discover="true"
+    href="/orders"
+  />
+
+  Name "交付库":
+  <a
+    class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+    data-discover="true"
+    href="/delivery-library"
+  />
+
+  Name "公司":
+  <a
+    class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+    data-discover="true"
+    href="/company/status"
+  />
+
+  Name "管理预约":
+  <a
+    class="workspace-secondary-link"
+    data-discover="true"
+    href="/bookings"
+  />
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  <main
+    class="mx-auto w-full max-w-5xl flex-1 py-2"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header
+    class="workspace-page-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "订单":
+  <h1 />
+
+  Name "暂无订单":
+  <h2
+    class="text-heading-sm font-semibold text-label"
+    id="_r_3_"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="max-w-content-sm text-body-sm text-label-muted"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "订单阶段筛选":
+  <div
+    aria-label="订单阶段筛选"
+    class="workspace-order-filters"
+    role="group"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "暂无订单":
+  <section
+    aria-labelledby="_r_3_"
+    class="flex flex-col items-center gap-3 px-6 py-12 text-center"
+  />
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "":
+  <footer
+    class="material-workspace-footer"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <button>
+      后退
+    </button>
+    <button>
+      前进
+    </button>
+    <div
+      class="lf-material"
+      data-theme="dark"
+    >
+      <div
+        class="workspace-shell flex min-h-screen flex-col bg-system-bg-grouped material-layout"
+      >
+        <nav
+          aria-label="主导航"
+          class="sticky top-0 z-20 border-b border-separator bg-system-bg/70 backdrop-blur-xl"
+        >
+          <div
+            class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-2.5"
+          >
+            <a
+              class="text-base font-semibold tracking-tight text-label"
+              data-discover="true"
+              href="/dashboard"
+            >
+              <span
+                aria-hidden="true"
+                class="material-logo-symbol"
+              >
+                ◉
+              </span>
+              LensFlow
+              <span
+                aria-hidden="true"
+                class="material-nav-caption"
+              >
+                /   CREATIVE WORKSPACE
+              </span>
+            </a>
+            <div
+              class="flex flex-wrap items-center gap-1"
+            >
+              <button
+                aria-label="切换浅色模式"
+                class="material-theme-toggle"
+                title="切换浅色模式"
+                type="button"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="20"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-width="1.5"
+                  viewBox="0 0 24 24"
+                  width="20"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                  />
+                  <path
+                    d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"
+                  />
+                </svg>
+              </button>
+              <a
+                class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+                data-discover="true"
+                href="/dashboard"
+              >
+                工作台
+              </a>
+              <a
+                class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+                data-discover="true"
+                href="/bookings"
+              >
+                预约
+              </a>
+              <a
+                aria-current="page"
+                class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong bg-action-primary-strong text-white"
+                data-discover="true"
+                href="/orders"
+              >
+                订单
+              </a>
+              <a
+                class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+                data-discover="true"
+                href="/delivery-library"
+              >
+                交付库
+              </a>
+              <a
+                class="rounded-full px-3.5 py-1.5 text-body-sm font-medium transition-colors duration-[var(--duration-fast)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong text-label-muted hover:bg-system-fill hover:text-label"
+                data-discover="true"
+                href="/company/status"
+              >
+                公司
+              </a>
+              <button
+                aria-busy="true"
+                class="ml-1 rounded-full px-3.5 py-1.5 text-body-sm font-medium text-label-muted transition-colors duration-[var(--duration-fast)] hover:text-label active:scale-95 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action-primary-strong"
+                disabled=""
+                type="button"
+              >
+                退出
+              </button>
+            </div>
+          </div>
+        </nav>
+        <main
+          class="mx-auto w-full max-w-5xl flex-1 py-2"
+        >
+          <div
+            class="workspace-redesign-page workspace-orders-page"
+          >
+            <header
+              class="workspace-page-header"
+            >
+              <div
+                class="workspace...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/pages/photographer/OrdersPage.test.tsx:66:19
+     64|     expect(screen.getByRole('link', { name: '订单' })).toHaveAttribute('…
+     65|     await user.click(screen.getByRole('button', { name: '退出' }))
+     66|     expect(screen.getByRole('heading', { name: '登录目标' })).toBeInTheDoc…
+       |                   ^
+     67|     expect(useAuthStore.getState().isAuthenticated).toBe(false)
+     68|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 74 passed (76)
+   Start at  10:45:58
+   Duration  25.84s (tests 44%, environment 34%, import 11%, setup 8%, transform 2%)
+
+Environment  jsdom was created 6 times · 8.51s total, 34% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+

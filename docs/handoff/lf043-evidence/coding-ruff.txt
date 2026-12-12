@@ -1,0 +1,7 @@
+Command: ruff check --no-cache <8 LF043 coding files>
+backend\app\api\v1\bookings.py:71:101: E501 Line too long (120 > 100)
+Found 1 error.
+Exit: 1
+Command: ruff check --no-cache --extend-ignore E501 <8 LF043 coding files>
+All checks passed!
+Exit: 0

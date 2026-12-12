@@ -1,0 +1,39 @@
+{
+  "scope": "Real user-operated Web browser through local HTTPS proxy",
+  "expectedUserId": 5,
+  "expiresAt": "2026-11-02T17:39:37.542375+00:00",
+  "tokenPersisted": false,
+  "otpRequestBodiesRead": false,
+  "events": [
+    {
+      "utc": "2026-11-02T14:44:40.133Z",
+      "event": "SMS_SUBMISSION",
+      "status": 202,
+      "accepted": true
+    },
+    {
+      "utc": "2026-11-02T14:45:07.186Z",
+      "event": "REAL_CLIENT_LOGIN",
+      "status": 200,
+      "userId": 5,
+      "role": "client",
+      "sessionId": "0e0cee22-4389-4580-96f5-f8ea9f1a2c09"
+    },
+    {
+      "utc": "2026-11-02T14:45:07.343Z",
+      "event": "OWN_BOOKINGS_READ",
+      "status": 200,
+      "userId": 5,
+      "bookingIds": [
+        2
+      ]
+    },
+    {
+      "utc": "2026-11-02T14:45:07.353Z",
+      "event": "OWN_ORDERS_READ",
+      "status": 200,
+      "userId": 5,
+      "orderIds": []
+    }
+  ]
+}

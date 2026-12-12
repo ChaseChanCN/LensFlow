@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "scope": "loopback diagnostic only; not WeChat/device/network approval",
+  "results": [
+    {
+      "path": "/303",
+      "status": 303,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": true
+    },
+    {
+      "path": "/307",
+      "status": 307,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": true
+    },
+    {
+      "path": "/308",
+      "status": 308,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": true
+    },
+    {
+      "path": "/aborted-connection",
+      "errorType": "RemoteProtocolError"
+    },
+    {
+      "path": "/cross-origin302",
+      "status": 302,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": true
+    },
+    {
+      "path": "/direct200",
+      "status": 200,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": false
+    },
+    {
+      "path": "/invalid-location",
+      "status": 302,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": true
+    },
+    {
+      "path": "/large-content",
+      "status": 200,
+      "bytes": 16777215,
+      "sha256": "7af322fe3b6abea6e66d58836aeaaac5b208707443d4919629c84adc3e59c5ea",
+      "redirectObserved": false
+    },
+    {
+      "path": "/multi-hop",
+      "status": 302,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": true
+    },
+    {
+      "path": "/same-origin302",
+      "status": 302,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": true
+    },
+    {
+      "path": "/slow-response",
+      "status": 200,
+      "bytes": 636,
+      "sha256": "aa9c5a9563f87d1911702ae3a85d8b1a9e354eae3fc2b5e09e9c8983f1017f5e",
+      "redirectObserved": false
+    }
+  ],
+  "hits": [
+    {
+      "path": "/303",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/307",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/308",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/aborted-connection",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/cross-origin302",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/direct200",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/invalid-location",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/large-content",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/multi-hop",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/same-origin302",
+      "hasAuthorization": true,
+      "queryPresent": false
+    },
+    {
+      "path": "/slow-response",
+      "hasAuthorization": true,
+      "queryPresent": false
+    }
+  ],
+  "dbAccess": false,
+  "credentialsUsed": false
+}

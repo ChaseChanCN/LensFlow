@@ -1,0 +1,43 @@
+{
+  "at": "2026-11-11T12:27:05.550680+00:00",
+  "layer": "REAL_PUBLIC_BROWSER_HOLDER_AUTHENTICATION",
+  "sourceRevision": "f3c4a7b9d10e",
+  "administrator": {
+    "phone": "158****2836",
+    "holderPasswordLogin": "VERIFIED",
+    "platformRoute": "https://lensflow.icu/platform/companies",
+    "realCompanyList": "VERIFIED",
+    "wholePageSessionRestore": "VERIFIED",
+    "normalLogout": "OBSERVED_NO_REVOCATION_WARNING",
+    "protectedRouteAfterLogout": "REDIRECTED_TO_LOGIN",
+    "passwordRelogin": "VERIFIED",
+    "sameToken401DirectPublicReplay": "NOT_VERIFIED",
+    "currentUIDVisibleInUI": false,
+    "uidFromSeparateGrantEvidence": 5
+  },
+  "companyAdministrator": {
+    "phone": "134****2836",
+    "realSmsLogin": "VERIFIED",
+    "holderOTPConsumed": "VERIFIED",
+    "dashboard": "https://lensflow.icu/dashboard",
+    "company": "\u65f6\u9699\u6444\u5f71\u5de5\u4f5c\u5ba4",
+    "memberUIDVisible": 6,
+    "membershipRole": "company_admin",
+    "membershipStatus": "active",
+    "photographerCapabilityVisible": false,
+    "bookabilityVisible": false,
+    "capabilitySwitchesChangedByAgent": false,
+    "initialPasswordHolderSubmission": "VERIFIED",
+    "passwordFormCleared": "VERIFIED",
+    "passwordLogin": "AWAITING_HOLDER"
+  },
+  "smsBudget": {
+    "originalTaskLimit": 6,
+    "priorPreparationObserved": 1,
+    "currentPilotLimit": 5,
+    "currentPilotObserved": 2,
+    "remainingMaximum": 3
+  },
+  "credentialsInEvidence": false,
+  "serverWritesThisTurn": "Only normal authenticated SMS consumption, first-password submission by holder, and session logout; no SSH/config/migration/redeployment"
+}

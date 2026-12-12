@@ -1,0 +1,9 @@
+{
+  "combinedRelated": "131 passed,1 skipped in8.59s before localCRLF/entry parser correction",
+  "finalEntryAndDriver": "14 passed in1.00s after correction",
+  "ruff": "passed",
+  "skipped": "OS symlink creation privilege unavailable",
+  "remoteExecutedDuringTests": false,
+  "imageRebuilt": false,
+  "archiveRewritten": false
+}

@@ -1,0 +1,17 @@
+{
+  "at": "2026-11-10T13:51:32.657507+00:00",
+  "operation": "send",
+  "result": {
+    "ok": true,
+    "data": {
+      "sent": true,
+      "delivery": "provider_accepted",
+      "maxSMS": 1
+    }
+  },
+  "counts": {
+    "status": 2,
+    "send": 1,
+    "initialize": 0
+  }
+}

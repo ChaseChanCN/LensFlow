@@ -1,0 +1,19 @@
+{
+  "status": "VERIFIED_PROXY_HTTP_AND_LOCAL_TLS",
+  "sourceSHA": "b700feeb54532f91d536d6b6cf032e33fa47e0685fef8bf57aea957cfd037305",
+  "businessRequests": 53,
+  "observedRedirects": 0,
+  "tlsVerification": "explicit CA, DNS/IP SAN verification; not verify=False",
+  "certificateScope": "LOCAL_TLS_ONLY, two-day development certificate; not public trust",
+  "hostAndBudgetProbes": {
+    "status": "NOT_VERIFIED"
+  },
+  "failures": [
+    "readonly Nginx temp paths",
+    "readonly sibling thumbnail cache",
+    "duplicate nosniff",
+    "bind-mounted config not reloaded until source label changed",
+    "internal-only proxy did not publish host ports"
+  ],
+  "publicHTTPS": "BLOCKED"
+}

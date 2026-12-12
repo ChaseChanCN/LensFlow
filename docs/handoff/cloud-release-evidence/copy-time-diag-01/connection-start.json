@@ -1,0 +1,11 @@
+{
+  "startedAt": "2026-11-11T04:49:19.238670+00:00",
+  "planSHA256": "14592506a4ce2cdac614cd8d0441f9d164a7e011902a7fd8d113bd43181ef5e7",
+  "grantSHA256": "7f2805474aa31636ffa1c2285c2ab7de13676d87d374090cfcef98f65e6ccff6",
+  "connectionNumber": 1,
+  "maxAuthentications": 1,
+  "clientTimeoutSeconds": 180,
+  "remoteTimeoutSeconds": 60,
+  "automaticRetry": false,
+  "remoteStateWrites": 0
+}

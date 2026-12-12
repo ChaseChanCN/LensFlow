@@ -1,0 +1,12 @@
+{
+  "status": "NOT_VERIFIED",
+  "apiDeployed": false,
+  "webPublished": false,
+  "sourceMigrated": false,
+  "sourcePromoted": false,
+  "automaticRollback": false,
+  "reason": "SWITCH_EXISTING_BOUNDARY_CHANGED",
+  "connectionClosed": true,
+  "at": "2026-11-11T11:27:21.047616+00:00",
+  "planSHA256": "6b1bf00fb81ee4cb8d2e74f54890b55c01bb158f9fbd65c01f265e7720dd3e36"
+}

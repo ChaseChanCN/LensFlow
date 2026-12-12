@@ -1,0 +1,12 @@
+{
+  "approved": true,
+  "scopeSHA256": "a8a992e89c6da6e06824d29d9ed4af01aeb870146b026d261ac5566f172b80f3",
+  "issuedAt": "2026-11-03T11:45:16.182288+00:00",
+  "expiresAt": "2026-11-03T15:40:16.182288+00:00",
+  "maxSSHConnections": 1,
+  "automaticRetry": false,
+  "approvalSource": "USER_EXPLICIT_BOOKABILITY_PATCH_01",
+  "authWindowExtended": false,
+  "providerCallsAuthorized": 0,
+  "businessWritesAuthorized": false
+}

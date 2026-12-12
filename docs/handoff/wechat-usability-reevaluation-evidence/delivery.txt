@@ -1,0 +1,4 @@
+OBSERVED large file: card reports download available before press; +1 byte over limit is rejected before fetching bytes.
+OBSERVED ZIP: downloaded to temporary storage; no save action; hide removes the file.
+OBSERVED simultaneous save: second file still renders a save action; tap while first is exporting returns without progress or feedback.
+OBSERVED failed re-verification: warning appears but earlier card remains fresh with preview and download availability.

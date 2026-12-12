@@ -1,0 +1,27 @@
+{
+  "status": "UPLOAD_VERIFIED",
+  "stage": "upload",
+  "automaticRetry": false,
+  "sshExitCode": 0,
+  "events": [
+    {
+      "event": "READY_FOR_APPROVED_PACKET",
+      "stage": "upload"
+    },
+    {
+      "event": "READY_FOR_UPLOAD",
+      "availableMemoryBytes": 13971386368,
+      "availableDiskBytes": 45981085696
+    },
+    {
+      "event": "UPLOAD_VERIFIED",
+      "sourceSHA256": "589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+      "releaseDirectory": "/opt/lensflow-staging-v3/releases/roadshow-589647a43224-01",
+      "imageImported": false,
+      "apiStopped": false,
+      "migrationExecuted": false
+    }
+  ],
+  "sendErrors": [],
+  "connectionClosed": true
+}

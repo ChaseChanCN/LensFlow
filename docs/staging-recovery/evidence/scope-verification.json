@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "violations": [],
+  "backendBusinessRulesChanged": false,
+  "historicalEvidenceChanged": false,
+  "headBranchIndexWorktreesUnchanged": true,
+  "generatedAfterSnapshot": [
+    "docs/staging-recovery/evidence/workspace-after.json",
+    "docs/staging-recovery/evidence/protected-roots.json",
+    "docs/staging-recovery/evidence/changed-files.json",
+    "docs/staging-recovery/evidence/scope-verification.json",
+    "docs/staging-recovery/evidence/evidence-sha256.json"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "status": "LOCAL_API_ONLY_RELEASE_PACKAGE_VERIFIED",
+  "path": "artifacts/m2-r1/20261102-032802-454afae5932b/lensflow-m2-r1-release.tar",
+  "sha256": "9faa677bd14ee73dccfedf9a83945c5032a11027480c9f0e8145254d9d708523",
+  "bytes": 165529600,
+  "sourceSHA256": "454afae5932b7da529c138672dacbbeb83b9946252b9ca964feccfc0ddccef33",
+  "files": [
+    {
+      "path": "compose.m2-r1.override.json",
+      "bytes": 1030,
+      "sha256": "e97d32c4add43efa2b0e551238c2c5a76a6a5d4cd5587b78742183701af27197"
+    },
+    {
+      "path": "evidence/backend-candidate-full-regression.log",
+      "bytes": 15682,
+      "sha256": "8361aebc32d2663df7b5aa99d4c313b7c8dec61dc505dd70940ab5e63de3a055"
+    },
+    {
+      "path": "evidence/browser-execution-probe.json",
+      "bytes": 185,
+      "sha256": "e7331bc61fcea977b40b9433cf42b104bdf70518ef7a0929bdbc0b678f79fe7b"
+    },
+    {
+      "path": "evidence/image-auth-smoke.json",
+      "bytes": 483,
+      "sha256": "e8479e2915bffc010b855cdb864848ab007a3abcb712e4a2b040a91d1a7d720c"
+    },
+    {
+      "path": "evidence/platform-readiness.json",
+      "bytes": 1712,
+      "sha256": "5118cf92f45ed2e40ff0aa56aed6eea0c5a0c5290b7d43b7337ca7a235174914"
+    },
+    {
+      "path": "evidence/postgres16-result.json",
+      "bytes": 7404,
+      "sha256": "a74c2bd09ab0123305f16fab2bff3003db65e2fed5224c1e4234b84238532aa5"
+    },
+    {
+      "path": "evidence/staging-profile-tests-final.log",
+      "bytes": 645,
+      "sha256": "acba311ce213a634353bbba1f6fb3e694b306b41c7a31a2aae7b6f066b2f711a"
+    },
+    {
+      "path": "lensflow-m2-api.docker.tar",
+      "bytes": 165440000,
+      "sha256": "4b1c6e9dc0831ba5b1f5e321ea4005daf72b390583f82ddc9305a06e6d9574e2"
+    },
+    {
+      "path": "operations/READONLY_SCOPE.md",
+      "bytes": 1796,
+      "sha256": "e5e6d5e19abb8a6eb14a125033615db7322ebfd7422c09f1989bdb2281092a72"
+    },
+    {
+      "path": "operations/UPGRADE.md",
+      "bytes": 8916,
+      "sha256": "606edc443aad0a4caa566335cbf95f06b6d9e1bb9307318ff44e6f6f858bb45a"
+    },
+    {
+      "path": "operations/auth.env.example",
+      "bytes": 711,
+      "sha256": "772ded536ccaf966aa5e3ffd8c78323197ca56f33a719f564a939a74464efbf7"
+    },
+    {
+      "path": "operations/remote_precheck.py",
+      "bytes": 7244,
+      "sha256": "5a5a695769382bd4d5bfc558f478da6ae58ec8988f1d3d1621653f38044cfcda"
+    },
+    {
+      "path": "release.json",
+      "bytes": 4094,
+      "sha256": "b9d36f58f565cc0fa0e4603c89f0bd61ce0814960d5610166409b8e1c34f2dcc"
+    },
+    {
+      "path": "source-manifest.json",
+      "bytes": 22850,
+      "sha256": "5cf9770ec839de185f7edf608ef9b74eccdec4f5859eb74600e39e44e4f46688"
+    }
+  ],
+  "containsPrivateCredentialsOrBackup": false,
+  "remoteDeploymentAuthorized": false,
+  "readbackVerified": true
+}

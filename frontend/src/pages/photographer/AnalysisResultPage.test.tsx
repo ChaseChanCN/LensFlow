@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import '@/test-effects-mocks'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { AnalysisResultPage } from '@/pages/photographer/AnalysisResultPage'
@@ -25,7 +25,7 @@ vi.mock('@/api/photos', () => ({
     photo_id: 1,
     sharpness_score: 150.5,
     brightness_mean: 128.0,
-    highlight_ratio: 0.05,
+    highlight_ratio: null,
     shadow_ratio: 0.03,
     suggestion: 'no_issue',
     risk_level: 'low',
@@ -51,6 +51,7 @@ function renderWithProviders(ui: React.ReactElement) {
       <MemoryRouter initialEntries={['/orders/1/analysis']}>
         <Routes>
           <Route path="/orders/:id/analysis" element={ui} />
+          <Route path="/orders/:id" element={<h1>订单详情目标</h1>} />
         </Routes>
       </MemoryRouter>
     </QueryClientProvider>,
@@ -65,8 +66,11 @@ describe('AnalysisResultPage', () => {
 
   it('renders photo with analysis data', async () => {
     renderWithProviders(<AnalysisResultPage />)
-    expect(await screen.findByText('#1 normal.jpg')).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'normal.jpg' })).toBeInTheDocument()
+    expect(screen.getByText('照片 #1')).toBeInTheDocument()
     expect(await screen.findByText('正常')).toBeInTheDocument()
+    expect(screen.getByText('高光比例').nextElementSibling).toHaveTextContent('—')
+    expect(screen.getByText('暗部比例').nextElementSibling).toHaveTextContent('3.0%')
   })
 
   it('renders review buttons', async () => {
@@ -76,8 +80,9 @@ describe('AnalysisResultPage', () => {
     expect(await screen.findByText('待定')).toBeInTheDocument()
   })
 
-  it('renders back to upload link', async () => {
+  it('returns from the analysis to its order', async () => {
     renderWithProviders(<AnalysisResultPage />)
-    expect(await screen.findByRole('button', { name: '← 返回' })).toBeInTheDocument()
+    fireEvent.click(await screen.findByRole('button', { name: '← 返回订单' }))
+    expect(screen.getByRole('heading', { name: '订单详情目标' })).toBeInTheDocument()
   })
 })

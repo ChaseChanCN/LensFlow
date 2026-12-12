@@ -1,68 +1,64 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
+import '@/test-effects-mocks'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { RegisterPage } from './RegisterPage'
-import { register } from '@/api/auth'
+import { register, requestSmsCode, type AuthResponse } from '@/api/auth'
 import { useAuthStore } from '@/stores/auth'
-
-vi.mock('@/api/auth', () => ({ register: vi.fn(), extractErrorMessage: (e: unknown) => e instanceof Error ? e.message : 'error' }))
-beforeEach(() => { vi.resetAllMocks(); useAuthStore.getState().logout() })
+vi.mock('@/api/auth', () => ({ register: vi.fn(), requestSmsCode: vi.fn(), extractErrorMessage: (e: unknown) => e instanceof Error ? e.message : 'error' }))
+const challenge = { challenge_id: 'b'.repeat(32), expires_in: 300, resend_after: 60, delivery_status: 'accepted' as const }
+beforeEach(() => { vi.resetAllMocks(); useAuthStore.getState().logout(); vi.mocked(requestSmsCode).mockResolvedValue(challenge) })
 function setup() {
-  render(<MemoryRouter initialEntries={['/register']}><Routes>
-    <Route path="/register" element={<RegisterPage />} />
-    <Route path="/client" element={<h1>客户首页</h1>} />
-    <Route path="/dashboard" element={<h1>摄影师工作台</h1>} />
-  </Routes></MemoryRouter>)
+  render(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } })}><MemoryRouter initialEntries={['/register']}><Routes><Route path="/register" element={<RegisterPage />} /><Route path="/company/status" element={<h1>公司审核等待</h1>} /></Routes></MemoryRouter></QueryClientProvider>)
   return userEvent.setup()
 }
-describe('RegisterPage regression', () => {
-  it('provides grouped, named fields, autocomplete and keyboard order', async () => {
-    const user=setup()
-    expect(screen.getByLabelText('姓名')).toHaveClass('bg-transparent')
-    expect(screen.getByLabelText('密码')).toHaveAttribute('autocomplete','new-password')
-    expect(screen.getByLabelText('账号类型')).toHaveClass('border-0')
-    await user.tab(); expect(screen.getByRole('link',{name:/LensFlow/})).toHaveFocus()
-    await user.tab(); expect(screen.getByRole('button',{name:/切换.*模式/})).toHaveFocus()
-    await user.tab(); expect(screen.getByRole('link',{name:'前往登录'})).toHaveFocus()
-    await user.tab(); expect(screen.getByRole('link',{name:'前往注册'})).toHaveFocus()
-    await user.tab(); expect(screen.getByLabelText('姓名')).toHaveFocus()
-    await user.click(screen.getByRole('button',{name:'注册'})); expect(register).not.toHaveBeenCalled()
+async function fill(user: ReturnType<typeof userEvent.setup>) {
+  await user.type(screen.getByLabelText('姓名'), '新成员'); await user.type(screen.getByLabelText('手机号'), '13800138000'); await user.click(screen.getByRole('button', { name: '发送验证码' })); await screen.findByText(/短信已提交/); await user.type(screen.getByLabelText('验证码'), '123456')
+}
+const account: AuthResponse = { access_token: 'new-token', token_type: 'bearer', user: { id: 3, email: null, name: '新成员', role: 'client', created_at: '' } }
+describe('phone-first account registration', () => {
+  it('requires a password and does not offer company or role enrollment in the account form', () => {
+    setup(); expect(screen.getByLabelText('设置密码')).toBeRequired(); expect(screen.getByLabelText('确认密码')).toBeRequired()
+    expect(screen.queryByLabelText('申请加入的公司')).not.toBeInTheDocument(); expect(screen.queryByLabelText('角色')).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('邮箱')).not.toBeInTheDocument()
   })
-  it('keeps the register name and guards pending submission', async () => {
-    let reject!: (error: Error)=>void
-    vi.mocked(register).mockReturnValue(new Promise((_,done)=>{reject=done}))
-    const user=setup()
-    await user.type(screen.getByLabelText('姓名'),'新用户'); await user.type(screen.getByLabelText('邮箱'),'new@example.com'); await user.type(screen.getByLabelText('密码'),'password123')
-    const button=screen.getByRole('button',{name:'注册'}); await user.click(button)
-    expect(button).toBeDisabled(); expect(button).toHaveAttribute('aria-busy','true')
-    await user.click(button); expect(register).toHaveBeenCalledTimes(1)
-    reject(new Error('注册失败'))
-    expect(await screen.findByRole('alert')).toHaveTextContent('注册失败')
-    expect(screen.getByLabelText('邮箱')).toHaveAccessibleDescription('注册失败')
+  it.each(['client', 'photographer'] as const)('registers a %s account before company application without granting membership', async role => {
+    vi.mocked(register).mockResolvedValue({ ...account, user: { ...account.user, role } })
+    const user = setup(); await fill(user); await user.type(screen.getByLabelText('设置密码'), 'chosen-password'); await user.type(screen.getByLabelText('确认密码'), 'chosen-password'); await user.click(screen.getByRole('button', { name: '验证并创建账户' }))
+    expect(await screen.findByRole('heading', { name: '公司审核等待' })).toBeInTheDocument()
+    expect(register).toHaveBeenCalledWith({ phone: '13800138000', code: '123456', challenge_id: challenge.challenge_id, name: '新成员', password: 'chosen-password' }, expect.any(AbortSignal))
+    expect(useAuthStore.getState().user).toEqual({ ...account.user, role })
+    expect(useAuthStore.getState().token).toBe(account.access_token)
   })
-  it.each(['client', 'photographer'] as const)('preserves %s registration and routes to the correct home', async (role) => {
-    vi.mocked(register).mockResolvedValue({ access_token: 'registration-test', token_type: 'bearer', user: { id: 8, email: 'new@example.com', name: '新用户', role, created_at: '' } })
-    const user = setup()
-    await user.type(screen.getByPlaceholderText('姓名'), '新用户')
-    await user.type(screen.getByPlaceholderText('邮箱'), 'new@example.com')
-    await user.type(screen.getByPlaceholderText('密码'), 'password123')
-    await user.selectOptions(screen.getByRole('combobox'), role)
-    await user.click(screen.getByRole('button', { name: '注册' }))
-    expect(await screen.findByRole('heading', { name: role === 'client' ? '客户首页' : '摄影师工作台' })).toBeInTheDocument()
-    expect(register).toHaveBeenCalledExactlyOnceWith({ email: 'new@example.com', password: 'password123', name: '新用户', role })
-    expect(useAuthStore.getState().token).toBe('registration-test')
+  it('does not submit mismatched passwords', async () => {
+    const user=setup(); await fill(user); await user.type(screen.getByLabelText('设置密码'), 'chosen-password'); await user.type(screen.getByLabelText('确认密码'), 'different-password'); await user.click(screen.getByRole('button', {name:'验证并创建账户'}))
+    expect(await screen.findByRole('alert')).toHaveTextContent('两次输入的密码不一致'); expect(register).not.toHaveBeenCalled()
   })
-  it('keeps the login link and displays a rejected registration', async () => {
-    vi.mocked(register).mockRejectedValue(new Error('邮箱已注册'))
-    const user = setup()
-    expect(screen.getByRole('link', { name: '登录' })).toHaveAttribute('href', '/login')
-    await user.type(screen.getByPlaceholderText('姓名'), '新用户')
-    await user.type(screen.getByPlaceholderText('邮箱'), 'new@example.com')
-    await user.type(screen.getByPlaceholderText('密码'), 'password123')
-    await user.click(screen.getByRole('button', { name: '注册' }))
-    expect(await screen.findByText('邮箱已注册')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '注册' })).toBeEnabled()
-    expect(useAuthStore.getState().isAuthenticated).toBe(false)
+  it('keeps API errors without installing a session', async () => {
+    vi.mocked(register).mockRejectedValue(new Error('手机号已经绑定'))
+    const user=setup(); await fill(user); await user.type(screen.getByLabelText('设置密码'), 'chosen-password'); await user.type(screen.getByLabelText('确认密码'), 'chosen-password'); await user.click(screen.getByRole('button', {name:'验证并创建账户'}))
+    expect(await screen.findByRole('alert')).toHaveTextContent('手机号已经绑定'); expect(useAuthStore.getState().token).toBeNull()
+  })
+  it('rejects an unexpected privileged enrollment response', async () => {
+    vi.mocked(register).mockResolvedValue({...account,user:{...account.user,role:'admin'}})
+    const user=setup(); await fill(user); await user.type(screen.getByLabelText('设置密码'), 'chosen-password'); await user.type(screen.getByLabelText('确认密码'), 'chosen-password'); await user.click(screen.getByRole('button', {name:'验证并创建账户'}))
+    expect(await screen.findByRole('alert')).toHaveTextContent('注册结果不符合基础账户权限'); expect(useAuthStore.getState().token).toBeNull()
+    expect(screen.queryByRole('heading', { name: '公司审核等待' })).not.toBeInTheDocument()
+  })
+  it('rejects an unknown enrollment role without installing a session', async () => {
+    vi.mocked(register).mockResolvedValue({ ...account, user: { ...account.user, role: 'company_admin' } } as unknown as AuthResponse)
+    const user=setup(); await fill(user); await user.type(screen.getByLabelText('设置密码'), 'chosen-password'); await user.type(screen.getByLabelText('确认密码'), 'chosen-password'); await user.click(screen.getByRole('button', {name:'验证并创建账户'}))
+    expect(await screen.findByRole('alert')).toHaveTextContent('注册结果不符合基础账户权限')
+    expect(useAuthStore.getState().token).toBeNull()
+    expect(screen.queryByRole('heading', { name: '公司审核等待' })).not.toBeInTheDocument()
+  })
+  it.each([0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY, Number.MAX_SAFE_INTEGER + 1])('rejects an invalid account id %s without installing a session', async id => {
+    vi.mocked(register).mockResolvedValue({ ...account, user: { ...account.user, id } })
+    const user=setup(); await fill(user); await user.type(screen.getByLabelText('设置密码'), 'chosen-password'); await user.type(screen.getByLabelText('确认密码'), 'chosen-password'); await user.click(screen.getByRole('button', {name:'验证并创建账户'}))
+    expect(await screen.findByRole('alert')).toHaveTextContent('注册结果不符合基础账户权限')
+    expect(useAuthStore.getState().token).toBeNull()
+    expect(screen.queryByRole('heading', { name: '公司审核等待' })).not.toBeInTheDocument()
   })
 })

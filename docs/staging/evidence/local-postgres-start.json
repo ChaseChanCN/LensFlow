@@ -1,0 +1,35 @@
+[
+  {
+    "command": [
+      "initdb.exe",
+      "-D",
+      "C:\\Users\\Chase\\Desktop\\LensFlow\\.cache\\s1\\postgres\\data",
+      "-U",
+      "s1_b6788fb0ec1d4b1f9d940dad6f5f2d0d",
+      "--pwfile=C:\\Users\\Chase\\Desktop\\LensFlow\\.cache\\s1\\postgres\\init-password",
+      "--auth-host=scram-sha-256",
+      "--auth-local=scram-sha-256",
+      "--encoding=UTF8",
+      "--locale=C"
+    ],
+    "exit": 0,
+    "stdout": "The files belonging to this database system will be owned by user \"Chase\".\nThis user must also own the server process.\n\nThe database cluster will be initialized with locale \"C\".\nThe default text search configuration will be set to \"english\".\n\nData page checksums are enabled.\n\ncreating directory C:/Users/Chase/Desktop/LensFlow/.cache/s1/postgres/data ... ok\ncreating subdirectories ... ok\nselecting dynamic shared memory implementation ... windows\nselecting default \"max_connections\" ... 100\nselecting default \"shared_buffers\" ... 128MB\nselecting default time zone ... Asia/Shanghai\ncreating configuration files ... ok\nrunning bootstrap script ... ok\nperforming post-bootstrap initialization ... ok\nsyncing data to disk ... ok\n\nSuccess. You can now start the database server using:\n\n    ^\"C^:^\\Program^ Files^\\PostgreSQL^\\18^\\bin^\\pg^_ctl^\" -D ^\"C^:^\\Users^\\Chase^\\Desktop^\\LensFlow^\\^.cache^\\s1^\\postgres^\\data^\" -l logfile start\n\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "pg_ctl.exe",
+      "start",
+      "-D",
+      "C:\\Users\\Chase\\Desktop\\LensFlow\\.cache\\s1\\postgres\\data",
+      "-l",
+      "C:\\Users\\Chase\\Desktop\\LensFlow\\.cache\\s1\\postgres\\server.log",
+      "-o",
+      "-h 127.0.0.1 -p 62827 -c max_connections=30 -c shared_buffers=32MB",
+      "-w"
+    ],
+    "exit": 0,
+    "stdout": "waiting for server to start.... done\nserver started\n",
+    "stderr": ""
+  }
+]

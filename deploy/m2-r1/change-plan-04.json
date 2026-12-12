@@ -1,0 +1,69 @@
+{
+  "id": "M2-R1-L3-04",
+  "status": "PREPARED_NOT_AUTHORIZED",
+  "sourceSHA256": "454afae5932b7da529c138672dacbbeb83b9946252b9ca964feccfc0ddccef33",
+  "target": "root@8.138.5.87:22",
+  "hostKey": "SHA256:qT+bLn055ajtGhQcpqTVbcEI4jlvMqMB4VmpPkWx/sw",
+  "namespace": "lensflow_s1_de6826c95049bd23",
+  "maxSSHConnections": 1,
+  "connectionSeconds": [
+    1800
+  ],
+  "maximumWindowHours": 4,
+  "automaticRetry": false,
+  "oldBudgetsReused": false,
+  "deploymentWriteApproval": null,
+  "reuseVerifiedReleaseDirectory": "/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02",
+  "newPrivateBackupDirectory": "/opt/lensflow-staging-v3/releases/m2-r1-454afae5932b-02/private-backup/l3-04",
+  "recoveryDatabase": "lf_m2r1_restore_454afae5932b_02",
+  "newAdminEmail": "staging-admin@lensflow.icu",
+  "bindings": {
+    "deploy/m2-r1/APPROVAL_REQUEST_04.md": "954784e95b5542e4d8326e8e599add214da603c4a8cba17d7f18ba2486237de6",
+    "deploy/m2-r1/APPROVAL_REQUEST_03.md": "ce67a94a8565a100aaed1ea9938fa9f68deab77a1e4da4840036fdfeaab06243",
+    "deploy/m2-r1/APPROVAL_REQUEST_02.md": "e395f1cbc0b1964a88b795d374f7af34487a7743c7f720598c2c82202f9103bf",
+    "deploy/m2-r1/APPROVAL_REQUEST.md": "aa59b3a877c62b041283adfe34c508222a471a99d0b704702bef70c2b8916240",
+    "deploy/m2-r1/provision_staging_admin.py": "587e4629f083e44c234961313e99804fdda3bba4e1efb2ab86e33e75cf38a6d8",
+    "scripts/m2_r1_ops/__init__.py": "c5b8517137cdbff77b7427bfeed2ab010dedbbfd591da36e62c6e99ca26614de",
+    "scripts/m2_r1_ops/common.py": "78b7832940cdf047c0ca856fbbe7da78483166fa43970c683560bc4ec73176c1",
+    "scripts/m2_r1_ops/execute.py": "879ae4c38a873b5729b1d5228461da73231295fa5bf3c103f1c3fc2023446754",
+    "scripts/m2_r1_ops/launch.py": "140e41fb8a222097eaea4ef5dbc949dca0454a039547607ebe487a5df4654d59",
+    "scripts/m2_r1_ops/local_pg.py": "6ef3bb10dd4cfe82d4679ecfdc553f3db524060e35070287124e3b9afe10555a",
+    "scripts/m2_r1_ops/private_credential.py": "aa377264f7678dd66e2321337ab6ac5150378025e372a44c6aa856ca8416a95d",
+    "scripts/m2_r1_ops/upload.py": "a2a3a3a173a506d07adfaca266d65342c3b83fef556da43653fe633547fce123",
+    "scripts/m2_r1_ops/tests/test_transport.py": "a87a045586dd0aa05a6b1a1960cc4f988ae56c6c1bcf3e65a7d631b8a0901e72",
+    "scripts/staging_deploy_v3/native_preflight.py": "4c753878e7bb95282c1f94509270ba5418011def3e0a2c66198243158a9a54ea",
+    "scripts/show-m2-r1-admin.cmd": "286b4fd10d6d1a1216c999e9e0ec5165b617225a1649552146bc804b5275a32a",
+    "docs/handoff/m2-r1-evidence/remote-preflight-01/approved.known_hosts": "d094aad44b2e36e6de780e6e4bc5e187e3e6332f74ea71bac22a82ae1d826c6e",
+    "docs/handoff/M2_R1_L3_03_DATABASE_SUMMARY_STOP.md": "818204540ad6d8a5d8f6672195f1ff179c35380ed225ccd2758733e3d685a6ad",
+    "docs/handoff/m2-r1-evidence/L3-03/execute-result.json": "cb17547df6d997bd5ba812e903c26950cd9fe0af13335d59d0035889c5f92d39",
+    "docs/handoff/m2-r1-evidence/L3-03/execute-connection-start.json": "5e69099e879702cd4d4fa2c7364a2f9e5cd7627022422f81c01821a3a3c73a5f",
+    "docs/handoff/m2-r1-evidence/L3-03/public-after-stop.json": "5635568c44f3f0033fa88e62b810e44579c0fed6a1d741a138c3ebcf6f1a8d24",
+    "docs/handoff/m2-r1-evidence/L3-03/operator-resume-tests-final-02.log": "1d811c946830949bfdd6fc9d409e654788001afdec3555b5f887e4a8cb1c8ef8",
+    "docs/handoff/m2-r1-evidence/L3-03/operator-ruff-final.log": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "docs/handoff/m2-r1-evidence/L3-03/local-pg-operator-rehearsal-final.log": "23dd6487c4b965057d229188f4170b2099ab14ee804a9d3635b7aee0038ad1a6",
+    "docs/handoff/m2-r1-evidence/lf_m2sql_b1cf6f4ec9686243/result.json": "bc1f147dae98fe3ed498511085185548ed14576bc9c4f4ca52f7437c51ddfae8",
+    "docs/handoff/m2-r1-evidence/L3-02/upload-result.json": "771fdd87d322c01490827055c5e6b1644f727fb0f0c86492baac9967a421c9b4",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/release.json": "b9d36f58f565cc0fa0e4603c89f0bd61ce0814960d5610166409b8e1c34f2dcc",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/source-manifest.json": "5cf9770ec839de185f7edf608ef9b74eccdec4f5859eb74600e39e44e4f46688",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/compose.m2-r1.override.json": "e97d32c4add43efa2b0e551238c2c5a76a6a5d4cd5587b78742183701af27197",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/lensflow-m2-r1-release.tar": "9faa677bd14ee73dccfedf9a83945c5032a11027480c9f0e8145254d9d708523",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/m2-r1-L3-01-operations.tar": "5067ae96b66ddcdf6edf13630226987c3dd3b97b964c17130c2edefc4dcbb1d8",
+    "artifacts/m2-r1/20261102-032802-454afae5932b/m2-r1-L3-02-scope.tar": "6606d073dc97ff8360db1baa8c8f8723e288a0a8ecd05ed2a747c89d13176cb9"
+  },
+  "executables": {
+    "C:\\Users\\Chase\\AppData\\Local\\Programs\\Python\\Python312\\python.exe": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "C:\\Windows\\System32\\OpenSSH\\ssh.exe": "98d447730047f5df91373e852d057928a921c3d1e89938700ab656ba84b19dc8"
+  },
+  "privateCredential": {
+    "path": "C:\\Users\\Chase\\AppData\\Local\\LensFlow\\M2-R1\\L3-02\\admin-credential.dpapi",
+    "sha256": "9f0605ef041b0d1d47dc77fd526c5c431d1b8585efbf61aa68cee8974694df2e",
+    "storage": "WINDOWS_CURRENT_USER_DPAPI",
+    "plaintextIncluded": false
+  },
+  "programs": {
+    "execute": {
+      "sourceSHA256": "12c8be3d99b7480efb1937335011dab70110e834249058a6ebc9492299eadc44",
+      "compressedCommandPayloadBytes": 16160
+    }
+  }
+}

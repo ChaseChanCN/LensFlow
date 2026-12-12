@@ -1,0 +1,18 @@
+Command from isolated main-workspace copy: npm run verify:ui
+Inputs copied from current WeChat workspace. Native wcc and wcsc execute as subprocesses only. No DevTools project or account runtime.
+npm runs offline with an isolated cache. miniprogram-compiler 0.2.3 chmod affects only the copied native binaries.
+wcc.exe sha256: 7d40827bb0342ab89207f9c25c162bdcf98053a7ad02cab5df2f113ad8819df2
+wcsc.exe sha256: ba27d4f84a85a8df7a44ba5c86427721108ac291898db59e7b817314eb4bf0b3
+
+> lensflow-mini@0.1.0 verify:ui
+> node scripts/verify-wechat-ui.cjs
+
+{
+  "templates": 33,
+  "wxmlBytes": 258404,
+  "wxssBytes": 81006,
+  "componentRegistrations": "passed",
+  "nativeCompiler": "passed"
+}
+Isolated compiler copy removed.
+Exit: 0

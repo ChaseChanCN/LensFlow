@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Literal
 
-from sqlalchemy import String, Text, func
+from sqlalchemy import String, Text, func, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, IdMixin, TimestampMixin
@@ -31,6 +31,7 @@ class Order(Base, IdMixin, TimestampMixin):
 
     booking_id: Mapped[int] = mapped_column(nullable=False, index=True)
     client_id: Mapped[int] = mapped_column(nullable=False, index=True)
+    company_id: Mapped[int | None] = mapped_column(ForeignKey("companies.id"), nullable=True, index=True)
     photographer_id: Mapped[int] = mapped_column(nullable=False, index=True)
     status: Mapped[OrderStatusType] = mapped_column(
         String(30), nullable=False, default="PENDING_CONFIRM", index=True

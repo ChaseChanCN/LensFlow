@@ -1,0 +1,30 @@
+{
+  "status": "BROWSER_VERIFIED_ISOLATED_MOCK_SMS",
+  "environment": "LOCAL_ISOLATED_REAL_API",
+  "smsTransport": "MOCK",
+  "realProviderCalls": 0,
+  "checks": [
+    "B SMS form registers a pending company/founder via real isolated API (Mock SMS)",
+    "Platform administrator approves company in actual Web UI",
+    "Founder refresh reads active company_admin membership",
+    "Second B identity applies to approved company and remains pending",
+    "Company admin activates a bookable photographer using actual membership UI",
+    "Company receives real C booking with nullable photographer",
+    "Company administrator assigns the same-company photographer and confirms booking",
+    "Actual bookings UI has no horizontal overflow at 1440px/390px in both themes",
+    "Removed consumer Web route resolves to 404",
+    "Web logout durably rejects the same server-issued token"
+  ],
+  "captures": [
+    "01-company-pending.png",
+    "02-company-approved.png",
+    "03-photographer-active.png",
+    "04-company-receives-booking.png",
+    "05-bookings-1440-light.png",
+    "05-bookings-1440-dark.png",
+    "05-bookings-390-light.png",
+    "05-bookings-390-dark.png"
+  ],
+  "companyId": 1,
+  "bookingId": 3
+}

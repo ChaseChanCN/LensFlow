@@ -1,0 +1,42 @@
+{
+  "sshExitCode": 0,
+  "connectionClosed": true,
+  "events": [
+    {
+      "event": "READY_FOR_APPROVED_INPUT"
+    },
+    {
+      "event": "API_PATCH_IMPORTED",
+      "sourceSHA256": "933d83ab28e1122e7b283b0dc584a5a18f621355a2faffffcc94cdbe19024f1f",
+      "imageID": "sha256:7fa1c4e3e2e06b7b2cd48462c6ed951f52b278d2ff2b002a4d8190e603882069"
+    },
+    {
+      "event": "E1_BACKUP_VERIFIED_NO_MIGRATION",
+      "bytes": 135463,
+      "sha256": "230b905d1944811d231324513e47a3cbab2192c14e913baca8e5434ecedbe0fc"
+    },
+    {
+      "event": "BOUNDED_PILOT_ACTIVE",
+      "status": "M2_R2_BOUNDED_PILOT_ACTIVE",
+      "sourceSHA256": "933d83ab28e1122e7b283b0dc584a5a18f621355a2faffffcc94cdbe19024f1f",
+      "apiContainerID": "85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8",
+      "imageID": "sha256:7fa1c4e3e2e06b7b2cd48462c6ed951f52b278d2ff2b002a4d8190e603882069",
+      "revision": "e1a3b5c7d989",
+      "migrationExecuted": false,
+      "expiresAt": "2026-11-02T17:39:37.542375+00:00",
+      "samples": [
+        "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.15%\",\"Container\":\"85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8\",\"ID\":\"85ccdf46a05b\",\"MemPerc\":\"12.25%\",\"MemUsage\":\"94.09MiB / 768MiB\",\"Name\":\"lensflow_s1_de6826c95049bd23-api-1\",\"NetIO\":\"94.5kB / 217kB\",\"PIDs\":\"6\"}",
+        "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.15%\",\"Container\":\"85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8\",\"ID\":\"85ccdf46a05b\",\"MemPerc\":\"12.25%\",\"MemUsage\":\"94.09MiB / 768MiB\",\"Name\":\"lensflow_s1_de6826c95049bd23-api-1\",\"NetIO\":\"117kB / 271kB\",\"PIDs\":\"6\"}",
+        "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"47.85%\",\"Container\":\"85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8\",\"ID\":\"85ccdf46a05b\",\"MemPerc\":\"14.02%\",\"MemUsage\":\"107.7MiB / 768MiB\",\"Name\":\"lensflow_s1_de6826c95049bd23-api-1\",\"NetIO\":\"124kB / 287kB\",\"PIDs\":\"7\"}",
+        "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.64%\",\"Container\":\"85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8\",\"ID\":\"85ccdf46a05b\",\"MemPerc\":\"12.25%\",\"MemUsage\":\"94.1MiB / 768MiB\",\"Name\":\"lensflow_s1_de6826c95049bd23-api-1\",\"NetIO\":\"141kB / 325kB\",\"PIDs\":\"6\"}",
+        "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.16%\",\"Container\":\"85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8\",\"ID\":\"85ccdf46a05b\",\"MemPerc\":\"12.25%\",\"MemUsage\":\"94.1MiB / 768MiB\",\"Name\":\"lensflow_s1_de6826c95049bd23-api-1\",\"NetIO\":\"163kB / 378kB\",\"PIDs\":\"6\"}",
+        "{\"BlockIO\":\"0B / 0B\",\"CPUPerc\":\"0.14%\",\"Container\":\"85ccdf46a05bc280c1efbae450e6261206a7737e2f948db8096019e0ba9813e8\",\"ID\":\"85ccdf46a05b\",\"MemPerc\":\"12.25%\",\"MemUsage\":\"94.1MiB / 768MiB\",\"Name\":\"lensflow_s1_de6826c95049bd23-api-1\",\"NetIO\":\"185kB / 432kB\",\"PIDs\":\"6\"}"
+      ],
+      "remainingMemoryBytes": 13999693824,
+      "remainingDiskBytes": 45991366656,
+      "realIdentityLoginVerified": false
+    }
+  ],
+  "sendErrors": [],
+  "automaticRetry": false
+}

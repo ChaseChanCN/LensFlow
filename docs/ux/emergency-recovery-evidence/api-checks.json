@@ -1,0 +1,82 @@
+{
+  "scope": "local isolated synthetic API; no original DB writes",
+  "legacy_owner_write_readback": true,
+  "foreign_object_denied": true,
+  "checks": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/business/session",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/701/photos/catalog?limit=50",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1701/thumbnail?size=256",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1701/preview?max_side=1024",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1701/edit-draft",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/photos/1701/edit-draft",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1701/edit-draft",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/799",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/orders/799/photos/catalog",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1799/thumbnail?size=256",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1799/preview",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1799/edit-draft",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/photos/1701/thumbnail?size=256",
+      "status": 401
+    }
+  ]
+}

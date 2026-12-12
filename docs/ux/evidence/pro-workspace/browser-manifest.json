@@ -1,0 +1,378 @@
+[
+  {
+    "name": "dashboard-1440-light",
+    "scrollWidth": 1440,
+    "theme": "light",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "dashboard-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-1440-light",
+    "scrollWidth": 1440,
+    "theme": "light",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-status-1440-light",
+    "scrollWidth": 1440,
+    "theme": "light",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-status-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "dashboard-1280-light",
+    "scrollWidth": 1280,
+    "theme": "light",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "dashboard-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-1280-light",
+    "scrollWidth": 1280,
+    "theme": "light",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-status-1280-light",
+    "scrollWidth": 1280,
+    "theme": "light",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-status-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "dashboard-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "dashboard-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-status-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-status-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-unaffiliated-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-create-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-create-pending-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-join-pending-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-rejected-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-suspended-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-disabled-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-legacy-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-legacy-390-dark",
+    "scrollWidth": 390,
+    "theme": "dark",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-single-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-many-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-empty-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-error-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-loading-1440-dark",
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "width": 1440,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "real-company-submitted-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5192/company/status",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS"
+  },
+  {
+    "name": "real-company-approved-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5192/company/status",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS"
+  },
+  {
+    "name": "real-booking3-order2-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5192/bookings/3?returnTo=%2Fdashboard",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS"
+  },
+  {
+    "name": "real-orders-search-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5192/orders?q=2",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS"
+  },
+  {
+    "name": "real-photographer-dashboard-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5192/dashboard",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS"
+  },
+  {
+    "name": "real-photographer-upload-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5192/orders/2/upload?returnTo=%2Forders%2F2%3FreturnTo%3D%252Fdashboard",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS"
+  },
+  {
+    "name": "real-staff-order-1280-dark",
+    "scrollWidth": 1280,
+    "theme": "dark",
+    "width": 1280,
+    "url": "http://127.0.0.1:5192/orders/2?returnTo=%2Fdashboard",
+    "mode": "ISOLATED_REAL_API_MOCK_SMS"
+  },
+  {
+    "name": "dashboard-photographer-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "dashboard-staff-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/dashboard",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "upload-status-corrected-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/orders/38/upload",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-unaffiliated-1280-light",
+    "scrollWidth": 1280,
+    "theme": "light",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-create-1280-light",
+    "scrollWidth": 1280,
+    "theme": "light",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "company-create-1280-light-top",
+    "scrollWidth": 1280,
+    "theme": "light",
+    "width": 1280,
+    "url": "http://127.0.0.1:5194/company/status",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-single-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/orders",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  },
+  {
+    "name": "orders-single-filter-return-390-light",
+    "scrollWidth": 390,
+    "theme": "light",
+    "width": 390,
+    "url": "http://127.0.0.1:5194/orders?q=37&sort=id_asc",
+    "mode": "SYNTHETIC_CONTRACT_API"
+  }
+]

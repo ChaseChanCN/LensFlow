@@ -1,0 +1,23 @@
+{
+  "recordedAt": "2026-11-13T10:19:55.227890+00:00",
+  "status": "CONTINUOUS_WECHAT_RESTORE_AFTER_PILOT_EXPIRY_USER_CONFIRMED",
+  "method": "USER_CONFIRMED_REAL_WECHAT_ON_PHONE",
+  "questionReference": "call_33fd7aeb825240ffbeaf7e6d696be148",
+  "userConfirmation": "微信恢复正常，原客户业务可见",
+  "stepsRequested": "Existing app normal logout then one identity-only WeChat login; no SMS or phone reauthorization",
+  "sourceSHA256": "5caeea6145d2bcb8b993dc443558e459d835d28002d0297474f293e2cbb1a673",
+  "imageID": "sha256:bec45d3a4bdfa770cc55be324b41d8e87d27143d894f318d178731a39c60e4c8",
+  "oldPilotExpiresAt": "2026-11-13T07:29:39+00:00",
+  "deploymentCompletedAfterOldPilotExpiry": true,
+  "continuousRuntimeExpiresAt": null,
+  "audience": "public-cn",
+  "dailyFeeBudget": "unlimited",
+  "realSMSOnThisSource": "NOT_RETESTED",
+  "realPaidPhoneExchangeOnThisSource": "NOT_RETESTED",
+  "rawHTTPResponsesCaptured": false,
+  "jwtOrPlatformCodeCaptured": false,
+  "exactRuntimeUserID": "NOT_INDEPENDENTLY_CAPTURED",
+  "crossAccountOrBAdminHTTPNegatives": "NOT_VERIFIED",
+  "operatorExtraSSHConnections": 0,
+  "paidCallsRequestedByThisCheck": 0
+}

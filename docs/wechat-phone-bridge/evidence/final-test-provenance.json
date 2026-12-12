@@ -1,0 +1,4993 @@
+{
+  "scope": "Case-level aggregate; not a single green pytest invocation",
+  "raw_initial_failure": "full-tests-initial-failure.xml",
+  "raw_fixture_discovery_failure": "full-tests-parallel-fixture-failure.xml",
+  "cases": [
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_new_client_confirmation_bound_login_and_me",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_existing_sms_identity_requires_independent_link_proof",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_recycled_phone_or_different_wechat_cannot_take_over",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_legacy_unverified_contact_is_never_matched_or_merged",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_explicit_legacy_link_keeps_user_id_and_resources",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_two_accounts_cannot_be_merged_by_phone_link",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_registration_requires_name_and_explicit_current_consent[accept_terms-False]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_registration_requires_name_and_explicit_current_consent[accept_terms-1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_registration_requires_name_and_explicit_current_consent[accept_terms-true]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_registration_requires_name_and_explicit_current_consent[name-   ]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_registration_requires_name_and_explicit_current_consent[name-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_registration_requires_name_and_explicit_current_consent[role-admin]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_registration_requires_name_and_explicit_current_consent[consent_version-unknown-policy]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_malicious_or_ambiguous_input_never_calls_wechat[body0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_malicious_or_ambiguous_input_never_calls_wechat[body1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_malicious_or_ambiguous_input_never_calls_wechat[body2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_malicious_or_ambiguous_input_never_calls_wechat[body3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_malicious_or_ambiguous_input_never_calls_wechat[body4]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_malicious_or_ambiguous_input_never_calls_wechat[body5]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_malicious_or_ambiguous_input_never_calls_wechat[body6]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_oversized_and_malformed_body_are_private",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_platform_rejection_never_replays_code[40029-WECHAT_CODE_INVALID-401]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_platform_rejection_never_replays_code[40163-WECHAT_CODE_INVALID-401]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_platform_rejection_never_replays_code[40013-WECHAT_APP_MISMATCH-403]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_platform_rejection_never_replays_code[45011-WECHAT_PLATFORM_RATE_LIMIT-429]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_platform_rejection_never_replays_code[48001-WECHAT_PLATFORM_UNAVAILABLE-503]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_platform_rejection_never_replays_code[-1-WECHAT_EXCHANGE_UNCERTAIN-503]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_platform_rejection_never_replays_code[40001-WECHAT_TOKEN_INVALID-503]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_transport_unknown_is_durable_and_not_retried[failure0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_transport_unknown_is_durable_and_not_retried[failure1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_transport_unknown_is_durable_and_not_retried[failure2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_transport_unknown_is_durable_and_not_retried[failure3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_transport_unknown_is_durable_and_not_retried[failure4]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_transport_unknown_is_durable_and_not_retried[failure5]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_app_watermark_time_and_phone_structure[change0-WECHAT_APP_MISMATCH]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_app_watermark_time_and_phone_structure[change1-WECHAT_CODE_INVALID]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_app_watermark_time_and_phone_structure[change2-WECHAT_CODE_INVALID]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_app_watermark_time_and_phone_structure[change3-WECHAT_PHONE_UNSUPPORTED]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_app_watermark_time_and_phone_structure[change4-WECHAT_PHONE_UNSUPPORTED]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_app_watermark_time_and_phone_structure[change5-WECHAT_PHONE_UNSUPPORTED]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_app_watermark_time_and_phone_structure[change6-WECHAT_PHONE_UNSUPPORTED]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_login_code_is_separate_and_validated_before_paid_phone_api",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_expired_proof_and_password_attempt_limit",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_missing_configuration_fails_closed[wechat_auth_enabled-False]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_missing_configuration_fails_closed[wechat_app_id-bad-appid]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_missing_configuration_fails_closed[wechat_app_secret-]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_missing_configuration_fails_closed[wechat_auth_pepper-short]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_limits_are_persistent_and_ignore_forged_forwarded_ip",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_disabled_role_or_disputed_account_never_gets_bridge_token",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_bound_wechat_cannot_automatically_switch_phone",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_same_codes_concurrent_have_one_platform_consumer",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_concurrent_first_registration_never_creates_duplicate_user[True]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_concurrent_first_registration_never_creates_duplicate_user[False]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_token_cache_single_flight_expiry_and_invalid_token_refresh",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_no_credentials_in_logs_validation_or_repr",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_safety_defaults_and_https_transport",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_openapi_distinguishes_final_token_from_confirmation",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_unexpected_debug_error_does_not_reflect_credentials",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_verified_non_client_identity_cannot_enroll_as_client[admin]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_verified_non_client_identity_cannot_enroll_as_client[photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_real_tcp_wechat_to_sms_identity_and_booking_isolation",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_wechat_auth",
+      "name": "test_migration_retains_sms_identities_and_refuses_binding_loss",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[PENDING_CONFIRM-CONFIRMED-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[PENDING_CONFIRM-CANCELLED-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[PENDING_CONFIRM-CANCELLED-client]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[CONFIRMED-WAITING_SHOOT-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[CONFIRMED-WAITING_SHOOT-system]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[CONFIRMED-CANCELLED-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[CONFIRMED-CANCELLED-client]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_SHOOT-WAITING_UPLOAD-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_SHOOT-CANCELLED-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_UPLOAD-ANALYZING-system]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[ANALYZING-WAITING_REVIEW-system]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[ANALYZING-WAITING_REVIEW-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_REVIEW-WAITING_SELECTION-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_SELECTION-WAITING_RETOUCH-client]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_RETOUCH-RETOUCHING-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[RETOUCHING-WAITING_CLIENT_CONFIRM-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_CLIENT_CONFIRM-RETOUCHING-client]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_CLIENT_CONFIRM-WAITING_DELIVERY-client]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[WAITING_DELIVERY-DELIVERED-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[DELIVERED-ARCHIVED-photographer]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestLegalTransitions",
+      "name": "test_valid_transition[DELIVERED-ARCHIVED-system]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_skip_confirmed",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_skip_to_delivered",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_review_to_delivered",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_delivered_to_pending",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_archived_cannot_transition",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_cancelled_cannot_transition",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_selection_to_delivered",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestIllegalTransitions",
+      "name": "test_retouch_to_archived",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestRolePermissions",
+      "name": "test_client_cannot_confirm_booking",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestRolePermissions",
+      "name": "test_photographer_cannot_submit_selection",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestRolePermissions",
+      "name": "test_client_cannot_start_retouch",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestRolePermissions",
+      "name": "test_client_cannot_upload_final",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestTerminalStates",
+      "name": "test_archived_is_terminal",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestTerminalStates",
+      "name": "test_cancelled_is_terminal",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestTerminalStates",
+      "name": "test_delivered_is_not_terminal",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestTerminalStates",
+      "name": "test_pending_confirm_is_not_terminal",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestAllowedTargets",
+      "name": "test_pending_confirm_targets",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestAllowedTargets",
+      "name": "test_waiting_client_confirm_targets",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestAllowedTargets",
+      "name": "test_archived_has_no_targets",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestAllowedTargets",
+      "name": "test_cancelled_has_no_targets",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestCanTransition",
+      "name": "test_valid_pair",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestCanTransition",
+      "name": "test_invalid_pair",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_state_machine.TestCanTransition",
+      "name": "test_terminal_has_no_transitions",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-False-0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-False-1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-False-2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-False-3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-False-0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-False-1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-False-2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-False-3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-True-0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-True-1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-True-2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[False-True-3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-True-0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-True-1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-True-2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_integer_transposes_exact[True-True-3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_v2_default_equals_v1_and_preview_metadata",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_geometry_color_matches_full_size_region_before_downsampling[None]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_geometry_color_matches_full_size_region_before_downsampling[1024]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_geometry_color_matches_full_size_region_before_downsampling[127]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_geometry_color_matches_full_size_region_before_downsampling[31]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_exif_applied_once_then_user_rotation",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_v1_draft_is_not_rewritten_until_actual_v2_save",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_crop_integer_pixel_regions[1-1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_crop_integer_pixel_regions[3-2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_crop_integer_pixel_regions[16-9]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_crop_integer_pixel_regions[7-5]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_geometry",
+      "name": "test_v2_invalid_crop_and_permissions_reuse_existing_guards",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params0-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params1-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params2-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params3-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params4-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params5-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params6-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_filter_combinations[params7-<lambda>]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_all_sort_keysets[id_asc]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_all_sort_keysets[id_desc]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_all_sort_keysets[created_asc]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_all_sort_keysets[created_desc]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_all_sort_keysets[rating_asc]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_all_sort_keysets[rating_desc]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_cursor_scope_versions_privacy_and_limits",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_sql_count_plans_and_insert_delete_ceiling",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_catalog_filters",
+      "name": "test_mixed_sqlite_second_and_microsecond_time_boundaries",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_defaults_persistence_and_privacy",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change4]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change5]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change6]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change7]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change8]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change9]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change10]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_strict_validation[change11]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_batch_transactions_conflicts_and_catalog",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_batch_validation[payload0]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_batch_validation[payload1]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_batch_validation[payload2]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_batch_validation[payload3]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_batch_validation[payload4]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_batch_validation[payload5]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_real_concurrent_create_and_update",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_constraints_and_batch_auth_query_bound",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_annotation",
+      "name": "test_annotation_migration",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestBookingCreate",
+      "name": "test_client_create_booking",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestBookingCreate",
+      "name": "test_photographer_cannot_create_booking",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestBookingCreate",
+      "name": "test_list_bookings_as_client",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestBookingCreate",
+      "name": "test_get_booking_detail",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestBookingConfirm",
+      "name": "test_photographer_confirm_creates_order",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestBookingConfirm",
+      "name": "test_client_cannot_confirm_booking",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestBookingConfirm",
+      "name": "test_cancel_booking",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestOrderStatus",
+      "name": "test_valid_status_transition",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestOrderStatus",
+      "name": "test_invalid_status_transition",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestOrderStatus",
+      "name": "test_role_permission_on_transition",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestOrderTimeline",
+      "name": "test_timeline_records_transition",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestTodoAutoGenerate",
+      "name": "test_todo_generated_on_status_change",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestTodoAutoGenerate",
+      "name": "test_todo_mark_done",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestPermissionIsolation",
+      "name": "test_client_cannot_access_other_clients_booking",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_orders.TestPermissionIsolation",
+      "name": "test_client_cannot_see_other_orders",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestRegister",
+      "name": "test_register_client",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestRegister",
+      "name": "test_register_photographer",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestRegister",
+      "name": "test_register_duplicate_email",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestRegister",
+      "name": "test_register_short_password",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestLogin",
+      "name": "test_login_success",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestLogin",
+      "name": "test_login_wrong_password",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestLogin",
+      "name": "test_login_nonexistent_user",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestMe",
+      "name": "test_get_me_with_token",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestMe",
+      "name": "test_get_me_without_token",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestMe",
+      "name": "test_get_me_invalid_token",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_auth.TestLogout",
+      "name": "test_logout_with_token",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestAnalysisMetrics",
+      "name": "test_normal_image",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestAnalysisMetrics",
+      "name": "test_blurry_image_flagged",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestAnalysisMetrics",
+      "name": "test_overexposed_image_flagged",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestAnalysisMetrics",
+      "name": "test_underexposed_image_flagged",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestAnalysisMetrics",
+      "name": "test_shallow_dof_not_flagged_as_defect",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestSuggestionRules",
+      "name": "test_no_issue_returns_low_risk",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestSuggestionRules",
+      "name": "test_suggest_exclude_has_high_risk",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestSuggestionRules",
+      "name": "test_need_review_has_medium_risk",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestSuggestionRules",
+      "name": "test_invalid_image_raises",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestTestSetValidation",
+      "name": "test_normal_photo_no_issue",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestTestSetValidation",
+      "name": "test_blurry_photo_detected",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestTestSetValidation",
+      "name": "test_overexposed_photo_detected",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestTestSetValidation",
+      "name": "test_underexposed_photo_detected",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_analyzer.TestTestSetValidation",
+      "name": "test_shallow_dof_not_false_positive",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_rejects_escape[../outside.jpg]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_rejects_escape[/outside.jpg]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_rejects_escape[C:\\\\outside.jpg]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_rejects_escape[..\\\\outside.jpg]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_rejects_escape[]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_rejects_escape[a/../../x]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_rejects_escape[\\x00]",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_read_is_binary_and_read_only",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage_security",
+      "name": "test_symlink_cannot_escape",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.test_draft_migration",
+      "name": "test_sqlite_upgrade_downgrade_preserves_business_data",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_draft_migration",
+      "name": "test_new_model_constraints_and_sqlite_enforcement",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_draft_migration",
+      "name": "test_postgresql_offline_ddl_only",
+      "source_junit": "full-shard-0.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_actual_source_identity_reuse_version_change_and_readonly",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_unknown_timezone_and_editorial_date_not_substituted",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_failure_states_do_not_break_catalog[not-jpeg-unsupported]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_failure_states_do_not_break_catalog[\\xff\\xd8bad-failed]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_storage_missing_and_optional_metadata_warning",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_stale_pending_recovery_and_busy_lease",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_concurrent_photo_claim_and_old_worker_cannot_overwrite",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_batch_bounds_resume_retry_counts_and_source_hash",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[4]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params4]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params5]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params6]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params7]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_sql_metadata_filters_against_independent_expected[params8]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_cursor_compatibility_identity_live_membership_and_query_bound",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_facets_timeline_status_and_unknown_groups",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[iso_min=NaN]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[iso_max=Infinity]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[iso_min=1.0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[focal_min=-1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[aperture_max=1025]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[iso_min=400&iso_max=100]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[camera_model=]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[camera_model=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[captured_from=2026-02-30]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[captured_to=2025-01-01&captured_from=2026-01-01]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[capture_unknown=true&captured_from=2026-01-01]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[camera_model=x&metadata_status=failed]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[metadata_status=bad]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_invalid_metadata_queries[lens_model=x&lens_model=y]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index",
+      "name": "test_migration_constraints_deletion_and_business_immutability",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_identity_auth_and_safe_order_projection",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_order_and_photo_sql_pagination_no_n_plus_one",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_booking_retry_recovery_mismatch_and_scope",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_booking_legacy_access_boundaries[bookings/{id}-get]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_booking_legacy_access_boundaries[bookings/{id}/cancel-patch]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_booking_legacy_access_boundaries[bookings/{id}/confirm-patch]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_operations_cas_web_coexistence_and_submission",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_validation[duplicate]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_validation[cross_order]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_validation[private]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_validation[quota]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_validation[bool]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_validation[unknown]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_validation[negative]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_selection_expiry_publication_and_empty_submit",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_real_media_preview_reuse_scope_and_original_immutability",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[expired]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[disabled]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[owner]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[cancelled]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[unpublished]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[replacement]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[deleted]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_media_limits_and_missing_storage",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_delivery_publication_stream_bytes_revocation_and_safe_legacy",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/timeline]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/selection-set]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[selection-sets/{selection}]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[selection-sets/{selection}/submission]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/retouch-tasks]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[retouch-tasks/{task}/versions]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[retouch-tasks/{task}/feedback]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/delivery]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_customer_bridge",
+      "name": "test_customer_cannot_skip_selection_or_see_private_storage",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_modes_cas_reset_immutability",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field4]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field5]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field6]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field7]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_fields[field8]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_keywords[value0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_keywords[value1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_keywords[value2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_keywords[value3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_keywords[value4]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_keywords[value5]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_invalid_keywords[x]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_contract_privacy_bounds",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_batch_effective_keywords_conflicts_authorization_and_rollback",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_keyword_search_source_parser_and_cursor",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_source_change_preserves_overlay_and_rebuild_uses_current_revision",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_xmp_roundtrip_whitelist_headers_and_bytes",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_database_constraints_and_delete_cascade",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_rebuild_skips_invalid_sources_and_removes_stale_projection",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_keyword_combined_sql_filters_and_timeline",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_overlay",
+      "name": "test_overlay_migration_sqlite_roundtrip",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_existing_corpus_manifest_matches_independent_pillow_and_hash[grace-hopper-photographic-source]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_existing_corpus_manifest_matches_independent_pillow_and_hash[c1-constructed-app-metadata]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_existing_corpus_manifest_matches_independent_pillow_and_hash[c2-constructed-known-exif]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_manifest_never_promotes_constructed_camera_labels_to_real_coverage",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[4]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[5]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[6]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[7]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_all_exif_orientations_keep_physical_dimensions_and_independent_display_size[8]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_multipart_icc_reassembles_by_sequence_not_app_order[order0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_multipart_icc_reassembles_by_sequence_not_app_order[order1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_multipart_icc_reassembles_by_sequence_not_app_order[order2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_malformed_icc_chunks_do_not_poison_safe_exif_or_invent_profile[duplicate]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_malformed_icc_chunks_do_not_poison_safe_exif_or_invent_profile[inconsistent-total]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_malformed_icc_chunks_do_not_poison_safe_exif_or_invent_profile[zero-sequence]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_malformed_icc_chunks_do_not_poison_safe_exif_or_invent_profile[out-of-range]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_malformed_icc_chunks_do_not_poison_safe_exif_or_invent_profile[missing]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_legacy_iptc_latin1_fallback_preserves_accents_and_reports_policy",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_multiple_app13_utf8_records_and_extended_iim_length",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_iptc_declared_utf8_invalid_field_is_omitted_without_mojibake_or_guess",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_xmp_namespace_identity_ignores_spoofed_prefix_and_accepts_renamed_prefix",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_multiple_standard_xmp_packets_keep_first_and_record_warning",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_xmp_dtd_rejection_is_explicit_and_does_not_access_io[plain-doctype]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_xmp_dtd_rejection_is_explicit_and_does_not_access_io[parameter-entity]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_xmp_dtd_rejection_is_explicit_and_does_not_access_io[utf16be-external-entity]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_exif_wallclock_and_nine_subseconds_are_not_converted_to_utc[-14:00]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_exif_wallclock_and_nine_subseconds_are_not_converted_to_utc[+14:00]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_exif_wallclock_and_nine_subseconds_are_not_converted_to_utc[+00:00]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_exif_wallclock_and_nine_subseconds_are_not_converted_to_utc[]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_compatibility",
+      "name": "test_mixed_optional_packets_preserve_file_hash_mtime_and_no_cross_read_state",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoUpload",
+      "name": "test_upload_jpeg_success",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoUpload",
+      "name": "test_upload_rejects_non_jpeg",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoUpload",
+      "name": "test_upload_rejects_empty_file",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoUpload",
+      "name": "test_client_cannot_upload",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoUpload",
+      "name": "test_upload_to_nonexistent_order",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoList",
+      "name": "test_list_photos_after_upload",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoList",
+      "name": "test_client_can_list_photos",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoDelete",
+      "name": "test_delete_photo_in_analyzing_state",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotoDelete",
+      "name": "test_delete_nonexistent_photo",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestAnalysisResult",
+      "name": "test_get_analysis_after_upload",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestAnalysisResult",
+      "name": "test_get_analysis_not_found",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotographerReview",
+      "name": "test_review_mark_exclude",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotographerReview",
+      "name": "test_review_mark_keep",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotographerReview",
+      "name": "test_client_cannot_review",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photos.TestPhotographerReview",
+      "name": "test_review_nonexistent_analysis",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_database_busy_rolls_back_without_publishing_success[new_flush]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_database_busy_rolls_back_without_publishing_success[claim_commit]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_database_busy_rolls_back_without_publishing_success[publish_execute]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_database_busy_rolls_back_without_publishing_success[publish_commit]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_parser_upgrade_changes_counts_generation",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_batch_skips_photo_deleted_after_selection",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_busy_processor_is_explicit_pending_and_can_resume",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_batch_time_budget_and_failed_retry",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_metadata_all_sort_keysets_with_ties[id_asc]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_metadata_all_sort_keysets_with_ties[id_desc]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_metadata_all_sort_keysets_with_ties[created_asc]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_metadata_all_sort_keysets_with_ties[created_desc]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_metadata_all_sort_keysets_with_ties[rating_asc]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_metadata_all_sort_keysets_with_ties[rating_desc]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_index_edges",
+      "name": "test_facets_and_year_group_are_bounded",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_create_restore_update_stale_and_original_immutable",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_concurrent_same_revision_has_exactly_one_winner[False]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_concurrent_same_revision_has_exactly_one_winner[True]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_source_changed_is_not_revision_conflict",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_auth_permissions_and_missing_photo",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change4]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change5]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change6]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change7]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change8]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change9]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_invalid_input_does_not_persist[change10]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_nonfinite_parameters_rejected[NaN]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_nonfinite_parameters_rejected[Infinity]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_edit_draft",
+      "name": "test_nonfinite_parameters_rejected[-Infinity]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_versions_remain_explicit",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry4]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry5]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry6]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry7]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry8]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry9]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry10]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_strict_geometry[geometry11]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_pixel_edges[size0-crop0-expected0]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_pixel_edges[size1-crop1-expected1]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_pixel_edges[size2-crop2-expected2]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_geometry_contract",
+      "name": "test_pixel_edges[size3-crop3-expected3]",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_notifications.TestBarkNotifier",
+      "name": "test_send_success",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_notifications.TestBarkNotifier",
+      "name": "test_send_failure_with_retry",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_notifications.TestBarkNotifier",
+      "name": "test_send_retry_then_success",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_notifications.TestBarkNotifier",
+      "name": "test_send_logs_to_db",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_notifications.TestBarkNotifier",
+      "name": "test_notification_does_not_raise",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_save_and_exists",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_save_returns_unique_key",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_save_preserves_extension",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_get_path",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_delete",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_delete_nonexistent",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_exists_nonexistent",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_storage.TestLocalStorage",
+      "name": "test_save_large_content",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_health",
+      "name": "test_health_check",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_health",
+      "name": "test_root_endpoint",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_health",
+      "name": "test_docs_accessible",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_health",
+      "name": "test_error_format",
+      "source_junit": "full-shard-1.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_constructed_manufacturer_exif_matches_independent_pillow[Canon-<]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_constructed_manufacturer_exif_matches_independent_pillow[Nikon->]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_constructed_manufacturer_exif_matches_independent_pillow[SONY-<]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_real_fixture_without_exif_needs_no_pixel_decode",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_partial_exif_unknown_lens_and_missing_timezone",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_offset_keeps_unknown_not_guessed[bad]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_offset_keeps_unknown_not_guessed[+25:00]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_offset_keeps_unknown_not_guessed[+08:99]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_offset_keeps_unknown_not_guessed[+14:01]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_numeric_fields_not_fabricated[33434-5-value0]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_numeric_fields_not_fabricated[33434-2-shutter]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_numeric_fields_not_fabricated[33434-5-value2]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_numeric_fields_not_fabricated[34855-3-0]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_duplicates_long_text_controls_corrupt_exif_and_makernote",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_tiff_pointer_and_tag_count",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_iptc_unicode_repeated_keywords_and_editorial_date",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_xmp_multilingual_precedence_provenance_and_ambiguity",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_xmp_language_selection_deterministic_without_default",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_xmp_compact_attributes_and_gps",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_malformed_unsafe_xmp_warns_without_raw_or_network[<broken]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_malformed_unsafe_xmp_warns_without_raw_or_network[<!DOCTYPE x [<!ENTITY a SYSTEM \"file:///secret\">]><x>&a;</x>]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_malformed_unsafe_xmp_warns_without_raw_or_network[<!DOCTYPE x SYSTEM \"https://example.invalid/private\"><x/>]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_malformed_unsafe_xmp_warns_without_raw_or_network[\\xff\\xfe<\\x00!\\x00D\\x00O\\x00C\\x00T\\x00Y\\x00P\\x00E\\x00 \\x00x\\x00 \\x00[\\x00<\\x00!\\x00E\\x00N\\x00T\\x00I\\x00T\\x00Y\\x00 \\x00a\\x00 \\x00\"\\x00a\\x00b\\x00c\\x00\"\\x00>\\x00]\\x00>\\x00<\\x00x\\x00>\\x00&\\x00a\\x00;\\x00<\\x00/\\x00x\\x00>\\x00]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_xml_bounds[packet]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_xml_bounds[depth]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_xml_bounds[nodes]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_aggregate_metadata_and_segment_limits",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_jpeg[text]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_jpeg[no-frame]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_jpeg[truncated]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_jpeg[bad-length]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_image_size_and_byte_limits",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_icc_identity_and_invalid_profile",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_endpoint_authorized_private_immutable_and_preview_export",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_endpoint_denies_other_photographer_clients_admin_before_storage[1]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_endpoint_denies_other_photographer_clients_admin_before_storage[2]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_endpoint_denies_other_photographer_clients_admin_before_storage[3]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_endpoint_denies_other_photographer_clients_admin_before_storage[4]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_endpoint_auth_missing_file_bad_query_and_obs",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_metadata_busy_slots_released",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_source_change_no_cache_or_cross_photo_state",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_customer_catalog_has_no_detailed_metadata",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_malformed_optional_iptc_duplicate_packets_and_partial_icc",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_valid_utf16_xmp_and_escaped_text",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_keyword_limit_language_limit_and_invalid_gps",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_dates_return_null_and_warning[2026:99:17 14:32:18]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_dates_return_null_and_warning[2026:10:17 25:32:18]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_invalid_dates_return_null_and_warning[unknown]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_bounded_mutated_exif_never_raises_unclassified_errors",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_metadata",
+      "name": "test_path_escape_and_io_error_do_not_leak_private_values",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_zero_export_and_source_hash",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_each_control_changes_real_pixels[edit0]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_each_control_changes_real_pixels[edit1]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_each_control_changes_real_pixels[edit2]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit0]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit1]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit2]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit3]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit4]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit5]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit6]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit7]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit8]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit9]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit10]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit11]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit12]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_parameters[edit13]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[exposure_ev-NaN]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[exposure_ev-Infinity]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[exposure_ev--Infinity]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[contrast-NaN]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[contrast-Infinity]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[contrast--Infinity]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[saturation-NaN]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[saturation-Infinity]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_nonfinite_input_returns_validation_not_500[saturation--Infinity]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_export_auth_and_arbitrary_storage_key",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_edited_preview_shares_contract",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_different_photos_and_requests_do_not_leak_state",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_export_orientation_and_invalid_file",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_invalid_icc_and_truncated_data",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_capacity_fails_honestly_and_recovers",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_cpu_work_does_not_block_async_health",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_real_jpeg_full_http_workflow",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_upload_rejects_corrupt_before_persisting",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_algorithm_boundaries_and_stripes",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_export_limits[image_max_bytes]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_export_limits[image_max_pixels]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_export_limits[image_max_dimension]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_valid_srgb_profile_survives_as_srgb",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_export",
+      "name": "test_normalized_zero_export_is_close_to_actual_photograph",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_real_sqlite_process_kill_and_restart[before_claim_commit]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_real_sqlite_process_kill_and_restart[after_claim_commit]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_real_sqlite_process_kill_and_restart[during_parse]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_real_sqlite_process_kill_and_restart[before_publish_commit]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_real_sqlite_process_kill_and_restart[after_publish_commit]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_separate_sqlite_process_cas[claim-0]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_separate_sqlite_process_cas[annotation-0]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_separate_sqlite_process_cas[annotation-1]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_publication_requires_live_exact_claim[expired]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_publication_requires_live_exact_claim[revision]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_publication_requires_live_exact_claim[status]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_publication_requires_live_exact_claim[parser]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_sqlstate_classification_is_redacted[40P01-INDEX_DATABASE_DEADLOCK]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_sqlstate_classification_is_redacted[40001-INDEX_DATABASE_RETRY]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_sqlstate_classification_is_redacted[55P03-INDEX_DATABASE_BUSY]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_sqlstate_classification_is_redacted[57014-INDEX_DATABASE_BUSY]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_sqlstate_classification_is_redacted[08006-INDEX_DATABASE_ERROR]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_sqlstate_classification_is_redacted[42P01-SCHEMA_NOT_READY]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_sqlstate_classification_is_redacted[None-INDEX_DATABASE_ERROR]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_reliability",
+      "name": "test_annotation_lock_order_preserves_response_order",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSetCreate",
+      "name": "test_photographer_creates_selection_set",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSetCreate",
+      "name": "test_order_transitions_to_waiting_selection",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSetCreate",
+      "name": "test_client_cannot_create_selection_set",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSetCreate",
+      "name": "test_duplicate_selection_set_rejected",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSetCreate",
+      "name": "test_empty_photo_list_rejected",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSetView",
+      "name": "test_client_can_view_selection_set",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSetView",
+      "name": "test_get_selection_set_by_order",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSubmit",
+      "name": "test_client_submits_selection",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSubmit",
+      "name": "test_duplicate_submit_returns_409",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSubmit",
+      "name": "test_exceed_max_select_rejected",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSubmit",
+      "name": "test_submit_generates_retouch_tasks",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestSelectionSubmit",
+      "name": "test_order_transitions_to_waiting_retouch",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestRetouchVersion",
+      "name": "test_photographer_uploads_preview",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestRetouchVersion",
+      "name": "test_version_number_increments",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestRetouchVersion",
+      "name": "test_client_can_list_versions",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestRetouchFeedback",
+      "name": "test_client_submits_feedback",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_selections.TestRetouchFeedback",
+      "name": "test_client_confirms_retouch",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_register_login_replay_and_identity_privacy",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_only_mainland_phone_strings[+14155552671]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_only_mainland_phone_strings[+886912345678]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_only_mainland_phone_strings[008613800138000]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_only_mainland_phone_strings[138 0013 8000]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_only_mainland_phone_strings[12345678901]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_only_mainland_phone_strings[13800138000]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_only_mainland_phone_strings[True]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_phone_normalization_purpose_and_privilege",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_attempt_limit_and_expiration",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_persistent_cooldown_quotas_and_config_fail_closed",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_provider_failure_does_not_fake_success_or_retry",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_legacy_phone_cannot_take_over_account_and_safe_link_preserves_id",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_public_password_disabled_and_admin_not_sms_registered",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_disabled_users_and_admin_cannot_use_sms",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_definite_failure_cannot_authenticate",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_real_tcp_auth_with_isolated_capturing_sender",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_send_sms_uses_approved_templates_and_redacts_rpc_logs",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_concurrent_code_requests_and_single_consumption",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_sms_auth",
+      "name": "test_sqlite_migration_preserves_existing_user_children",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryUpload",
+      "name": "test_photographer_uploads_delivery",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryUpload",
+      "name": "test_order_transitions_to_delivered",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryUpload",
+      "name": "test_client_cannot_upload_delivery",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryUpload",
+      "name": "test_upload_delivery_wrong_state",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryDownload",
+      "name": "test_client_can_download",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryDownload",
+      "name": "test_photographer_can_download",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryDownload",
+      "name": "test_non_participant_cannot_download",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestDeliveryDownload",
+      "name": "test_get_delivery_info",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestOrderArchive",
+      "name": "test_photographer_archives_order",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestOrderArchive",
+      "name": "test_cannot_archive_non_delivered",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestNotificationDecoupling",
+      "name": "test_selection_published_with_notification_failure",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_deliveries.TestNotificationDecoupling",
+      "name": "test_delivery_with_notification_failure",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_issues_are_private_bounded_and_do_not_read_source",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_issue_authorization_before_query[None]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_issue_authorization_before_query[1]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_issue_authorization_before_query[2]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_issue_authorization_before_query[3]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_issue_authorization_before_query[4]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_issues_cursor_identity_paging_and_no_duplicates",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_pending_unknown_old_parser_and_lease_recovery_classification",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[status=]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[status=failed,failed]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[status=gps]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[status=Failed]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[limit=0]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[limit=51]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[cursor=]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[status=failed&status=warnings]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_invalid_diagnostic_query[storage_key=secret]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_safe_postgres_url_configuration_roundtrips",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_readiness_never_creates_missing_schema",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_metadata_issues",
+      "name": "test_missing_index_table_is_actionable_and_private",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_real_preview",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_preview_auth_and_ownership",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_invalid_jpeg[broken jpeg-422]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_invalid_jpeg[\\xff\\xd8\\xff\\xe0bad-422]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_png_with_jpeg_name_rejected",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_limits_before_decode[image_max_bytes]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_limits_before_decode[image_max_pixels]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_limits_before_decode[image_max_dimension]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_orientation_and_metadata",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_missing_file_and_path_escape",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_backend_without_read_fails_closed",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_preview_large_real_photo_stays_within_1024",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_image_preview",
+      "name": "test_pixel_limit_rejected_before_load",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_public_registration_rejects_privileged_or_invalid_roles[admin]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_public_registration_rejects_privileged_or_invalid_roles[system]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_public_registration_rejects_privileged_or_invalid_roles[Admin]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_public_registration_rejects_privileged_or_invalid_roles[]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_public_registration_rejects_privileged_or_invalid_roles[None]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_public_registration_rejects_privileged_or_invalid_roles[1]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_public_registration_rejects_privileged_or_invalid_roles[True]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_normal_registration_and_login_unchanged[client]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_normal_registration_and_login_unchanged[photographer]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_registration_security",
+      "name": "test_operator_provisioned_admin_can_login_without_public_admin_signup",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_thumbnail_authenticated_cache_and_source_immutable[128]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_thumbnail_authenticated_cache_and_source_immutable[256]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_thumbnail_authenticated_cache_and_source_immutable[512]",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_cache_invalidation_corruption_recipe_and_orientation",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_thumbnail_failures_limiter_and_atomic_publication",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_cache_eviction_is_scoped_and_bounded",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_catalog_keysets_snapshot_order_and_queries",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_catalog",
+      "name": "test_catalog_permissions_invalid_cursors_empty_and_asset",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_isolation",
+      "name": "test_database_and_background_factory_are_temporary",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_isolation",
+      "name": "test_storage_is_per_test_and_not_development",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_isolation",
+      "name": "test_notifications_cannot_reach_network",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_access",
+      "name": "test_persisted_photo_order_controls_access",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.test_photo_access",
+      "name": "test_existing_photo_routes_deny_other_order_users",
+      "source_junit": "full-shard-2.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_cross_process_annotation_cas_only_one_write_wins[True]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_cross_process_annotation_cas_only_one_write_wins[False]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_cross_process_same_photo_claim_is_exclusive",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_partial_annotation_conflict_and_unexpected_error_roll_back",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_real_process_termination_and_recovery[before_claim_commit]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_real_process_termination_and_recovery[after_claim_commit]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_real_process_termination_and_recovery[during_parse]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_real_process_termination_and_recovery[before_publish_commit]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_real_process_termination_and_recovery[after_publish_commit]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_concurrency",
+      "name": "test_old_worker_cannot_publish_newer_lease",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_booking_legacy_access_boundaries[bookings/{id}-get]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_booking_legacy_access_boundaries[bookings/{id}/cancel-patch]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_booking_legacy_access_boundaries[bookings/{id}/confirm-patch]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_booking_retry_recovery_mismatch_and_scope",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/timeline]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/selection-set]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[selection-sets/{selection}]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[selection-sets/{selection}/submission]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/retouch-tasks]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[retouch-tasks/{task}/versions]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[retouch-tasks/{task}/feedback]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_cross_customer_legacy_routes[orders/{order}/delivery]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_customer_cannot_skip_selection_or_see_private_storage",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_delivery_publication_stream_bytes_revocation_and_safe_legacy",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[expired]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[disabled]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[owner]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[cancelled]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[unpublished]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[replacement]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_grant_expiry_and_immediate_revocation[deleted]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_identity_auth_and_safe_order_projection",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_media_limits_and_missing_storage",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_order_and_photo_sql_pagination_no_n_plus_one",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_real_media_preview_reuse_scope_and_original_immutability",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_expiry_publication_and_empty_submit",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_operations_cas_web_coexistence_and_submission",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_validation[duplicate]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_validation[cross_order]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_validation[private]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_validation[quota]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_validation[bool]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_validation[unknown]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_selection_validation[negative]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_new_constraints_cascade_and_rollback",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_real_concurrent_customer_transactions[booking]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_real_concurrent_customer_transactions[draft]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_real_concurrent_customer_transactions[submit]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_real_concurrent_customer_transactions[submit_vs_draft]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_concurrent_booking_confirmation_creates_one_order",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_customer_bridge",
+      "name": "test_d2_upgrade_downgrade_preserves_c4",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_batch_effective_keywords_conflicts_authorization_and_rollback",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_contract_privacy_bounds",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_database_constraints_and_delete_cascade",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field0]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field1]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field2]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field3]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field4]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field5]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field6]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field7]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_fields[field8]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_keywords[value0]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_keywords[value1]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_keywords[value2]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_keywords[value3]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_keywords[value4]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_keywords[value5]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_invalid_keywords[x]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_keyword_combined_sql_filters_and_timeline",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_keyword_search_source_parser_and_cursor",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_modes_cas_reset_immutability",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_rebuild_skips_invalid_sources_and_removes_stale_projection",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_source_change_preserves_overlay_and_rebuild_uses_current_revision",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_xmp_roundtrip_whitelist_headers_and_bytes",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_process_cas_and_rebuild_races[False-False-False]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_process_cas_and_rebuild_races[True-False-False]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_process_cas_and_rebuild_races[True-True-False]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_process_cas_and_rebuild_races[True-True-True]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_metadata_overlay",
+      "name": "test_migration_roundtrip_and_utc",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_migrations",
+      "name": "test_full_chain_tables_constraints_and_crud",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_migrations",
+      "name": "test_historical_upgrade_preserves_existing_photo_rows",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_migrations",
+      "name": "test_metadata_downgrade_and_reupgrade_preserve_business_and_annotations",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_sort_keysets[id_asc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_sort_keysets[id_desc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_sort_keysets[created_asc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_sort_keysets[created_desc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_sort_keysets[rating_asc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_sort_keysets[rating_desc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_cursor_scope_versions_privacy_and_limits",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params0-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params1-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params2-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params3-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params4-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params5-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params6-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_filter_combinations[params7-<lambda>]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_actual_source_identity_reuse_version_change_and_readonly",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[1]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[2]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[3]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_all_private_endpoints_and_metadata_filters_are_owned[4]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_batch_bounds_resume_retry_counts_and_source_hash",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_cursor_compatibility_identity_live_membership_and_query_bound",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_facets_timeline_status_and_unknown_groups",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_failure_states_do_not_break_catalog[not-jpeg-unsupported]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_failure_states_do_not_break_catalog[\\xff\\xd8bad-failed]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params0]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params1]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params2]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params3]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params4]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params5]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params6]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params7]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_sql_metadata_filters_against_independent_expected[params8]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_storage_missing_and_optional_metadata_warning",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_unknown_timezone_and_editorial_date_not_substituted",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_batch_skips_photo_deleted_after_selection",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_facets_and_year_group_are_bounded",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_metadata_all_sort_keysets_with_ties[id_asc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_metadata_all_sort_keysets_with_ties[id_desc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_metadata_all_sort_keysets_with_ties[created_asc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_metadata_all_sort_keysets_with_ties[created_desc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_metadata_all_sort_keysets_with_ties[rating_asc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_metadata_all_sort_keysets_with_ties[rating_desc]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_parser_upgrade_changes_counts_generation",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[status=]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[status=failed,failed]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[status=gps]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[status=Failed]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[limit=0]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[limit=51]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[cursor=]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[status=failed&status=warnings]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_invalid_diagnostic_query[storage_key=secret]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_issue_authorization_before_query[None]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_issue_authorization_before_query[1]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_issue_authorization_before_query[2]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_issue_authorization_before_query[3]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_issue_authorization_before_query[4]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_issues_are_private_bounded_and_do_not_read_source",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_issues_cursor_identity_paging_and_no_duplicates",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_pending_unknown_old_parser_and_lease_recovery_classification",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_queries",
+      "name": "test_unicode_and_capture_local_dates_survive_server_timezone",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_application_timestamps_are_utc_on_non_utc_server",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_pool_saturation_pre_ping_and_recovery",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_real_statement_and_row_lock_timeouts_are_sanitized",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_actual_deadlock_and_serialization_sqlstates[READ COMMITTED-40P01]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_actual_deadlock_and_serialization_sqlstates[SERIALIZABLE-40001]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_opposite_order_annotation_batches_and_lost_response",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_parse_has_no_transaction_and_late_publish_cannot_win[expire]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_parse_has_no_transaction_and_late_publish_cannot_win[delete]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_parse_has_no_transaction_and_late_publish_cannot_win[parser]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_runtime",
+      "name": "test_readiness_on_empty_historical_and_head_is_readonly",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "skipped"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_no_postgres_default_is_used",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_explicit_configuration_rejects_non_disposable_targets[sqlite:///development.sqlite]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_explicit_configuration_rejects_non_disposable_targets[postgresql+psycopg2://user:password@127.0.0.1/lensflow]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_explicit_configuration_rejects_non_disposable_targets[postgresql+psycopg2://user:password@production.example/postgres]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_explicit_configuration_rejects_non_disposable_targets[postgresql+psycopg2://user:password@127.0.0.1/postgres?options=unsafe]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_explicit_configuration_rejects_non_disposable_targets[postgresql+psycopg2://127.0.0.1/postgres]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_explicit_acknowledgement_is_required",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_database_name_alone_is_not_an_ownership_capability",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_cleanup_guard_checks_oid_owner_actor_and_nonce[oid]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_cleanup_guard_checks_oid_owner_actor_and_nonce[owner]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_cleanup_guard_checks_oid_owner_actor_and_nonce[actor]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_cleanup_guard_checks_oid_owner_actor_and_nonce[marker]",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_target_capability_rejects_query_override",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_enter_failure_invokes_guarded_cleanup",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    },
+    {
+      "classname": "tests.postgres.test_sandbox_guards",
+      "name": "test_cleanup_refuses_ddl_after_identity_mismatch",
+      "source_junit": "postgres-fixtures-rerun.xml",
+      "outcome": "passed"
+    }
+  ]
+}

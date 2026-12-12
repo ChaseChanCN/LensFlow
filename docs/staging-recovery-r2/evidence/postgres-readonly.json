@@ -1,0 +1,20 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_FROZEN",
+  "reason": "REMOTE_AUTHORIZATION_MISSING",
+  "collectedAt": null,
+  "source": null,
+  "liveVerification": false,
+  "queriesExecuted": 0,
+  "currentIdentity": null,
+  "expectedOnly": {
+    "database": "lensflow_s1_7559cb5ce249331c_app",
+    "owner": "lensflow_s1_7559cb5ce249331c_app",
+    "oid": 16385,
+    "revision": "c9d1e3f5a767"
+  },
+  "schema": "NOT_VERIFIED",
+  "wal": "NOT_VERIFIED",
+  "syntheticRecords": "NOT_VERIFIED",
+  "dataIntegrity": "DATA_INTEGRITY_NOT_FULLY_VERIFIED"
+}

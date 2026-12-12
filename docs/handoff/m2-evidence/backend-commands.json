@@ -1,0 +1,45 @@
+{
+  "cwd": "C:\\Users\\Chase\\Desktop\\LensFlow\\backend",
+  "environment": {
+    "PYTHONPATH": "C:\\Users\\Chase\\Desktop\\LensFlow;C:\\Users\\Chase\\Desktop\\LensFlow\\backend"
+  },
+  "executions": [
+    {
+      "command": "python -m pytest -q --tb=short",
+      "evidence": "backend-full-regression.log",
+      "exit_code": 1,
+      "result": "collection failed: repository-root scripts missing from import path; no passed claim"
+    },
+    {
+      "command": "python -m pytest tests/test_sms_auth.py tests/test_wechat_auth.py tests/test_auth.py tests/test_registration_security.py tests/test_unified_auth_m2.py -q --tb=short",
+      "evidence": "backend-auth-regression.log",
+      "exit_code": 0,
+      "passed": 116
+    },
+    {
+      "command": "python -m pytest -q --tb=short",
+      "evidence": "backend-full-regression-02.log",
+      "exit_code": 1,
+      "passed": 802,
+      "failed": 7,
+      "skipped": 159,
+      "seconds": 1031.05
+    },
+    {
+      "command": "python -m pytest tests/test_catalog_filters.py::test_sql_count_plans_and_insert_delete_ceiling tests/test_customer_bridge.py::test_order_and_photo_sql_pagination_no_n_plus_one tests/test_metadata_index.py::test_cursor_compatibility_identity_live_membership_and_query_bound tests/test_metadata_overlay.py::test_keyword_combined_sql_filters_and_timeline tests/test_photo_annotation.py::test_batch_transactions_conflicts_and_catalog tests/test_photo_catalog.py::test_catalog_keysets_snapshot_order_and_queries tests/test_staging_synthetic_auth.py::test_public_registration_remains_disabled tests/test_unified_auth_m2.py -q --tb=short",
+      "evidence": "backend-final-affected-regression.log",
+      "exit_code": 0,
+      "passed": 25,
+      "seconds": 33.97
+    },
+    {
+      "command": "python -m pytest tests/test_unified_auth_m2.py::test_real_template_cannot_silently_outlive_its_five_minute_text -q --tb=short",
+      "evidence": "backend-template-ttl-test.log",
+      "exit_code": 0,
+      "passed": 1,
+      "seconds": 0.97
+    }
+  ],
+  "final_full_suite_rerun": false,
+  "note": "Full failures were retained. Six SQL budget assertions unchanged; query merged. Staging legal-client 403 and elevated-role 422 tested separately."
+}

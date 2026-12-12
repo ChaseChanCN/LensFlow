@@ -1,0 +1,16 @@
+{
+  "execution": "NOT_EXECUTED",
+  "status": "NOT_EXECUTED_REMOTE_FROZEN",
+  "reason": "REMOTE_AUTHORIZATION_MISSING",
+  "collectedAt": null,
+  "source": null,
+  "liveVerification": false,
+  "userObservation": "Prior forced reboot reported; no current health confirmation",
+  "technicalObservations": {
+    "website": "NOT_VERIFIED",
+    "mail": "NOT_VERIFIED",
+    "mysql": "NOT_VERIFIED",
+    "ssh": "NOT_VERIFIED"
+  },
+  "serviceNamesAndApprovedHealthPaths": null
+}

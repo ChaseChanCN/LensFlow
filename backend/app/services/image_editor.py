@@ -12,7 +12,9 @@ from PIL import Image, ImageCms, ImageOps, UnidentifiedImageError
 
 from app.core.config import settings
 from app.core.exceptions import AppException, NotFoundException
-from app.schemas.image_edit import AnyEditParameters, EditParametersV2
+from app.schemas.image_edit import AnyEditParameters, EditParametersV2, EditParametersV3
+from app.services.advanced_image_pixels import apply_advanced_pixels
+from app.services.brush_auto_mask import make_brush_reference, needs_brush_reference
 from app.services.image_geometry import geometry_image
 from app.services.storage import get_storage
 
@@ -90,9 +92,13 @@ def normalized_source(storage_key: str):
 
 
 @contextmanager
-def render_slot():
+def render_slot(wait_seconds: float = 0):
     # Per worker: bound expensive decoding/processing instead of queuing unbounded RAM.
-    if not _render_slot.acquire(blocking=False):
+    acquired = (
+        _render_slot.acquire(timeout=wait_seconds)
+        if wait_seconds > 0 else _render_slot.acquire(blocking=False)
+    )
+    if not acquired:
         fail("IMAGE_BUSY", "Image worker is busy; retry later", 429)
     try:
         yield
@@ -143,13 +149,28 @@ def apply_edits(image: Image.Image, edit: AnyEditParameters) -> None:
             image.paste(rendered, (0, top))
 
 
-def edited_jpeg(storage_key: str, edit: AnyEditParameters, *, max_side: int | None = None):
-    with render_slot(), normalized_source(storage_key) as (image, source_hash):
+def edited_jpeg(
+    storage_key: str, edit: AnyEditParameters, *,
+    max_side: int | None = None, wait_seconds: float = 0,
+):
+    with render_slot(wait_seconds), normalized_source(storage_key) as (image, source_hash):
         if isinstance(edit, EditParametersV2):
             with geometry_image(image, edit.geometry) as transformed:
+                brush_geometry = transformed.size
+                brush_reference = (
+                    make_brush_reference(transformed, brush_geometry)
+                    if isinstance(edit, EditParametersV3)
+                    and needs_brush_reference(edit.advanced.brush_masks)
+                    else None
+                )
                 if max_side is not None:
                     transformed.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)
                 apply_edits(transformed, edit)
+                if isinstance(edit, EditParametersV3):
+                    apply_advanced_pixels(
+                        transformed, edit.advanced, brush_geometry=brush_geometry,
+                        brush_reference=brush_reference,
+                    )
                 return encode_jpeg(transformed), transformed.size, source_hash
         if max_side is not None:
             image.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)

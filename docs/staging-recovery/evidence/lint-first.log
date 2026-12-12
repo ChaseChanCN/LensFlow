@@ -1,0 +1,143 @@
+E501 Line too long (108 > 100)
+  --> scripts\staging_recovery\analyze_resource_budget.py:36:101
+   |
+34 |             or data["swap_used_mib"] > data["swap_mib"]
+35 |             or any(data[key] > 100 for key in
+36 |                    ["cpu_busy_percent", "io_wait_percent", "memory_pressure_percent", "inode_free_percent"])
+   |                                                                                                     ^^^^^^^^
+37 |             or int(data["test_concurrency"]) != data["test_concurrency"]):
+38 |         return {"ok": False, "allowed": False, "status": "STALE_OR_INCONSISTENT_BASELINE"}
+   |
+
+E501 Line too long (107 > 100)
+  --> scripts\staging_recovery\build_incident_timeline.py:20:81
+   |
+18 |         ("restore", "server-restore-fresh-retest.json", "独占新scratch恢复通过，原库未覆盖",
+19 |          "owned scratch DB OID17406", True, "FACT", "BEFORE_SSH_FAILURE", True, True),
+20 |         ("pg16-extra", "../06-postgresql-concurrency.md", "额外受限测试容器启动的历史记载；最终结果未取回",
+   |                                                                                                      ^^^^^^
+21 |          "lensflow_s1_7559cb5ce249331c-pg16-audit-01", True, "OBSERVATION",
+22 |          "BEFORE_SSH_FAILURE_REPORTED", False, False),
+   |
+
+E501 Line too long (109 > 100)
+  --> scripts\staging_recovery\build_incident_timeline.py:27:85
+   |
+25 |         ("user-report", "freeze-20261024-after-user-reboot.json", "用户报告服务器卡死",
+26 |          "host", False, "OBSERVATION", "REPORTED_AFTER_PRIOR_OPERATIONS", False, False),
+27 |         ("user-reboot", "freeze-20261024-after-user-reboot.json", "用户报告已强制重启；重启时刻及效果未核验",
+   |                                                                                                      ^^^^^^^^
+28 |          "host", False, "OBSERVATION", "ORDER_VS_SSH_TIMESTAMP_NOT_VERIFIED", False, False),
+29 |         ("freeze", "freeze-20261024-after-user-reboot.json", "用户要求冻结，远端待后续复核",
+   |
+
+E501 Line too long (103 > 100)
+  --> scripts\staging_recovery\inspect_configuration.py:21:101
+   |
+19 |     if set(patch) != {"services"} or set(patch["services"]) != {"api", "db", "proxy"}:
+20 |         return {"ok": False, "reason": "UNAPPROVED_SERVICE_OR_TOP_LEVEL_CHANGE"}
+21 |     allowed = {"mem_limit", "memswap_limit", "cpus", "pids_limit", "restart", "healthcheck", "logging"}
+   |                                                                                                     ^^^
+22 |     for name, changes in patch["services"].items():
+23 |         specific = {"environment"} if name == "api" else {"command"} if name == "db" else set()
+   |
+
+E501 Line too long (105 > 100)
+  --> scripts\staging_recovery\package_candidate.py:56:101
+   |
+54 |         raise Refused("REFUSE_OVERWRITE_CANDIDATE")
+55 |     output.parent.mkdir(parents=True, exist_ok=True)
+56 |     with output.open("xb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as zipped:
+   |                                                                                                     ^^^^^
+57 |         with tarfile.open(fileobj=zipped, mode="w") as archive:
+58 |             for name, content in sorted(contents.items()):
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts\staging_recovery\tests\test_safety.py:88:101
+   |
+86 |     file = tmp_path / "evidence.json"
+87 |     file.write_bytes(b"synthetic")
+88 |     entry = {"file": "evidence.json", "bytes": 9, "sha256": hashlib.sha256(b"synthetic").hexdigest()}
+   |                                                                                                     ^
+89 |     assert check_manifest(tmp_path, [entry])["ok"]
+90 |     file.write_bytes(b"modified!")
+   |
+
+E501 Line too long (103 > 100)
+   --> scripts\staging_recovery\tests\test_safety.py:179:101
+    |
+178 | @pytest.mark.parametrize("operation", ["stop_owned_audit_container", "start_owned_service",
+179 |                                      "deploy_owned_source", "migrate_owned_db", "restore_new_scratch"])
+    |                                                                                                     ^^^
+180 | def test_readonly_cannot_write(operation):
+181 |     assert validate_plan(plan(operation), NOW)["reason"] == "READ_ONLY_REFUSES_WRITE"
+    |
+
+E501 Line too long (102 > 100)
+   --> scripts\staging_recovery\tests\test_safety.py:229:101
+    |
+227 |     data.update(existingServicesVerified=True, remoteState="VERIFIED_READ_ONLY",
+228 |                 resourceMeasurements=budget(), risk="synthetic risk",
+229 |                 rollback="synthetic rollback", backup={"complete": True, "currentStateCaptured": True,
+    |                                                                                                     ^^
+230 |                 "sha256": "a" * 64, "restoreVerified": True})
+231 |     assert validate_plan(data, NOW)["reason"] == "CURRENT_REMOTE_VERSION_REQUIRED"
+    |
+
+E501 Line too long (115 > 100)
+   --> scripts\staging_recovery\tests\test_safety.py:283:101
+    |
+281 | def test_configuration_override_preserves_security():
+282 |     base = yaml.safe_load((common.ROOT / "deploy/staging/compose.staging.yml").read_text())
+283 |     patch = yaml.safe_load((common.ROOT / "deploy/staging-recovery/compose.low-resource.override.yml").read_text())
+    |                                                                                                     ^^^^^^^^^^^^^^^
+284 |     result = validate_override(base, patch)
+285 |     assert result["ok"]
+    |
+
+E501 Line too long (101 > 100)
+   --> scripts\staging_recovery\tests\test_safety.py:331:101
+    |
+329 |     target = tmp_path / "link.json"
+330 |     original = type(target).is_symlink
+331 |     monkeypatch.setattr(type(target), "is_symlink", lambda value: value == target or original(value))
+    |                                                                                                     ^
+332 |     with pytest.raises(Refused):
+333 |         common.public_path(tmp_path, "link.json")
+    |
+
+E501 Line too long (115 > 100)
+   --> scripts\staging_recovery\tests\test_safety.py:345:101
+    |
+343 | def test_candidate_cannot_weaken_config(role, field, value):
+344 |     base = yaml.safe_load((common.ROOT / "deploy/staging/compose.staging.yml").read_text())
+345 |     patch = yaml.safe_load((common.ROOT / "deploy/staging-recovery/compose.low-resource.override.yml").read_text())
+    |                                                                                                     ^^^^^^^^^^^^^^^
+346 |     patch["services"][role][field] = value
+347 |     assert not validate_override(base, patch)["ok"]
+    |
+
+E501 Line too long (106 > 100)
+  --> scripts\staging_recovery\validate_recovery_plan.py:9:101
+   |
+ 7 | from .validate_resource_identity import CONTAINERS, validate, validate_log_path
+ 8 |
+ 9 | READ = {"host_summary", "existing_services_summary", "container_state", "database_catalog", "bounded_log"}
+   |                                                                                                     ^^^^^^
+10 | RECOVER = {"stop_owned_audit_container", "start_owned_service", "restore_new_scratch"}
+11 | DEPLOY = {"deploy_owned_source", "build_owned_image", "recreate_owned_service", "migrate_owned_db",
+   |
+
+E501 Line too long (105 > 100)
+  --> scripts\staging_recovery\validate_recovery_plan.py:96:101
+   |
+94 |         if operation == "restore_new_scratch" and data.get("scratchVerifiedEmptyOwned") is not True:
+95 |             return deny("EMPTY_OWNED_SCRATCH_REQUIRED")
+96 |         if operation == "configure_public_https" and data.get("publicPrerequisitesVerified") is not True:
+   |                                                                                                     ^^^^^
+97 |             return deny("PUBLIC_HTTPS_PREREQUISITES_REQUIRED")
+98 |     return {"ok": True, "allowed": True, "status": "OFFLINE_PLAN_CHECK_ONLY",
+   |
+
+Found 17 errors (4 fixed, 13 remaining).

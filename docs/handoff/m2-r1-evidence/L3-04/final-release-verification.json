@@ -1,0 +1,13 @@
+{
+  "status": "FINAL_DEPLOYED_RELEASE_CONSISTENCY_VERIFIED",
+  "sourceSHA256": "454afae5932b7da529c138672dacbbeb83b9946252b9ca964feccfc0ddccef33",
+  "imageID": "sha256:cb38a7e9e525754ecb07b09e0bf63690cc47f45c375055e5f6372152e08a64b2",
+  "revision": "e1a3b5c7d989",
+  "sourceAndPlanBindingsUnchanged": true,
+  "sharedContractUnchanged": true,
+  "remoteSSHClosed": true,
+  "privateCredentialOnlyInCurrentUserDPAPI": true,
+  "plaintextAbsentFromDeliveryFiles": true,
+  "readinessReportSHA256": "76b377fde5449906f0106049d017bf87fe4344975f176e3f55dbdc1bc8874d6d",
+  "noAdditionalRemoteConnection": true
+}

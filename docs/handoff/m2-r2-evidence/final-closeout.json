@@ -1,0 +1,17 @@
+{
+  "status": "M2_R2_CORE_ACCEPTANCE_COMPLETE",
+  "privateValueHits": 0,
+  "jwtEvidenceHits": 0,
+  "checkedFiles": 54,
+  "localObserverRemoved": true,
+  "operatorNativeSessionCleared": true,
+  "webUserLoggedOut": true,
+  "newAccountCount": 1,
+  "controlledUserId": 5,
+  "newBookingCount": 1,
+  "bookingId": 2,
+  "smsSubmissionsObserved": 1,
+  "webPublicationPerformed": false,
+  "extraSshConnections": 0,
+  "harmonyOS": "USER_DEFERRED"
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "repo": "canonical",
+    "path": "backend/app/api/v1/customer_sms_auth.py",
+    "before": "2cd71407f4f70bdd49899e4ce85f5becb85bd75b14aa18fba43dfc31a41aa23e"
+  },
+  {
+    "repo": "canonical",
+    "path": "backend/app/services/sms_auth.py",
+    "before": "8c37d27f4e70323696aedde3982eca164ce4a85487ce3cac0dc301a3aefad020"
+  },
+  {
+    "repo": "canonical",
+    "path": "backend/tests/test_customer_sms_login.py",
+    "before": null
+  },
+  {
+    "repo": "wechat",
+    "path": "miniprogram/services/auth.ts",
+    "before": "e733e3ee9023d15cdc0949c411398b6fd773505a0b7779c4e5a9dc107c4ca688"
+  },
+  {
+    "repo": "wechat",
+    "path": "miniprogram/services/auth.js",
+    "before": "d7d2ec33f07f0b592a6db49aa074a57ec4f10ee44da41ac24c73017a1379508f"
+  },
+  {
+    "repo": "wechat",
+    "path": "tests/unit/unified-login.test.ts",
+    "before": "ddae05c4cc67f63763040480bb7b6cc8e7e26bbef8c616b7b75b738b395fac6b"
+  }
+]

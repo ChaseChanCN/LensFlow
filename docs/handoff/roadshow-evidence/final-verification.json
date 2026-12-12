@@ -1,0 +1,11 @@
+{
+  "apiSourceFrozen": true,
+  "approvalHashMatches": true,
+  "composeTemplateHashMatches": true,
+  "threeHandoffsExist": true,
+  "browserActualFlowVerified": true,
+  "browserSessionVerified": true,
+  "realPostgresVerified": true,
+  "currentPrivateControlRemoved": true,
+  "bothArchiveHashesMatch": true
+}

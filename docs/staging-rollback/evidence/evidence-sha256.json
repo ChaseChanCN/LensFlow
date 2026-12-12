@@ -1,0 +1,369 @@
+{
+  "recordedAt": "2026-10-24T06:16:39.748569+00:00",
+  "status": "FROZEN_RB_LOCAL_ONLY",
+  "files": [
+    {
+      "file": "scripts/staging_rollback/__init__.py",
+      "bytes": 84,
+      "sha256": "130131cd7bba011c6a8ab38e1a9c461d46f7438f6c3da6137ecb33839928541e"
+    },
+    {
+      "file": "scripts/staging_rollback/assess_database_consistency.py",
+      "bytes": 1216,
+      "sha256": "13f3c3c63bd8d89a1d169e7e90120c82e82d0bb7e6ed3b6dc10365a7ec91e93b"
+    },
+    {
+      "file": "scripts/staging_rollback/assess_staging_placement.py",
+      "bytes": 2654,
+      "sha256": "a2bc36c0f332e1d716b85068de3ecd4e46e6bf915cf05fd4633403f6d6105510"
+    },
+    {
+      "file": "scripts/staging_rollback/audit_rollback_scope.py",
+      "bytes": 4464,
+      "sha256": "45dc24d2cdf672bd7196c4354aa238b116fc6f19c639114ef7c6ebf6cde07302"
+    },
+    {
+      "file": "scripts/staging_rollback/build_rollback_report.py",
+      "bytes": 9971,
+      "sha256": "489bf5777a666488fda865b8f52e3b14d65df3d6a5f3802c414e22f1c507967a"
+    },
+    {
+      "file": "scripts/staging_rollback/common.py",
+      "bytes": 5223,
+      "sha256": "60c744d51452749aff901e4160260888a74b7ace85c2f1631098781a86cd43d4"
+    },
+    {
+      "file": "scripts/staging_rollback/compare_pre_post_rollback.py",
+      "bytes": 1371,
+      "sha256": "1b55fc3f1ef31aa8f242f5415e2ddee317c2035f42344596938c40c3fcd56c80"
+    },
+    {
+      "file": "scripts/staging_rollback/inspect_expected_residue.py",
+      "bytes": 2822,
+      "sha256": "3a2fb3f64de9fb3bd0d48ecbf1d6802e387d81c13533bdb3e1f27575f9e2cab2"
+    },
+    {
+      "file": "scripts/staging_rollback/tests/test_rollback_safety.py",
+      "bytes": 16682,
+      "sha256": "c813a91bb03ba978f8b881df00a8c64c21c62781b61cf315fbc3cbacbe4c3e6f"
+    },
+    {
+      "file": "scripts/staging_rollback/validate_build_separation.py",
+      "bytes": 1783,
+      "sha256": "d20e60506f39059ddd96c613547e02dc8c19342de783da701f5729fcaa91dde8"
+    },
+    {
+      "file": "scripts/staging_rollback/validate_legacy_services.py",
+      "bytes": 1835,
+      "sha256": "b55642b1c6a635b9f315c4c867ef3c9c2759f83b3eded21b30c285f03e5b9fdf"
+    },
+    {
+      "file": "scripts/staging_rollback/verify_source_lineage.py",
+      "bytes": 5342,
+      "sha256": "308a448b331972878ebaefdcf2f80f8a1a407f26bd65f473a772453fe91f1124"
+    },
+    {
+      "file": "docs/staging-rollback/01-rollback-facts-and-scope.md",
+      "bytes": 1151,
+      "sha256": "678082bb40f77bec0d2c64a747e083af2c4f8b9634a3f8291955f8a5c59e8e12"
+    },
+    {
+      "file": "docs/staging-rollback/02-post-rollback-baseline.md",
+      "bytes": 1222,
+      "sha256": "3228143b81e0b80be4bf87f1e507b1b29c7d26f1a612d533b1cb2f706d8e7b4c"
+    },
+    {
+      "file": "docs/staging-rollback/03-existing-services-validation.md",
+      "bytes": 1077,
+      "sha256": "15150d797a49025b9b0e5924efc44ed376f5a415cfb2d414fb2c1f37e495b2e0"
+    },
+    {
+      "file": "docs/staging-rollback/04-host-resource-budget.md",
+      "bytes": 1087,
+      "sha256": "7153c3f4e9e0204e5f0b52f59829cf73f61564284e9c8ecbd78b9ee9f92c0518"
+    },
+    {
+      "file": "docs/staging-rollback/05-s1-residue-audit.md",
+      "bytes": 1251,
+      "sha256": "2bf41a3a3423af6e157fd42fadbf1f544d11d98c05f4fb536ca0b63ebe0f9bc7"
+    },
+    {
+      "file": "docs/staging-rollback/06-database-and-data-consistency.md",
+      "bytes": 1312,
+      "sha256": "b6ef96bbce654d95b55926be2c6c94b68e7b243606f91fb60d954ce3faaa3354"
+    },
+    {
+      "file": "docs/staging-rollback/07-source-and-artifact-preservation.md",
+      "bytes": 1833,
+      "sha256": "233bbeadf07c7a75f1a5e4c8776e26c1d0b0258f8458e58076859df41439ffed"
+    },
+    {
+      "file": "docs/staging-rollback/08-staging-placement-options.md",
+      "bytes": 1538,
+      "sha256": "a6b0a5da86edbc4c0bb33c67998937bfdb96b90ed34235a460da48dd7e172be5"
+    },
+    {
+      "file": "docs/staging-rollback/09-local-staging-plan.md",
+      "bytes": 1548,
+      "sha256": "584849c700bb6a066e2a62f7ce8e0118fe69a70a19d0de7375cf1867e9d28845"
+    },
+    {
+      "file": "docs/staging-rollback/10-dedicated-staging-plan.md",
+      "bytes": 1333,
+      "sha256": "2af9c260f0eea044097412a10358aa971094a0e3d3c97de4b6b9b4b4f73dc968"
+    },
+    {
+      "file": "docs/staging-rollback/11-shared-host-risk-assessment.md",
+      "bytes": 1144,
+      "sha256": "22cf22a6d61617d26f1feb2d35ff5925ce54f45ce79fc4e2d7b7cc2e187ff23f"
+    },
+    {
+      "file": "docs/staging-rollback/12-https-future-readiness.md",
+      "bytes": 995,
+      "sha256": "aa83692a949068d04415d9081a259dbab17d5b760909313e8084d621375586c7"
+    },
+    {
+      "file": "docs/staging-rollback/13-tool-and-regression-tests.md",
+      "bytes": 1918,
+      "sha256": "2d54acba0313fe4a27d9f332e3ab8d0a05cfd105bbe22ee5bcc990f209bc6ed7"
+    },
+    {
+      "file": "docs/staging-rollback/14-authorization-and-safety.md",
+      "bytes": 1293,
+      "sha256": "d2c98eb3911750138f5bdaf701ea581d90e75114d85a77cc77754a8fea91d301"
+    },
+    {
+      "file": "docs/staging-rollback/15-next-milestone-plan.md",
+      "bytes": 1566,
+      "sha256": "ab8dae933357f228bdf3d2df75f0626222dace0a8dd4282478fac3ae1abe09d4"
+    },
+    {
+      "file": "docs/staging-rollback/16-post-rollback-final-report.md",
+      "bytes": 4837,
+      "sha256": "628c5b36ff82ac65269248b3db9bd8c3a00ca323452710f747eaec3e6effdf58"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/all-tools-release.log",
+      "bytes": 437,
+      "sha256": "3326e258106da3ab2ac3c2d978eafa76624eae120bb099dd6dd17dbea3d8cfe5"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/all-tools-release.xml",
+      "bytes": 44888,
+      "sha256": "5bfa41360324e778f1ea115ce6fcd4af92c94ed387da5fb646c600bf4e169b7c"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/architecture-decision.json",
+      "bytes": 1053,
+      "sha256": "828c95ca8d95eab339b7f09ac5e9e14a7570b6550aece5bbd590fd827a239ff2"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/authorization-status.json",
+      "bytes": 395,
+      "sha256": "f2fbcc7efd8d8780ba7333b394711a9aacfec6e623c4b27abcefc881370ec6a6"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/build-separation-policy.json",
+      "bytes": 1281,
+      "sha256": "943672f79fb94e06dc0ea9f0045b865948ca0f5207efd828fd071449bc51f21e"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/changed-files.json",
+      "bytes": 4612,
+      "sha256": "5ac74f66481a597f86a7ae72cd1e53ea13506991940e6f5f125a010e84e4b794"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/cli-refusal-results.json",
+      "bytes": 97,
+      "sha256": "8f0018d105c5504fb49a45fc5e265f485bfacd5d10b42bdef92267c92a67645d"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/database-status.json",
+      "bytes": 454,
+      "sha256": "0444c2a27fec9831d18abb60786d41585310ff1680f9ef37582b2cbecf56481c"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/existing-services.json",
+      "bytes": 379,
+      "sha256": "3c035e1f3c0c02fbed01c5df9efe573c9cfa068dc768b277a5d016c49f7fb72b"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/format-first.log",
+      "bytes": 45,
+      "sha256": "e71c99150d3db1ca2dd50f2f74984ae5ccb2fa05c1fd5ecadf5261ff83ca6319"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/format-release.log",
+      "bytes": 28,
+      "sha256": "a6b88871775f65b3c42559ed341f1212d4b3a9ab5110c4d87f8e9a9eb44e0332"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/format-second.log",
+      "bytes": 45,
+      "sha256": "a0ac6d25d53fea2474fa3212fb85fa0172609f10fbc3aa42fe424b1889d77fb7"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/inherited-evidence-audit.json",
+      "bytes": 520,
+      "sha256": "aabdee3996f159ad021a986f8ef8d629c123661f2c6f976b5c231eef6eb3789e"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/legacy-hash-platform-investigation.json",
+      "bytes": 645,
+      "sha256": "95344d8f7ba67003183ade1a705d61e4fb6c5c0c2663e843636328ea6418dd9e"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/legacy-operator-release.log",
+      "bytes": 2146,
+      "sha256": "3bda870a73a93b018cf6c394a27f9890b709ab1e1c878fd7a626bfd364dbb43d"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/lineage-first-observation.json",
+      "bytes": 1747,
+      "sha256": "d6338e018b2a0ebf27a061082486e16658722dcf1b936c441d2f895dbf04f804"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/lineage-member-comparison.json",
+      "bytes": 146,
+      "sha256": "67b0e21b3b85de83bf7fc20bd3b5edde8777fffb8fded1cbd4e50cdb06421fba"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/lint-first.log",
+      "bytes": 17937,
+      "sha256": "ecabc0c5663d1044e63d597014f935328add7afa37a40957295b1025c8d5dc51"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/lint-release.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/lint-review.log",
+      "bytes": 20,
+      "sha256": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/lint-second.log",
+      "bytes": 4075,
+      "sha256": "93b2453c13b2da0341f4d7faa020fae929cd9f8aeb00d2abf990838a5039bb05"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/local-tool-availability.json",
+      "bytes": 716,
+      "sha256": "063da935bc8043a19c3e1e2e82cc765981176e677b683fa29386fe5aa78e641b"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/local-tool-source-bindings.json",
+      "bytes": 5973,
+      "sha256": "9ca1d1f36b298a3ccdf15202c79d35d8a5a2aa7c5033526dbb09e0ab164f9301"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/post-rollback-host.json",
+      "bytes": 325,
+      "sha256": "6565072da1199486ed692cbaa2ca35727a6df2e5f8f6e8bbbc9738dfc14280c9"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/preseal-verification.json",
+      "bytes": 304,
+      "sha256": "52df2e205686fbdd2ced5e4b3562e9f17c4a152a70d7c6aaf0942ac920ff79b9"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/protected-roots.json",
+      "bytes": 438,
+      "sha256": "22cc3daf9060bb40d4b760e7bcaeed6589a8ca7bc57e0870a6ab5c07eedef2a4"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/pytest-command.json",
+      "bytes": 261,
+      "sha256": "f0209ba9c23910db33597bbad0a33051cf6b91efd594b461f3d41c709001d347"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/rb-tests-first.log",
+      "bytes": 101,
+      "sha256": "fa856b6c61b23a3ba6f6466b981578da62f7227633c7ceaa7c5a09791eb13b9a"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/rb-tests-first.xml",
+      "bytes": 9414,
+      "sha256": "a4aa25c7b181389f91b2352e9874a1cc7f882e76f392c9fddb5375dbdc2c02e0"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/rb-tests-second.log",
+      "bytes": 101,
+      "sha256": "2d251fbbc372cd86dd085f9fca3f068fce1a535ee3de8d5397e87350e78bb010"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/rb-tests-second.xml",
+      "bytes": 10035,
+      "sha256": "64f3b8a50b493402c087a5b40e1af12f506e111d84c12f2889bd8863af79526e"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/residual-resources.json",
+      "bytes": 410,
+      "sha256": "31fb6551ab99c338a7427308ffbdea1e8a1b6294ac065b825016bc930362e094"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/resource-budget.json",
+      "bytes": 278,
+      "sha256": "4087876abcf17fa448d93eac4c81e72614af4947868e257b97fc4c10d3133d0f"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/rollback-scope.json",
+      "bytes": 494,
+      "sha256": "addc01db15b5d81a43f0bba2d712d14312d2b2a8cd1682f4db423a0626e30ac7"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/scope-cli-refusal.log",
+      "bytes": 149,
+      "sha256": "970ea2ae9cfd6de95bd27fa42a858de255a1c427b17fc8010cd47c39d78f1c71"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/shared-build-cli-refusal.log",
+      "bytes": 56,
+      "sha256": "6fb317656be3443f617740621ac88efe33b62621c6b5bfce527eb844bf6afe4a"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/simulated-shared-build-input.json",
+      "bytes": 76,
+      "sha256": "e78b839b8162646a1d1c1358157fa70599d8cddc6222e9a22100185e00301650"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/source-lineage.json",
+      "bytes": 2843,
+      "sha256": "8c84213cf98561308e66cf16ab359cabc4b38ddf77ccf3e653f9a0a0d5776ab9"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/test-results.json",
+      "bytes": 651,
+      "sha256": "ff5bb24fef5b1b9e2979dcde4cc56208bc560c266eaf0b60fbf277c9d853e4c1"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/user-reported-rollback-input.json",
+      "bytes": 38,
+      "sha256": "2a76cc5540dfe022399824815c7f286e9de3bb04cbf2bb90403fd762cef45aa4"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/validation-commands.json",
+      "bytes": 101,
+      "sha256": "e031c186e5c0e5104605a1575abce8456dc0fb76d56d1452713e0425435a932c"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/workspace-after.json",
+      "bytes": 3611143,
+      "sha256": "dc9520310614ba2b39e595574d53124cac2c8688b26168a838ae8f66dc3b4f54"
+    },
+    {
+      "file": "docs/staging-rollback/evidence/workspace-before.json",
+      "bytes": 3592569,
+      "sha256": "a02fd2c94ce7dc98d3fc09ff6c9e0441e186ce68c7c0e19540795c670c6fd0e4"
+    },
+    {
+      "file": "deploy/staging-rollback/placement-policy.json",
+      "bytes": 1035,
+      "sha256": "d9e990d26687fa3f1270582eeccc0303edc07a4f9e6f5f894cef6da9b0b9c028"
+    }
+  ],
+  "excludes": [
+    "docs/staging-rollback/evidence/evidence-sha256.json"
+  ]
+}

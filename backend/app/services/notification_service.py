@@ -7,6 +7,7 @@ All notification calls are wrapped in try/except and logged.
 from sqlalchemy.orm import Session
 
 from app.core.logging import logger
+from app.core.config import settings
 from app.models.order import Order
 from app.services.notifier import get_notifier
 
@@ -44,6 +45,8 @@ def send_notification(
 
     This function NEVER raises. All exceptions are caught and logged.
     """
+    if not settings.notifications_enabled:
+        return
     try:
         template = NOTIFICATION_TEMPLATES.get(template_name)
         if not template:

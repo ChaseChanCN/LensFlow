@@ -1,0 +1,103 @@
+{
+  "status": "ROADSHOW_API_DEPLOYED",
+  "stage": "execute",
+  "automaticRetry": false,
+  "sshExitCode": 0,
+  "events": [
+    {
+      "event": "READY_FOR_APPROVED_PACKET",
+      "stage": "execute"
+    },
+    {
+      "event": "REMOTE_IMAGE_IMPORTED",
+      "sourceSHA256": "589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+      "imageID": "sha256:8bf8182188ae89b314f957678610ae27a2a897c6625af82a98a032493d83882f"
+    },
+    {
+      "event": "REMOTE_BACKUP_RESTORE_VERIFIED",
+      "backupBytes": 137688,
+      "backupSHA256": "e128b3d67f83e5627a316cd784d9d98938e2e62176d4beef822a840835b61c83",
+      "recoveryDatabase": "lf_roadshow_restore_589647a43224_01"
+    },
+    {
+      "event": "REMOTE_POSTGRES_VERIFIED",
+      "revision": "f2b4c6d8e090",
+      "historicalRowsUnchanged": true,
+      "existingIdentitiesUnchanged": true,
+      "historicalCompanyIdsNull": true
+    },
+    {
+      "event": "REMOTE_API_PROXY_AUTH_VERIFIED",
+      "companyDirectoryEmpty": true,
+      "existingAdminVerified": true,
+      "oldTokenRejected": true,
+      "realProviderCalls": 0
+    },
+    {
+      "event": "ROADSHOW_API_DEPLOYED",
+      "status": "ROADSHOW_API_DEPLOYED",
+      "sourceSHA256": "589647a432244b48bb89761b57e09271dd2756ad44ef6b7d38b92f2566ea8420",
+      "revision": "f2b4c6d8e090",
+      "apiContainerID": "e736f4490b2da42ca339421820297b4ce059612bf570531047e6c10c1efb9fee",
+      "imageID": "sha256:8bf8182188ae89b314f957678610ae27a2a897c6625af82a98a032493d83882f",
+      "expiresAt": "2026-11-03T07:43:12+00:00",
+      "samples": [
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.13%",
+          "Container": "e736f4490b2da42ca339421820297b4ce059612bf570531047e6c10c1efb9fee",
+          "ID": "e736f4490b2d",
+          "MemPerc": "12.54%",
+          "MemUsage": "96.29MiB / 768MiB",
+          "Name": "lensflow_s1_de6826c95049bd23-api-1",
+          "NetIO": "129kB / 287kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.16%",
+          "Container": "e736f4490b2da42ca339421820297b4ce059612bf570531047e6c10c1efb9fee",
+          "ID": "e736f4490b2d",
+          "MemPerc": "12.54%",
+          "MemUsage": "96.29MiB / 768MiB",
+          "Name": "lensflow_s1_de6826c95049bd23-api-1",
+          "NetIO": "129kB / 287kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "0.16%",
+          "Container": "e736f4490b2da42ca339421820297b4ce059612bf570531047e6c10c1efb9fee",
+          "ID": "e736f4490b2d",
+          "MemPerc": "12.55%",
+          "MemUsage": "96.36MiB / 768MiB",
+          "Name": "lensflow_s1_de6826c95049bd23-api-1",
+          "NetIO": "158kB / 356kB",
+          "PIDs": "6"
+        },
+        {
+          "BlockIO": "0B / 0B",
+          "CPUPerc": "31.35%",
+          "Container": "e736f4490b2da42ca339421820297b4ce059612bf570531047e6c10c1efb9fee",
+          "ID": "e736f4490b2d",
+          "MemPerc": "12.55%",
+          "MemUsage": "96.39MiB / 768MiB",
+          "Name": "lensflow_s1_de6826c95049bd23-api-1",
+          "NetIO": "187kB / 425kB",
+          "PIDs": "6"
+        }
+      ],
+      "remainingMemoryBytes": 13953523712,
+      "remainingDiskBytes": 45811040256,
+      "smsLimit": 2,
+      "wechatRequestLimit": 20,
+      "wechatPhoneLimit": 0,
+      "realBIdentityVerified": false,
+      "realCompanyBookingVerified": false,
+      "webPublished": false,
+      "originalServicesUnchanged": true
+    }
+  ],
+  "sendErrors": [],
+  "connectionClosed": true
+}

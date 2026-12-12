@@ -1,0 +1,7 @@
+{
+  "startedAt": "2026-11-03T11:04:50.957195+00:00",
+  "scopeSHA256": "6cd0f1a3144f6a0d79485e4a2af7c9a1c8040f9a5dd64ed0acc0a4ed81783f1f",
+  "maxSSHConnections": 1,
+  "timeoutSeconds": 600,
+  "automaticRetry": false
+}

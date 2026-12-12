@@ -1,5 +1,7 @@
 """Booking and Order API tests: S3-T01 ~ S3-T07."""
 
+from datetime import datetime
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
@@ -7,6 +9,8 @@ from sqlalchemy.orm import sessionmaker
 from app.core.database import engine, get_db
 from app.main import app
 from app.models.base import Base
+from app.models.order import OrderTimeline
+from tests.tenant_fixtures import workflow_company_id, activate_workflow_photographer
 
 TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -34,11 +38,21 @@ def client():
 
 
 def register_user(client, email, role="client", name="Test"):
-    resp = client.post(
-        "/api/v1/auth/register",
-        json={"email": email, "password": "password123", "name": name, "role": role},
-    )
-    return resp.json()["access_token"], resp.json()["user"]
+    # Existing business roles are provisioned by an isolated test operator.
+    # Public registration must never grant photographer/admin permissions.
+    if role in {"client", "photographer", "admin"}:
+        from app.core.security import create_access_token, hash_password
+        from app.models.user import User
+        from app.schemas.auth import UserResponse
+        with TestSessionLocal() as db:
+            user = User(email=email, password_hash=hash_password("password123"), name=name, role=role)
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+            if role == "photographer":
+                activate_workflow_photographer(db, user)
+            return create_access_token(str(user.id)), UserResponse.model_validate(user).model_dump()
+    raise ValueError("Unsupported isolated workflow fixture role")
 
 
 def auth_headers(token):
@@ -50,7 +64,7 @@ class TestBookingCreate:
         token, _ = register_user(client, "client1@test.com", "client")
         resp = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone:123"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone:123"},
             headers=auth_headers(token),
         )
         assert resp.status_code == 201
@@ -61,7 +75,7 @@ class TestBookingCreate:
         token, _ = register_user(client, "photo@test.com", "photographer")
         resp = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone:123"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone:123"},
             headers=auth_headers(token),
         )
         assert resp.status_code == 403
@@ -70,7 +84,7 @@ class TestBookingCreate:
         token, _ = register_user(client, "client1@test.com", "client")
         client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "portrait", "contact_info": "email"},
+            json={"company_id": workflow_company_id(), "shoot_type": "portrait", "contact_info": "email"},
             headers=auth_headers(token),
         )
         resp = client.get("/api/v1/bookings", headers=auth_headers(token))
@@ -81,7 +95,7 @@ class TestBookingCreate:
         token, _ = register_user(client, "client1@test.com", "client")
         create = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(token),
         )
         booking_id = create.json()["id"]
@@ -100,7 +114,7 @@ class TestBookingConfirm:
 
         create = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(client_token),
         )
         booking_id = create.json()["id"]
@@ -121,7 +135,7 @@ class TestBookingConfirm:
         c_token, _ = register_user(client, "c@test.com", "client")
         create = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         resp = client.patch(
@@ -135,7 +149,7 @@ class TestBookingConfirm:
         token, _ = register_user(client, "c@test.com", "client")
         create = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(token),
         )
         resp = client.patch(
@@ -153,7 +167,7 @@ class TestOrderStatus:
 
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -179,7 +193,7 @@ class TestOrderStatus:
 
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -204,7 +218,7 @@ class TestOrderStatus:
 
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -231,7 +245,7 @@ class TestOrderTimeline:
 
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -257,6 +271,20 @@ class TestOrderTimeline:
         assert len(timeline.json()) == 1
         assert timeline.json()[0]["to_status"] == "WAITING_SHOOT"
 
+        next_step = client.patch(
+            f"/api/v1/orders/{order_id}/status",
+            json={"target_status": "WAITING_UPLOAD", "action": "shoot_done"},
+            headers=auth_headers(p_token),
+        )
+        assert next_step.status_code == 200
+        with TestSessionLocal() as db:
+            for entry in db.query(OrderTimeline).filter_by(order_id=order_id):
+                entry.created_at = datetime(2026, 11, 22, 12)
+            db.commit()
+        timeline = client.get(f"/api/v1/orders/{order_id}/timeline", headers=auth_headers(p_token))
+        assert timeline.status_code == 200
+        assert [entry["action"] for entry in timeline.json()] == ["shoot_done", "start_shoot"]
+
 
 class TestTodoAutoGenerate:
     def test_todo_generated_on_status_change(self, client):
@@ -265,7 +293,7 @@ class TestTodoAutoGenerate:
 
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -299,7 +327,7 @@ class TestTodoAutoGenerate:
 
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -339,7 +367,7 @@ class TestPermissionIsolation:
 
         create = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(t1),
         )
         resp = client.get(
@@ -354,7 +382,7 @@ class TestPermissionIsolation:
 
         client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(t1),
         )
         orders = client.get("/api/v1/orders", headers=auth_headers(t2))

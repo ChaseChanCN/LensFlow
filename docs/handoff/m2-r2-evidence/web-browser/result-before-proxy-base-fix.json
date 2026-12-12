@@ -1,0 +1,19 @@
+{
+  "status": "NOT_VERIFIED",
+  "origin": "http://127.0.0.1:5188",
+  "realProviderCalls": false,
+  "checks": [
+    "Actual default SMS form; password fields hidden until selected",
+    "1440px and 390px light/dark rendered with no horizontal overflow",
+    "Password compatibility entry reveals email/password fields"
+  ],
+  "captures": [
+    "1440-light-sms.png",
+    "1440-dark-sms.png",
+    "390-light-sms.png",
+    "390-dark-sms.png",
+    "390-password-compatibility.png"
+  ],
+  "browser": "Edg/156.0.4314.50",
+  "failure": "Expected values to be strictly equal:\n\n0 !== 1\n"
+}

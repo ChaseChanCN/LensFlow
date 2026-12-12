@@ -1,0 +1,67 @@
+{
+  "heads": [
+    "d0f2a4b6c878"
+  ],
+  "migrations": [
+    {
+      "revision": "d0f2a4b6c878",
+      "down_revision": "c9d1e3f5a767",
+      "file": "backend\\alembic\\versions\\d0f2a4b6c878_photo_renditions.py",
+      "sha256": "6bb7544ac1a60c17b4658d6fd85bacc0018983c67dae8650fd4d1d8a521a1808"
+    },
+    {
+      "revision": "c9d1e3f5a767",
+      "down_revision": "a8c0e2f4b656",
+      "file": "backend\\alembic\\versions\\c9d1e3f5a767_wechat_phone_bridge.py",
+      "sha256": "9d40671b34ad06cd318300a86d6c72777c6fc62e68d60cb52cab7ca3df0bdc1a"
+    },
+    {
+      "revision": "a8c0e2f4b656",
+      "down_revision": "f7b9d1e3a545",
+      "file": "backend\\alembic\\versions\\a8c0e2f4b656_sms_auth.py",
+      "sha256": "03e61c5f60c20a92395a6981f772fe556e008e72721c371a5bfb5ac80531d8c2"
+    },
+    {
+      "revision": "f7b9d1e3a545",
+      "down_revision": "e6a8c0d2f434",
+      "file": "backend\\alembic\\versions\\f7b9d1e3a545_customer_bridge.py",
+      "sha256": "baea27d105768adf1b2c40f1a68e4daad76a3e0235e51402e1cf7f5dc3ef1f55"
+    },
+    {
+      "revision": "e6a8c0d2f434",
+      "down_revision": "d5f7a9c1e323",
+      "file": "backend\\alembic\\versions\\e6a8c0d2f434_descriptive_overlay.py",
+      "sha256": "256a5219638c1e261c7850866ee3ffffa37ea65e5da321503f0987a946f2d041"
+    },
+    {
+      "revision": "d5f7a9c1e323",
+      "down_revision": "c4e6a8b0d212",
+      "file": "backend\\alembic\\versions\\d5f7a9c1e323_photo_metadata_index.py",
+      "sha256": "2ce4dd948e42d92802cfaa62d7880d8580c9b5b19c8d22e99b9fb6c64ddcedbe"
+    },
+    {
+      "revision": "c4e6a8b0d212",
+      "down_revision": "b2d4a6c8e010",
+      "file": "backend\\alembic\\versions\\c4e6a8b0d212_photo_asset_annotations.py",
+      "sha256": "45cd0c93fa9459f3bb77d438cd22f51284fd9f065ca538ba4418d93701db986a"
+    },
+    {
+      "revision": "b2d4a6c8e010",
+      "down_revision": "f3a1c2d4e5b6",
+      "file": "backend\\alembic\\versions\\b2d4a6c8e010_photo_edit_drafts.py",
+      "sha256": "d0df012d5ef30f24b72a04b73d5af65d3c2b5b03478c93afb9af1d23725747cd"
+    },
+    {
+      "revision": "f3a1c2d4e5b6",
+      "down_revision": "5e0b2fd720d3",
+      "file": "backend\\alembic\\versions\\f3a1c2d4e5b6_add_booking_location_duration.py",
+      "sha256": "c804aa6173f72bb617e5b137586c3b49f7f9afd650ab5ae80f08279378ccb18a"
+    },
+    {
+      "revision": "5e0b2fd720d3",
+      "down_revision": null,
+      "file": "backend\\alembic\\versions\\5e0b2fd720d3_initial_schema.py",
+      "sha256": "21cceefc8ef5b6c3aa1cd62020e8f3eaf56763d4eadefb176382ed907ebbf735"
+    }
+  ]
+}

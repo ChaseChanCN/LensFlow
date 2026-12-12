@@ -1,0 +1,23 @@
+{
+  "localPostgres18": {
+    "status": "PASS",
+    "total": 28,
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "dockerPostgres16": {
+    "status": "NOT_VERIFIED",
+    "reason": "SSH_BANNER_UNAVAILABLE; do not infer remote container completion"
+  },
+  "covered": [
+    "PhoneIdentity uniqueness",
+    "WeChat app/openid uniqueness",
+    "code reservation uniqueness",
+    "single-use proof",
+    "transaction rollback",
+    "disabled and disputed identities"
+  ],
+  "evidence": "pg-s1-final-03/tests.xml"
+}

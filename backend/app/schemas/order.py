@@ -11,6 +11,7 @@ class OrderResponse(BaseModel):
     id: int
     booking_id: int
     client_id: int
+    company_id: int | None = None
     photographer_id: int
     status: str
     created_at: datetime

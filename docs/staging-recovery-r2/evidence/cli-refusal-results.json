@@ -1,0 +1,6 @@
+{
+  "noGrantExit": 2,
+  "notExecutedObservationExit": 2,
+  "expectedExit": 2,
+  "passed": true
+}

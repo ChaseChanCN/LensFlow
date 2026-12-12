@@ -1,6 +1,7 @@
 """Security utilities: password hashing and JWT tokens."""
 
 from datetime import datetime, timedelta, timezone
+from uuid import uuid4
 
 from jose import JWTError, jwt
 from passlib.context import CryptContext
@@ -30,6 +31,8 @@ def create_access_token(subject: str, extra: dict | None = None) -> str:
     payload = {
         "sub": subject,
         "exp": expire,
+        "jti": uuid4().hex,
+        "iat": datetime.now(timezone.utc),
     }
     if extra:
         payload.update(extra)
@@ -38,6 +41,21 @@ def create_access_token(subject: str, extra: dict | None = None) -> str:
 
 def decode_access_token(token: str) -> dict:
     try:
-        return jwt.decode(token, settings.jwt_secret_key, algorithms=[settings.jwt_algorithm])
+        payload = jwt.decode(
+            token,
+            settings.jwt_secret_key,
+            algorithms=[settings.jwt_algorithm],
+            audience="lensflow-customer",
+        )
+        # Legacy access tokens have neither claim. Only the reviewed customer
+        # projection uses an audience; media-grant JWTs remain a separate type.
+        if "scope" in payload or "aud" in payload:
+            if (
+                payload.get("scope") != "customer"
+                or payload.get("aud") != "lensflow-customer"
+                or payload.get("role") != "client"
+            ):
+                return {}
+        return payload
     except JWTError:
         return {}

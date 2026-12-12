@@ -1,0 +1,256 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEE                                             [100%]
+=================================== ERRORS ====================================
+____ ERROR at setup of test_old_phone_schema_upgrade_and_guarded_downgrade ____
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+____________ ERROR at setup of test_cross_process_code_reservation ____________
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+____ ERROR at setup of test_cross_process_proof_or_phone_uniqueness[proof] ____
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+____ ERROR at setup of test_cross_process_proof_or_phone_uniqueness[phone] ____
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+___ ERROR at setup of test_cross_process_proof_or_phone_uniqueness[openid] ____
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+________ ERROR at setup of test_actual_unique_constraints_and_rollback ________
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+__ ERROR at setup of test_cross_process_booking_idempotency_and_confirmation __
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+________ ERROR at setup of test_cross_process_selection_cas_and_submit ________
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_______ ERROR at setup of test_cross_process_delivery_publish_only_once _______
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+______ ERROR at setup of test_new_client_confirmation_bound_login_and_me ______
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_existing_sms_identity_requires_independent_link_proof _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_recycled_phone_or_different_wechat_cannot_take_over __
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_legacy_unverified_contact_is_never_matched_or_merged _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+___ ERROR at setup of test_explicit_legacy_link_keeps_user_id_and_resources ___
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_____ ERROR at setup of test_two_accounts_cannot_be_merged_by_phone_link ______
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_disabled_role_or_disputed_account_never_gets_bridge_token _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+____ ERROR at setup of test_bound_wechat_cannot_automatically_switch_phone ____
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+___ ERROR at setup of test_same_codes_concurrent_have_one_platform_consumer ___
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_concurrent_first_registration_never_creates_duplicate_user[True] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_concurrent_first_registration_never_creates_duplicate_user[False] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_transport_unknown_is_durable_and_not_retried[failure0] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_transport_unknown_is_durable_and_not_retried[failure1] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_transport_unknown_is_durable_and_not_retried[failure2] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_transport_unknown_is_durable_and_not_retried[failure3] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_transport_unknown_is_durable_and_not_retried[failure4] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_transport_unknown_is_durable_and_not_retried[failure5] _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+_ ERROR at setup of test_limits_are_persistent_and_ignore_forged_forwarded_ip _
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+______ ERROR at setup of test_no_credentials_in_logs_validation_or_repr _______
+C:\Users\Chase\AppData\Local\Programs\Python\Python312\Lib\site-packages\pytest_asyncio\plugin.py:924: in pytest_fixture_setup
+    return (yield)
+            ^^^^^
+..\..\..\scripts\staging\tests\conftest.py:35: in owned_database
+    event.listen(fresh, 'connect', database.postgres_utc_session)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'app.core.database' has no attribute 'postgres_utc_session'
+=========================== short test summary info ===========================
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_old_phone_schema_upgrade_and_guarded_downgrade
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_cross_process_code_reservation
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_cross_process_proof_or_phone_uniqueness[proof]
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_cross_process_proof_or_phone_uniqueness[phone]
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_cross_process_proof_or_phone_uniqueness[openid]
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_actual_unique_constraints_and_rollback
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_cross_process_booking_idempotency_and_confirmation
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_cross_process_selection_cas_and_submit
+ERROR ..\..\..\scripts\staging\tests\test_s1_postgres.py::test_cross_process_delivery_publish_only_once
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_new_client_confirmation_bound_login_and_me
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_existing_sms_identity_requires_independent_link_proof
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_recycled_phone_or_different_wechat_cannot_take_over
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_legacy_unverified_contact_is_never_matched_or_merged
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_explicit_legacy_link_keeps_user_id_and_resources
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_two_accounts_cannot_be_merged_by_phone_link
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_disabled_role_or_disputed_account_never_gets_bridge_token
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_bound_wechat_cannot_automatically_switch_phone
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_same_codes_concurrent_have_one_platform_consumer
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_concurrent_first_registration_never_creates_duplicate_user[True]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_concurrent_first_registration_never_creates_duplicate_user[False]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_transport_unknown_is_durable_and_not_retried[failure0]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_transport_unknown_is_durable_and_not_retried[failure1]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_transport_unknown_is_durable_and_not_retried[failure2]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_transport_unknown_is_durable_and_not_retried[failure3]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_transport_unknown_is_durable_and_not_retried[failure4]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_transport_unknown_is_durable_and_not_retried[failure5]
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_limits_are_persistent_and_ignore_forged_forwarded_ip
+ERROR ..\..\..\scripts\staging\tests\test_wechat_postgres.py::test_no_credentials_in_logs_validation_or_repr
+28 errors in 28.14s

@@ -1,0 +1,21 @@
+{
+  "recordedAt": "2026-11-13T03:52:42.456760+00:00",
+  "status": "NATIVE_PHONE_AUTH_AND_CUSTOMER_BUSINESS_USER_CONFIRMED",
+  "method": "USER_CONFIRMED_REAL_WECHAT_ON_PHONE",
+  "questionReference": "call_ba9de2e0373c40aa95ff221e98b4a700",
+  "userConfirmation": "拒绝提示正常，授权后恢复原客户并看到原业务",
+  "nativeDenialFeedback": "USER_CONFIRMED_NORMAL",
+  "nativePhoneAuthorization": "USER_CONFIRMED_SUCCESS",
+  "existingCustomerRestored": "USER_CONFIRMED",
+  "ownBusinessVisible": "USER_CONFIRMED",
+  "newAccountOrLinkFormSubmittedByAgent": false,
+  "authorizationAttemptsRequested": 1,
+  "additionalPhoneAuthorizationPermitted": false,
+  "jwtCaptured": false,
+  "nativeCodeCaptured": false,
+  "rawHTTPResponsesCaptured": false,
+  "remoteCounterAfterDeviceUse": "NOT_REQUERIED",
+  "exactRuntimeUserID": "NOT_INDEPENDENTLY_CAPTURED",
+  "crossCustomerOrBAdminHTTPNegativeTest": "NOT_VERIFIED",
+  "sshConnectionsByThisRecord": 0
+}

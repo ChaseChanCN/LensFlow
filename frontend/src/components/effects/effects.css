@@ -2,7 +2,7 @@
 .effects-shortcuts h2 { color:var(--color-label);font-size:var(--text-body);font-weight:600;margin:0 0 8px; }
 .effects-shortcuts-eyebrow { display:none; }
 .effects-liquid-actions { display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap; }
-.effects-labeled-action { display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border:0;border-radius:24px;background:transparent;color:var(--color-label-inverse);font-size:var(--text-body-sm);font-weight:500;cursor:pointer; }
+.effects-labeled-action { display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 20px;border:0;border-radius:var(--radius-full);background:transparent;color:var(--color-label-inverse);font-size:var(--text-body-sm);font-weight:500;cursor:pointer; }
 .effects-labeled-action:focus-visible { outline:3px solid var(--color-action-primary-strong);outline-offset:5px; }
 .effects-shortcuts p { color:var(--color-label-muted);font-size:var(--text-body-sm);margin:0; }
 .effects-liquid { position:relative;width:48px;height:48px;margin:60px 60px 0;flex-shrink:0; }
@@ -10,7 +10,7 @@
 .effects-round>svg { display:block; }
 .effects-round:focus-visible,.effects-static-actions button:focus-visible { outline:3px solid var(--color-action-primary-strong);outline-offset:5px; }
 .effects-plus { transition:transform var(--duration-base) var(--ease-out);transform-origin:center; }.effects-plus.is-open { transform:rotate(45deg); }
-.effects-static-actions { display:flex;flex-wrap:wrap;gap:10px; }.effects-static-actions button { border:1px solid var(--color-separator-opaque);border-radius:var(--radius-control);padding:10px 14px;min-height:44px;color:var(--color-action-primary-strong);font-size:var(--text-body-sm);cursor:pointer; }
+.effects-static-actions { display:flex;flex-wrap:wrap;gap:10px; }.effects-static-actions button { border:1px solid var(--color-separator-opaque);border-radius:var(--radius-full);padding:10px 14px;min-height:44px;color:var(--color-action-primary-strong);font-size:var(--text-body-sm);cursor:pointer; }
 @media(max-width:480px) { .effects-shortcuts { padding:20px; }.effects-shortcuts>div:first-child { width:100%; }.effects-liquid { margin:60px auto 0; } }
 @media(prefers-reduced-motion:reduce) { .effects-plus { transition:none; } }
 .effects-surface { position:relative;width:100%; }

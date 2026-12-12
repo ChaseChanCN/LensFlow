@@ -27,6 +27,24 @@ it('restores defaults or saved parameters without writing on load', async () => 
   await vi.advanceTimersByTimeAsync(5000)
   expect(putPhotoEditDraft).not.toHaveBeenCalled()
 })
+it('explicit artifact save persists even a zero-parameter draft and returns its acknowledged revision', async () => {
+  const session=create();await tick()
+  const confirmed=await session.ensureSaved()
+  expect(confirmed.revision).toBe(1)
+  expect(confirmed.dirty).toBe(false)
+  expect(putPhotoEditDraft).toHaveBeenCalledExactlyOnceWith(1,expect.objectContaining({expected_revision:0,parameters:DEFAULT_EDITS}),expect.any(AbortSignal))
+})
+it('explicit artifact save waits for the latest in-flight draft rather than exporting dirty parameters', async () => {
+  const write=deferred<PhotoEditDraft>()
+  vi.mocked(putPhotoEditDraft).mockReturnValueOnce(write.promise)
+  const session=create();await tick()
+  session.update({...DEFAULT_EDITS,exposure_ev:1})
+  let settled=false
+  const confirmed=session.ensureSaved().then(value=>{settled=true;return value})
+  await tick();expect(settled).toBe(false)
+  write.resolve(remote(1,1));await tick()
+  expect((await confirmed).parameters.exposure_ev).toBe(1)
+})
 it('never writes default parameters before remote loading finishes', async () => {
   const waiting = deferred<PhotoEditDraft>()
   vi.mocked(getPhotoEditDraft).mockReturnValueOnce(waiting.promise)

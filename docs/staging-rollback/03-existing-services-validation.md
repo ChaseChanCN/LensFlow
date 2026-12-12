@@ -1,0 +1,9 @@
+# 原业务优先验收
+
+网站、MySQL、邮件、SSH均NOT_VERIFIED。用户报告回滚未附当前健康证明，本轮没有新技术观测。不能将端口监听、进程存在或回滚完成等同业务正常。
+
+后续获准后先确认准确服务身份和检查路径：网站的既有DNS/HTTPS、页面及少量关键只读功能；MySQL进程、只读健康与数据恢复点；邮件服务、有限队列和证书配置对应；SSH身份、服务响应及host key带外确认。DNS/HTTPS检查本身也需在新授权范围内，本轮未查询。
+
+健康类别仅为VERIFIED_HEALTHY/DEGRADED/UNAVAILABLE/NOT_VERIFIED，用户确认与技术结果分开。工具对输入中的健康声明只标HEALTHY_SERVICE_INPUT_ONLY，不由JSON发出真实VERIFIED_EXISTING_SERVICES。
+
+关键服务异常则EXISTING_SERVICES_RECOVERY_PRIORITY，暂停LensFlow部署准备。不得写MySQL业务表、全库修复、发邮件、读正文、清队列、改Nginx/防火墙或关闭原服务腾资源。异常交原业务负责人处理，不作为本轮自动修复事项。

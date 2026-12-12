@@ -1,0 +1,9 @@
+{
+  "scope": "real native identity recovery only; no phone exchange",
+  "phoneCalls": 0,
+  "transportError": {
+    "code": "WECHAT_PHONE_AUTH_REQUIRED",
+    "status": 409
+  },
+  "result": "phone_required"
+}

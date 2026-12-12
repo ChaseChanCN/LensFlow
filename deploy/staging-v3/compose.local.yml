@@ -1,0 +1,150 @@
+# V3 candidate: one worker/render slot, dedicated PostgreSQL, loopback-only proxy.
+# No build, automatic pull, host network, public PostgreSQL, or production bind mount.
+name: ${S1_NAMESPACE:?New namespace required}
+x-env: &env
+  APP_ENV: staging
+  APP_DEBUG: 'false'
+  DB_TYPE: postgresql
+  DB_PG_DRIVER: psycopg2
+  DB_PG_HOST: db
+  DB_PG_PORT: '5432'
+  DB_PG_NAME: ${S1_NAMESPACE:?}_app
+  DB_PG_USER: ${S1_NAMESPACE:?}_app
+  DB_PG_PASSWORD: ${S1_DB_PASSWORD:?}
+  DB_POOL_SIZE: '2'
+  DB_MAX_OVERFLOW: '0'
+  DB_POOL_TIMEOUT_SECONDS: '5'
+  DB_CONNECT_TIMEOUT_SECONDS: '5'
+  JWT_SECRET_KEY: ${S1_JWT:?}
+  STORAGE_TYPE: local
+  STORAGE_LOCAL_PATH: /srv/lensflow/media
+  AUTH_LEGACY_PASSWORD_ENABLED: 'false'
+  STAGING_SYNTHETIC_LOGIN_ENABLED: 'true'
+  STAGING_SYNTHETIC_LOGIN_EXPIRES_AT: '${S1_SYNTHETIC_EXPIRES_AT:?UTC deadline required}'
+  SMS_ENABLED: 'false'
+  WECHAT_AUTH_ENABLED: 'false'
+  WECHAT_APP_SECRET: ''
+  WECHAT_AUTH_PEPPER: ''
+  NOTIFICATIONS_ENABLED: 'false'
+  BARK_DEVICE_KEY: ''
+  WECHAT_WORK_WEBHOOK_URL: ''
+  OBS_AK: ''
+  OBS_SK: ''
+  OBS_BUCKET: ''
+  CORS_ORIGINS: ''
+  S1_NAMESPACE: ${S1_NAMESPACE:?}
+  S1_OWNER_MARKER: ${S1_OWNER_MARKER:?}
+  S1_WORKERS: '1'
+  S1_SOURCE_SHA: ${LENSFLOW_SOURCE_SHA256:?}
+  LENSFLOW_SOURCE_SHA256: ${LENSFLOW_SOURCE_SHA256:?}
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+x-app: &app
+  image: ${S1_API_IMAGE:?Immutable image required}
+  pull_policy: never
+  platform: linux/amd64
+  environment: *env
+  user: '10001:10001'
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ['/tmp:rw,noexec,nosuid,size=64m,uid=10001,gid=10001']
+  volumes: [media:/srv/lensflow/media, thumbnail_cache:/srv/lensflow/media.lensflow-cache]
+  networks: [isolated]
+  mem_limit: 768m
+  memswap_limit: 768m
+  cpus: 1.0
+  pids_limit: 96
+  restart: unless-stopped
+  stop_grace_period: 25s
+  logging: {driver: json-file, options: {max-size: 5m, max-file: '3'}}
+  labels:
+    lensflow.s1.owner: ${S1_OWNER_MARKER:?}
+    lensflow.v2.source: ${LENSFLOW_SOURCE_SHA256:?}
+    lensflow.deploy.generation: v3
+services:
+  db:
+    image: ${S1_PG_IMAGE:?Verified imported PG16 image required}
+    pull_policy: never
+    platform: linux/amd64
+    user: '70:70'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      POSTGRES_USER: ${S1_NAMESPACE:?}_admin
+      POSTGRES_PASSWORD: ${S1_ADMIN_PASSWORD:?}
+      POSTGRES_DB: postgres
+      POSTGRES_INITDB_ARGS: --encoding=UTF8 --locale=C --auth-host=scram-sha-256
+      S1_DB_USER: ${S1_NAMESPACE:?}_app
+      S1_DB_NAME: ${S1_NAMESPACE:?}_app
+      S1_DB_PASSWORD: ${S1_DB_PASSWORD:?}
+      S1_OWNER_MARKER: ${S1_OWNER_MARKER:?}
+    command: [postgres, -c, max_connections=20, -c, shared_buffers=128MB, -c, work_mem=2MB,
+              -c, maintenance_work_mem=32MB, -c, max_parallel_workers=0,
+              -c, log_statement=none, -c, log_min_error_statement=panic]
+    volumes: [pgdata:/var/lib/postgresql/data, '../staging-v2/init-db.sh:/docker-entrypoint-initdb.d/10-s1.sh:ro']
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=32m,uid=70,gid=70', '/var/run/postgresql:rw,noexec,nosuid,size=4m,uid=70,gid=70']
+    networks: [isolated]
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 0.5
+    pids_limit: 96
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d postgres']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 20s
+    logging: {driver: json-file, options: {max-size: 5m, max-file: '3'}}
+    labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}', lensflow.v2.source: '${LENSFLOW_SOURCE_SHA256:?}', lensflow.deploy.generation: v3}
+  api:
+    <<: *app
+    depends_on: {db: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+  migrate:
+    <<: *app
+    profiles: [tools]
+    restart: 'no'
+    command: [python, -m, scripts.staging_v2.runtime, migrate]
+    depends_on: {db: {condition: service_healthy}}
+  proxy:
+    image: ${S1_NGINX_IMAGE:?Verified imported Nginx image required}
+    pull_policy: never
+    platform: linux/amd64
+    user: '10001:10001'
+    entrypoint: [nginx, -g, 'daemon off;']
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: ['/tmp:rw,noexec,nosuid,size=16m,uid=10001,gid=10001']
+    volumes: ['../staging-v2/proxy/nginx.conf:/etc/nginx/nginx.conf:ro']
+    ports: ['127.0.0.1:${S1_HTTP_PORT:?}:8080']
+    networks: [isolated, edge]
+    mem_limit: 64m
+    memswap_limit: 64m
+    cpus: 0.25
+    pids_limit: 48
+    restart: unless-stopped
+    depends_on: {api: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1:8080/health']
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 20s
+    logging: {driver: json-file, options: {max-size: 5m, max-file: '3'}}
+    labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}', lensflow.v2.source: '${LENSFLOW_SOURCE_SHA256:?}', lensflow.deploy.generation: v3}
+volumes:
+  pgdata: {labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}
+  media: {labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}
+  thumbnail_cache: {labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}
+networks:
+  isolated: {internal: true, labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}
+  edge: {labels: {lensflow.s1.owner: '${S1_OWNER_MARKER:?}'}}

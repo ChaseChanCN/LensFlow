@@ -1,0 +1,74 @@
+[
+  {
+    "path": "frontend/src/components/controls/Checkbox.css",
+    "main_sha256": "c152beae41bb66cd97d0005731684d2bcc88fc9a6a938fdb99b2b8959c4c5599",
+    "claude_sha256": "c152beae41bb66cd97d0005731684d2bcc88fc9a6a938fdb99b2b8959c4c5599",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/Checkbox.tsx",
+    "main_sha256": "f999dd1e9853c0bbd7deff8d4d72147b544b4da805945145e629236004b1961f",
+    "claude_sha256": "f999dd1e9853c0bbd7deff8d4d72147b544b4da805945145e629236004b1961f",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/DropdownMenu.css",
+    "main_sha256": "ee44e86337115cd46232da1247f36b10e92aaf7140a9929fa9a9dfa3d3fc9252",
+    "claude_sha256": "ee44e86337115cd46232da1247f36b10e92aaf7140a9929fa9a9dfa3d3fc9252",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/DropdownMenu.tsx",
+    "main_sha256": "a29979dfe6449d55ce07d780dc55d2b345d133a832955c32827a696442af808c",
+    "claude_sha256": "a29979dfe6449d55ce07d780dc55d2b345d133a832955c32827a696442af808c",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/Radio.css",
+    "main_sha256": "4d8d88069fb25eae02d5b15ee7f66309db9ed69ddf1ebe8940d6a9ec2260bc7d",
+    "claude_sha256": "4d8d88069fb25eae02d5b15ee7f66309db9ed69ddf1ebe8940d6a9ec2260bc7d",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/Radio.tsx",
+    "main_sha256": "4e78d891492b7cc8bdd8c963828fb84d328959312e41bb6e3f3c0dbadfac33b0",
+    "claude_sha256": "4e78d891492b7cc8bdd8c963828fb84d328959312e41bb6e3f3c0dbadfac33b0",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/Select.css",
+    "main_sha256": "25b7df42c9b81a9b131bb1a62e2e04f7481531cf9bf43d8249ca39ec2d0ea6fa",
+    "claude_sha256": "25b7df42c9b81a9b131bb1a62e2e04f7481531cf9bf43d8249ca39ec2d0ea6fa",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/Select.tsx",
+    "main_sha256": "66c2c44ad108c84066981712d3a5e851240240a6a6f19a9fadb1db3f32e0eb2c",
+    "claude_sha256": "66c2c44ad108c84066981712d3a5e851240240a6a6f19a9fadb1db3f32e0eb2c",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/controls.css",
+    "main_sha256": "d5eb553e604583afd56e45a6aecb164dda9092ad20bf6a73e95ecfae0222663c",
+    "claude_sha256": "d5eb553e604583afd56e45a6aecb164dda9092ad20bf6a73e95ecfae0222663c",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/controls/index.ts",
+    "main_sha256": "9d3e29f7d2590a4ac5bb29337b8283cb055dab6ef8bf2e66a3c19019730f0eb5",
+    "claude_sha256": "9d3e29f7d2590a4ac5bb29337b8283cb055dab6ef8bf2e66a3c19019730f0eb5",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/components/workspace/pro-workspace-phase3.css",
+    "main_sha256": "4b36e2fe07e9418d7b064acf3830e4cf80db52274e21f04246d91b7ba26e7099",
+    "claude_sha256": "4b36e2fe07e9418d7b064acf3830e4cf80db52274e21f04246d91b7ba26e7099",
+    "same_bytes": true
+  },
+  {
+    "path": "frontend/src/pages/photographer/OrdersPage.tsx",
+    "main_sha256": "f431c6ab8560ca08eb8edd003fb019fa57ec98360ab2de107ffe2cf0df23046d",
+    "claude_sha256": "f431c6ab8560ca08eb8edd003fb019fa57ec98360ab2de107ffe2cf0df23046d",
+    "same_bytes": true
+  }
+]

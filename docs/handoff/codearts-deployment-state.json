@@ -1,0 +1,117 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-01T23:45:00Z",
+  "overall_status": "DEPLOYED_AND_VERIFIED",
+  "deployment_status": "DEPLOYED_AND_VERIFIED",
+  "server": {
+    "address": "8.138.5.87",
+    "port": 22,
+    "user": "root",
+    "hostname": "iZ7xvc6kgcbss4vkj304raZ",
+    "os": "Ubuntu 24.04",
+    "arch": "x86_64",
+    "specs": "4 vCPU, ~14.72 GiB RAM, ~44.64 GiB disk"
+  },
+  "docker_engine": {
+    "version": "26.1.4",
+    "api_version": "1.45",
+    "engine_id": "12711407-d20e-43a0-817e-81d4f2a255e7",
+    "storage_driver": "overlay2",
+    "cgroup_driver": "systemd",
+    "protected_network": "baota_net (172.19.0.0/16) - unchanged"
+  },
+  "release_artifacts": {
+    "batch": "v3-20261031-003440-pool-fix",
+    "source_sha256": "0e7ea60ad62cfa66a8c0651120833d2fd185cc648a99690c2e224d3d386d80e6",
+    "api_image_id": "sha256:8df4b957d20cfcc47ccd240c9fdeb958bcc3f10aeaf8ce9e14f7bac6a0f229d0",
+    "pg_image_id": "sha256:f4610795587492cd4fb887c2dc3de301b813278bb6f616992061141b5f15ac36",
+    "nginx_image_id": "sha256:47928bf67eb62a1863cb08d9ecb52d3e704304ba614eaee17884204677702951",
+    "archives": {
+      "lensflow-api.docker.tar": {
+        "sha256": "2fadcd45be376460387be9d012877a1697d86759a4d2ff04f9998af7a3acdcf8",
+        "size_bytes": 165304320,
+        "verified": true
+      },
+      "postgres16.docker.tar": {
+        "sha256": "f4402d0a3646ebe13b1daf38068e7396cfd60fba5a6bc2ae836dd57636904df3",
+        "size_bytes": 116749312,
+        "verified": true
+      },
+      "nginx.docker.tar": {
+        "sha256": "634cb27577746267d514c30022a08247f8576177d547bfa861f4be44a9d5aec6",
+        "size_bytes": 26977280,
+        "verified": true
+      }
+    },
+    "total_size_bytes": 309030912
+  },
+  "deployment_config": {
+    "namespace": "lensflow_s1_de6826c95049bd23",
+    "deploy_dir": "/opt/lensflow-staging-v3",
+    "http_port": 47115,
+    "listen_address": "127.0.0.1",
+    "api_mem_limit": "768m",
+    "pg_mem_limit": "512m",
+    "nginx_mem_limit": "64m",
+    "pg_max_connections": 20,
+    "api_workers": 1,
+    "db_pool_size": 2,
+    "db_max_overflow": 0,
+    "alembic_revision": "d0f2a4b6c878",
+    "synthetic_expires_at": "2026-12-01T00:00:00Z"
+  },
+  "deployment_result": {
+    "executed_at": "2026-11-01T23:30:00Z",
+    "executed_by": "user-in-terminal",
+    "deploy_script": "deploy/staging-v3/remote-deploy.sh",
+    "smoke_test_script": "deploy/staging-v3/remote-smoke-test.sh",
+    "containers_running": ["postgres", "api", "nginx"],
+    "alembic_migrated_to": "d0f2a4b6c878",
+    "smoke_test_result": {
+      "pass": 9,
+      "fail": 0,
+      "skip": 0,
+      "status": "PASS"
+    },
+    "e2e_business_flow": {
+      "status": "PASS",
+      "stages_verified": [
+        "order_creation",
+        "file_upload",
+        "photo_selection",
+        "cas_review",
+        "retouching",
+        "delivery",
+        "media_grant"
+      ]
+    }
+  },
+  "verified_facts": {
+    "archives_sha256_verified": true,
+    "compose_file_validated": true,
+    "init_db_script_confirmed": true,
+    "nginx_config_confirmed": true,
+    "alembic_migrations_confirmed": true,
+    "source_code_accessible": true,
+    "scripts_staging_v2_accessible": true,
+    "known_hosts_has_server_key": true,
+    "server_staging_e2e": true,
+    "server_docker_engine_current": true,
+    "containers_running_healthy": true,
+    "alembic_head_reached": true,
+    "smoke_test_passed": true,
+    "e2e_business_flow_passed": true,
+    "baota_net_unchanged": true,
+    "original_services_unchanged": true
+  },
+  "not_verified": {
+    "public_endpoint": "NOT_REQUIRED - backend listens on 127.0.0.1:47115 only",
+    "cdn_dns_config": "NOT_REQUIRED - deferred to subsequent phase",
+    "frontend_integration": "NOT_REQUIRED - deferred to subsequent phase"
+  },
+  "next_actions": [
+    "1. (Optional) Configure CDN/DNS/security group to expose lensflow.icu -> 127.0.0.1:47115",
+    "2. (Optional) Update frontend API base URL to point to new backend",
+    "3. (Optional) Set up monitoring/alerting for the staging deployment"
+  ]
+}

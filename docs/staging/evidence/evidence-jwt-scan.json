@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "filesChecked": 150,
+  "jwtPatternMatchFiles": [],
+  "matchedCredentialValuesPrinted": false,
+  "scope": "S1 evidence and documents; no production environment or storage read"
+}

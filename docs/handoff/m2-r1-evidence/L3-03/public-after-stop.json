@@ -1,0 +1,19 @@
+{
+  "scope": "PUBLIC_READONLY_AFTER_OLD_API_RESTART_REQUEST",
+  "requests": [
+    {
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "path": "/ready",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 401
+    }
+  ],
+  "additionalSSHConnections": 0,
+  "provesNewAuthDeployed": false
+}

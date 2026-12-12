@@ -1,0 +1,6 @@
+{
+  "status": "FAILED",
+  "errorType": "AssertionError",
+  "message": "Both independent workers must actually serve HTTP",
+  "databaseCleaned": true
+}

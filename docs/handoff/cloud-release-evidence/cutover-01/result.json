@@ -1,0 +1,12 @@
+{
+  "status": "NOT_VERIFIED",
+  "apiDeployed": false,
+  "webPublished": false,
+  "sourceMigrated": false,
+  "sourcePromoted": false,
+  "automaticRollback": false,
+  "reason": "WEB_INDEX_CHANGED",
+  "connectionClosed": true,
+  "at": "2026-11-11T11:13:06.969892+00:00",
+  "planSHA256": "dc27d2451b6dbe314005b6b074134eb01610b4e6829f039ff4af3c29edd9fe05"
+}

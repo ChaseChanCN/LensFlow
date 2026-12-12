@@ -1,0 +1,32 @@
+{
+  "independentCluster": true,
+  "loopbackPort": 62827,
+  "remainingNonTemplateDatabases": [
+    {
+      "name": "lensflow_test_1a808dc30ab8ddf2e9e1c4596e8381ae",
+      "oid": 112819,
+      "owner": "s1_b6788fb0ec1d4b1f9d940dad6f5f2d0d",
+      "marker": "lensflow-pg-owned:cc2d04315b01db496f29596623ccbb41d2186e27106f75ce8a786d2cec9e29be"
+    },
+    {
+      "name": "lensflow_test_6a79aac2d9eac81f9b0378a4c688f3b8",
+      "oid": 120743,
+      "owner": "s1_b6788fb0ec1d4b1f9d940dad6f5f2d0d",
+      "marker": "lensflow-pg-owned:44cfa6cfc1f4965c18fc9b8b81bb7bad1e1d207c4e534e21241a428c4ed28961"
+    },
+    {
+      "name": "lensflow_test_6d7e219f395bd0aa56ecc68fa4725254",
+      "oid": 30925,
+      "owner": "s1_b6788fb0ec1d4b1f9d940dad6f5f2d0d",
+      "marker": "lensflow-pg-owned:9e836f6b07567201bace4715b8de0d3a37d4ef7a0dd600edbc7d8e8db97bac6e"
+    },
+    {
+      "name": "lensflow_test_aefba76bba24186a193d306e8c7f89f9",
+      "oid": 131514,
+      "owner": "s1_b6788fb0ec1d4b1f9d940dad6f5f2d0d",
+      "marker": "lensflow-pg-owned:0004e57465576cbe558b3410fda506b89a55f58e42dfb7c3bd6e8a5776d7f9b4"
+    }
+  ],
+  "status": "REVIEW_REQUIRED",
+  "unknownDatabaseDeletionAttempted": false
+}

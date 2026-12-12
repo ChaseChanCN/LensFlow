@@ -1,0 +1,38 @@
+Command: python -u -m pytest -v tests/test_customer_sms_login.py -p no:cacheprovider
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-9.1.1, pluggy-1.7.0 -- C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1118-904-0_26.1118.904.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe
+ISOLATED SQLite: C:/Users/Chase/Desktop/LensFlow/.agentwork/lf044-runtime/lensflow-pytest-_ydcvx84/test.sqlite; storage sandbox: C:\Users\Chase\Desktop\LensFlow\.agentwork\lf044-runtime\lensflow-pytest-_ydcvx84
+rootdir: C:\Users\Chase\Desktop\LensFlow\backend
+configfile: pyproject.toml
+plugins: anyio-4.15.1, asyncio-1.4.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 19 items
+
+tests/test_customer_sms_login.py::test_customer_sms_creates_scoped_client_and_reuses_uid PASSED [  5%]
+tests/test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[False] PASSED [ 10%]
+tests/test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[1] PASSED [ 15%]
+tests/test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[1.0] PASSED [ 21%]
+tests/test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[true] PASSED [ 26%]
+tests/test_customer_sms_login.py::test_customer_sms_requires_json_boolean_true[None] PASSED [ 31%]
+tests/test_customer_sms_login.py::test_customer_sms_rejects_both_unbound_legacy_phone_forms[+8613800000044] PASSED [ 36%]
+tests/test_customer_sms_login.py::test_customer_sms_rejects_both_unbound_legacy_phone_forms[13800000044] PASSED [ 42%]
+tests/test_customer_sms_login.py::test_only_customer_route_reports_eligible_expiry[sent] PASSED [ 47%]
+tests/test_customer_sms_login.py::test_only_customer_route_reports_eligible_expiry[unknown] PASSED [ 52%]
+tests/test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[failed] PASSED [ 57%]
+tests/test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[sending] PASSED [ 63%]
+tests/test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[synthetic] PASSED [ 68%]
+tests/test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[used] PASSED [ 73%]
+tests/test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[exhausted] PASSED [ 78%]
+tests/test_customer_sms_login.py::test_ineligible_expired_challenge_remains_an_invalid_proof[purpose] PASSED [ 84%]
+tests/test_customer_sms_login.py::test_canonical_policy_precedes_expiry[sms_disabled-SMS_NOT_CONFIGURED] PASSED [ 89%]
+tests/test_customer_sms_login.py::test_canonical_policy_precedes_expiry[pilot_closed-AUTH_PILOT_CLOSED] PASSED [ 94%]
+tests/test_customer_sms_login.py::test_canonical_policy_precedes_expiry[source_mismatch-AUTH_UNAVAILABLE] PASSED [100%]
+
+============================== warnings summary ===============================
+..\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Chase\Desktop\LensFlow\.agentwork\design-system\p5-venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================== 19 passed, 1 warning in 84.35s (0:01:24) ===================
+Exit: 0

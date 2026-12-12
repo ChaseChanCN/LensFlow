@@ -60,13 +60,14 @@ export class DraftSession {
     try {
       const remote = await getPhotoEditDraft(this.photoId, this.controller.signal)
       if (!this.current(generation) || !this.matchesSource(remote)) return
-      this.savedKey = editsKey(remote.parameters)
+      const parameters = validateEdits(remote.parameters)
+      this.savedKey = editsKey(parameters)
       if (overwrite) {
         this.patch({ revision: remote.revision, updated_at: remote.updated_at })
         this.paused = false
       } else {
         this.paused = false
-        this.patch({ status: 'saved', ready: true, parameters: { ...remote.parameters },
+        this.patch({ status: 'saved', ready: true, parameters,
           revision: remote.revision, source_sha256: remote.source_sha256, updated_at: remote.updated_at,
           dirty: false, error: undefined, historyEpoch: this.state.historyEpoch + 1 })
       }
@@ -121,6 +122,29 @@ export class DraftSession {
     this.paused = false
     if (!this.state.ready) { this.start(); return }
     void this.flush(true)
+  }
+  /** Resolve only an acknowledged, persisted revision; never export a dirty UI snapshot. */
+  ensureSaved = (): Promise<DraftState> => {
+    if (!this.active || !this.state.ready || this.paused) return Promise.reject(new Error(this.state.error ?? '草稿尚未就绪'))
+    return new Promise((resolve, reject) => {
+      const signal = this.controller.signal
+      let done = false
+      const finish = (error?: Error) => {
+        if (done) return
+        done = true; unsubscribe(); clearTimeout(timeout); signal.removeEventListener('abort', aborted)
+        if (error) reject(error); else resolve(this.state)
+      }
+      const check = () => {
+        if (this.paused) finish(new Error(this.state.error ?? '请先处理草稿保存错误'))
+        else if (!this.state.dirty && this.state.status === 'saved' && this.state.revision > 0) finish()
+      }
+      const aborted = () => finish(new Error('照片已切换，未提交新的成品请求'))
+      const unsubscribe = this.subscribe(check)
+      const timeout = setTimeout(() => finish(new Error('草稿保存超时，本地修改仍保留')), 30000)
+      signal.addEventListener('abort', aborted, { once: true })
+      check()
+      if (!done) void this.flush(this.state.revision === 0)
+    })
   }
   reloadRemote = () => {
     if (this.inFlight || this.state.status === 'source-conflict') return

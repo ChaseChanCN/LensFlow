@@ -1,0 +1,10 @@
+{
+  "lintExit": 1,
+  "formatExit": 0,
+  "legacyOperatorExit": 0,
+  "legacyOperatorTests": 18,
+  "combinedToolTestsExit": 0,
+  "combinedToolTestLog": "all-tool-tests-final.log",
+  "remoteConnections": 0,
+  "remoteCommands": 0
+}

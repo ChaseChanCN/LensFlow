@@ -1,0 +1,97 @@
+{
+  "recorded_at": "2026-11-02T01:55:15.288657+00:00",
+  "repositories": [
+    {
+      "path": "C:\\Users\\Chase\\Desktop\\LensFlow",
+      "branch": {
+        "exit_code": 0,
+        "output": "design-system\n"
+      },
+      "head": {
+        "exit_code": 0,
+        "output": "02eeb17bf3e7c35be9486bf84e0d854098450e81\n"
+      },
+      "worktrees": {
+        "exit_code": 0,
+        "output": "worktree C:/Users/Chase/Desktop/LensFlow\nHEAD 02eeb17bf3e7c35be9486bf84e0d854098450e81\nbranch refs/heads/design-system\n\nworktree C:/Users/Chase/.codex/worktrees/lensflow-h2-sms-auth/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/codex/h2-sms-auth\n\nworktree C:/Users/Chase/Desktop/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/harmony\n\nworktree C:/Users/Chase/Desktop/LensFlow-Wechat\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/wechat\n\n"
+      },
+      "status": {
+        "exit_code": 0,
+        "output": " M .gitignore\n M README.md\n M backend/.env.example\n M backend/app/api/v1/auth.py\n M backend/app/api/v1/photos.py\n M backend/app/core/config.py\n M backend/app/core/database.py\n M backend/app/core/logging.py\n M backend/app/deps.py\n M backend/app/main.py\n M backend/app/models/__init__.py\n M backend/app/services/image_editor.py\n M backend/app/services/notification_service.py\n M backend/app/services/schema_readiness.py\n M backend/app/services/storage.py\n M backend/tests/conftest.py\n M frontend/src/App.tsx\n M frontend/src/api/photos.ts\n M frontend/src/components/Layout.tsx\n M frontend/src/components/photo-editor/DraftSession.test.ts\n M frontend/src/components/photo-editor/DraftSession.ts\n M frontend/src/components/photo-editor/DraftStatus.tsx\n M frontend/src/components/photo-editor/EditPanel.tsx\n M frontend/src/components/photo-editor/EditorAdjustments.tsx\n M frontend/src/components/photo-editor/GeometryPanel.tsx\n M frontend/src/components/photo-editor/PhotoViewport.test.tsx\n M frontend/src/components/photo-editor/PhotoViewport.tsx\n M frontend/src/components/photo-editor/PhotoWorkbench.tsx\n M frontend/src/components/photo-editor/controls.test.tsx\n M frontend/src/components/photo-editor/geometryControls.test.tsx\n M frontend/src/components/photo-editor/history.test.tsx\n M frontend/src/components/photo-editor/photo-editor.css\n M frontend/src/components/photo-editor/usePhotoResource.ts\n M frontend/src/components/photo-editor/useServerPreview.ts\n M frontend/src/components/photo-library/ThumbnailPool.test.ts\n M frontend/src/components/photo-library/ThumbnailPool.ts\n M frontend/src/components/ui/Button.test.tsx\n M frontend/src/components/ui/Button.tsx\n M frontend/src/components/ui/Modal.test.tsx\n M frontend/src/components/ui/Modal.tsx\n M frontend/src/components/ui/index.ts\n M frontend/src/index.css\n M frontend/src/pages/DesignSystemMigration.test.tsx\n M frontend/src/pages/client/DeliveryPage.tsx\n M frontend/src/pages/photographer/DashboardPage.test.tsx\n M frontend/src/pages/photographer/DashboardPage.tsx\n M frontend/src/pages/photographer/OrderDetailPage.tsx\n M frontend/src/pages/photographer/OrdersPage.test.tsx\n M frontend/src/pages/photographer/OrdersPage.tsx\n M frontend/src/pages/photographer/PhotoEditorPage.test.tsx\n M frontend/src/pages/photographer/PhotoEditorPage.tsx\n M frontend/src/pages/photographer/PhotoLibraryPage.tsx\n M frontend/src/pages/photographer/UploadPage.tsx\n?? UI_V1_2_BEFORE_AFTER.md\n?? artifacts/\n?? backend/alembic/versions/c9d1e3f5a767_wechat_phone_bridge.py\n?? backend/alembic/versions/d0f2a4b6c878_photo_renditions.py\n?? backend/app/api/v1/photo_renditions.py\n?? backend/app/api/v1/wechat_auth.py\n?? backend/app/core/staging.py\n?? backend/app/models/photo_rendition.py\n?? backend/app/models/wechat_auth.py\n?? backend/app/schemas/photo_rendition.py\n?? backend/app/schemas/wechat_auth.py\n?? backend/app/services/photo_renditions.py\n?? backend/app/services/rendition_thumbnails.py\n?? backend/app/services/staging_synthetic_auth.py\n?? backend/app/services/wechat_api.py\n?? backend/app/services/wechat_auth.py\n?? backend/scripts/audit_wechat_bridge.py\n?? backend/scripts/export_wechat_contract.py\n?? backend/scripts/finalize_wechat_bridge.py\n?? backend/tests/test_photo_renditions.py\n?? backend/tests/test_rendition_migration.py\n?? backend/tests/test_rendition_thumbnails.py\n?? backend/tests/test_staging_security.py\n?? backend/tests/test_staging_synthetic_auth.py\n?? backend/tests/test_staging_v2_http.py\n?? backend/tests/test_upload_pool_lifecycle.py\n?? backend/tests/test_wechat_auth.py\n?? demo/\n?? deploy/\n?? docs/handoff/\n?? docs/local-demo-launcher.md\n?? docs/photo-workbench-v2.md\n?? docs/staging-build/\n?? docs/staging-deploy-v2/\n?? docs/staging-deploy-v3/\n?? docs/staging-host-capacity/\n?? docs/staging-recovery-r2/\n?? docs/staging-recovery/\n?? docs/staging-redeploy/\n?? docs/staging-rollback/\n?? docs/staging-ssh/\n?? docs/staging/\n?? docs/ui-v1-3/\n?? docs/wechat-phone-bridge/\n?? docs/workspace-redesign/\n?? frontend/.env.production\n?? frontend/src/api/photoRenditions.ts\n?? frontend/src/components/Layout.test.tsx\n?? frontend/src/components/delivery-library/\n?? frontend/src/components/order-photos/\n?? frontend/src/components/photo-editor/SaveRenditionButton.test.tsx\n?? frontend/src/components/photo-editor/SaveRenditionButton.tsx\n?? frontend/src/components/photo-editor/previewRetry.ts\n?? frontend/src/components/photo-editor/usePhotoResource.test.ts\n?? frontend/src/components/photo-editor/useViewportCamera.ts\n?? frontend/src/components/photo-editor/viewportTransform.test.ts\n?? frontend/src/components/photo-editor/viewportTransform.ts\n?? frontend/src/components/ui/Icon.tsx\n?? frontend/src/components/ui/button.css\n?? frontend/src/components/workspace.css\n?? frontend/src/components/workspace/\n?? frontend/src/pages/photographer/DeliveryLibraryPage.test.tsx\n?? frontend/src/pages/photographer/DeliveryLibraryPage.tsx\n?? frontend/src/pages/photographer/OrderDetailWorkspace.test.tsx\n?? frontend/src/pages/photographer/order-detail-workspace.css\n?? frontend/src/scrollbars.css\n?? frontend/src/utils/orderStatus.ts\n?? frontend/src/utils/orderWorkflow.test.ts\n?? frontend/src/utils/orderWorkflow.ts\n?? scripts/build_innovation_deck.py\n?? scripts/build_innovation_doc.py\n?? scripts/cleanup_staging_failed_cases.py\n?? scripts/demo_launcher.py\n?? scripts/finalize_staging.py\n?? scripts/prepare_local_demo.py\n?? scripts/report_staging.py\n?? scripts/staging/\n?? scripts/staging_deploy_v2/\n?? scripts/staging_deploy_v3/\n?? scripts/staging_host_capacity/\n?? scripts/staging_recovery/\n?? scripts/staging_rollback/\n?? scripts/staging_ssh/\n?? scripts/staging_v2/\n?? scripts/start-demo.ps1\n?? submission-qa/\n?? \"\\345\\201\\234\\346\\255\\242\\346\\274\\224\\347\\244\\272.cmd\"\n?? \"\\345\\210\\233\\346\\226\\260\\345\\210\\233\\344\\270\\232\\350\\256\\241\\345\\210\\222\\344\\271\\246-LensFlow-qa.pdf\"\n?? \"\\345\\210\\233\\346\\226\\260\\345\\210\\233\\344\\270\\232\\350\\256\\241\\345\\210\\222\\344\\271\\246-LensFlow.docx\"\n?? \"\\345\\210\\233\\346\\226\\260\\345\\210\\233\\344\\270\\232\\350\\256\\241\\345\\210\\222\\344\\271\\246-LensFlow.md\"\n?? \"\\345\\210\\233\\346\\226\\260\\345\\210\\233\\344\\270\\232\\350\\256\\241\\345\\210\\222\\344\\271\\246-LensFlow.pptx\"\n?? \"\\345\\220\\257\\345\\212\\250\\346\\274\\224\\347\\244\\272.cmd\"\n?? \"\\347\\224\\263\\346\\212\\245\\346\\235\\220\\346\\226\\231/\"\n"
+      },
+      "common_dir": {
+        "exit_code": 0,
+        "output": ".git\n"
+      },
+      "remote": {
+        "exit_code": 0,
+        "output": "origin\thttps://github.com/ChaseChanCN/LensFlow.git (fetch)\norigin\thttps://github.com/ChaseChanCN/LensFlow.git (push)\n"
+      }
+    },
+    {
+      "path": "C:\\Users\\Chase\\Desktop\\LensFlow-Wechat",
+      "branch": {
+        "exit_code": 0,
+        "output": "dev/wechat\n"
+      },
+      "head": {
+        "exit_code": 0,
+        "output": "b878566ca5a6b103200ab8d0201cc389c25fc010\n"
+      },
+      "worktrees": {
+        "exit_code": 0,
+        "output": "worktree C:/Users/Chase/Desktop/LensFlow\nHEAD 02eeb17bf3e7c35be9486bf84e0d854098450e81\nbranch refs/heads/design-system\n\nworktree C:/Users/Chase/.codex/worktrees/lensflow-h2-sms-auth/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/codex/h2-sms-auth\n\nworktree C:/Users/Chase/Desktop/LensFlow-Harmony\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/harmony\n\nworktree C:/Users/Chase/Desktop/LensFlow-Wechat\nHEAD b878566ca5a6b103200ab8d0201cc389c25fc010\nbranch refs/heads/dev/wechat\n\n"
+      },
+      "status": {
+        "exit_code": 0,
+        "output": " M README.md\n?? .eslintrc.js\n?? artifacts/\n?? contracts/\n?? docs/design-alignment/\n?? docs/m2/\n?? docs/m3/\n?? docs/m4/\n?? docs/m5/\n?? docs/m6/\n?? docs/wechat-milestones.md\n?? jest.config.js\n?? miniprogram/\n?? package-lock.json\n?? package.json\n?? project.config.json\n?? scripts/audit-m2.cjs\n?? scripts/audit-m2b.cjs\n?? scripts/audit-m3.cjs\n?? scripts/audit-m4-sdk.cjs\n?? scripts/audit-m4.cjs\n?? scripts/audit-m5-sdk.cjs\n?? scripts/audit-m5.cjs\n?? scripts/audit-m6-release.cjs\n?? scripts/audit-m6-sdk.cjs\n?? scripts/audit-m6.cjs\n?? scripts/finalize-m2.cjs\n?? scripts/finalize-m2b.cjs\n?? scripts/finalize-m3.cjs\n?? scripts/finalize-m4.cjs\n?? scripts/finalize-m5.cjs\n?? scripts/finalize-m6.cjs\n?? scripts/fixtures/\n?? scripts/m6-preflight.cjs\n?? scripts/native-m2-scene.cjs\n?? scripts/native-m3-scene.cjs\n?? scripts/native-m4-scene.cjs\n?? scripts/native-m5-scene.cjs\n?? scripts/native-m6-expiry.cjs\n?? scripts/native-m6-inspect.cjs\n?? scripts/native-m6-layout.cjs\n?? scripts/native-wechat-bridge.cjs\n?? scripts/native-wechat-existing-client.cjs\n?? scripts/native-wechat-view.cjs\n?? scripts/probe-m4-native-binary.cjs\n?? scripts/probe-m5-native-transport.cjs\n?? scripts/probe-m6-network.cjs\n?? scripts/regress-home-cta.cjs\n?? scripts/regress-m2-scenes.cjs\n?? scripts/regress-m2.cjs\n?? scripts/regress-m3-native.cjs\n?? scripts/regress-m4-native.cjs\n?? scripts/regress-m5-native-extra.cjs\n?? scripts/regress-m5-native.cjs\n?? scripts/regress-m6-cta.cjs\n?? scripts/regress-m6-native.cjs\n?? scripts/regress-wechat-views.cjs\n?? scripts/report-m6.cjs\n?? scripts/run-m6-backend.cjs\n?? scripts/test-m2-backend.cjs\n?? scripts/test-m3-backend.cjs\n?? scripts/test-m4-backend.cjs\n?? scripts/test-m5-backend.cjs\n?? scripts/test-wechat-bridge-backend.cjs\n?? scripts/validate-m6-rc.cjs\n?? scripts/verify-wechat-ui.cjs\n?? tests/\n?? tsconfig.build.json\n?? tsconfig.json\n"
+      },
+      "common_dir": {
+        "exit_code": 0,
+        "output": "C:/Users/Chase/Desktop/LensFlow/.git\n"
+      },
+      "remote": {
+        "exit_code": 0,
+        "output": "origin\thttps://github.com/ChaseChanCN/LensFlow.git (fetch)\norigin\thttps://github.com/ChaseChanCN/LensFlow.git (push)\n"
+      }
+    },
+    {
+      "path": "C:\\Users\\Chase\\Desktop\\LensFlow-HarmonyOS",
+      "branch": {
+        "exit_code": 0,
+        "output": "codex/h0-h1\n"
+      },
+      "head": {
+        "exit_code": 128,
+        "output": "HEAD\n"
+      },
+      "worktrees": {
+        "exit_code": 0,
+        "output": "worktree C:/Users/Chase/Desktop/LensFlow-HarmonyOS\nHEAD 0000000000000000000000000000000000000000\nbranch refs/heads/codex/h0-h1\n\n"
+      },
+      "status": {
+        "exit_code": 0,
+        "output": "?? .gitignore\n?? AppScope/\n?? README.md\n?? agconnect-services.json\n?? api-bridge-p3-d2-audit.md\n?? api-bridge-p3-d2-handoff.md\n?? api-spec.md\n?? architecture.md\n?? artifacts/\n?? beam-conditional-results.json\n?? beam-mono-policy.md\n?? beam-mono-results.json\n?? build-profile.json5\n?? card-cursor-glow.md\n?? contracts/\n?? demo-script.md\n?? deployment.md\n?? design-handoff/\n?? design-system-accessibility-checklist.md\n?? design-system-components.md\n?? design-system-performance-baseline.md\n?? design-system-performance-results.json\n?? design-system-phase-2-results.json\n?? design-system-phase-3-results.json\n?? design-system-phase-3.md\n?? design-system-phase-4-results.json\n?? design-system-phase-4.md\n?? design-system-phase-5-results.json\n?? design-system-phase-5.md\n?? design-system-screenshots/\n?? design-system.md\n?? design-tokens.md\n?? dev-plan.md\n?? docs/\n?? entry/\n?? home-face-refinement-results.json\n?? home-particle-portrait.md\n?? hvigor/\n?? hvigorfile.ts\n?? image-processing-core-audit-plan.md\n?? image-processing-p0-p1.md\n?? image-processing-p2-a.md\n?? image-processing-p2-a/\n?? image-processing-p2-b.md\n?? image-processing-p2-b/\n?? image-processing-p3-a.md\n?? image-processing-p3-a/\n?? image-processing-p3-b1.md\n?? image-processing-p3-b1/\n?? image-processing-p3-b2.md\n?? image-processing-p3-b2/\n?? image-processing-p3-b3.md\n?? image-processing-p3-b3/\n?? image-processing-p3-c1.md\n?? image-processing-p3-c1/\n?? image-processing-p3-c2.md\n?? image-processing-p3-c2/\n?? image-processing-p3-c3-camera-corpus.md\n?? image-processing-p3-c3.md\n?? image-processing-p3-c3/\n?? image-processing-p3-c4.md\n?? image-processing-p3-c4/\n?? image-processing-p3-d1.md\n?? image-processing-p3-d1/\n?? image-processing-p3-d2.md\n?? image-processing-p3-d2/\n?? libraries-effects-design-plan.md\n?? libraries-effects-pilot-results.json\n?? libraries-effects-pilot.md\n?? libraries-effects-preview.md\n?? light-portrait-dark-guard.json\n?? light-portrait-rebuild/\n?? material-ui-pilot-results.json\n?? material-ui-pilot.md\n?? material-ui-site-rollout.md\n?? mobile-customer-api-v1.md\n?? mocks/\n?? oh-package.json5\n?? package.json\n?? reference3-containment-results.json\n?? reference4-containment-results.json\n?? scripts/\n?? site-rollout-browser.json\n?? site-rollout-bundle.json\n?? site-rollout-contrast.json\n?? site-rollout-results.json\n?? site-rollout-states.json\n?? state-machine.md\n?? step-logs/\n?? tests/\n"
+      },
+      "common_dir": {
+        "exit_code": 0,
+        "output": ".git\n"
+      },
+      "remote": {
+        "exit_code": 0,
+        "output": ""
+      }
+    }
+  ],
+  "original_sha256": {
+    "backend/app/services/sms_auth.py": "cec3cf0765869934c7ae979e49816da6e2601b9ae1b50c759cf1a519aa7b82db",
+    "backend/app/api/v1/auth.py": "3d1aa55ca67bb064682169cd459e8d98e1fab5c1ac4c24e02b8ee3f5ce5837e5",
+    "backend/app/schemas/auth.py": "48ef6a96b07d31e072be786f8710caa6b90b78a389a7ab34cd74675a174698ab",
+    "backend/app/schemas/sms_auth.py": "5682710da8495f34956e756aef205c07904d929801d826993070b8818d424725",
+    "backend/app/services/wechat_auth.py": "dcccd350ac0f8fe8b61a25861a6ea929b3ba3eb03c857d57f5b8dbd1f80a318c",
+    "backend/app/api/v1/wechat_auth.py": "d8148a25896473df29761b03003b27119cc08b173578e96b1a0a791df735c655",
+    "backend/app/core/config.py": "a774777f5a8dc41e7c39b58546b5a1d874ed6a1371725b34310c2c3c3fea3988",
+    "backend/app/deps.py": "9520fa7c0de00383a7490f515dcc37af7c88141a29680cf3f58c28c15881df4d",
+    "backend/app/core/security.py": "e14bf72944a5f39bec324993af783a5b7db306b260fa443e75ad4785174b4534"
+  }
+}

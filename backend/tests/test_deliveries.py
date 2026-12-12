@@ -9,6 +9,8 @@ from sqlalchemy.orm import sessionmaker
 from app.core.database import engine, get_db
 from app.main import app
 from app.models.base import Base
+from tests.tenant_fixtures import workflow_company_id, activate_workflow_photographer
+from tests.retouch_acceptance import publish_and_confirm
 
 TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -36,11 +38,21 @@ def client():
 
 
 def register_user(client, email, role="client", name="Test"):
-    resp = client.post(
-        "/api/v1/auth/register",
-        json={"email": email, "password": "password123", "name": name, "role": role},
-    )
-    return resp.json()["access_token"], resp.json()["user"]
+    # Existing business roles are provisioned by an isolated test operator.
+    # Public registration must never grant photographer/admin permissions.
+    if role in {"client", "photographer", "admin"}:
+        from app.core.security import create_access_token, hash_password
+        from app.models.user import User
+        from app.schemas.auth import UserResponse
+        with TestSessionLocal() as db:
+            user = User(email=email, password_hash=hash_password("password123"), name=name, role=role)
+            db.add(user)
+            db.commit()
+            db.refresh(user)
+            if role == "photographer":
+                activate_workflow_photographer(db, user)
+            return create_access_token(str(user.id)), UserResponse.model_validate(user).model_dump()
+    raise ValueError("Unsupported isolated workflow fixture role")
 
 
 def auth_headers(token):
@@ -60,7 +72,7 @@ def setup_order_at_waiting_delivery(client):
 
     booking = client.post(
         "/api/v1/bookings",
-        json={"shoot_type": "wedding", "contact_info": "phone"},
+        json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
         headers=auth_headers(c_token),
     )
     client.patch(
@@ -119,10 +131,8 @@ def setup_order_at_waiting_delivery(client):
             headers=auth_headers(p_token),
         )
 
-    client.post(
-        f"/api/v1/orders/{order_id}/confirm-retouch",
-        headers=auth_headers(c_token),
-    )
+    result = publish_and_confirm(client, order_id, auth_headers(p_token), auth_headers(c_token))
+    assert result.status_code == 200, result.text
 
     return p_token, c_token, order_id
 
@@ -166,7 +176,7 @@ class TestDeliveryUpload:
         c_token, c_user = register_user(client, "c3@test.com", "client")
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -269,7 +279,7 @@ class TestOrderArchive:
         c_token, c_user = register_user(client, "c5@test.com", "client")
         booking = client.post(
             "/api/v1/bookings",
-            json={"shoot_type": "wedding", "contact_info": "phone"},
+            json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
             headers=auth_headers(c_token),
         )
         client.patch(
@@ -331,7 +341,7 @@ def _setup_order_with_photos(client, n_photos=1):
     p_token, p_user = register_user(client, "p@test.com", "photographer")
     booking = client.post(
         "/api/v1/bookings",
-        json={"shoot_type": "wedding", "contact_info": "phone"},
+        json={"company_id": workflow_company_id(), "shoot_type": "wedding", "contact_info": "phone"},
         headers=auth_headers(c_token),
     )
     client.patch(

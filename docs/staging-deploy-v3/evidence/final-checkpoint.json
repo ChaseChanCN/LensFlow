@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED_LOCAL_FINAL_CHECKPOINT",
+  "latestSourceSHA256": "0e7ea60ad62cfa66a8c0651120833d2fd185cc648a99690c2e224d3d386d80e6",
+  "latestSourceManifestUnchanged": true,
+  "utf8MarkdownFilesChecked": 24,
+  "nginxParserTests": {
+    "passed": 13,
+    "seconds": 0.05,
+    "remoteExecution": false,
+    "ruff": "All checks passed"
+  },
+  "remoteDeploymentAuthorized": false,
+  "remoteArchiveBytesUploaded": 0,
+  "completedSSHReadOnlySessions": 2,
+  "freshSSHBudgetAvailable": false,
+  "activeSiteTargetsConfirmed": false,
+  "mysqlHealthUsernameConfirmed": false,
+  "localOwnedContainersStopped": true,
+  "localOwnedFrontendStopped": true,
+  "volumesDeleted": false
+}

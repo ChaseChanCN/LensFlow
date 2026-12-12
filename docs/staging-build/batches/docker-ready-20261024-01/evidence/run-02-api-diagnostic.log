@@ -1,0 +1,25 @@
+{"process_id": 1, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+{"process_id": 1, "request_id": "603beede20e3d5f6a8793ce08ad6afc5", "endpoint": "/ready", "status": 200, "duration_ms": 135.02, "version": "0.1.0"}
+{"process_id": 1, "request_id": "a0b40bc9cba7761733f78bcae4acc27b", "endpoint": "/health", "status": 200, "duration_ms": 0.68, "version": "0.1.0"}
+{"process_id": 1, "request_id": "e6e7cd7c831d3636b648daad169c523f", "endpoint": "/auth/me", "status": 200, "duration_ms": 19.23, "version": "0.1.0"}
+{"process_id": 1, "request_id": "8120cc926217663e8cd359b0779ae07d", "endpoint": "/auth/me", "status": 200, "duration_ms": 2.16, "version": "0.1.0"}
+{"process_id": 1, "request_id": "9e48a434e0865eeb3e08f6ea0ac16fd4", "endpoint": "/auth/me", "status": 200, "duration_ms": 2.05, "version": "0.1.0"}
+{"process_id": 1, "request_id": "a56d3302948917b8dfe3b1bb423a8fba", "endpoint": "/bookings", "status": 201, "duration_ms": 19.47, "version": "0.1.0"}
+{"process_id": 1, "request_id": "74820bc2f7a298e5200039c7931871c6", "endpoint": "/bookings/{booking_id}/confirm", "status": 200, "duration_ms": 10.18, "version": "0.1.0"}
+{"process_id": 1, "request_id": "e20781da448c15d71cd5ef8a79a280ff", "endpoint": "/customer/orders", "status": 200, "duration_ms": 8.01, "version": "0.1.0"}
+{"process_id": 1, "request_id": "450ff0e17b6b63e036e41341c80c7f4e", "endpoint": "/customer/orders/{order_id}", "status": 403, "duration_ms": 3.78, "version": "0.1.0"}
+{"process_id": 1, "request_id": "0b9169256b4ea66c557c8d07a8a8d735", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 11.1, "version": "0.1.0"}
+{"process_id": 1, "request_id": "aa1eacdd9f1da686af6a036c4f7e720c", "endpoint": "/orders/{order_id}/status", "status": 200, "duration_ms": 9.42, "version": "0.1.0"}
+{"process_id": 1, "request_id": "b237a53b1136d272f53c750f8e1f31b7", "endpoint": "/orders/{order_id}/photos", "status": 201, "duration_ms": 44.14, "version": "0.1.0"}
+{"process_id": 1, "request_id": "e7f88e18e8839f6480babe8a7bcb531f", "endpoint": "/orders/{order_id}/status", "status": 503, "duration_ms": 5003.68, "version": "0.1.0"}
+{"process_id": 1, "event": "service_log", "logger": "LensFlow", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "ERROR"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
+{"process_id": 1, "event": "service_log", "logger": "uvicorn.error", "level": "INFO"}
